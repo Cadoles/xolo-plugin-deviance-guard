@@ -23,4 +23,4 @@ INJECTION_GUARD_MODEL_DIR=build/model ./bin/injection-guard   # started by Xolo
 
 ## License
 
-GPL-3.0, like indecis. The Xolo plugin SDK, which the plugin links against, is under AGPL-3.0.
+GPL-3.0. indecis is under MIT; the Xolo plugin SDK, which the plugin links against, is under AGPL-3.0.

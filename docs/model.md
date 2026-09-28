@@ -52,7 +52,7 @@ On the held-out splits of `build/test` (3,219 examples, mostly templates and SPM
 
 `make compact` prunes the vocabulary to the 76,047 tokens of the training data and stores the embedding table in int8: the file goes from 289 to 57 MB, for 92.0% accuracy and an AUC of 0.966.
 
-The model this repository replaces (P5, trained in the indecis repository) got 92.6% and an AUC of 0.972 on the same references, with the same splits and settings. The gap is within what a change of data order or template output can cause; the templates were corrected (punctuation, spaces) after P5, so the synthetic corpus is not the same. The variance between seeds has not been measured yet.
+The model this repository replaces (P5, trained in the indecis repository by a dedicated program) got 92.6% and an AUC of 0.972 on the same references. The splits and settings are the same and the templates are identical, yet the two models differ: the cause is not identified yet (order in which the examples are assembled, or a change in the training code since P5). The variance between seeds has not been measured either, so a gap of half a point cannot be told apart from noise.
 
 ## Changing the model
 

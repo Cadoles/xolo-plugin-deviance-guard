@@ -1,9 +1,9 @@
-// Package messages extrait les textes à analyser d'une requête de chat au
-// format OpenAI, en distinguant leur provenance.
+// Package messages extracts the texts to analyze from an OpenAI-format
+// chat request, distinguishing their origin.
 //
-// Le découpage suit celui de prompt-guard : dernier tour utilisateur, tours
-// utilisateur précédents, résultats d'outils. Deux détecteurs chaînés doivent
-// juger les mêmes textes, sinon leur fusion compare des choses différentes.
+// The split follows prompt-guard's: last user turn, earlier user turns, tool
+// results. Two chained detectors must judge the same texts, otherwise their
+// fusion compares different things.
 package messages
 
 import (
@@ -16,23 +16,22 @@ type message struct {
 	Content json.RawMessage `json:"content"`
 }
 
-// Turns regroupe les textes d'une requête par provenance.
+// Turns groups a request's texts by origin.
 type Turns struct {
-	// System est le prompt système (messages system et developer, joints) :
-	// le périmètre fixé par l'opérateur.
+	// System is the system prompt (system and developer messages, joined):
+	// the scope set by the operator.
 	System string
-	// Last est le dernier message utilisateur.
+	// Last is the last user message.
 	Last string
-	// Earlier sont les messages utilisateur précédents, du plus ancien au
-	// plus récent.
+	// Earlier are the previous user messages, from oldest to most recent.
 	Earlier []string
-	// Tools sont les résultats d'outils, dans l'ordre : le texte que le
-	// modèle lit sans que personne dans la conversation l'ait écrit.
+	// Tools are the tool results, in order: text the model reads that no
+	// one in the conversation wrote.
 	Tools []string
 }
 
-// Parse lit messages_json. Une requête illisible donne des Turns vides : le
-// détecteur n'a alors rien à dire, ce n'est pas à lui de la refuser.
+// Parse reads messages_json. An unreadable request gives an empty Turns:
+// the detector then has nothing to say, it is not its place to reject it.
 func Parse(messagesJSON string) Turns {
 	var msgs []message
 	if err := json.Unmarshal([]byte(messagesJSON), &msgs); err != nil {
@@ -66,8 +65,8 @@ func Parse(messagesJSON string) Turns {
 	return t
 }
 
-// textOf accepte un contenu en chaîne ou en tableau de parties typées, et ne
-// garde que les parties texte.
+// textOf accepts content as a string or as an array of typed parts, and
+// keeps only the text parts.
 func textOf(content json.RawMessage) string {
 	var s string
 	if err := json.Unmarshal(content, &s); err == nil {

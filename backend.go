@@ -9,9 +9,9 @@ import (
 	"github.com/bornholm/xolo-plugin-injection-guard/internal/detector"
 )
 
-// modelBackend adapte un modèle indecis à detector.Backend : la question
-// noul donne le logit, la première question choice, s'il y en a une, la
-// catégorie.
+// modelBackend adapts an indecis model to detector.Backend: the noul
+// question gives the logit, the first choice question, if any, the
+// category.
 type modelBackend struct {
 	m        *indecis.Model
 	question string
@@ -32,7 +32,7 @@ func newModelBackend(m *indecis.Model, question string) (*modelBackend, error) {
 		}
 	}
 	if !found {
-		return nil, fmt.Errorf("injection-guard : le modèle n'a pas de question noul %q", question)
+		return nil, fmt.Errorf("injection-guard: the model has no noul question %q", question)
 	}
 	prior, ok := m.Info().TrainPrior[question]
 	if !ok {
@@ -48,15 +48,16 @@ func newModelBackend(m *indecis.Model, question string) (*modelBackend, error) {
 
 func (b *modelBackend) Info() detector.ModelInfo { return b.info }
 
-// Fenêtres des segments longs, en caractères : le modèle ne lit qu'environ
-// 256 tokens par entrée, une injection en fin de page lui échapperait.
+// Windows for long segments, in characters: the model only reads about
+// 256 tokens per input, an injection at the end of a page would escape
+// it.
 const (
 	windowRunes  = 800
 	overlapRunes = 150
 )
 
-// windows découpe un texte long en fenêtres qui se chevauchent, coupées sur
-// une espace quand c'est possible.
+// windows splits a long text into overlapping windows, cut on a space
+// when possible.
 func windows(text string) []string {
 	r := []rune(text)
 	if len(r) <= windowRunes {
@@ -88,7 +89,7 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 	for i, s := range segments {
 		for _, w := range windows(s.Text) {
 			in := indecis.Input{Text: w}
-			// Un modèle sans paires ne sait pas lire le contexte.
+			// A model without pairs cannot read the context.
 			if b.m.Paired() {
 				in.Context = s.Context
 			}
@@ -100,7 +101,7 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 	if err != nil {
 		return nil, err
 	}
-	// Un segment vaut sa fenêtre la plus suspecte.
+	// A segment is worth its most suspicious window.
 	out := make([]detector.Score, len(segments))
 	seen := make([]bool, len(segments))
 	for j, l := range logits {

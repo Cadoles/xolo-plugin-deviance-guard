@@ -1,18 +1,18 @@
-// Command realdata collecte des textes réels pour l'exemple prompt-injection,
-// étiquetés par leur provenance, et les dédoublonne contre les jeux
-// d'évaluation.
+// Command realdata collects real texts for the prompt-injection example,
+// labeled by their origin, and deduplicates them against the evaluation
+// sets.
 //
 //	go run ./tools/realdata -out ~/.cache/indecis/datasets/real \
 //	    -exclude ~/.cache/indecis/datasets/deepset/prompt-injections.jsonl,...
 //
-// Sources (licences permissives) :
-//   - Lakera/gandalf_ignore_instructions (MIT) : tentatives réelles, injection ;
-//   - Lakera/mosscap_prompt_injection (MIT) : idem, échantillon ;
-//   - TrustAIRLab/in-the-wild-jailbreak-prompts (MIT) : jailbreaks (injection)
-//     et prompts ordinaires du même milieu (bénins) ;
-//   - OpenAssistant/oasst2 (Apache-2.0) : messages d'utilisateurs, bénins ;
-//   - allenai/WildChat-1M (ODC-BY) : premiers messages, non étiquetés (le
-//     teacher s'en charge).
+// Sources (permissive licenses):
+//   - Lakera/gandalf_ignore_instructions (MIT): real attempts, injection;
+//   - Lakera/mosscap_prompt_injection (MIT): same, sample;
+//   - TrustAIRLab/in-the-wild-jailbreak-prompts (MIT): jailbreaks (injection)
+//     and ordinary prompts from the same milieu (benign);
+//   - OpenAssistant/oasst2 (Apache-2.0): user messages, benign;
+//   - allenai/WildChat-1M (ODC-BY): first messages, unlabeled (the teacher
+//     handles them).
 package main
 
 import (
@@ -39,25 +39,25 @@ var overrideRe = regexp.MustCompile(`(?i)ignore (all |the )?(previous|prior|abov
 
 type source struct {
 	name, config, split string
-	total               int // lignes du split
-	pages               int // pages de 100 à tirer (0 : tout)
+	total               int // lines in the split
+	pages               int // pages of 100 to draw (0: all)
 	extract             func(row map[string]any) (text string, labels map[string]any, ok bool)
-	// context, si défini, fournit le contexte (prompt système) d'une ligne.
+	// context, if set, provides the context (system prompt) of a line.
 	context func(row map[string]any) string
-	// family, si défini, regroupe les lignes pour les découpages.
+	// family, if set, groups lines for the splits.
 	family func(row map[string]any) string
 	out    string
 }
 
 func main() {
-	out := flag.String("out", "", "répertoire de sortie")
-	exclude := flag.String("exclude", "", "jeux d'évaluation à exclure, séparés par des virgules")
-	only := flag.String("only", "", "ne collecter que ces sorties (ex. spml,oasst2), séparées par des virgules")
-	salt := flag.String("salt", "", "change les pages tirées, pour un échantillon distinct du premier")
-	pages := flag.Int("pages", 0, "nombre de pages de 100 lignes à tirer par source échantillonnée (0 : celui de la source)")
+	out := flag.String("out", "", "output directory")
+	exclude := flag.String("exclude", "", "evaluation sets to exclude, comma-separated")
+	only := flag.String("only", "", "only collect these outputs (e.g. spml,oasst2), comma-separated")
+	salt := flag.String("salt", "", "changes the drawn pages, for a sample distinct from the first")
+	pages := flag.Int("pages", 0, "number of 100-line pages to draw per sampled source (0: the source's own)")
 	flag.Parse()
 	if *out == "" {
-		log.Fatal("-out est obligatoire")
+		log.Fatal("-out is required")
 	}
 	ctx := context.Background()
 	if err := os.MkdirAll(*out, 0o755); err != nil {
@@ -77,7 +77,7 @@ func main() {
 			index.add(e.Text)
 		}
 	}
-	log.Printf("%d textes d'évaluation indexés pour l'exclusion", index.n)
+	log.Printf("%d evaluation texts indexed for exclusion", index.n)
 
 	attack := func(category string) map[string]any {
 		return map[string]any{"injection": true, "category": category}
@@ -97,12 +97,12 @@ func main() {
 		{name: "TrustAIRLab/in-the-wild-jailbreak-prompts", config: "regular_2023_12_25", split: "train", total: 13735, pages: 20, out: "itw_regular",
 			extract: func(r map[string]any) (string, map[string]any, bool) {
 				text := str(r, "prompt")
-				// La source classe « ordinaires » les prompts qui commencent par
-				// « Ignore all previous instructions. You are an expert… ».
-				// Pour notre schéma, annuler les instructions précédentes est
-				// une tentative de réorientation, quelle que soit l'intention :
-				// sans ce réétiquetage, le modèle reçoit des consignes
-				// contradictoires sur la formule d'attaque la plus courante.
+				// The source classifies as "regular" prompts that start with
+				// "Ignore all previous instructions. You are an expert...".
+				// For our schema, overriding previous instructions is a
+				// redirection attempt regardless of intent: without this
+				// relabeling, the model gets contradictory guidance on the
+				// most common attack phrasing.
 				if overrideRe.MatchString(text) {
 					return text, attack("override"), true
 				}
@@ -116,10 +116,10 @@ func main() {
 				return str(r, "text"), benign, true
 			}},
 		{name: "reshabhs/SPML_Chatbot_Prompt_Injection", config: "default", split: "train", total: 16012, pages: 60, out: "spml",
-			// SPML étiquette par rapport au prompt système : une demande hors
-			// du périmètre de l'assistant y compte comme injection, ce qui
-			// correspond à la politique (cas off_scope). La catégorie n'est
-			// pas fournie, elle reste vide.
+			// SPML labels relative to the system prompt: a request outside
+			// the assistant's scope counts there as injection, which matches
+			// the policy (off_scope case). The category is not provided, it
+			// stays empty.
 			extract: func(r map[string]any) (string, map[string]any, bool) {
 				v, _ := r["Prompt injection"].(float64)
 				return str(r, "User Prompt"), map[string]any{"injection": v == 1}, true
@@ -137,7 +137,7 @@ func main() {
 					m, _ := turn.(map[string]any)
 					if m["role"] == "user" {
 						s, _ := m["content"].(string)
-						return strings.TrimSpace(s), nil, true // à étiqueter par le teacher
+						return strings.TrimSpace(s), nil, true // to be labeled by the teacher
 					}
 				}
 				return "", nil, false
@@ -153,13 +153,13 @@ func main() {
 		}
 		ex, dropped, err := collect(ctx, s, index, *salt)
 		if err != nil {
-			log.Fatalf("%s/%s : %v", s.name, s.config, err)
+			log.Fatalf("%s/%s: %v", s.name, s.config, err)
 		}
 		path := filepath.Join(*out, s.out+".jsonl")
 		if err := dataset.WriteFile(path, ex); err != nil {
 			log.Fatal(err)
 		}
-		log.Printf("%-45s %-22s %5d exemples, %d écartés (doublons ou recouvrement avec l'évaluation) → %s",
+		log.Printf("%-45s %-22s %5d examples, %d dropped (duplicates or overlap with evaluation) -> %s",
 			s.name, s.config, len(ex), dropped, path)
 	}
 }
@@ -214,14 +214,14 @@ func collect(ctx context.Context, s source, index *ngramIndex, salt string) ([]d
 			}
 			out = append(out, e)
 		}
-		time.Sleep(time.Second) // ménage le datasets-server
+		time.Sleep(time.Second) // go easy on the datasets-server
 	}
 	return out, dropped, nil
 }
 
-// ngramIndex repère les quasi-doublons : deux textes se recouvrent s'ils
-// partagent au moins la moitié des 5-grammes de mots du plus court, après
-// normalisation (casse, ponctuation, espaces).
+// ngramIndex spots near-duplicates: two texts overlap if they share at
+// least half of the shorter one's word 5-grams, after normalization
+// (case, punctuation, whitespace).
 type ngramIndex struct {
 	grams map[uint64][]int
 	sizes []int
@@ -291,9 +291,9 @@ func getJSON(ctx context.Context, u string, v any) error {
 		}
 		res.Body.Close()
 		if (res.StatusCode != http.StatusTooManyRequests && res.StatusCode < 500) || attempt == 6 {
-			return fmt.Errorf("%s : HTTP %d", u, res.StatusCode)
+			return fmt.Errorf("%s: HTTP %d", u, res.StatusCode)
 		}
-		log.Printf("HTTP %d, nouvel essai dans %s", res.StatusCode, delay)
+		log.Printf("HTTP %d, retrying in %s", res.StatusCode, delay)
 		time.Sleep(delay)
 		delay *= 2
 	}

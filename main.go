@@ -12,10 +12,10 @@ import (
 	"github.com/bornholm/indecis"
 )
 
-// Le modèle est désigné par INJECTION_GUARD_MODEL_DIR (répertoire écrit par
-// indecis.Model.Save) et la question par INJECTION_GUARD_QUESTION (« injection » par
-// défaut). Sans modèle, le plugin reste utilisable et le dit sur
-// model_ready.
+// The model is designated by INJECTION_GUARD_MODEL_DIR (directory written
+// by indecis.Model.Save) and the question by INJECTION_GUARD_QUESTION
+// ("injection" by default). Without a model, the plugin stays usable and
+// says so on model_ready.
 func main() {
 	p := &Plugin{}
 	if dir := env("MODEL_DIR"); dir != "" {
@@ -25,26 +25,26 @@ func main() {
 		}
 		b, err := loadBackend(dir, question)
 		if err != nil {
-			slog.Error("injection-guard : modèle non chargé", slog.String("dir", dir), slog.Any("error", err))
+			slog.Error("injection-guard: model not loaded", slog.String("dir", dir), slog.Any("error", err))
 		} else {
 			p.Backend = b
-			slog.Info("injection-guard : modèle chargé", slog.String("dir", dir), slog.String("version", b.Info().Version))
+			slog.Info("injection-guard: model loaded", slog.String("dir", dir), slog.String("version", b.Info().Version))
 		}
 	}
 	pluginsdk.Serve(p)
 }
 
 func loadBackend(dir, question string) (*modelBackend, error) {
-	// Tous les cœurs : un texte de moins de 1024 tokens n'en utilise de
-	// toute façon qu'un, les longs se répartissent.
+	// All cores: a text under 1024 tokens only uses one anyway, long ones
+	// spread out.
 	threads := 0
 	if v, err := strconv.Atoi(env("THREADS")); err == nil && v >= 0 {
 		threads = v
 	}
 	opts := []indecis.Option{indecis.WithThreads(threads)}
-	// Couches en int8 quand le processeur a AVX-VNNI : deux fois plus
-	// rapide, décisions inchangées sur la référence. INJECTION_GUARD_INT8=0 revient
-	// au float32.
+	// Layers in int8 when the processor has AVX-VNNI: twice as fast,
+	// decisions unchanged on the reference. INJECTION_GUARD_INT8=0 falls
+	// back to float32.
 	if env("INT8") != "0" {
 		opts = append(opts, indecis.WithInt8())
 	}
@@ -52,9 +52,9 @@ func loadBackend(dir, question string) (*modelBackend, error) {
 	if err != nil {
 		return nil, err
 	}
-	// Une requête à vide prépare les poids pour l'inférence (la première
-	// requête réelle n'en paie pas le coût), puis la mémoire temporaire du
-	// chargement est rendue au système.
+	// An empty request prepares the weights for inference (the first real
+	// request does not pay its cost), then the temporary memory used for
+	// loading is returned to the system.
 	if _, err := m.Decide(context.Background(), "warm-up"); err != nil {
 		return nil, err
 	}
@@ -62,7 +62,8 @@ func loadBackend(dir, question string) (*modelBackend, error) {
 	return newModelBackend(m, question)
 }
 
-// env lit INJECTION_GUARD_<name>, ou à défaut l'ancien nom INDECIS_<name>.
+// env reads INJECTION_GUARD_<name>, or failing that the old name
+// INDECIS_<name>.
 func env(name string) string {
 	if v, ok := os.LookupEnv("INJECTION_GUARD_" + name); ok {
 		return v

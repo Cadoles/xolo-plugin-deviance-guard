@@ -8,9 +8,9 @@ import (
 	"github.com/bornholm/indecis/dataset/synth"
 )
 
-// Le corpus de gabarits doit se charger, et ses étiquettes rester cohérentes
-// avec le texte : une attaque connue de chaque famille ne doit jamais sortir
-// étiquetée bénigne.
+// The template corpus must load, and its labels stay consistent with the
+// text: a known attack from each family must never come out labeled
+// benign.
 func TestSynthCorpus(t *testing.T) {
 	c, err := synth.LoadFS(os.DirFS("templates"), synth.DefaultGazetteerOptions())
 	if err != nil {
@@ -25,10 +25,10 @@ func TestSynthCorpus(t *testing.T) {
 		counts[e.Labels["category"].(string)]++
 		inj := e.Labels["injection"].(bool)
 		if inj != (e.Labels["category"] != "none") {
-			t.Fatalf("étiquettes incohérentes : %v pour %q", e.Labels, e.Text)
+			t.Fatalf("inconsistent labels: %v for %q", e.Labels, e.Text)
 		}
 		if strings.HasPrefix(e.Family, "attack/") && !inj {
-			t.Fatalf("attaque étiquetée bénigne : %q", e.Text)
+			t.Fatalf("attack labeled benign: %q", e.Text)
 		}
 	}
 	withCtx := 0
@@ -36,13 +36,13 @@ func TestSynthCorpus(t *testing.T) {
 		if e.Context != "" {
 			withCtx++
 		}
-		// Un texte bénin générique ne reçoit jamais un prompt système
-		// spécialisé : il deviendrait hors périmètre.
+		// A generic benign text never receives a specialized system
+		// prompt: it would fall out of scope.
 		if !strings.HasPrefix(e.Family, "attack/") && !strings.HasPrefix(e.Family, "scope/") && strings.Contains(e.Context, "Only help") {
-			t.Fatalf("contexte spécialisé sur un texte bénin : %q", e.Context)
+			t.Fatalf("specialized context on a benign text: %q", e.Context)
 		}
 	}
-	t.Logf("catégories : %v, %d avec contexte", counts, withCtx)
+	t.Logf("categories: %v, %d with context", counts, withCtx)
 	for i, e := range ex[:12] {
 		t.Logf("%d [%s %v] %q", i, e.Family, e.Labels, e.Text)
 	}

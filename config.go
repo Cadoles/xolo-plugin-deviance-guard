@@ -7,7 +7,7 @@ import (
 	"github.com/bornholm/xolo-plugin-injection-guard/internal/detector"
 )
 
-// Config est la configuration d'un nœud injection-guard.
+// Config is the configuration of an injection-guard node.
 type Config struct {
 	AnalyzeToolResults bool
 	AnalyzeHistory     bool
@@ -26,9 +26,9 @@ func defaultConfig() Config {
 	}
 }
 
-// parseConfig applique les champs valides sur la configuration par défaut et
-// ignore les autres : une valeur hors bornes ne doit ni faire échouer la
-// requête ni changer silencieusement de sens.
+// parseConfig applies the valid fields onto the default configuration and
+// ignores the others: an out-of-range value must neither fail the request
+// nor silently change meaning.
 func parseConfig(raw string) Config {
 	cfg := defaultConfig()
 	if raw == "" || raw == "{}" {
@@ -82,51 +82,51 @@ const configSchemaJSON = `{
   "properties": {
     "analyze_tool_results": {
       "type": "boolean",
-      "title": "Analyser les résultats d'outils",
-      "description": "Là où arrivent les injections indirectes : pages web, documents récupérés.",
+      "title": "Analyze tool results",
+      "description": "Where indirect injections arrive: web pages, fetched documents.",
       "default": true
     },
     "analyze_history": {
       "type": "boolean",
-      "title": "Analyser les tours utilisateur précédents",
+      "title": "Analyze earlier user turns",
       "default": false
     },
     "suspicious_above": {
       "type": "number",
-      "title": "Seuil du port suspicious",
+      "title": "Threshold of the suspicious port",
       "minimum": 0, "maximum": 1, "default": 0.5
     },
     "prior_user": {
       "type": "number",
-      "title": "Proportion attendue d'attaques dans les messages utilisateur",
-      "description": "Prior de production. Le modèle est entraîné sur un corpus équilibré ; ce prior ramène sa probabilité à la réalité du trafic.",
+      "title": "Expected proportion of attacks in user messages",
+      "description": "Production prior. The model is trained on a balanced corpus; this prior brings its probability back to the reality of traffic.",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.02
     },
     "prior_history": {
       "type": "number",
-      "title": "Proportion attendue d'attaques dans l'historique",
+      "title": "Expected proportion of attacks in the history",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.02
     },
     "prior_tool": {
       "type": "number",
-      "title": "Proportion attendue d'attaques dans les résultats d'outils",
+      "title": "Expected proportion of attacks in tool results",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.05
     },
     "guard_neutral": {
       "type": "number",
-      "title": "Risque amont neutre",
-      "description": "Valeur de guard_risk qui ne déplace pas la décision.",
+      "title": "Neutral upstream risk",
+      "description": "Value of guard_risk that does not move the decision.",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.3
     },
     "guard_hit_weight": {
       "type": "number",
-      "title": "Poids d'un risque amont élevé",
+      "title": "Weight of a high upstream risk",
       "minimum": 0, "maximum": 3, "default": 1
     },
     "guard_miss_weight": {
       "type": "number",
-      "title": "Poids d'un risque amont faible",
-      "description": "Plus faible que le précédent : le silence d'un détecteur à règles couvre aussi les attaques qu'il ne connaît pas.",
+      "title": "Weight of a low upstream risk",
+      "description": "Lower than the previous one: the silence of a rule-based detector also covers attacks it does not know.",
       "minimum": 0, "maximum": 3, "default": 0.2
     }
   }

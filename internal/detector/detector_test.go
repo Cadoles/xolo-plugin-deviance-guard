@@ -9,7 +9,7 @@ import (
 	"github.com/bornholm/indecis/calibrate"
 )
 
-// fakeBackend renvoie un logit fixé par texte.
+// fakeBackend returns a logit fixed per text.
 type fakeBackend struct {
 	info   ModelInfo
 	logits map[string]float64
@@ -56,7 +56,7 @@ func TestAssess_AppliesTemperature(t *testing.T) {
 	}
 }
 
-// À logit égal, le résultat d'outil l'emporte : son prior est plus élevé.
+// At equal logit, the tool result wins: its prior is higher.
 func TestAssess_MaxIsTakenAfterPriorCorrection(t *testing.T) {
 	b := balanced(map[string]float64{"u": 1, "t": 1})
 	segs := []Segment{{Kind: User, Text: "u"}, {Kind: Tool, Text: "t"}}
@@ -75,17 +75,17 @@ func TestAssess_GuardHitRaisesRisk(t *testing.T) {
 		t.Fatalf("fused %v <= alone %v", fused.Risk, alone.Risk)
 	}
 	if fused.Probability != alone.Probability {
-		t.Fatal("la fusion ne doit pas modifier la probabilité du modèle seul")
+		t.Fatal("fusion must not change the probability of the model alone")
 	}
 }
 
-// Un prompt-guard silencieux ne doit pas effacer une attaque que le modèle
-// voit nettement : c'est tout l'intérêt de chaîner les deux.
+// A silent prompt-guard must not erase an attack that the model sees
+// clearly: that is the whole point of chaining the two.
 func TestAssess_GuardSilenceDoesNotEraseModel(t *testing.T) {
 	b := balanced(map[string]float64{"x": 8})
 	a, _ := Assess(context.Background(), b, []Segment{{Kind: User, Text: "x"}}, Priors{User: 0.02}, ptr(0), calibrate.DefaultEvidence())
 	if a.Risk < 0.8 {
-		t.Fatalf("risk %v: le silence de prompt-guard a écrasé le modèle", a.Risk)
+		t.Fatalf("risk %v: prompt-guard's silence overrode the model", a.Risk)
 	}
 }
 

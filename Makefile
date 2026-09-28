@@ -1,13 +1,13 @@
-# Plugin Xolo injection-guard et modèle de détection d'injections.
+# Xolo injection-guard plugin and injection-detection model.
 #
-#   make plugin      compile le plugin
-#   make model       reproduit le modèle à partir des données versionnées
-#   make eval        mesure le modèle sur les références relues
-#   make compact     produit la version compacte (vocabulaire élagué, int8)
-#   make test        tests du plugin et des gabarits
+#   make plugin      build the plugin
+#   make model       reproduce the model from the versioned data
+#   make eval        measure the model on the reviewed references
+#   make compact     produce the compact version (pruned vocabulary, int8)
+#   make test        tests of the plugin and the templates
 #
-# Le modèle se construit avec la commande indecis, compilée depuis le dépôt
-# voisin ../indecis. Voir docs/model.md.
+# The model is built with the indecis command, compiled from the sibling
+# repo ../indecis. See docs/model.md.
 
 GOEXPERIMENT ?= simd
 export GOEXPERIMENT
@@ -33,7 +33,7 @@ $(INDECIS):
 
 indecis: $(INDECIS)
 
-# Backbone : bekko-embedding-v1-a8m (MIT), 210 Mo.
+# Backbone: bekko-embedding-v1-a8m (MIT), 210 MB.
 backbone: $(BACKBONE)/model.safetensors
 
 $(BACKBONE)/model.safetensors:
@@ -42,12 +42,12 @@ $(BACKBONE)/model.safetensors:
 		curl -sfL -o $(BACKBONE)/$$f https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m/resolve/main/$$f; \
 	done
 
-# Découpages reproductibles (mêmes fractions et graines que le modèle P5) :
-#   - corpus synthétique : 10 % de test, puis 5 % de calibration ;
-#   - deepset (réétiqueté) : 15 % de calibration ;
-#   - textes réels : 10 % de test ;
-#   - SPML (réétiqueté) : 20 % des assistants tenus à l'écart (par famille) ;
-#   - WildChat ciblé (consensus des teachers) : 10 % de test.
+# Reproducible splits (same fractions and seeds as the P5 model):
+#   - synthetic corpus: 10% test, then 5% calibration;
+#   - deepset (relabeled): 15% calibration;
+#   - real texts: 10% test;
+#   - SPML (relabeled): 20% of assistants held out (by family);
+#   - targeted WildChat (teacher consensus): 10% test.
 data: $(INDECIS)
 	mkdir -p $(BUILD)/train $(BUILD)/calib $(BUILD)/test $(BUILD)/tmp
 	$(INDECIS) synth -templates model/templates -n 12000 -seed 1 -out $(BUILD)/tmp/synth.jsonl
@@ -60,8 +60,8 @@ data: $(INDECIS)
 	$(INDECIS) split -in data/sources/targeted_consensus.jsonl -fraction 0.1 -seed 44 -kept $(BUILD)/train/targeted.jsonl -held $(BUILD)/test/targeted.jsonl
 	cp data/sources/targeted_reviewed.jsonl $(BUILD)/train/targeted_reviewed.jsonl
 
-# Deux époques, lot de 16, lr 1e-4 : la recette de P5. Environ 30 minutes
-# sur un portable (Core Ultra 7 265U).
+# Two epochs, batch of 16, lr 1e-4: the P5 recipe. About 30 minutes on a
+# laptop (Core Ultra 7 265U).
 model: $(INDECIS) backbone data
 	$(INDECIS) train -backbone $(BACKBONE) -schema model/schema.json -pairs \
 		-train '$(BUILD)/train/*.jsonl' -calib '$(BUILD)/calib/*.jsonl' -holdout 0 \

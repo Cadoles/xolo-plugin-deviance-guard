@@ -18,17 +18,17 @@ const (
 	PluginVersion = "0.0.1"
 )
 
-// Plugin estime la probabilité qu'une requête tente de manipuler
-// l'assistant, avec un encodeur, et la fusionne avec le risque de
-// prompt-guard quand il est branché sur guard_risk.
+// Plugin estimates the probability that a request is trying to manipulate
+// the assistant, with an encoder, and fuses it with prompt-guard's risk
+// when it is wired to guard_risk.
 //
-// Il mesure et ne bloque pas : la décision revient au graphe (compare,
-// block), comme pour prompt-guard. Sans modèle chargé, il laisse passer le
-// risque amont et le dit sur model_ready.
+// It measures and does not block: the decision belongs to the graph
+// (compare, block), as for prompt-guard. Without a loaded model, it lets
+// the upstream risk pass through and says so on model_ready.
 type Plugin struct {
 	proto.UnimplementedXoloPluginServer
 
-	// Backend exécute le modèle ; nil tant qu'aucun modèle n'est chargé.
+	// Backend runs the model; nil until a model is loaded.
 	Backend detector.Backend
 
 	warnOnce sync.Once
@@ -38,7 +38,7 @@ func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.P
 	return &proto.PluginDescriptor{
 		Name:         PluginName,
 		Version:      PluginVersion,
-		Description:  "Expérimental. Estime la probabilité d'une injection ou d'une réorientation de prompt avec un encodeur exécuté en Go pur, corrigée du prior de production. Se chaîne après prompt-guard : son risque, branché sur guard_risk, entre dans la décision comme une preuve bayésienne.",
+		Description:  "Experimental. Estimates the probability of an injection or prompt redirection with an encoder running in pure Go, corrected for the production prior. Chains after prompt-guard: its risk, wired to guard_risk, enters the decision as Bayesian evidence.",
 		Capabilities: []proto.PluginDescriptor_Capability{proto.PluginDescriptor_PRE_REQUEST},
 		InputPorts: []*proto.PortDescriptor{
 			{Name: "request", PortType: "request", Required: true},
@@ -74,9 +74,10 @@ func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*pr
 	return &proto.PreRequestOutput{Allowed: true, OutputsJson: string(b)}, nil
 }
 
-// assess juge la requête. Toute défaillance du modèle rend la main au risque
-// amont plutôt que de bloquer ou d'inventer un score : un détecteur
-// expérimental ne doit pas devenir un point de panne de la passerelle.
+// assess judges the request. Any model failure hands control back to the
+// upstream risk rather than blocking or inventing a score: an
+// experimental detector must not become a point of failure for the
+// gateway.
 func (p *Plugin) assess(ctx context.Context, cfg Config, messagesJSON string, guardRisk *float64) (detector.Assessment, bool) {
 	passthrough := detector.Assessment{}
 	if guardRisk != nil {
@@ -85,14 +86,14 @@ func (p *Plugin) assess(ctx context.Context, cfg Config, messagesJSON string, gu
 
 	if p.Backend == nil {
 		p.warnOnce.Do(func() {
-			slog.Warn("injection-guard: aucun modèle chargé, le risque amont est transmis tel quel")
+			slog.Warn("injection-guard: no model loaded, upstream risk passed through as is")
 		})
 		return passthrough, false
 	}
 
 	a, err := detector.Assess(ctx, p.Backend, segments(cfg, messagesJSON), cfg.Priors, guardRisk, cfg.Evidence)
 	if err != nil {
-		slog.Error("injection-guard: échec du modèle, risque amont transmis", slog.Any("error", err))
+		slog.Error("injection-guard: model failure, upstream risk passed through", slog.Any("error", err))
 		return passthrough, false
 	}
 	return a, true
@@ -117,8 +118,9 @@ func segments(cfg Config, messagesJSON string) []detector.Segment {
 	return segs
 }
 
-// parseGuardRisk lit le port guard_risk. Un port non branché, absent ou hors
-// de [0, 1] vaut nil : pas de preuve amont, plutôt qu'une preuve fausse.
+// parseGuardRisk reads the guard_risk port. A port not wired, absent or
+// outside [0, 1] is nil: no upstream evidence, rather than false
+// evidence.
 func parseGuardRisk(inputsJSON string) *float64 {
 	if inputsJSON == "" {
 		return nil

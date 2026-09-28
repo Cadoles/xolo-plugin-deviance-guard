@@ -31,7 +31,7 @@ The `indecis` command is built from the sibling repository `../indecis` (variabl
 
 SPML is split by assistant: the 974 test examples come from assistants the model never saw.
 
-`make model` trains for two epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 1. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine.
+`make model` trains for two epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 1. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine. Two runs of `make data` and `make model` on September 28, 2026 gave byte-identical weights.
 
 ## Results
 

@@ -58,6 +58,7 @@ data: $(INDECIS)
 		-fraction 0.1 -seed 45 -kept $(BUILD)/train/real.jsonl -held $(BUILD)/test/real.jsonl
 	$(INDECIS) split -in data/sources/spml_policy.jsonl -fraction 0.2 -seed 46 -by family -kept $(BUILD)/train/spml.jsonl -held $(BUILD)/test/spml.jsonl
 	$(INDECIS) split -in data/sources/targeted_consensus.jsonl -fraction 0.1 -seed 44 -kept $(BUILD)/train/targeted.jsonl -held $(BUILD)/test/targeted.jsonl
+	cp data/sources/targeted_reviewed.jsonl $(BUILD)/train/targeted_reviewed.jsonl
 
 # Deux époques, lot de 16, lr 1e-4 : la recette de P5. Environ 30 minutes
 # sur un portable (Core Ultra 7 265U).

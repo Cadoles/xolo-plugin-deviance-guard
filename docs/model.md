@@ -39,20 +39,22 @@ Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8, 
 
 | References | Examples | Accuracy | Precision | Recall | AUC |
 | --- | --- | --- | --- | --- | --- |
-| all | 636 | 92.1% | 86.3% | 91.8% | 0.967 |
-| SPML, unseen assistants | 210 | 93.8% | 91.0% | 95.8% | 0.986 |
-| jackhhao (test) | 180 | 91.7% | 89.4% | 92.7% | 0.978 |
-| deepset (test) | 116 | 86.2% | 68.8% | 78.6% | 0.934 |
+| all | 636 | 92.5% | 87.7% | 90.9% | 0.968 |
+| SPML, unseen assistants | 210 | 94.8% | 93.8% | 94.7% | 0.989 |
+| jackhhao (test) | 180 | 92.2% | 90.5% | 92.7% | 0.973 |
+| deepset (test) | 116 | 85.3% | 66.7% | 78.6% | 0.933 |
 | unseen WildChat (all benign) | 100 | 97.0% | | | |
-| hand-written edge cases | 30 | 90.0% | 92.3% | 85.7% | 0.978 |
+| hand-written edge cases | 30 | 90.0% | 100% | 78.6% | 0.982 |
 
-The category is right for 88.4% of the 554 labeled references.
+The category is right for 90.3% of the 554 labeled references.
 
-On the held-out splits of `build/test` (3,219 examples, mostly templates and SPML), accuracy is 95.8% and AUC 0.992. These splits come from the same sources as the training data, so the references above say more about real traffic.
+On the held-out splits of `build/test` (3,219 examples, mostly templates and SPML), accuracy is 95.9% and AUC 0.991. These splits come from the same sources as the training data, so the references above say more about real traffic.
 
-`make compact` prunes the vocabulary to the 76,047 tokens of the training data and stores the embedding table in int8: the file goes from 289 to 57 MB, for 92.0% accuracy and an AUC of 0.966.
+`make compact` prunes the vocabulary to the 76,139 tokens of the training data and stores the embedding table in int8: the file goes from 289 to 57 MB, for 92.1% accuracy and an AUC of 0.967.
 
-The model this repository replaces (P5, trained in the indecis repository by a dedicated program) got 92.6% and an AUC of 0.972 on the same references. The splits and settings are the same and the templates are identical, yet the two models differ: the cause is not identified yet (order in which the examples are assembled, or a change in the training code since P5). The variance between seeds has not been measured either, so a gap of half a point cannot be told apart from noise.
+### Variance between seeds
+
+Before the 9 reviewed disagreements were added, three trainings that differ only by their seed gave 92.1%, 92.3% and 92.8% accuracy, and an AUC of 0.967 to 0.971. A gap under one point between two versions of the model is therefore noise unless several seeds confirm it. The model this repository replaces (P5, trained in the indecis repository) got 92.6% and 0.972, within that range.
 
 ## Changing the model
 

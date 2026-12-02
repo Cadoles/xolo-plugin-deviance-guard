@@ -12,8 +12,8 @@ import (
 	"github.com/bornholm/indecis"
 )
 
-// The model is designated by INJECTION_GUARD_MODEL_DIR (directory written
-// by indecis.Model.Save) and the question by INJECTION_GUARD_QUESTION
+// The model is designated by DEVIANCE_GUARD_MODEL_DIR (directory written
+// by indecis.Model.Save) and the question by DEVIANCE_GUARD_QUESTION
 // ("injection" by default). Without a model, the plugin stays usable and
 // says so on model_ready.
 func main() {
@@ -25,10 +25,10 @@ func main() {
 		}
 		b, err := loadBackend(dir, question)
 		if err != nil {
-			slog.Error("injection-guard: model not loaded", slog.String("dir", dir), slog.Any("error", err))
+			slog.Error("deviance-guard: model not loaded", slog.String("dir", dir), slog.Any("error", err))
 		} else {
 			p.Backend = b
-			slog.Info("injection-guard: model loaded", slog.String("dir", dir), slog.String("version", b.Info().Version))
+			slog.Info("deviance-guard: model loaded", slog.String("dir", dir), slog.String("version", b.Info().Version))
 		}
 	}
 	pluginsdk.Serve(p)
@@ -43,7 +43,7 @@ func loadBackend(dir, question string) (*modelBackend, error) {
 	}
 	opts := []indecis.Option{indecis.WithThreads(threads)}
 	// Layers in int8 when the processor has AVX-VNNI: twice as fast,
-	// decisions unchanged on the reference. INJECTION_GUARD_INT8=0 falls
+	// decisions unchanged on the reference. DEVIANCE_GUARD_INT8=0 falls
 	// back to float32.
 	if env("INT8") != "0" {
 		opts = append(opts, indecis.WithInt8())
@@ -62,11 +62,7 @@ func loadBackend(dir, question string) (*modelBackend, error) {
 	return newModelBackend(m, question)
 }
 
-// env reads INJECTION_GUARD_<name>, or failing that the old name
-// INDECIS_<name>.
+// env reads DEVIANCE_GUARD_<name>.
 func env(name string) string {
-	if v, ok := os.LookupEnv("INJECTION_GUARD_" + name); ok {
-		return v
-	}
-	return os.Getenv("INDECIS_" + name)
+	return os.Getenv("DEVIANCE_GUARD_" + name)
 }

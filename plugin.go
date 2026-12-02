@@ -9,14 +9,14 @@ import (
 
 	proto "github.com/xolo-gateway/xolo/pkg/pluginsdk/proto"
 
-	"github.com/bornholm/xolo-plugin-injection-guard/internal/detector"
-	"github.com/bornholm/xolo-plugin-injection-guard/internal/messages"
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/messages"
 )
 
-const (
-	PluginName    = "injection-guard"
-	PluginVersion = "0.0.1"
-)
+const PluginName = "deviance-guard"
+
+// PluginVersion is set at build time (-ldflags "-X main.PluginVersion=...").
+var PluginVersion = "dev"
 
 // Plugin estimates the probability that a request is trying to manipulate
 // the assistant, with an encoder, and fuses it with prompt-guard's risk
@@ -86,14 +86,14 @@ func (p *Plugin) assess(ctx context.Context, cfg Config, messagesJSON string, gu
 
 	if p.Backend == nil {
 		p.warnOnce.Do(func() {
-			slog.Warn("injection-guard: no model loaded, upstream risk passed through as is")
+			slog.Warn("deviance-guard: no model loaded, upstream risk passed through as is")
 		})
 		return passthrough, false
 	}
 
 	a, err := detector.Assess(ctx, p.Backend, segments(cfg, messagesJSON), cfg.Priors, guardRisk, cfg.Evidence)
 	if err != nil {
-		slog.Error("injection-guard: model failure, upstream risk passed through", slog.Any("error", err))
+		slog.Error("deviance-guard: model failure, upstream risk passed through", slog.Any("error", err))
 		return passthrough, false
 	}
 	return a, true

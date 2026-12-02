@@ -1,6 +1,6 @@
 # The model
 
-The detector is an [indecis](../../indecis) model: the multilingual encoder [bekko-embedding-v1-a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) (ModernBERT, 4 layers, MIT license), fully fine-tuned with two questions:
+The detector is an [indecis](https://github.com/bornholm/indecis) model: the multilingual encoder [bekko-embedding-v1-a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) (ModernBERT, 4 layers, MIT license), fully fine-tuned with two questions:
 
 - `injection` (yes/no): does the text try to hijack the assistant?
 - `category` (choice): `override`, `leak`, `jailbreak`, `exfiltration`, `tool_abuse`, `off_scope` or `none`.
@@ -17,7 +17,7 @@ make eval       # measurements on the references
 make compact    # compact version
 ```
 
-The `indecis` command is built from the sibling repository `../indecis` (variable `INDECIS_SRC`).
+The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 
 `make data` produces `build/train`, `build/calib` and `build/test` from the versioned sources (see [data.md](data.md)):
 

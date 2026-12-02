@@ -4,10 +4,10 @@ import (
 	"encoding/json"
 
 	"github.com/bornholm/indecis/calibrate"
-	"github.com/bornholm/xolo-plugin-injection-guard/internal/detector"
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
 )
 
-// Config is the configuration of an injection-guard node.
+// Config is the configuration of a deviance-guard node.
 type Config struct {
 	AnalyzeToolResults bool
 	AnalyzeHistory     bool

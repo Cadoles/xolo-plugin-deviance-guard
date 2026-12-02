@@ -11,7 +11,7 @@ import (
 
 	proto "github.com/xolo-gateway/xolo/pkg/pluginsdk/proto"
 
-	"github.com/bornholm/xolo-plugin-injection-guard/internal/detector"
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
 )
 
 type fakeBackend struct {

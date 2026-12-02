@@ -1,4 +1,4 @@
-# Xolo injection-guard plugin and injection-detection model.
+# Xolo deviance-guard plugin and injection-detection model.
 #
 #   make plugin      build the plugin
 #   make model       reproduce the model from the versioned data
@@ -6,30 +6,30 @@
 #   make compact     produce the compact version (pruned vocabulary, int8)
 #   make test        tests of the plugin and the templates
 #
-# The model is built with the indecis command, compiled from the sibling
-# repo ../indecis. See docs/model.md.
+# The model is built with the indecis command, at the version go.mod pins
+# (tool directive). See docs/model.md.
 
 GOEXPERIMENT ?= simd
 export GOEXPERIMENT
 
-INDECIS_SRC ?= ../indecis
 BACKBONE ?= $(HOME)/.cache/indecis/models/bekko-embedding-v1-a8m
 BUILD ?= build
 MODEL ?= $(BUILD)/model
 SEED ?= 1
 INDECIS := bin/indecis
+VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl
 
 .PHONY: plugin test indecis backbone data model eval compact clean
 
 plugin:
-	CGO_ENABLED=0 go build -o bin/injection-guard .
+	CGO_ENABLED=0 go build -trimpath -ldflags "-X main.PluginVersion=$(VERSION)" -o bin/deviance-guard .
 
 test:
 	go test ./...
 
-$(INDECIS):
-	cd $(INDECIS_SRC) && go build -o $(CURDIR)/$(INDECIS) ./cmd/indecis
+$(INDECIS): go.mod go.sum
+	go build -o $(INDECIS) github.com/bornholm/indecis/cmd/indecis
 
 indecis: $(INDECIS)
 

@@ -6,7 +6,7 @@ import (
 
 	"github.com/bornholm/indecis"
 
-	"github.com/bornholm/xolo-plugin-injection-guard/internal/detector"
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
 )
 
 // modelBackend adapts an indecis model to detector.Backend: the noul
@@ -32,7 +32,7 @@ func newModelBackend(m *indecis.Model, question string) (*modelBackend, error) {
 		}
 	}
 	if !found {
-		return nil, fmt.Errorf("injection-guard: the model has no noul question %q", question)
+		return nil, fmt.Errorf("deviance-guard: the model has no noul question %q", question)
 	}
 	prior, ok := m.Info().TrainPrior[question]
 	if !ok {

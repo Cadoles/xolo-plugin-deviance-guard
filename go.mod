@@ -1,10 +1,10 @@
-module github.com/bornholm/xolo-plugin-injection-guard
+module github.com/cadoles/xolo-plugin-deviance-guard
 
 go 1.27
 
 require (
-	github.com/bornholm/indecis v0.0.0
-	github.com/xolo-gateway/xolo/pkg/pluginsdk v0.0.0
+	github.com/bornholm/indecis v0.12.0
+	github.com/xolo-gateway/xolo/pkg/pluginsdk v0.76.0
 )
 
 require (
@@ -24,9 +24,4 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 )
 
-replace (
-	// indecis et le SDK de Xolo ne sont pas encore publiés : on pointe sur
-	// les dépôts voisins.
-	github.com/bornholm/indecis => ../indecis
-	github.com/xolo-gateway/xolo/pkg/pluginsdk => ../xolo/pkg/pluginsdk
-)
+tool github.com/bornholm/indecis/cmd/indecis

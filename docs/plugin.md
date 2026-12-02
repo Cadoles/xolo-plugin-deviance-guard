@@ -44,12 +44,10 @@ An out-of-range value is ignored and the default applies.
 
 | Variable | Default | Role |
 | --- | --- | --- |
-| `INJECTION_GUARD_MODEL_DIR` | none | model directory; without it, the plugin passes prompt-guard's risk through unchanged |
-| `INJECTION_GUARD_QUESTION` | `injection` | yes/no question of the model to use |
-| `INJECTION_GUARD_INT8` | on | `0` computes in float32 instead of int8 (AVX-VNNI) |
-| `INJECTION_GUARD_THREADS` | 0 (all) | maximum cores per request; a text under 1,024 tokens uses only one |
-
-The old names `INDECIS_MODEL_DIR`, `INDECIS_QUESTION`, `INDECIS_INT8` and `INDECIS_THREADS` are still accepted.
+| `DEVIANCE_GUARD_MODEL_DIR` | none | model directory; without it, the plugin passes prompt-guard's risk through unchanged |
+| `DEVIANCE_GUARD_QUESTION` | `injection` | yes/no question of the model to use |
+| `DEVIANCE_GUARD_INT8` | on | `0` computes in float32 instead of int8 (AVX-VNNI) |
+| `DEVIANCE_GUARD_THREADS` | 0 (all) | maximum cores per request; a text under 1,024 tokens uses only one |
 
 At startup, the plugin warms the model up with an empty request, then gives the loading memory back to the system. If the model fails on a request, the plugin passes prompt-guard's risk through and sets `model_ready` to false. It never blocks the gateway.
 
@@ -59,4 +57,6 @@ At startup, the plugin warms the model up with an empty request, then gives the 
 make plugin
 ```
 
-The plugin builds with `CGO_ENABLED=0`, like the other Xolo plugins. Until they are published, it depends on the sibling repositories `../indecis` and `../xolo` (plugin SDK).
+The plugin builds with `CGO_ENABLED=0`, like the other Xolo plugins.
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`: it tests, trains the model (`make model`, `make compact`, `make eval`), then publishes with GoReleaser the plugin for Linux amd64 and arm64 and the compact model.

@@ -1,0 +1,46 @@
+version: 2
+
+env:
+  - CGO_ENABLED=0
+  # Portable SIMD in indecis: several times faster on CPU.
+  - GOEXPERIMENT=simd
+
+builds:
+  - id: deviance-guard
+    goos: [linux]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    binary: deviance-guard
+    flags:
+      - -trimpath
+    ldflags:
+      - -w -s -X main.PluginVersion={{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    files:
+      - LICENSE.md
+      - README.md
+      - docs/plugin.md
+
+checksum:
+  name_template: "checksums.txt"
+  # The model archive, built by the release workflow before GoReleaser runs.
+  extra_files:
+    - glob: ./build/release/*.tar.gz
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  abbrev: 7
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  name_template: "v{{ .Version }}"
+  extra_files:
+    - glob: ./build/release/*.tar.gz

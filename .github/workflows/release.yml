@@ -26,7 +26,7 @@ jobs:
       - name: Test
         run: make test
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/indecis/models/bekko-embedding-v1-a8m
           key: backbone-bekko-embedding-v1-a8m

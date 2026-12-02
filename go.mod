@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/bornholm/indecis v0.12.0
-	github.com/xolo-gateway/xolo/pkg/pluginsdk v0.76.1-0.20261202202621-c644b01d4dc5
+	github.com/xolo-gateway/xolo/pkg/pluginsdk v0.103.0
 )
 
 require (

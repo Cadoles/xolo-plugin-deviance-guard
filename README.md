@@ -10,6 +10,49 @@ The plugin is experimental. It measures and blocks nothing by itself; the Xolo g
 
 Each [release](https://github.com/Cadoles/xolo-plugin-deviance-guard/releases) holds the plugin for Linux (amd64, arm64) and the compact model trained by the release workflow (`deviance-guard-model_<version>.tar.gz`). Xolo starts the plugin with the model directory in `DEVIANCE_GUARD_MODEL_DIR`.
 
+## Installing in Xolo
+
+The Xolo image (`ghcr.io/xolo-gateway/xolo-server`) loads external plugins from `/plugins.d`, next to its built-in ones, from v0.103.0 on; the plugin needs v0.1.1 or later, built against the same plugin protocol. Put the plugin and its model there:
+
+```bash
+VERSION=0.1.1
+ARCH=amd64   # or arm64
+BASE=https://github.com/Cadoles/xolo-plugin-deviance-guard/releases/download/v$VERSION
+
+mkdir -p plugins.d/models && cd plugins.d
+curl -fsSL --remote-name-all \
+  "$BASE/xolo-plugin-deviance-guard_${VERSION}_linux_$ARCH.tar.gz" \
+  "$BASE/deviance-guard-model_$VERSION.tar.gz" \
+  "$BASE/checksums.txt"
+sha256sum --ignore-missing -c checksums.txt
+tar -xzf "xolo-plugin-deviance-guard_${VERSION}_linux_$ARCH.tar.gz" deviance-guard
+tar -C models -xzf "deviance-guard-model_$VERSION.tar.gz"
+mv "models/deviance-guard-model_$VERSION" models/deviance-guard
+rm -f *.tar.gz checksums.txt
+cd ..
+
+docker run -d --name xolo -p 3002:3002 \
+  -e XOLO_SECRET_KEY="$XOLO_SECRET_KEY" \
+  -e DEVIANCE_GUARD_MODEL_DIR=/plugins.d/models/deviance-guard \
+  -v xolo-data:/data \
+  -v "$PWD/plugins.d:/plugins.d:ro" \
+  ghcr.io/xolo-gateway/xolo-server:latest
+```
+
+Xolo only loads the executables found directly in `/plugins.d`, so the `models/` subdirectory is left alone. The server log then shows `plugin loaded name=deviance-guard`, and the node appears in the graph editor's palette.
+
+To pin the plugin in an image instead of a volume:
+
+```dockerfile
+FROM ghcr.io/xolo-gateway/xolo-server:latest
+COPY plugins.d/ /plugins.d/
+ENV DEVIANCE_GUARD_MODEL_DIR=/plugins.d/models/deviance-guard
+```
+
+With the Debian or Red Hat packages, put `deviance-guard` in `/usr/lib/xolo/plugins`, the model wherever you like, and set `DEVIANCE_GUARD_MODEL_DIR` in a drop-in of the `xolo` service (`systemctl edit xolo`).
+
+## Building
+
 To build both yourself:
 
 ```bash

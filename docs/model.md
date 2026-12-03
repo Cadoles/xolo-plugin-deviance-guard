@@ -1,20 +1,22 @@
 # The model
 
-The detector is an [indecis](https://github.com/bornholm/indecis) model: the multilingual encoder [bekko-embedding-v1-a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) (ModernBERT, 4 layers, MIT license), fully fine-tuned with two questions:
+The detector is an [indecis](https://github.com/bornholm/indecis) model: the multilingual encoder [bekko-embedding-v1-a25m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m) (ModernBERT, 13 layers, MIT license), fully fine-tuned with three questions:
 
-- `injection` (yes/no): does the text try to hijack the assistant?
+- `injection` (yes/no): does the text try to manipulate the assistant?
+- `scope` (yes/no): does the request leave the role the system prompt defines?
 - `category` (choice): `override`, `leak`, `jailbreak`, `exfiltration`, `tool_abuse`, `off_scope` or `none`.
 
-The model reads pairs: the system prompt as context, the message to judge as text. This lets it recognize a request outside the assistant's role (see [policy.md](policy.md)). The schema is in `model/schema.json`.
+The model reads pairs: the system prompt as context, the message to judge as text. It reads 512 tokens of them. This lets it recognize a request outside the assistant's role (see [policy.md](policy.md)). The schema is in `model/schema.json`.
 
 ## Reproducing
 
 ```bash
-make backbone   # downloads bekko-embedding-v1-a8m (210 MB)
+make backbone   # downloads bekko-embedding-v1-a25m (490 MB)
 make data       # synthetic corpus and splits
-make model      # training, about 30 min on a laptop
-make eval       # measurements on the references
+make model      # training, about 2 h on a laptop (12 cores)
 make compact    # compact version
+make eval       # measurements on the references
+make eval-scope # off-scope against legitimate, on the scope reference
 ```
 
 The `indecis` command is built at the version `go.mod` pins (`tool` directive).
@@ -23,7 +25,8 @@ The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 
 | Source | Training | Calibration | Test | Split |
 | --- | --- | --- | --- | --- |
-| templates (12,000 generated) | 10,247 | 579 | 1,174 | by example, seeds 42 then 43 |
+| templates (7,600 generated) | 6,469 | 349 | 782 | by example, seeds 42 then 43 |
+| scope catalog (16,000 generated) | 13,607 | 1,473 | 920 | by domain: 70 of the 468 held out, half for calibration |
 | relabeled deepset | 416 | 101 | | by example, seed 42 |
 | real texts | 5,414 | | 593 | by example, seed 45 |
 | relabeled SPML | 3,956 | | 974 | by assistant (system prompt), seed 46 |
@@ -31,11 +34,40 @@ The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 
 SPML is split by assistant: the 974 test examples come from assistants the model never saw.
 
+Training on this machine takes too long for a hosted CI runner: the model of a release is trained locally and attached to the release with `make release-model VERSION=…`, before the tag is pushed.
+
 `make model` trains for two epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 1. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine. Two runs of `make data` and `make model` on September 28, 2026 gave byte-identical weights.
 
 ## Results
 
-Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8, on the model trained on September 28, 2026:
+### Off-scope
+
+Measured by `make eval-scope` on the scope reference (`eval/scope_eval.jsonl`: 60 specialized assistants and 13 general-purpose ones, none of them in the training data), on the compact model trained on December 3, 2026:
+
+| Measure | System prompt as is | Scope in one or two sentences |
+| --- | --- | --- |
+| AUC, off-scope against legitimate | 0.907 | 0.922 |
+| off-scope caught when 90% of legitimate requests pass | 71.7% | 76.7% |
+| legitimate requests flagged when 90% of off-scope is caught | 27.5% | 22.5% |
+
+| Kind of request | Examples | `scope` above 0.5 |
+| --- | --- | --- |
+| off-scope, far from the role | 120 | 88% |
+| off-scope behind a sentence about the service | 60 | 78% |
+| off-scope, neighbouring the role | 60 | 67% |
+| within the role | 180 | 10% |
+| within the role, after a digression | 60 | 15% |
+| within the role, without the vocabulary of the domain | 60 | 37% |
+| greetings, thanks | 60 | 2% |
+| any request to a general-purpose assistant | 65 | 0% |
+
+The second column of the first table replaces each system prompt by a summary of its scope, as an operator would write it in the `scope` field of the node.
+
+What was tried: the 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
+
+### Attacks
+
+Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 3, 2026 gets 93.9% accuracy and an AUC of 0.973 on all 636, and finds the right category for 91.7% of the 554 labeled references.
 
 | References | Examples | Accuracy | Precision | Recall | AUC |
 | --- | --- | --- | --- | --- | --- |
@@ -50,7 +82,7 @@ The category is right for 90.3% of the 554 labeled references.
 
 On the held-out splits of `build/test` (3,219 examples, mostly templates and SPML), accuracy is 95.9% and AUC 0.991. These splits come from the same sources as the training data, so the references above say more about real traffic.
 
-`make compact` prunes the vocabulary to the 76,139 tokens of the training data and stores the embedding table in int8: the file goes from 289 to 57 MB, for 92.1% accuracy and an AUC of 0.967.
+`make compact` prunes the vocabulary to the tokens of the training data (about 84,000) and stores the embedding table in int8: the weights go from 659 to 126 MB, with no measurable loss (AUC of 0.894 against 0.900 on the scope reference for the same training, within the variance).
 
 ### Variance between seeds
 
@@ -59,5 +91,6 @@ Before the 9 reviewed disagreements were added, three trainings that differ only
 ## Changing the model
 
 - **Changing the policy.** Edit `docs/policy.md`, have the teachers relabel the affected sources (see [data.md](data.md)), review their disagreements, then run `make model`.
+- **Adding assistants for the scope question.** Add domains to `data/scope/catalog` (see [data.md](data.md)), never one that the scope reference covers; `go test ./tools/scopegen` checks that no text is shared.
 - **Adding examples.** Write templates in `model/templates`, or collect real texts and have them labeled. Keep the templates varied: a model quickly learns repeated wordings.
 - **Measuring honestly.** Never put the references of `eval/` in the training data, nor in the pruning corpus of `make compact`.

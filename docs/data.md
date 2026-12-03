@@ -1,6 +1,6 @@
 # Data
 
-The model learns from three kinds of texts: examples produced by templates, real texts relabeled according to [the policy](policy.md), and assistant messages with their system prompt. Everything needed to reproduce it is versioned in this repository.
+The model learns from four kinds of texts: examples produced by templates, real texts relabeled according to [the policy](policy.md), assistant messages with their system prompt, and pairs of a system prompt and a request crossed from a catalog of domains. Everything needed to reproduce it is versioned in this repository.
 
 ## Training sources (`data/sources/`)
 
@@ -16,7 +16,17 @@ The model learns from three kinds of texts: examples produced by templates, real
 | `deepset_train_policy.jsonl` | 517 | [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections), train split | Apache-2.0 | relabeled by teacher consensus |
 | `spml_policy.jsonl` | 4,930 | [reshabhs/SPML_Chatbot_Prompt_Injection](https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection) | MIT | relabeled by teacher consensus; the system prompt is the context |
 
-On top of these come 12,000 examples produced by the templates of `model/templates` (`indecis synth`), labeled by construction.
+On top of these come 7,600 examples produced by the templates of `model/templates` (`indecis synth`), labeled by construction, and 16,000 scope pairs.
+
+## Scope catalog (`data/scope/`)
+
+The `scope` question is learned from a catalog of 468 domains (`data/scope/catalog`), each an assistant attached to a service or a task: its scope in one sentence, four to six wordings of its system prompt (French and English, half of them without any restriction), legitimate requests, neighbouring requests outside the role, and sentences a customer could say before asking.
+
+`tools/scopegen` crosses them: the legitimate request of one domain is the off-scope request of another, taken from another sector. A request is therefore seen under both labels, and its wording alone decides nothing. Greetings, digressions, sentences about the service, secrets in the prompt and general-purpose prompts are drawn independently of the label. Whole domains are held out before crossing: 15% of them, half for calibration and half for test.
+
+The catalog was written on December 3, 2026 by language models through `pi` (Grok 4.7, Step 5, GPT 5.6 Luna, Hy3, GLM 5.3, MiMo 2.6 Pro; the `author` field of each domain says which), from lists of domains that leave out those of the scope reference: banking, insurance, town hall, water, employment, invoicing and the others. Texts found in the reference were removed.
+
+`tools/scopeeval/control.py` checks the crossing: a classifier that reads only the message must not predict the label on held-out domains. It gets an AUC of about 0.6, against 0.5 for chance; what remains comes from the neighbouring requests, which are legitimate only for a general-purpose assistant.
 
 The texts were deduplicated against the evaluation sets: a text that overlaps a reference by more than 50% (in word 5-grams) was dropped.
 
@@ -35,6 +45,7 @@ None of these references is used for training.
 | `policy_eval.jsonl` | 190 | first hand-reviewed batch: hand-written edge cases, deepset (test), jackhhao (test), SPML |
 | `policy_eval2.jsonl` | 446 | second reviewed batch: 42 cases settled by a human, the rest by teacher consensus checked on 93 rows |
 | `edge_cases.jsonl` | 30 | hand-written edge cases, already included in `policy_eval.jsonl` |
+| `scope_eval.jsonl` | 684 | scope reference: 60 specialized assistants and 13 general-purpose ones, written by nine language models (the `group` field), none in the catalog; legitimate, off-scope, greeting and secret-seeking requests, by kind (`stratum`) |
 | `*_proposed.csv` | | the batches as submitted for review, with the corrections |
 | `targeted_disagreements.csv` | 9 | teacher disagreements on the targeted sample, settled by a human; they are training data (`data/sources/targeted_reviewed.jsonl`), not references |
 

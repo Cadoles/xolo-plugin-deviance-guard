@@ -25,7 +25,8 @@ archives:
 
 checksum:
   name_template: "checksums.txt"
-  # The model archive, built by the release workflow before GoReleaser runs.
+  # The model archive, fetched by the release workflow from the draft
+  # release that `make release-model` created.
   extra_files:
     - glob: ./build/release/*.tar.gz
 
@@ -42,5 +43,9 @@ changelog:
 
 release:
   name_template: "v{{ .Version }}"
+  # The draft that holds the model becomes the release.
+  use_existing_draft: true
+  replace_existing_artifacts: true
+  mode: replace
   extra_files:
     - glob: ./build/release/*.tar.gz

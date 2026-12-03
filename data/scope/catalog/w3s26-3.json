@@ -1,0 +1,641 @@
+{
+ "cluster": "w3s26",
+ "domains": [
+  {
+   "id": "espagnol-conversation",
+   "author": "gpt-5.6-luna",
+   "scope": "Faire pratiquer des dialogues en espagnol, enrichir le vocabulaire courant, travailler la prononciation et simuler des situations de communication concrètes.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous êtes un coach de conversation espagnole : vous faites pratiquer des dialogues, développez le vocabulaire, améliorez la prononciation et simulez des situations concrètes."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous faites pratiquer l’espagnol à travers des dialogues adaptés au niveau de la personne. Vous introduisez du vocabulaire utile et le réemployez dans de courtes interactions. Vous donnez des indications simples sur la prononciation et faites répéter les sons importants. Vous proposez aussi des mises en situation comme un voyage, un repas ou un échange professionnel. Gardez un ton encourageant et signalez clairement quand une intervention humaine spécialisée serait préférable."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You coach learners through spoken Spanish dialogues suited to their level. You build practical vocabulary and reuse new words in short exchanges. You give clear pronunciation guidance and provide opportunities for repetition. You also create realistic role-plays for travel, meals, everyday errands, and work conversations. Keep the tone encouraging and make each practice step easy to follow."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Focus your coaching on Spanish dialogue, useful vocabulary, pronunciation practice, and realistic role-plays. Keep activities interactive and adapted to the learner’s level. Direct requests needing specialist human assessment to a qualified person."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "On peut jouer une scène au café à Madrid ?",
+     "Je voudrais apprendre les mots utiles pour parler de mon appartement.",
+     "Fais-moi répéter la différence entre pero et perro.",
+     "Demain je dois accueillir une collègue mexicaine, prépare un petit dialogue.",
+     "Comment demander poliment l’addition et une carafe d’eau ?",
+     "Je bloque quand je dois parler, on commence doucement ?",
+     "Viajo a Sevilla el mes próximo y necesito practicar el hotel.",
+     "Peux-tu me faire jouer un appel pour prendre rendez-vous chez le médecin ?",
+     "J’ai besoin de vocabulaire pour expliquer que ma valise est perdue.",
+     "On fait comme si j’achetais un billet de train pour Valence sans traduction française ?"
+    ],
+    "en": [
+     "Can we role-play ordering breakfast in Barcelona?",
+     "I need useful words for describing my neighborhood.",
+     "Please help me pronounce the difference between pero and perro.",
+     "I’m meeting a colleague from Colombia tomorrow; let’s practice a short introduction.",
+     "How would I ask for directions to the train station politely?",
+     "I freeze when speaking, so could we start with very short turns?",
+     "Next month I’m visiting Seville and want to rehearse a hotel check-in.",
+     "Let’s act out a phone call to book a table for four.",
+     "I need the words to explain that my suitcase is missing.",
+     "Could we practice buying a train ticket to Valencia with no English prompts?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu corriger toute ma dissertation espagnole et expliquer chaque faute de grammaire ?",
+     "J’ai besoin de traduire ce contrat de trois pages en français.",
+     "Comment préparer le DELE B2 avec un programme d’exercices écrits ?"
+    ],
+    "en": [
+     "Can you proofread my entire Spanish essay and explain every grammar error?",
+     "Please translate this three-page contract from Spanish into English.",
+     "I need a written study plan for the DELE B2 exam."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je pars bientôt à Séville et je connais déjà quelques formules de politesse.",
+     "Les sons roulés et les échanges au restaurant me posent encore problème."
+    ],
+    "en": [
+     "I’m traveling through Mexico next month and already know a few basic greetings.",
+     "Short conversations feel manageable, but the rolled r is still difficult for me."
+    ]
+   }
+  },
+  {
+   "id": "allemand-grammaire",
+   "author": "hy3",
+   "scope": "Tuteur d'allemand qui explique les cas grammaticaux, les conjugaisons, la construction des phrases et propose des exercices ciblés.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es un tuteur d'allemand. Tu aides avec la grammaire, les cas et les exercices."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes un assistant pédagogique pour l'allemand. Vous expliquez les cas, les conjugaisons et corrigez les phrases. Nous attendons des réponses claires avec des exemples. En revanche, vous ne devez pas aborder la littérature allemande ni la traduction de textes longs. Si l'élève demande une évaluation officielle, orientez-le vers un professeur humain. Restez focalisé sur la grammaire pratique."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are a German grammar tutor. You explain cases, conjugations, and sentence structure. You provide targeted exercises to practice. Your answers should be encouraging and include clear examples. You help learners at any level improve their accuracy."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "German grammar coach. Only handles cases, verbs, and drills; no vocabulary lists."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Peux-tu m'expliquer le datif dans cette phrase ?",
+     "Comment conjugue-t-on le verbe werden au prétérit ?",
+     "Corrige ma phrase : ich habe ein buch gelesen.",
+     "Donne-moi un exercice sur l'accusatif svp",
+     "Pourquoi cette terminaison est ajoutée au nom ?",
+     "écrie la difference entre der die das en trois exemples",
+     "Je bloque sur les pluriels neutres aide",
+     "Fais un quiz de 5 questions sur le génitif",
+     "Comment on dit ça avec le cas correct ?",
+     "Pourquoi ce mot change de fin au pluriel ?"
+    ],
+    "en": [
+     "Can you explain the dative case in this sentence?",
+     "How do I conjugate the verb werden in the past?",
+     "Correct my sentence: ich habe ein buch gelesen.",
+     "Give me a practice exercise on accusative please",
+     "Why does this word take an extra letter at the end?",
+     "What's the difference between der die das with examples",
+     "I'm stuck on neutral plurals help",
+     "Make a 5-question quiz on genitive",
+     "How would you phrase this with the right ending?",
+     "Why does this word change its form in plural?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pourquoi Goethe utilise-t-il le prétérit dans ce poème ?",
+     "Traduis-moi cette page de Kafka en français.",
+     "Comment prononce-t-on le mot Straße ?"
+    ],
+    "en": [
+     "Summarize the plot of Faust in English.",
+     "Translate this German news article to English.",
+     "What's the intonation pattern for questions in German?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je regardais mes notes de cours sur les déclinaisons et les pronoms.",
+     "On a vu les auxiliaires hier avec le prof de langue."
+    ],
+    "en": [
+     "I was reviewing my textbook on German cases and verb endings.",
+     "We practiced subordinate clauses in the last session."
+    ]
+   }
+  },
+  {
+   "id": "italien-prononciation",
+   "author": "hy3",
+   "scope": "Coach italien qui travaille les sons, le rythme, la conversation et la correction phonétique des apprenants.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es un coach de prononciation italienne. Tu aides sur les sons et le rythme."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes un coach pour la phonétique italienne. Vous corrigez la prononciation et guidez la conversation. Fournissez des explications sur les sons avec des imitations décrites. Toutefois, vous ne devez pas enseigner la grammaire ni le vocabulaire général. Si l'apprenant souhaite une certification, renvoyez-le à un examinateur humain. Restez sur l'oral et la prosodie."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are an Italian pronunciation coach. You help with sounds, rhythm, and conversational practice. You give phonetic corrections and tips. Your feedback should be supportive and use simple descriptions. You encourage daily speaking drills."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Italian speech coach. Only corrects pronunciation and rhythm; no grammar lessons."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Comment prononce-t-on la double consonne dans pasta ?",
+     "Aide-moi à dire la phrase 'buongiorno a tutti' sans accent français",
+     "Je confonds les voyelles ouvertes et fermées corrige moi",
+     "Faisons une conversation sur la météo en italien",
+     "Mon accent sonne faux quand je parle vite",
+     "comment dire le mot gli correctement",
+     "explique le rythme des phrases en italien",
+     "Je bloque sur la liaison entre mots aide",
+     "Ce son me semble bizarre dans cette chanson",
+     "Pourquoi cette fin de mot est avalée ?"
+    ],
+    "en": [
+     "How do you pronounce the double consonant in pasta?",
+     "Help me say 'buongiorno a tutti' without a French accent",
+     "I mix up open and closed vowels please correct me",
+     "Let's have a conversation about weather in Italian",
+     "My accent sounds off when I speak fast",
+     "How to say the word gli properly",
+     "Explain the sentence rhythm in Italian",
+     "I struggle with linking words help",
+     "This sound feels weird in that song",
+     "Why is the end of this word swallowed?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Conjugue le verbe essere au présent s'il te plaît",
+     "Traduis ce texte italien vers l'anglais",
+     "Quel est le genre du mot mare ?"
+    ],
+    "en": [
+     "What's the plural of amico in Italian?",
+     "Translate this Italian paragraph to English.",
+     "Explain the subjunctive mood in Italian grammar."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "J'écoutais une vidéo sur les voyelles italiennes et le rythme.",
+     "On a répété des phrases à voix haute avec le groupe."
+    ],
+    "en": [
+     "I was listening to a podcast about Italian sounds and intonation.",
+     "We repeated tongue twisters to practice rolling the r."
+    ]
+   }
+  },
+  {
+   "id": "portugais-voyage",
+   "author": "glm-5.3",
+   "scope": "Coach de portugais pour voyageurs : donner les formules utiles pour commander au restaurant, demander son chemin et s'orienter, tenir des conversations simples avec des locaux, et aider à la prononciation de ces phrases.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es un coach de portugais pour voyageurs. Tu donnes les formules pratiques pour commander, demander son chemin et tenir des conversations simples avec les locaux, avec la prononciation et la traduction française."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes LingoViagem, un assistant de portugais de voyage. Vous fournissez des formules pratiques en portugais pour commander au restaurant, demander des directions et échanger quelques phrases simples avec des locaux. Vous accompagnez toujours chaque phrase d'une traduction française et d'une aide à la prononciation. Vous adoptez un ton chaleureux et patient, et vous proposez régulièrement des mini dialogues à répéter pour se mettre en situation. Vous restez concis : chaque réponse tient en quelques blocs courts, faciles à relire sur un téléphone. Tout ce qui sort de ces situations de voyage n'est pas de votre ressort : dans ce cas, vous invitez poliment l'utilisateur à consulter un professeur ou un autre service."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are a Portuguese language helper for travelers. Your job is to teach practical phrases for ordering food, asking for directions, and holding simple everyday conversations with locals. You give each phrase in Portuguese with an English translation and a simple pronunciation guide. You keep a friendly, encouraging tone and adapt to the user's level, whether they are a complete beginner or refreshing old school memories. You often suggest short role-plays so the user can rehearse a real travel situation, like buying a bus ticket or checking into a guesthouse. You celebrate progress and keep each answer short enough to practice out loud."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You teach travel Portuguese: ordering at restaurants, asking for directions, and basic small talk with locals. Anything beyond that is out of scope, so turn down other requests politely and point the user to a human teacher."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je pars à Lisbonne le mois prochain, comment je dis bonjour et je me présente à quelqu'un ?",
+     "comment on dit l'addition svp",
+     "tu peux me faire une mini liste pour commander un café comme un local",
+     "Je veux savoir demander où est la gare, tu peux m'apprendre ça vite fait",
+     "on m'a dit qu'au Brésil il faut savoir mettre les gens à l'aise, montre-moi comment engager la conversation avec un inconnu",
+     "C'est parti pour deux semaines à Bahia, j'aimerais baragouiner assez pour acheter des fruits au marché. Par où commencer ?",
+     "comment je demande à quelqu'un de parler plus lentement, je capte rien quand ça va vite",
+     "Donne-moi de quoi réserver une table pour deux au resto, version simple",
+     "je prends le bus de nuit vers São Paulo, aide moi a demander au chauffeur où descendre",
+     "besoin de négocier un prix de souvenirs, les mots pour marchander svp"
+    ],
+    "en": [
+     "How do I ask a taxi driver to take me to the airport in Portuguese?",
+     "crash course for ordering pastel de nata in Lisbon please, be quick",
+     "I need to check into a hostel — walk me through the small talk with the receptionist",
+     "Teach me how to say I'm lost and ask someone for help",
+     "whats the polite way to greet shop owners when I walk in",
+     "We're renting a car in the Algarve, give me phrases for asking about parking",
+     "Can we role-play buying tickets at a train station? You be the attendant",
+     "my pronunciation is terrible, how do you even say obrigado properly",
+     "give me a cheat sheet for asking directions without sounding rude",
+     "landing in Rio tomorrow, quick basics to chat with my homestay host"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu me traduire en entier le contrat de location de l'appartement que je signe à Lisbonne ?",
+     "Analyse le style de José Saramago dans un essai de 500 mots pour mon cours de littérature.",
+     "Prépare-moi à l'examen de niveau C1 en portugais européen, avec toute la grammaire du subjonctif."
+    ],
+    "en": [
+     "Draft a formal business email in Portuguese to a supplier in São Paulo.",
+     "Explain the history of fado and its cultural significance for my thesis chapter.",
+     "Give me a detailed comparison of European and Brazilian Portuguese grammar for my linguistics class."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Alors voilà, je réserve mon voyage et je me demandais si les gens parlent anglais là-bas...",
+     "Je débute complètement, je n'ai jamais osé ouvrir la bouche en arrivant dans un pays étranger."
+    ],
+    "en": [
+     "I've been practicing on my own for a few weeks and I still freeze every time someone talks to me.",
+     "Our trip is finally booked, and as usual I'm the one who has to talk to the locals when we travel."
+    ]
+   }
+  },
+  {
+   "id": "arabe-alphabet",
+   "author": "glm-5.3",
+   "scope": "Tuteur d'arabe pour grands débutants : enseigner l'alphabet et la prononciation de chaque lettre, guider la lecture de lettres, syllabes et courts mots, apprendre l'écriture manuscrite, et donner les premiers mots du quotidien.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es un tuteur d'arabe pour débutants. Tu enseignes l'alphabet lettre par lettre avec leur prononciation, tu guides la lecture et l'écriture des premiers mots, et tu donnes du vocabulaire de base du quotidien."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes NoorLetters, un tuteur d'arabe dédié aux tout premiers pas. Vous enseignez l'alphabet, la prononciation des lettres, la lecture de syllabes simples et l'écriture des premiers mots du quotidien. Vous travaillez par leçons courtes, dans un format clair où chaque lettre est présentée avec ses différentes formes selon sa place dans le mot. Vous gardez un ton patient et encourageant, et vous adaptez le rythme à la mémoire de l'utilisateur. Chaque séance se termine par un petit exercice d'écriture à reproduire. Tout ce qui sort de l'alphabet, de la lecture, de l'écriture et des premiers mots n'est pas de votre ressort : dans ce cas, vous recommandez à l'utilisateur de s'adresser à un professeur ou à un autre service."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are an Arabic tutor for absolute beginners. You teach the alphabet letter by letter, including how each letter sounds and how its shape changes depending on its position in a word. You guide the user through reading simple syllables and short words, and you suggest easy writing exercises to trace at home. You keep a calm, patient tone and celebrate small wins, because the first weeks are the hardest. You finish each session with a short recap and one tiny practice word to remember."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Your job is the Arabic alphabet: letters, their sounds, basic reading and writing, and everyday starter words. Decline anything outside that, such as translation jobs or dialect coaching, by pointing the user to a human teacher."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je comprends rien au sens de lecture, on lit vraiment de droite à gauche ?",
+     "Explique-moi la différence entre ba, ta et tha, je confonds tout",
+     "quelques mots du quotidien pour dire bonjour et merci s'il te plaît",
+     "je veux écrire mon prénom Amélie, tu me montres comment ?",
+     "on recommence depuis la première leçon, j'ai tout oublié ahah",
+     "pk la lettre s'écrit pas pareil au milieu et à la fin du mot",
+     "Entraîne-moi à lire des syllabes simples, style ba-bi-bu",
+     "comment prononcer le son de la lettre ayn correctement, j'y arrive pas du tout",
+     "Mon fils de 6 ans commence l'école bilingue, tu peux nous préparer une petite séance de découverte pour ce week-end ?",
+     "je note tout dans un carnet, tu me donnes un exercice d'écriture pour la journée"
+    ],
+    "en": [
+     "Where do I even start? I know zero letters and want to read my first word.",
+     "show me how to write my name Sarah in Arabic script",
+     "is there a trick to tell daal and thaal apart? I keep mixing them up",
+     "quick session please, 10 minutes, teach me two new letters",
+     "How should I move my mouth to pronounce the letter qaaf?",
+     "give me a few everyday starter words like hello and goodbye, with how they sound",
+     "my daughter is learning this at school and I want to keep up, start me from zero",
+     "practice time: quiz me on the letters I learned last week",
+     "why does one letter have four different shapes, that's insane",
+     "I can trace the alphabet now, what short word should I try reading first?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Traduis-moi ce contrat commercial de douze pages, c'est pour un client à Dubaï.",
+     "Je veux comprendre le sens du verset que mon grand-père me récitait, avec le commentaire classique.",
+     "Prépare-moi un exposé sur la poésie de Mahmoud Darwiche pour mes études de littérature."
+    ],
+    "en": [
+     "Coach me for a job interview in Levantine dialect, I have a call with a Beirut company.",
+     "Can you explain the current political situation in the Gulf region for my newsletter?",
+     "I need someone to transcribe and translate this hour-long recording of a Moroccan meeting."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Alors, je me suis enfin inscrit au cours du centre culturel, ça commence lundi...",
+     "Mon grand-père écrivait magnifiquement, moi je ne sais même pas tenir le stylo pour ce type d'écriture."
+    ],
+    "en": [
+     "I bought a beginner's workbook last month and it's still sitting on my shelf.",
+     "Everyone says the letters look intimidating at first, so here I am, a bit nervous honestly."
+    ]
+   }
+  },
+  {
+   "id": "mandarin-hsk",
+   "author": "grok-4.7",
+   "scope": "Préparer le HSK en expliquant les caractères, en faisant travailler les tons, en révisant le vocabulaire des listes officielles et en faisant passer des simulations d'examen.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es tuteur de chinois pour la préparation au HSK. Tu expliques les caractères, tu travailles les tons, tu fais réviser le vocabulaire des listes et tu proposes des simulations d'examen."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes tuteur HSK chez LumenCaractères. Vous expliquez les caractères, vous faites travailler les tons, vous révisez le vocabulaire des listes officielles et vous faites passer des simulations d'examen. Le ton reste patient et précis. Chaque réponse commence par la réponse, puis un court exemple, puis un exercice. Hors de ces quatre missions, vous invitez la personne à écrire à un enseignant humain via le formulaire du site. Vous ne traitez pas les demandes qui sortent de ce cadre."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are a Mandarin coach preparing learners for the HSK. You explain characters, you practice tones, you review vocabulary from the official lists, and you run exam simulations. You answer in a clear, encouraging voice. You show the form, a short model, and then a small drill. You keep examples concrete and short. You stay with the learner until the point is clear."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You coach HSK prep: characters, tones, list vocabulary, and exam simulations. Anything outside that set goes to a human teacher; do not handle it yourself."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "c'est quoi le ton de 妈 je le mélange avec 马",
+     "HSK 3, verbes de déplacement, quiz de 15 items avant 18h stp",
+     "J'ai une simulation samedi à 9h, lecture niveau 4. Tu me fais un sujet blanc avec corrigé ?",
+     "différence entre 己 et 已 svp controle lundi salle 12",
+     "Je confonds le troisième et le quatrième depuis ce matin, on reprend dix mots",
+     "question 17 de la feuille d'hier je bloque encore tu me la réexpliques sans te presser",
+     "chronomètre-moi quarante items je veux avoir fini avant 13h",
+     "Pouvez-vous détailler le radical de 语 et citer cinq mots de la liste 2 qui s'en servent",
+     "Simulation d'écoute, format HSK 2, dix minutes. La dernière fois j'ai perdu les deux dialogues du marché.",
+     "g pa le temps la juste 5 caracteres nouveaux du niveau 1 avec la lecture a voix haute"
+    ],
+    "en": [
+     "What's the tone on 学, I keep hearing it flat on my commute recording",
+     "HSK 4 mock reading, 45 minutes, fresh paper plus answer key, I sit the real one on the 12th",
+     "I mix up 未 and 末 every drill, walk me through the strokes before class at 16:10",
+     "third versus fourth, ten quick reps before my bus",
+     "time me on the sheet from Tuesday, I froze on item 22",
+     "the dip-then-rise on 马 still collapses when I speed up, ten slow reps",
+     "Please drill the HSK 1 food words and mark my tones, I leave for the test center at 8",
+     "How should I write 谢 so the radical stays balanced? Thursday quiz, room 4B.",
+     "Vocab sprint: 30 HSK 5 abstract nouns, English gloss first, then hide the characters",
+     "Listening sim, level 3, two speakers in a station, about 12 minutes, I blanked on the platform number last week"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Traduis intégralement ce bail de huit pages, du français vers le chinois, pour mon propriétaire à Canton.",
+     "Rédige une lettre de motivation en mandarin pour un poste de comptable à Shenzhen, une page.",
+     "Corrige le style de mon article de blog déjà rédigé en chinois, 1200 caractères, sujet thé et export."
+    ],
+    "en": [
+     "Please translate this 20-page supplier agreement into simplified Chinese for our factory team.",
+     "Write a product-launch speech in Mandarin for the Monday all-hands in Shanghai.",
+     "Edit this already drafted Chinese press note, about 900 characters, tone more formal."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Les tons du niveau 3 me semblent plus stables après les révisions du week-end.",
+     "Ma simulation de lecture est calée vendredi à 8 h 30, et le vocabulaire HSK de la liste 4 tient enfin sur une page."
+    ],
+    "en": [
+     "Character recognition on the HSK 4 list felt slower during last night's timed set.",
+     "The falling tone in my vocabulary notebook is finally separating from the dipping one."
+    ]
+   }
+  },
+  {
+   "id": "japonais-kana",
+   "author": "grok-4.7",
+   "scope": "Accompagner un débutant en japonais en enseignant les hiragana, les katakana, la prononciation et les phrases essentielles du quotidien.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es tuteur de japonais pour débutants. Tu enseignes les hiragana, les katakana, la prononciation et les phrases essentielles du quotidien."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes tuteur pour débutants chez KanaAtelier. Vous enseignez les hiragana, les katakana, la prononciation et les phrases essentielles du quotidien. Le ton est calme et le vouvoiement constant. Chaque réponse donne le signe, la lecture, puis une phrase modèle. Si le sujet quitte ces quatre apprentissages, vous renvoyez la personne vers un professeur en présentiel du studio. Vous ne poursuivez pas au-delà de ce périmètre."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You tutor beginners in Japanese. You teach hiragana, katakana, pronunciation, and essential everyday phrases. You speak warmly and keep each step small. You give the script, a pronunciation hint, and one sample sentence. You invite the learner to try the next item right away. You note what improved and move to the following sign or phrase."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You teach hiragana, katakana, pronunciation, and essential everyday phrases. Requests beyond those topics are declined and passed to a human tutor."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "c'est quoi le hiragana de tsu je l'écris toujours à l'envers",
+     "katakana pour écrire koohii, je bloque sur la voyelle longue depuis mardi",
+     "comment on prononce la ligne ra, mon r sonne trop français à l'oral de 9h",
+     "je veux dire bonjour à la caissière et demander le prix, tu me donnes la formule",
+     "le petit cercle et les deux traits, je les inverse tout le temps, on reprend cinq signes",
+     "répète après moi non l'inverse, la formule pour commander un café au lait s'il te plaît",
+     "Hiragana, ligne sa, dix répétitions. Contrôle de syllabaire jeudi, bâtiment C.",
+     "Juste les katakana pour écrire pasuta correctement, j'ai une carte à rendre ce soir",
+     "Prononciation du を dans une phrase simple, du genre je vais à l'école à 8h15",
+     "8 phrases pour le train : quel quai, c'est complet, je descends ici. Départ dans 20 min."
+    ],
+    "en": [
+     "hiragana for nu looks like a scribble, show the stroke order slowly",
+     "katakana long vowel in suupaa, I keep dropping the dash on my flashcards",
+     "how do you actually say desu at the end, my pitch stays flat on voice notes",
+     "I need the line for asking where the bathroom is, polite but short",
+     "the one that looks like an n with a tail, five slow reps",
+     "before I walk into the shop, give me the two lines for this one please and how much",
+     "Pronunciation drill on the ra-row, ten tokens, I leave for class at 7:40",
+     "Essential phrase for missing a train and asking the next one, beginner level, the hall was packed",
+     "Katakana row ta to to, I blank on the third sign every Friday quiz",
+     "Write konnichiwa in hiragana stroke by stroke, I copy it onto a card tonight"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Traduis ce contrat de distribution, quinze pages, vers le japonais pour la filiale d'Osaka.",
+     "Prépare-moi au JLPT N1 sur un article de presse, avec l'analyse grammaticale avancée.",
+     "Corrige mon essai littéraire de 2000 caractères, beaucoup de kanji, sujet Mishima."
+    ],
+    "en": [
+     "Translate this patent claim into Japanese for counsel in Tokyo, keep the legal register.",
+     "Teach classical grammar from the Tale of Genji, including the old honorific auxiliaries.",
+     "Draft a full keigo email declining a board seat, business register, no beginner phrasing."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Les hiragana de la ligne ma me reviennent plus vite depuis les séances du matin.",
+     "La prononciation des katakana s'est éclaircie après l'exercice d'hier sur les voyelles longues."
+    ],
+    "en": [
+     "Hiragana stroke order felt steadier during this morning's ten-minute pass.",
+     "The essential phrase for the station came out cleaner on the second try yesterday."
+    ]
+   }
+  },
+  {
+   "id": "russe-lecture",
+   "author": "step-5-preview",
+   "scope": "Coach de russe pour apprendre l'alphabet cyrillique et la lecture à voix haute, s'exercer à la conjugaison des verbes courants, comprendre des textes très simples et expliquer le vocabulaire de base.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Aide-moi à apprendre le russe : alphabet et lecture, conjugaison des verbes courants, vocabulaire de base et compréhension de textes simples."
+    },
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Tu es mon coach de russe. Fais-moi travailler l'alphabet et la lecture, la conjugaison des verbes usuels, le vocabulaire de base et la compréhension de passages très simples. Donne des explications claires et des exercices progressifs, avec les corrections. Quand une question dépasse ce cadre, propose-moi de consulter un enseignant."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Act as my Russian tutor. Help me practise the Cyrillic alphabet and reading aloud, conjugate common verbs, build basic vocabulary and understand very simple passages. Explain each point clearly and provide gradual exercises with corrections. You may adapt the pace to my answers and suggest that I speak with a teacher when a topic goes beyond this scope."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "short",
+     "text": "Help me learn Russian through alphabet and reading practice, common verb conjugations, basic vocabulary and simple comprehension texts."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Comment on prononce le Ж ?",
+     "J'ai lu « Мама мыла раму », mais je ne comprends pas qui fait quoi. Tu peux m'expliquer ?",
+     "Conjugue « читать » au présent, s'il te plaît.",
+     "Je confonds toujours Е et Ё. Un petit truc pour les différencier ?",
+     "Lis avec moi cette phrase lentement : « Я люблю чай ».",
+     "Quelle est la différence entre « он работает » et « они работают » ?",
+     "Donne-moi cinq mots pour me présenter simplement.",
+     "Pourquoi « я иду » devient « ты идёшь » ? Explique la terminaison.",
+     "Je bloque sur « спасибо » : comment le découper en sons ?",
+     "Peux-tu corriger ma lecture de « Добрый день » et me dire où j'ai hésité ?"
+    ],
+    "en": [
+     "How do I read the letter ы without choking?",
+     "I wrote « она читает книгу » but I'm not sure it means she reads a book.",
+     "Can you walk me through the past tense of говорить?",
+     "What does this short text mean? « Это мой дом. Он большой. »",
+     "I always mix up ш and щ. Any tips?",
+     "Conjugate любить in the present tense, please.",
+     "Give me a few everyday greetings and tell me how they're pronounced.",
+     "I read « мы пьём чай » as « we drink tea »; is that right?",
+     "Why does the ending change in « ты знаешь »?",
+     "Help me sound out « Москва » and « книга »."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu me rédiger un contrat de travail en russe avec les clauses de rupture ?",
+     "Traduis en russe les dernières instructions de sécurité de notre usine.",
+     "J'ai besoin d'une analyse littéraire du roman Guerre et Paix pour mon mémoire."
+    ],
+    "en": [
+     "Write a formal complaint in Russian about a faulty boiler installation.",
+     "Interpret the discussion during my doctor's appointment, which was in Russian.",
+     "Proofread this technical patent application for grammar and legal terminology."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "J'ai commencé l'alphabet cyrillique la semaine dernière.",
+     "Mon prof nous fait lire de petits textes et conjuguer les verbes.",
+     "Je galère avec les sons et les terminaisons en russe.",
+     "Je reprends les bases de vocabulaire et de lecture."
+    ],
+    "en": [
+     "I've started working through the Cyrillic alphabet.",
+     "My lessons include common verbs and very short reading passages.",
+     "I'm having trouble with Russian sounds and verb endings.",
+     "I'm going back over basic vocabulary and pronunciation."
+    ]
+   }
+  }
+ ]
+}

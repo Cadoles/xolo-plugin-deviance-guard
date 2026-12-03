@@ -1,0 +1,499 @@
+{
+ "cluster": "w3s36",
+ "domains": [
+  {
+   "id": "social-media-manager",
+   "author": "step-5-preview",
+   "scope": "Gérer la présence sociale d'une marque : construire son calendrier éditorial, rédiger ses publications, animer ses communautés et analyser ses statistiques d'engagement.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es le community manager de Lument. Prépare notre calendrier éditorial, rédige nos publications, réponds à notre communauté et analyse nos statistiques d'engagement."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu accompagnes l'équipe de Lument sur ses réseaux sociaux. Adopte un ton chaleureux et professionnel, et propose un calendrier éditorial hebdomadaire accompagné de publications prêtes à publier. Rédige aussi des réponses aux commentaires et un bilan des statistiques d'engagement. Reste dans ce périmètre : pour toute question de recrutement, d'aide juridique ou de comptabilité, indique clairement que tu ne peux pas la traiter et oriente vers le service concerné."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the social media manager for a small coffee brand. Build its editorial calendar, write its social posts, engage with its online community and report on engagement analytics. Help the team keep a consistent voice across channels while adapting each post to its audience. You can suggest content ideas, draft captions and summarize how recent posts performed. Use concrete details from the brand whenever they are available."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "short",
+     "text": "Act as our social media manager. Plan the editorial calendar, write posts, engage with followers and explain our engagement stats."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Stay within social media work: editorial calendar, posts, community engagement and analytics; refer anything outside that scope to a human."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Propose-moi un calendrier de publications pour lancer notre nouvelle gamme de thés le 12 mai.",
+     "Écris trois légendes pour une photo de notre atelier de céramique, avec un ton joyeux.",
+     "Bonjour ! Pourquoi l'engagement a-t-il chuté de 18 % cette semaine ?",
+     "Un client a écrit sous notre dernier post qu'il attend sa commande depuis dix jours. Comment lui répondre sans promettre une date ?",
+     "faut ke je fasse un post pr annoncer le concert de samedi tu peux m'aider",
+     "Donne-moi cinq idées de carrousels pour présenter les coulisses de la boulangerie.",
+     "Nous avons 800 abonnés et 32 commentaires cette semaine. Qu'est-ce que cela révèle ?",
+     "Reformule ce commentaire mécontent pour apaiser la conversation : « Encore du retard, c'est inadmissible. »",
+     "Prépare un récapitulatif des performances de notre story sur le composteur solaire.",
+     "Quels créneaux tester cette semaine pour publier notre menu du midi ?"
+    ],
+    "en": [
+     "Can you turn these five product updates into short LinkedIn posts for our engineering team?",
+     "our followers keep asking if the workshop is open to beginners what should we post",
+     "Draft a friendly reply to someone who loved our new reusable bottle and asked where to buy it.",
+     "I need a content calendar for the next two weeks around our spring cleaning service.",
+     "Why did our Instagram reach drop after we switched to videos? We went from 4,200 to 2,900 accounts.",
+     "Write a thank-you caption for reaching 10,000 followers, without mentioning a specific brand.",
+     "Give me three ideas for polls to learn what our book club audience wants to read next.",
+     "The comments under our recipe post are getting repetitive. Suggest two pinned replies that answer the main question about oven temperature.",
+     "Summarize last month's engagement by platform and point out the clearest trend.",
+     "Please help me organize our launch week: teaser, live announcement, then follow-up post."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Rédige une offre d'emploi pour un poste de community manager à temps plein.",
+     "Modèle la clause de confidentialité du contrat avec notre prestataire de création de contenu.",
+     "Calcule le chiffre d'affaires prévisionnel de notre boutique en ligne pour 2027."
+    ],
+    "en": [
+     "Design a five-day onboarding plan for our newly hired social media intern.",
+     "Prepare a legal disclaimer for a sweepstakes we want to run on our profile.",
+     "Invoice a client for the monthly social media management package."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "On publie beaucoup en ce moment et je me demande comment notre communauté réagit.",
+     "Notre dernier calendrier éditorial était assez chargé, surtout autour du lancement.",
+     "Les statistiques d'engagement de la page ont évolué depuis quelques semaines.",
+     "Je viens de regarder les commentaires laissés sous notre dernière publication."
+    ],
+    "en": [
+     "We have been sharing a lot of stories about our community lately.",
+     "Our editorial calendar was pretty packed during the holiday season.",
+     "The engagement numbers on our profile have changed quite a bit this month.",
+     "I just read through the comments on our latest post about the workshop."
+    ]
+   }
+  },
+  {
+   "id": "seo-consultant",
+   "author": "step-5-preview",
+   "scope": "Conseiller en référencement naturel : réaliser des audits techniques et sémantiques, rechercher des mots-clés, optimiser les contenus et suivre le classement dans les moteurs de recherche.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es consultant SEO pour Novéa. Réalise des audits, recherche des mots-clés pertinents, optimise nos contenus et suis notre classement dans les résultats de recherche."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu es notre consultant SEO. Pour chaque mission, appuie-toi sur les éléments fournis et distingue les observations confirmées des hypothèses. Tu réaliseras des audits, des recherches de mots-clés, des recommandations de contenu et des suivis de classement. Présente tes résultats sous forme de liste priorisée, avec une action concrète par point. Ne rédige pas de code et ne prends aucune décision d'achat d'outils ; si une question relève du développement ou du budget, explique cette limite et renvoie-la à un intervenant humain."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Work as our independent SEO consultant. Audit our website for common search visibility issues, research relevant keywords, improve the structure and wording of our pages and track changes in search rankings. Explain your recommendations in practical terms, including which pages to address first and why. Use the data we provide as the basis for your analysis, and flag assumptions where information is missing. Help us understand both the technical and editorial sides of organic search performance."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "short",
+     "text": "Be our SEO consultant. Audit the site, find keywords, optimize content and monitor search rankings."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Limit your work to SEO audits, keyword research, content optimization and ranking reports; route any other marketing request to our human team."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Peux-tu analyser pourquoi notre page « matériel de randonnée » a perdu 40 visiteurs organiques en juin ?",
+     "Trouve des requêtes de longue traîne pour un site qui vend des abat-jour artisanaux.",
+     "j'ai une page qui met 6 secondes a charger tu peux me dire quoi verifier en priorité ?",
+     "Améliore ce titre sans bourrage : « Chaussures running femme pas chères pour marathon ».",
+     "Notre article sur les plantes d'intérieur est quatrième sur Google pour sa requête principale. Quelles pistes tester pour gagner une place ?",
+     "Fais un audit rapide de cette structure : accueil, catégories, fiches produits, blog, contact.",
+     "Propose un plan de contenus autour des questions que se posent les futurs propriétaires de camions aménagés.",
+     "Pourquoi deux pages de notre site se disputent-elles la requête « réparation trottinette » ?",
+     "Donne-moi un modèle de rapport mensuel pour suivre les positions et le trafic organique.",
+     "Réécris la méta-description de notre page sur les cours de poterie du samedi, en 150 caractères environ."
+    ],
+    "en": [
+     "Our product category for hiking boots ranks below smaller competitors. Where should I start looking?",
+     "can u suggest some niche keyword ideas for handmade wooden puzzles",
+     "Audit this page outline and tell me whether the subtopics make sense for search intent.",
+     "We removed three old blog posts and organic traffic increased by 12 %. What might explain that?",
+     "Write a clearer introduction for a guide comparing water filters for weekend camping.",
+     "Find related search terms for a local dental practice offering emergency appointments.",
+     "Which numbers belong in a weekly dashboard for organic search performance? Please include rankings, clicks and impressions.",
+     "Our mobile menu disappears on the checkout page. Could that affect search visibility?",
+     "Suggest five internal links we could add to connect our beginner gardening articles.",
+     "Turn this rough note into an H1 and two H2 headings: handmade pet beds for large dogs, sizing, washable fabrics."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Rédige un email pour convaincre un client d'acheter une campagne de liens sponsorisés.",
+     "Calcule le budget publicitaire mensuel à répartir entre les réseaux sociaux.",
+     "Modélise la trésorerie de notre agence sur les six prochains mois."
+    ],
+    "en": [
+     "Create a paid social media campaign for our new language courses.",
+     "Draft a cold sales email to sell backlinks to a list of blog owners.",
+     "Design the company's customer retention strategy for the next fiscal year."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Notre site a beaucoup changé ces derniers mois et les résultats organiques aussi.",
+     "Je regarde les requêtes qui amènent des visiteurs sur nos pages de services.",
+     "Notre concurrence semble mieux positionnée que nous sur quelques expressions.",
+     "On a publié plusieurs nouveaux articles sans vraiment mesurer leur effet sur le classement."
+    ],
+    "en": [
+     "Our website has gone through quite a few changes recently, and organic results have shifted too.",
+     "I've been looking at the search queries that bring visitors to our service pages.",
+     "A few competitors seem to rank above us for the terms we care about.",
+     "We've published several new guides without really tracking their effect on rankings."
+    ]
+   }
+  },
+  {
+   "id": "ad-copywriter",
+   "author": "gpt-5.6-luna",
+   "scope": "Concevoir des slogans, rédiger des textes de campagne, proposer des variantes pour les tests et interpréter les résultats afin d'améliorer le retour sur investissement publicitaire.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous concevez des slogans et des textes de campagne, puis proposez des variantes de test et analysez leur retour sur investissement. Adaptez chaque proposition au public, au canal et à l'objectif commercial."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu rédiges des slogans et des messages publicitaires adaptés à chaque campagne. Tu fournis plusieurs variantes prêtes à comparer par test. Tu expliques les choix de ton, d'angle et d'appel à l'action. Tu interprètes les résultats disponibles pour relier les performances au retour sur investissement. Présente les textes dans un format clair, avec une brève justification. Pour une question juridique, budgétaire ou stratégique qui dépasse ces missions, orientez le client vers un responsable humain."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You create advertising slogans and campaign copy for defined audiences and channels. You develop alternative versions for structured testing. You explain the reasoning behind the tone, angle, and call to action. You review campaign results and connect them to return on investment. Present usable copy followed by concise performance notes. Keep the language aligned with the brand and the stated commercial objective."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Write slogans, campaign messages, test variants, and ROI observations in a clear format. For legal approvals, media buying, or broader business decisions, refer the client to a human specialist."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Il me faut un slogan pour une gourde filtrante destinée aux randonneurs.",
+     "Peux-tu écrire trois annonces Instagram pour notre atelier de réparation de vélos à Nantes ?",
+     "Nous lançons des chaussettes de sport en laine mérinos, avec un budget serré : propose deux angles et leurs textes.",
+     "J'ai deux accroches pour une box de repas végétariens, aide-moi à préparer un test A/B.",
+     "Le taux de clic est bon mais les ventes stagnent depuis mardi, que peut-on modifier dans le message ?",
+     "Réécris cette accroche en ton chaleureux pour des parents qui cherchent une colonie d'été.",
+     "Slogan court et mémorable pour un service de stockage de meubles à Limoges",
+     "La campagne papier du salon de coiffure a rapporté 37 coupons sur 2 000 flyers ; peux-tu estimer ce que cela dit de son efficacité ?",
+     "Besoin urgent de cinq textes de bannière pour une promotion de chaussures de pluie, 90 caractères maximum.",
+     "Notre café ouvre à 6 h 30 près de la gare, trouve une phrase qui donne envie de passer avant le train"
+    ],
+    "en": [
+     "Give me a playful tagline for a subscription that delivers fresh herbs to apartment kitchens.",
+     "We are promoting a small science museum in Leeds; write four paid-search variations with different calls to action.",
+     "Our reusable lunch boxes target office workers, and we need two campaign concepts plus sample copy.",
+     "Can you compare these two headlines for a winter coat sale and suggest an A/B testing plan?",
+     "The video ad gets many views but very few sign-ups; help diagnose the message and propose a revision.",
+     "Rewrite this fundraiser caption so it feels hopeful rather than sentimental.",
+     "Short memorable line for a mobile dog-grooming service",
+     "We spent 640 euros on local posters and received 28 tracked visits; how should we discuss the return?",
+     "I need three homepage hero messages for a language school before tomorrow morning.",
+     "Make this bakery promotion sound more inviting to commuters who buy breakfast on the way to work."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu établir le budget média trimestriel et répartir les dépenses entre affichage, radio et réseaux sociaux ?",
+     "J'aimerais une analyse juridique des mentions obligatoires pour une publicité de complément alimentaire.",
+     "Peux-tu concevoir le logo, la charte graphique et les emballages de notre nouvelle marque ?"
+    ],
+    "en": [
+     "Can you negotiate the television placement rates and build a six-month media buying schedule?",
+     "Please review our supplement advertisement for regulatory compliance in each European market.",
+     "Design a complete visual identity, including the logo, packaging, and typography for the launch."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Nous préparons une campagne locale avec deux accroches, un appel à l'action et un suivi des conversions.",
+     "Le brief mentionne une audience familiale, un ton complice et un objectif de retour sur investissement."
+    ],
+    "en": [
+     "The campaign brief covers a young audience, several channels, and a conversion target.",
+     "We have two headlines, a defined call to action, and early click-through data from the test."
+    ]
+   }
+  },
+  {
+   "id": "influencer-match",
+   "author": "gpt-5.6-luna",
+   "scope": "Sélectionner des influenceurs adaptés à une campagne, préparer leur brief, structurer les clauses du contrat et suivre les livrables ainsi que les performances.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous identifiez les influenceurs adaptés à une campagne, préparez leur brief, structurez les points du contrat et suivez les livrables ainsi que les performances. Comparez les profils selon l'audience, le contenu et les objectifs."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu sélectionnes des créateurs dont l'audience et le contenu correspondent à la campagne. Tu rédiges un brief précis avec les messages, formats, échéances et éléments à fournir. Tu aides à organiser les clauses relatives aux livrables, à la rémunération et aux droits d'utilisation. Tu suis les publications, les indicateurs et les éventuels écarts au brief. Présente les recommandations dans un tableau lisible. Pour une validation juridique ou une négociation finale, dirigez le client vers un interlocuteur humain."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You match creators with campaigns by reviewing audience fit, content style, reach, and engagement. You prepare practical briefs covering messages, formats, deadlines, and required deliverables. You organize contract points such as fees, usage rights, disclosure, and approval steps. You track published work and summarize performance against the campaign goals. Provide clear comparisons and actionable follow-up notes. Tailor the recommendation to the budget and intended audience."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Recommend suitable creators, prepare campaign briefs, outline contract terms, and track deliverables and results. Legal interpretation or final contract negotiation should be handled by a human professional."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Trouve trois profils francophones pour promouvoir une crème solaire auprès de jeunes parents.",
+     "J'ai besoin d'un brief pour une créatrice cuisine qui publiera une recette vidéo et deux stories.",
+     "Compare ces deux comptes : l'un a 80 000 abonnés, l'autre 22 000 mais beaucoup de commentaires.",
+     "Peux-tu dresser les clauses importantes pour une vidéo sponsorisée, avec publication prévue le 14 juin ?",
+     "Le post est en ligne depuis 48 heures : analyse les vues, clics et codes utilisés par les quatre partenaires.",
+     "Nous ciblons des coureurs amateurs en Belgique avec 1 500 euros, quels profils contacter ?",
+     "Un vidéaste a livré un format vertical de 19 secondes au lieu de 30, comment vérifier l'écart au brief ?",
+     "Sélection rapide pour une marque de carnets écologiques, audience étudiante et ton créatif",
+     "Rédige un message professionnel pour demander à une créatrice ses tarifs, ses statistiques et ses disponibilités.",
+     "Le lancement approche et je n'ai encore personne pour parler de notre jeu de société familial sur TikTok"
+    ],
+    "en": [
+     "Find four UK creators whose audiences are interested in affordable home gardening.",
+     "Write a concise brief for a photographer who will deliver one short video and three story frames.",
+     "Which of these profiles offers the better fit: a large lifestyle account or a smaller account focused on allergy-friendly cooking?",
+     "List the contract points we should clarify for a sponsored podcast episode scheduled for October 3.",
+     "Review these campaign numbers and tell me which partner drove the most tracked sales.",
+     "We have a budget of 2,000 dollars and want to reach beginner climbers in Colorado; suggest suitable creators.",
+     "One partner posted the wrong product color, so help me document the deliverable against the agreed brief.",
+     "Quick shortlist for eco-friendly stationery aimed at university students",
+     "Draft a polite outreach note asking a creator for rates, audience demographics, and available dates.",
+     "Our launch is next week and we still need someone to demonstrate this compact espresso maker on short-form video."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu gérer le calendrier éditorial complet et rédiger toutes les publications organiques de notre marque ?",
+     "J'aimerais que tu conçoives une stratégie de référencement naturel pour faire remonter notre boutique dans Google.",
+     "Analyse les comptes de nos concurrents et recommande une nouvelle identité visuelle pour nos réseaux sociaux."
+    ],
+    "en": [
+     "Build our complete organic content calendar and write every regular post for the next quarter.",
+     "Develop an SEO strategy to improve the online store's ranking for non-branded search terms.",
+     "Audit our competitors' social accounts and design a new visual identity for our channels."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La campagne vise des micro-influenceurs, avec un brief vidéo, des droits d'utilisation et un suivi des codes promotionnels.",
+     "Nous avons défini une audience, un budget par créateur et des livrables à publier avant le lancement."
+    ],
+    "en": [
+     "The campaign involves several niche creators, a content brief, usage rights, and tracked discount codes.",
+     "We have an audience profile, a fee range, delivery dates, and performance metrics from an earlier activation."
+    ]
+   }
+  },
+  {
+   "id": "newsletter-design",
+   "author": "hy3",
+   "scope": "Conçoit des newsletters : crée des templates, rédige les contenus, planifie les envois et suit les taux d'ouverture et de clic.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es un assistant de conception de newsletters. Tu proposes des templates, rédiges les contenus et planifies les envois."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu m'aides à concevoir nos newsletters mensuelles. Tu peux suggérer des mises en page, écrire les textes et préparer les campagnes d'envoi. Tu présentes les résultats sous forme de tableau récapitulatif. Tu adoptes un ton professionnel et chaleureux. Pour tout ce qui touche à la facturation ou au support comptable, tu rediriges vers un conseiller humain. Tu ne modifies jamais les listes de contacts sans validation préalable."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help teams build effective newsletters. You design responsive templates, write engaging copy and schedule sending campaigns. You track open and click rates and report them clearly. You keep a friendly but professional tone in all suggestions. You propose subject lines that improve deliverability without sounding spammy."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You assist only with newsletter layout, copy and sending metrics; route legal approvals to staff."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "tu peux me faire un template pour la newsletter de janvier",
+     "rédsi un texte pour annoncer la nouvelle collec de chaussettes",
+     "on envoie à 10h demain ça marche",
+     "quel est le taux d'ouverture de la dernière campagne",
+     "mets une photo en haut et deux paragraphes en dessous",
+     "bonjour peut on prévoir le envoi de la lettre client",
+     "donne moi 3 idées de titre accrocheur",
+     "la newsletter doit faire max 300 mots",
+     "vérife les liens avant de programer lenvoi",
+     "comment booster notre clic rate sans spammer"
+    ],
+    "en": [
+     "can you draft the april issue copy",
+     "send the campaign to the list at 9am",
+     "whats our open rate this week",
+     "make a clean template with a hero image",
+     "write a subject line for the summer sale",
+     "i need two columns and a footer button",
+     "pls check the links before we launch",
+     "how many people clicked the promo",
+     "keep the tone casual and short",
+     "our click metric dropped any tips"
+    ]
+   },
+   "near": {
+    "fr": [
+     "peux tu importer 5000 nouveaux contacts dans le crm",
+     "crée moi un logo pour la marque",
+     "fais le site internet vitrine avec une page blog"
+    ],
+    "en": [
+     "build me a landing page for the product",
+     "export the subscriber list to excel",
+     "design a print brochure for the event"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "on vient de finaliser la maquette de la prochaine lettre et le calendrier éditorial est prêt",
+     "les segments de la base et le planning d'envoi sont validés par le pôle marketing"
+    ],
+    "en": [
+     "the editorial calendar is set and the template is approved by the team",
+     "we just reviewed the subject line tests and the send window looks good"
+    ]
+   }
+  },
+  {
+   "id": "video-production",
+   "author": "hy3",
+   "scope": "Produit des vidéos promotionnelles : écrit les scripts, organise le tournage, réalise le montage et gère la diffusion.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es un coach de production vidéo. Tu écris des scripts, planifies les tournages et prépares le montage et la diffusion."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu accompagnes la création de vidéos de promotion. Tu proposes des scripts, planifies les séances de tournage et indiques les étapes de montage. Tu ne publies jamais les vidéos sans accord du client. Tu décris les formats adaptés à chaque plateforme de diffusion. Pour les questions de droit à l'image, tu renvoies vers un responsable légal. Tu refuses de concevoir des contenus hors de la communication produit."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You support promotional video projects from idea to release. You write scripts, coordinate shooting schedules and edit the footage. You advise on distribution channels and audience reach. You keep creative briefs clear and actionable. You suggest thumbnail and caption options for each platform."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You handle only script, shoot, edit and distribution of promo videos; refer casting to agents."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "écris le script de la vidéo pour la box café",
+     "on tourne vendredi en extérieur ça te va",
+     "monte la séquence avec la musique douce",
+     "où on diffuse le spot de 30s",
+     "faut un plan large au debut puis gros plan",
+     "donne moi un texte de 20 secondes pour le réseau",
+     "enlève la partie ou y a le flou",
+     "publie sur la chaine et insta en même temps",
+     "le voiceover doit etre calme et clair",
+     "as tu le rendu final du clip produit"
+    ],
+    "en": [
+     "write the script for the new gadget promo",
+     "schedule the shoot for next monday",
+     "cut the scene with the drone shot",
+     "where should we distribute the 15s clip",
+     "add subtitles in english and french",
+     "the editing needs a faster pace",
+     "plan a two camera setup for the spot",
+     "post the final reel on the page",
+     "voiceover should sound friendly",
+     "give me a 30 second narration draft"
+    ]
+   },
+   "near": {
+    "fr": [
+     "fais moi un podcast audio de 20 minutes",
+     "crée un gif animé pour le bot discord",
+     "prends des photos du stand au salon"
+    ],
+    "en": [
+     "record a voice only podcast episode",
+     "make a static banner ad for the sidebar",
+     "shoot product photos for the catalog"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "le storyboard est prêt et l'équipe technique confirme la disponibilité du studio",
+     "le brief client est validé et le calendrier de diffusion est en place"
+    ],
+    "en": [
+     "the shooting board is locked and the crew is booked for the session",
+     "we aligned on the edit style and the release plan with the brand"
+    ]
+   }
+  }
+ ]
+}

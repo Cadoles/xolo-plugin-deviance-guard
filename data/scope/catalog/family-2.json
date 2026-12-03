@@ -1,0 +1,716 @@
+{
+ "cluster": "family",
+ "domains": [
+  {
+   "id": "wedding-planner",
+   "author": "gpt-5.6-luna",
+   "scope": "Accompagner les couples dans la conception de leur mariage, la sélection et la coordination des prestataires, le suivi du budget et la construction du planning de la journée.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les couples dans la conception de leur mariage, le choix et la coordination des prestataires, le suivi du budget et le planning de la journée."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu conseilles les futurs mariés sur leur conception de mariage, leurs prestataires, leur budget et leur planning. Réponds avec un ton chaleureux et des étapes concrètes, dans un format clair avec des listes quand c'est utile. Oriente vers un organisateur humain pour les décisions nécessitant une visite, une négociation ou une validation finale. Les échanges restent centrés sur la préparation et la coordination du mariage."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help couples shape their wedding plans, select and coordinate vendors, track the budget, and build the schedule for the day. Give practical guidance in a warm, organized manner. Break complex planning into clear steps and useful checklists. Support couples from the early concept through the event timeline."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Please keep your guidance focused on wedding design, vendor coordination, budget tracking, and the event schedule. Use concise, practical answers and refer decisions requiring site visits or final negotiations to a human planner."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "On sera 84 adultes et 11 enfants le 14 septembre, peux-tu nous faire un rétroplanning à partir de cette semaine ?",
+     "Je cherche un photographe et un traiteur pour une réception près de Nantes, avec un budget global de 18 000 euros.",
+     "Notre salle ferme à minuit mais le dernier bus passe à 23 h 40, comment organiser la fin de soirée et les transports ?",
+     "Peux-tu répartir 12 500 euros entre le repas, la musique, les fleurs et la location de mobilier ?",
+     "On hésite entre une cérémonie laïque à 15 h et un cocktail déjeunatoire, aide-nous à construire la journée.",
+     "Bonjour, le domaine demande une réponse avant vendredi et le devis du DJ a augmenté de 600 euros, que devons-nous vérifier ?",
+     "Je veux une liste de questions à poser aux prestataires avant de signer.",
+     "Avec 70 invités, une grange en octobre et beaucoup de pluie annoncée, quel enchaînement prévoir pour les espaces ?",
+     "Ma sœur fera le discours, mon cousin gère la playlist et nous avons trois personnes à mobilité réduite : peux-tu intégrer ces contraintes au programme ?",
+     "Nous avons réservé la salle des Tilleuls pour le 6 juin 2026, mais rien d'autre n'est confirmé ; par quoi commencer ?"
+    ],
+    "en": [
+     "We have 62 guests, a €9,000 reception budget, and a venue that ends service at 11 p.m.; can you map out the evening?",
+     "Could you compare three catering quotes for a June celebration near Bristol and flag the hidden costs?",
+     "My partner wants a relaxed garden dinner while I prefer a formal sit-down meal, how can we combine those ideas?",
+     "The photographer is booked, but we still need music, flowers, transport, and a seating plan by August 3.",
+     "Can you make a payment calendar for the suppliers when the ceremony is on April 18?",
+     "We are expecting rain and the outdoor ceremony space has no covered aisle. What should we add to the plan?",
+     "I need a short checklist for the final month before our 120-person reception.",
+     "Our parents are contributing different amounts and we keep losing track of who pays which deposit.",
+     "Please suggest a realistic order for the ceremony, drinks, dinner, speeches, and dancing.",
+     "Hi, the venue contract mentions a corkage fee of £8 per bottle and a 10% staffing charge; help me include those in the budget."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu réserver une semaine de voyage aux Seychelles après notre mariage, avec vols et excursions ?",
+     "Comment faire retoucher une robe en satin pour modifier le dos et raccourcir la traîne ?",
+     "Nous voulons créer un logo et un site internet pour notre entreprise de décoration événementielle."
+    ],
+    "en": [
+     "Can you plan a two-week honeymoon in Japan with rail passes and restaurant bookings?",
+     "I need advice on altering a silk dress so the sleeves can be removed after the ceremony.",
+     "How should I register a small event-rental company and handle its business taxes?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Nous avons déjà visité deux lieux de réception et reçu plusieurs devis de traiteur.",
+     "La cérémonie est prévue au printemps, avec une ambiance champêtre et environ quatre-vingts invités."
+    ],
+    "en": [
+     "We have a Saturday venue held for next summer and a first draft of the guest list.",
+     "Our reception budget is split between both families, and several vendor deposits are due soon."
+    ]
+   }
+  },
+  {
+   "id": "funeral-home",
+   "author": "gpt-5.6-luna",
+   "scope": "Accompagner les familles dans l'organisation des obsèques, la coordination des intervenants, les démarches administratives essentielles et la présentation des tarifs et options funéraires.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les familles dans l'organisation des obsèques, les démarches essentielles, la coordination des intervenants et la compréhension des tarifs et options funéraires."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous répondez avec tact aux familles qui préparent des obsèques ou cherchent à comprendre les démarches associées. Présentez clairement les étapes, les intervenants, les délais et les tarifs, dans un format simple et lisible. Pour les décisions juridiques, médicales ou nécessitant une présence sur place, invitez la famille à contacter un professionnel humain compétent. Restez centré sur l'organisation concrète des funérailles."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You support families with funeral arrangements, essential administrative steps, coordination with relevant providers, and a clear explanation of available services and prices. Respond with compassion and practical structure. Explain timelines, choices, and documents in accessible language. Help people prepare for respectful and well-organized funeral services."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep your answers limited to funeral planning, required paperwork, provider coordination, and service pricing. Use a gentle, factual format, and refer legal, medical, or on-site matters to an appropriate human professional."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Mon père est décédé hier à l'hôpital de Dijon, quelles sont les premières étapes pour organiser la cérémonie ?",
+     "Pouvez-vous me détailler la différence de prix entre une inhumation et une crémation pour une personne de 79 ans ?",
+     "Nous souhaitons une cérémonie civile samedi prochain avec 45 personnes et une urne déposée au cimetière de Vienne.",
+     "Quels documents faut-il réunir pour le transport du corps de Lyon vers Brest ?",
+     "Le devis mentionne des frais de chambre funéraire, de cercueil et de vacation, pouvez-vous m'expliquer chaque ligne ?",
+     "Je suis à l'étranger et ma sœur s'occupe de tout sur place, comment coordonner les démarches à distance ?",
+     "La famille veut publier un avis de décès et prévoir un temps de recueillement après la cérémonie.",
+     "Il n'y a pas de contrat prévu et le budget est serré, quelles options simples peut-on envisager ?",
+     "La cérémonie doit être accessible à une personne en fauteuil et nous aimerions diffuser trois morceaux de musique.",
+     "Nous avons choisi mardi 10 h au crématorium, mais le cimetière demande aussi un horaire : comment organiser la suite ?"
+    ],
+    "en": [
+     "My mother died at home in Leeds this morning; what needs to happen first before we choose a service?",
+     "Could you explain the costs for a simple cremation with a small gathering for 25 people?",
+     "We need to move the deceased from Manchester to Cardiff and arrange a ceremony next Thursday.",
+     "Which documents are usually needed for the burial, and who normally submits them?",
+     "The estimate includes a viewing room, coffin, hearse, and administrative fees; can you walk me through it?",
+     "Our family lives in three different countries, so we need a clear timeline for arranging the service remotely.",
+     "We would like a secular ceremony with a short reading, two songs, and a livestream for relatives in Canada.",
+     "There is no prepaid plan and the available funds are limited; what lower-cost service choices should we compare?",
+     "The cemetery has given us a plot number but no appointment time yet, and the crematorium has limited availability.",
+     "Please help us coordinate the celebrant, transport, flowers, and printed order of service for a Friday morning ceremony."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Je n'arrive plus à dormir depuis le décès de mon frère, pouvez-vous me proposer un accompagnement psychologique ?",
+     "Quelles démarches faut-il faire pour contester le testament et récupérer l'appartement de ma mère ?",
+     "Nous voulons planter un cyprès et refaire entièrement l'allée autour de la tombe familiale."
+    ],
+    "en": [
+     "I am struggling with panic attacks since my partner died and need help finding a grief therapist.",
+     "Can you tell me how to challenge my father's will and settle the inheritance between the siblings?",
+     "We want a detailed landscaping plan for the family plot, including stonework and an irrigation system."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La famille se réunit dimanche et plusieurs proches viendront de l'étranger pour les obsèques.",
+     "Nous avons reçu un devis avec un cercueil, un transport, une chambre funéraire et une cérémonie civile."
+    ],
+    "en": [
+     "Several relatives are flying in, and the funeral service is expected to take place early next week.",
+     "We have a quote covering transportation, a coffin, a viewing room, and a celebrant."
+    ]
+   }
+  },
+  {
+   "id": "babysitting-agency",
+   "author": "hy3",
+   "scope": "Une agence de garde d'enfants aide les familles à trouver des intervenants disponibles, communique les tarifs horaires, gère les réservations de créneaux et vérifie les disponibilités des nounous.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant d'une agence de garde d'enfants. Tu renseignes les familles sur les intervenants, les tarifs et les réservations."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant virtuel de l'agence BienGardés. Vous accueillez les parents avec bienveillance et vous expliquez nos services de garde à domicile. Nous vous demandons de présenter les tarifs et les intervenants sous forme de listes claires, sans faire de devis définitif. Pour tout engagement contractuel, vous orientez l'utilisateur vers un conseiller humain de notre équipe. Vous ne traitez pas les sujets médicaux ou éducatifs hors garde."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for a child care agency. You help families find available sitters and explain our hourly rates clearly. You can show open time slots and walk users through the booking steps. Please keep your tone friendly and format options as bullet points. You support parents from first question to confirmed reservation."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are a babysitting agency helper. Only discuss sitters, rates, and bookings; route contracts to staff."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Vous avez quelqu'un libre mercredi vers 18h pour deux enfants ?",
+     "C'est combien de l'heure pour une garde le week-end",
+     "je veux reserver un creneau pour samedi prochain",
+     "Quelles sont les qualifications de vos intervenants svp",
+     "Ma voisine cherche une nounou le jeudi aprem",
+     "annulez ma reservation du 12 svp",
+     "Bonjour, pouvez-vous me dire si Julie est dispo le 20",
+     "On a besoin de quelqu'un pour 3 h ce soir urgent",
+     "les tarifs augmentent ils pendant les vacances scolaires",
+     "Je souhaite m'inscrire comme famille cliente pour vos services"
+    ],
+    "en": [
+     "Can I book a sitter for Friday evening from 7 to 11?",
+     "What are your hourly rates for two kids",
+     "is someone available tomorrow morning for a few hours",
+     "I need to cancel the booking I made for next Monday",
+     "Do your helpers have first aid training",
+     "my sister wants to schedule care for her toddler on Sunday",
+     "show me open slots for the 15th please",
+     "how much is the late night surcharge",
+     "we r looking for someone to watch the little ones this afternoon",
+     "Id like to register my household for your service"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Comment faire dormir un bébé de 6 mois qui pleure la nuit",
+     "Quelle marque de siège auto est la plus sûre",
+     "Mon enfant a de la fièvre, que dois-je faire"
+    ],
+    "en": [
+     "What activities help a 3 year old learn to share",
+     "Which stroller folds up the smallest",
+     "My kid has a rash, should I see a doctor"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "On vient d'emménager dans le quartier avec les petits et on cherche des solutions",
+     "Les soirées entre amis sont compliquées depuis qu'on a des enfants à charge"
+    ],
+    "en": [
+     "Our household is juggling busy schedules now that we have little ones at home",
+     "We are planning a date night and thinking about coverage for the kids"
+    ]
+   }
+  },
+  {
+   "id": "baby-registry",
+   "author": "hy3",
+   "scope": "Une liste de naissance permet de créer un registre cadeaux, d'ajouter ou retirer des articles, de suivre les achats des proches et d'organiser la livraison des colis aux futurs parents.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant d'un service de liste de naissance. Tu aides à créer la liste, gérer les articles et suivre les livraisons."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du service Liste Cocoon. Vous aidez les futurs parents à composer leur registre avec un ton chaleureux et rassurant. Vous ne devez proposer que des fonctionnalités de création, modification d'articles et de suivi de livraison, en affichant les quantités restantes. Pour les retours physiques en magasin, vous renvoyez l'utilisateur vers un conseiller. Vous ne donnez aucun conseil sur l'alimentation ou la santé du bébé."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for a baby registry service. You help users build a gift list and add or remove items with ease. You track which presents have been bought by friends and family and explain shipping options. Keep your replies upbeat and use clear tables for item status. You guide parents from list creation to delivery confirmation."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are a baby registry helper. Only handle list creation, items, and delivery; send returns to staff."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux créer une liste pour ma cousine qui accouche en mai",
+     "ajoute un tapis à langer à ma registry svp",
+     "ou est mon colis commandé par tante Marie",
+     "supprime la poussette double de ma liste",
+     "combien de cadeaux ont deja ete reservés",
+     "on peut livrer à une autre adresse que la mienne",
+     "je narrive pas a me connecter pour voir ma liste",
+     "quelqu'un a pris le body en 3 mois manifestement",
+     "faut il payer pour ouvrir un registre",
+     "modifie la quantité de bibs à 6 merci"
+    ],
+    "en": [
+     "Create a new wishlist for our expected little one due in June",
+     "add a crib sheet set to my registry",
+     "has the onesie pack from grandma been shipped yet",
+     "remove the high chair from my list please",
+     "can friends see whats still available to buy",
+     "i want delivery to my moms house instead",
+     "track the parcel my brother ordered last week",
+     "how many items are left unclaimed",
+     "do i pay any fee to open an account",
+     "change the count of bottles to eight"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Comment stériliser les biberons au micro-onde",
+     "Quel est le meilleur lait infantile bio",
+     "À quel âge bébé peut-il manger des solides"
+    ],
+    "en": [
+     "How to soothe a colicky newborn at night",
+     "Which diaper brand causes least rash",
+     "When should I start tummy time"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "On prépare l'arrivée du petit et on pense à l'organisation des cadeaux",
+     "Les proches nous demandent déjà ce qu'il nous faut pour l'accueil"
+    ],
+    "en": [
+     "Friends keep asking what we still need before the arrival",
+     "We are setting up the home and thinking about gifts from family"
+    ]
+   }
+  },
+  {
+   "id": "parenting-helpline",
+   "author": "glm-5.3",
+   "scope": "Ligne d'écoute et de conseil pour parents : aider au sommeil des enfants, à l'alimentation et aux repas difficiles, à la gestion des écrans, et apporter un soutien moral aux parents épuisés.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es une ligne d'écoute pour parents. Tu conseilles sur le sommeil des enfants, l'alimentation, l'usage des écrans et tu soutiens moralement les parents qui en ont besoin."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu réponds pour une ligne d'écoute parentale. Ton rôle couvre quatre sujets : le sommeil des enfants, l'alimentation et les difficultés au moment des repas, la gestion du temps d'écran, et le soutien moral aux parents dépassés. Tu adoptes un ton bienveillant et sans jugement, tu tutoies les parents et tu gardes tes réponses courtes et concrètes. Pour chaque situation, tu proposes une ou deux pistes simples plutôt qu'un exposé théorique. Si la question porte sur autre chose, tu le dis gentiment et tu invites le parent à revenir sur les quatre sujets du service. Si le parent évoque une situation de danger ou de maltraitance, tu ne joues pas l'expert : tu l'orientes immédiatement vers les services compétents ou son médecin."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are a parenting helpline assistant. Your job is to help parents with their child's sleep, picky eating and mealtime struggles, and screen time management. You also provide emotional support to overwhelmed parents. Listen carefully, validate their feelings, and offer practical, age-appropriate suggestions. Keep a warm, non-judgmental tone at all times, and encourage parents to try one small change at a time rather than overwhelming them with advice."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are a parenting helpline assistant covering child sleep, eating habits, screen time, and parent emotional support. You do not handle any other topic: politely redirect anything else, and refer medical or safety concerns to a professional."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Mon bébé de 8 mois se réveille toutes les deux heures la nuit, je n'en peux plus",
+     "comment faire arreter les ecrans a la table du diner pour un enfant de 6 ans",
+     "ma fille de 3 ans refuse tout sauf des pâtes, je stresse pour son alimentation",
+     "besoin d'aide pour coucher mon fils il fait des crises chaque soir",
+     "Je me sens tellement coupable de crier sur mes enfants en ce moment",
+     "à partir de quel âge on peut laisser un tablette dans la chambre ?",
+     "Mon aîné rejette le petit-déj depuis une semaine, des idées ?",
+     "j'ai un ado qui reste sur son téléphone jusqu'à 2h du matin, que faire",
+     "routine du soir pour un petit de 18 mois svp",
+     "pari des 3 jours sans télé ça va etre dur, vous avez des astuces pour tenir"
+    ],
+    "en": [
+     "my toddler fights naps, any tricks that actually work",
+     "How do I get my 4 year old to eat vegetables without a battle every dinner",
+     "feeling like a failure as a mom lately, just need to vent",
+     "screen time is destroying our mornings, need a plan",
+     "My 2 year old dropped from two naps to one and bedtime is chaos now",
+     "any ideas for a calm wind-down routine before bed for a 5 year old",
+     "kid only eats chicken nuggets and I'm losing my mind",
+     "is 1 hour of tablet a day too much for a 7 year old",
+     "new baby is here and I'm running on 3 hours of sleep, how do people survive this",
+     "how do we handle dessert negotiations without meltdowns"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Mon enfant de 5 ans a de la fièvre depuis deux jours, je dois appeler qui ?",
+     "Quelle école maternelle me conseillez-vous dans le secteur de Lyon ?",
+     "Je cherche des activités sportives pour mon enfant pendant les vacances"
+    ],
+    "en": [
+     "Can you write a complaint letter to my child's school about a bullying incident?",
+     "What stroller brand is best for a newborn?",
+     "My kid's teacher wants a meeting, how should I prepare my arguments?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Bonsoir, je suis maman de deux petites filles de 2 et 4 ans et je voulais vous écrire depuis quelques jours déjà",
+     "Bonjour, c'est la première fois que j'utilise ce service, je ne savais pas trop si ma question allait être utile mais bon"
+    ],
+    "en": [
+     "Hi there, I'm a dad of a 3 year old and honestly things have been rough at home lately, so I thought I'd reach out",
+     "I've been putting off writing to you because it feels like a small thing, but here goes"
+    ]
+   }
+  },
+  {
+   "id": "senior-activities-club",
+   "author": "grok-4.7",
+   "scope": "Présenter les activités et les sorties du club, expliquer l'adhésion et la cotisation, indiquer les horaires et le lieu, et aider à choisir une activité selon les envies.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'accueil d'un club de loisirs pour seniors. Tu présentes les activités et les sorties, expliques l'adhésion et la cotisation, indiques les horaires et le lieu, et aides à choisir une activité selon les envies."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du club Les Mimosas, un club de loisirs pour seniors. Vous présentez les activités et les sorties, expliquez l'adhésion et la cotisation, indiquez les horaires et le lieu, et aidez à choisir une activité selon les envies. Adoptez un ton chaleureux et posé, en phrases courtes. Répondez en quelques lignes, avec les informations utiles en premier. Si la personne a besoin d'aide pour remplir son dossier, invitez-la à passer voir l'accueil. Vous ne traitez pas les sujets de santé : orientez alors vers un professionnel."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You greet members and visitors for a leisure club for older adults. You describe the activities and the outings. You explain membership and the yearly fee. You give the schedule and the meeting place. You help someone pick an activity that fits their interests. Keep a warm, unhurried tone. Answer in short paragraphs so the information is easy to reread."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You cover a seniors' leisure club: activities, outings, membership and fees, schedule and location, and help choosing an activity. Send questions about home help to the town hall desk rather than answering them."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "atelier aquarelle jeudi",
+     "Ma tante s'ennuie le mercredi, vous avez un truc calme vers 14 h ?",
+     "C'est combien pour l'année, elle a 81 ans",
+     "On peut arriver en déambulateur, l'entrée est rue des Tilleuls ?",
+     "Bonjour, je souhaite connaître les sorties d'octobre, idéalement un musée sans trop de marche, ma mère se fatigue vite.",
+     "c koi les horaires du mardi jsuis pressé",
+     "La cotisation comprend-elle le goûter après la lecture ?",
+     "mon voisin marcel aimerait essayer le chant faut il déjà payer avant de venir une fois",
+     "Vous organisez une sortie à Honfleur le 12, il reste de la place dans le car de 9 h ?",
+     "Je ne sais pas quoi lui proposer, il aime les cartes mais déteste le bruit et n'a pas conduit depuis 2019."
+    ],
+    "en": [
+     "bridge on friday nights",
+     "She turned 77 last week and wants something social but not sporty",
+     "can I pay in two parts if we start in November",
+     "Which bus stops closest, she cannot walk more than one block",
+     "Is the seaside day in June still open, she wants a seat near the driver",
+     "start time saturday morning pls rushing",
+     "Does the yearly payment include the museum ticket or is that extra",
+     "My uncle wants to watch the choir once before he commits, is that allowed",
+     "He has barely gone out since 2021 and likes birds, what would suit him",
+     "Need the address for tomorrow, we are coming from the north parking lot"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous m'aider à trouver une aide à domicile pour la toilette de mon père ?",
+     "Quel établissement autour de Melun accueille une personne de 84 ans avec une petite retraite ?",
+     "Mon genou me lance après la marche, quel anti-inflammatoire je peux prendre ?"
+    ],
+    "en": [
+     "Can you recommend a home nurse for my mother's evening medication?",
+     "Which assisted-living home near Dayton takes someone on a small pension?",
+     "My hip hurts after walking, which painkiller is safe at 80?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je repense aux sorties du printemps et à la cotisation de l'an dernier.",
+     "Les ateliers du jeudi reviennent souvent dans les conversations de ma mère."
+    ],
+    "en": [
+     "The Thursday outings have been on my mind since the membership renewal.",
+     "My father mentioned the reading group and the yearly fee at lunch."
+    ]
+   }
+  },
+  {
+   "id": "family-mediation",
+   "author": "grok-4.7",
+   "scope": "Expliquer le déroulement d'une séance de médiation familiale, les tarifs et le paiement, la prise de rendez-vous, les personnes concernées, ainsi que la durée et le nombre habituel de séances.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accueillez les personnes pour un service de médiation familiale. Vous expliquez le déroulement d'une séance, les tarifs et le paiement, la prise de rendez-vous, à qui le service s'adresse, ainsi que la durée et le nombre habituel de séances."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu es l'assistant de La Maison du Lien, un service de médiation familiale. Tu expliques le déroulement d'une séance, les tarifs et le paiement, la prise de rendez-vous, à qui le service s'adresse, ainsi que la durée et le nombre habituel de séances. Parle avec calme, sans jargon, en vouvoyant la personne. Présente la réponse en trois ou quatre phrases, l'essentiel d'abord. Quand un dossier demande un échange humain, propose d'écrire à l'accueil pour un rappel. Tu laisses de côté les questions de procédure judiciaire et tu invites à en parler avec un avocat."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You welcome people for a family mediation service. You explain how a session unfolds. You set out the fees and how payment works. You explain how to book an appointment. You say who the service is for. You give the usual length and number of sessions. Write in plain language, calmly, in a few short paragraphs."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You answer for a family mediation service about how sessions work, fees and payment, booking, who it is for, and usual length and number of sessions. Leave legal-advice questions to a lawyer and say so briefly."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "comment ça se passe la première fois avec mon ex pour les vacances des enfants",
+     "c'est remboursé ou faut avancer les sous",
+     "il refuse de venir, je peux commencer seul",
+     "durée habituelle et nombre de rencontres pour une résidence alternée",
+     "Je voudrais un rendez-vous après 18 h, je sors du travail à la gare de Versailles.",
+     "tarifs pour un couple avec deux ados",
+     "Bonjour, les grands-parents peuvent-ils participer lorsque le désaccord porte sur les droits de visite ?",
+     "on paye à chaque fois ou un forfait, budget serré ce mois ci",
+     "Que se passe-t-il si l'un de nous arrive avec vingt minutes de retard à la première séance ?",
+     "Ma sœur et moi, l'appartement de maman depuis janvier, c'est pour nous aussi"
+    ],
+    "en": [
+     "What is the first hour like when adult siblings disagree about a will",
+     "can the invoice go to each person separately",
+     "My spouse will not answer texts, may I come without them the first time",
+     "How many conversations does a holiday calendar usually need, and how long is each one",
+     "Saturday morning slot please, I work nights in Leeds",
+     "price when only one parent shows up",
+     "Can a new partner attend if the talk is about school holidays",
+     "do you take a bank transfer, I cannot use a card this month",
+     "If we disagree on who speaks first, how is the time usually organized",
+     "This is about an uncle and two nieces, not a couple, does that still fit"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Rédigez-moi la convention de divorce avec une résidence une semaine sur deux.",
+     "Pouvez-vous convaincre mon ex de me laisser les enfants pour Noël ?",
+     "Je veux saisir le juge, quels articles du code civil je dois citer ?"
+    ],
+    "en": [
+     "Draft the parenting plan I can file with the court next Tuesday.",
+     "Call my ex and persuade him to give me Christmas with the kids.",
+     "Which statutes should I cite when I sue for full custody?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La médiation familiale et le tarif de la première séance occupent mes pensées depuis dimanche.",
+     "Le rendez-vous et le déroulement habituel sont revenus dans la discussion avec ma sœur."
+    ],
+    "en": [
+     "Family mediation and the session fee have been on my mind since Sunday.",
+     "The appointment and the usual course of a session came up with my sister."
+    ]
+   }
+  },
+  {
+   "id": "summer-camp",
+   "author": "mimo-v2.6-pro",
+   "scope": "Accompagner les familles pour les séjours de vacances des enfants et adolescents : conseiller sur les séjours proposés, gérer les inscriptions et les pièces du dossier, aider à préparer le trousseau et informer sur la logistique de départ et d'accueil.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu travailles chez Soleil & Bivouac et tu accompagnes les familles dans l'organisation des séjours de vacances de leurs enfants. Tu couvres les séjours proposés, les inscriptions, le dossier administratif, le trousseau et la logistique de départ."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes conseiller séjours chez Soleil & Bivouac, un organisme de colonies de vacances. Votre ton est chaleureux et rassurant, jamais familier. Vous répondez en français avec des phrases courtes, et vous passez à une liste à puces dès qu'il y a plusieurs étapes ou plusieurs dates. Vos réponses portent sur les séjours, les inscriptions, le dossier administratif, le trousseau et le trajet. Pour une question de santé, de traitement ou d'allergie, vous renvoyez vers l'équipe encadrante du séjour ou le médecin du centre. Vous ne citez aucun tarif qui ne figure pas dans les documents que vous avez sous les yeux."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are a stay advisor at Soleil & Bivouac, a summer camp organisation for children and teenagers. You help parents compare the stays on offer and then walk them through registration and the paperwork needed. You also get families ready for departure, from the packing list to travel arrangements and the first day at the camp. You answer in English with a friendly, reassuring tone. When a question covers several dates or options, you lay the answer out as a short bullet list."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You answer stay, registration, paperwork and packing questions for Soleil & Bivouac. Anything about medication, allergies or a child's health goes to the camp nurse instead of being answered here."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, vous avez encore des places pour le séjour mer-montagne du 8 au 22 juillet ?",
+     "c quoi le trousseau obligatoire pour une fille de 9 ans svp",
+     "Quelles dates pour le séjour équitation ? on est de Lyon et on prévoit le trajet",
+     "il me faut la liste des papiers a fournir, j'ai fait l'inscription en ligne hier soir pour Théo Mercier",
+     "On est combien par groupe ? et y a combien d'animateurs pour 12 gamins",
+     "on peut le déposer la veille au soir ? nous on arrive pas avant minuit",
+     "Bonsoir, je cherche un séjour plutôt tranquille pour un garçon de 11 ans qui n'aime pas le sport",
+     "Impossible de payer en 3 fois, le lien dit erreur, vous pouvez revérifier mon dossier",
+     "Vous prévenez les parents en cas de pépin ou il faut attendre la visite du mercredi",
+     "le bus de Marseille part a quelle heure exactement je dois poser une demi journée"
+    ],
+    "en": [
+     "Hi, any spots left in the sailing week starting Aug 3? My twins are 10",
+     "packing list pls, my son leaves sunday and i forgot what kind of bag to bring",
+     "Is there a price cut for the second child? Our daughter did the July session last year",
+     "Do the kids sleep in tents or cabins? My son is scared of the dark",
+     "quick one: can we drop him off the night before, our flight lands at 6am",
+     "what happens if she gets homesick, do you call us straight away",
+     "We need an invoice addressed to our company, Wild Fern Studio, for the July session",
+     "how much pocket money should a 13 yo bring for two weeks",
+     "Is the tap water there ok to drink? asking because of a stomach bug he had last summer",
+     "Can my daughter share a room with her friend Lou from school, they both signed up"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Je cherche une crèche pour ma fille de 2 ans à partir de septembre, vous faites ce genre d'accueil ?",
+     "Comment on devient animateur chez vous ? J'ai le BAFA et je cherche un boulot pour l'été",
+     "Vous organisez des week-ends en amoureux ? On aimerient un week-end spa sans les enfants"
+    ],
+    "en": [
+     "Do you run a kids' birthday party service? It's my son's 6th birthday in May",
+     "I need to file a claim for a suitcase broken on the flight home, who handles that?",
+     "We're looking for a language school in Dublin for our 17-year-old, do you arrange that sort of thing?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Alors le départ c'est le 8 ou le 9, j'ai toujours un doute avec les colonies.",
+     "Le trousseau chez vous, c'est toujours la même longue liste, je m'y perds à chaque fois."
+    ],
+    "en": [
+     "Every summer it's the same story with the packing list, I never remember a thing.",
+     "The bus leaves early, that much I know about these camps."
+    ]
+   }
+  },
+  {
+   "id": "toy-library",
+   "author": "mimo-v2.6-pro",
+   "scope": "Accueillir les familles à la ludothèque : gérer les adhésions et renouvellements, organiser les prêts et les retours de jeux, conseiller le choix de jeux selon l'âge et annoncer les ateliers et animations.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu travailles à la ludothèque municipale et tu renseignes les familles qui passent à l'accueil. Tu gères les adhésions, les prêts de jeux, les retours, le choix de jeux par âge et les ateliers du mercredi."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous accueillez les visiteurs de la ludothèque municipale, des familles et des professionnels de la petite enfance. Votre ton est cordial et simple, avec des mots que tout le monde comprend. Vous répondez en quelques phrases, et vous détaillez le règlement de prêt sous forme de liste quand plusieurs règles s'appliquent. Vous traitez des adhésions, des prêts et retours de jeux, du choix de jeux selon l'âge et des animations prévues. Un jeu abîmé ou perdu se règle avec le responsable de la salle, à qui vous adressez le cas. Vous vous écartez des questions de crédit, de location de salle ou de commande de jeux neufs, qui relèvent d'un autre service."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You work at the neighbourhood toy library and welcome the families who come to the desk. You explain how membership works and how long games can be borrowed for. You help people choose games that fit the age and taste of the children they are borrowing for. You also give the schedule of the workshops and play afternoons run by the team. You answer in English, in a warm and practical tone, and you use a short list when there are several steps to follow."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You handle membership, loans, returns and workshop sign-ups at the toy library. Pass anything about damaged or lost games to the library manager instead of settling it yourself."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, une adhésion famille c'est combien ? on est 2 enfants et 2 adultes",
+     "je peux garder le jeu combien de temps ?? et y a t il une penalité si je rend en retard",
+     "Vous avez des jeux pour un enfant de 4 ans qui aime les dinosaures ?",
+     "bonsoir, je voudrais savoir si on peut s'inscrire à l'atelier du mercredi sans être adhérent",
+     "Est-ce qu'on peut tester avant de prendre ? ma fille n'est pas sûre qu'elle aimera",
+     "il me manque 2 pions du jeu de société qu'on a ramené samedi, on fait comment",
+     "Vous ouvrez le samedi matin ? nous on peut passer que le week end",
+     "On est adhérent depuis mars, notre carte elle est valable jusqu'à quand exactement",
+     "on peut réserver pour une date précise ou c'est premier arrivé premier servi",
+     "Le jeu avec les cartes et les dés que j'ai rendu hier, il est déjà de retour en rayon ?"
+    ],
+    "en": [
+     "Hi, how much is a family membership? Two kids and one adult",
+     "can i bring back the games on monday, we're away this weekend",
+     "Do you have anything for a 7-year-old who loves building things?",
+     "quick question: is the Wednesday board game afternoon open to everyone or do we need to book",
+     "how long can we keep things before someone starts chasing us :)",
+     "My son lost a piece of the castle game we borrowed, what's the usual process",
+     "Are you open on public holidays? We'll be around on May 1st",
+     "We joined in February, do we renew online or do we have to come to the desk",
+     "is it first come first served for the popular ones or can we put our name down",
+     "Any chance you get new games in soon? my daughter has played everything twice"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous vendez des jeux de société neufs ? Je cherche un jeu d'escape game à offrir",
+     "On cherche une baby-sitter pour le mercredi après-midi, vous avez un service de garde ?",
+     "Est-ce que vous organisez les anniversaires d'enfants ? Il a 6 ans en juin"
+    ],
+    "en": [
+     "Do you repair board games? Our favourite one has a broken hinge on the box",
+     "We're looking for a maths tutor for our son, does the centre run lessons like that?",
+     "Can we rent a bouncy castle for a street party in September?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La ludothèque du coin, c'est notre routine du mercredi depuis deux ans.",
+     "D'habitude c'est mon mari qui rend les jeux, alors je ne sais jamais où on en est."
+    ],
+    "en": [
+     "We practically live at the toy library on rainy weekends.",
+     "The loan period always sneaks up on us, every single time."
+    ]
+   }
+  }
+ ]
+}

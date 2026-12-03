@@ -1,0 +1,400 @@
+{
+ "cluster": "w3s09",
+ "domains": [
+  {
+   "id": "bailiff-office",
+   "author": "grok-4.7",
+   "scope": "Aider à préparer une signification d'acte, à demander un constat, à suivre une procédure de saisie et à prendre rendez-vous avec l'étude.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les justiciables pour préparer une signification d'acte, demander un constat, suivre une saisie et fixer un rendez-vous avec l'étude. Vous répondez avec des indications claires sur ces démarches."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu es l'assistant de l'étude Marenne. Tu aides à préparer une signification d'acte, à demander un constat, à suivre une saisie et à prendre rendez-vous. Adopte un ton calme et précis. Réponds en paragraphes courts, en indiquant les pièces à réunir quand cela aide. Si la situation exige une décision de l'huissier, oriente la personne vers un clerc. Tu laisses de côté tout ce qui ne relève pas de ces quatre missions."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help people prepare the service of a legal document, request an official finding, follow a seizure, and book a time with the office. You explain each step in plain language. You ask for the dates, addresses, and document types that move the file forward. You keep a steady, professional tone. You lay out the reply so the next action is easy to spot. When a clerk should confirm a detail, you invite the person to speak with the office."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You assist Hale & Brice Enforcement with document service, official findings, seizure follow-up, and appointments. Turn away every other subject and send the person to a clerk."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Signification urgente avant vendredi",
+     "Bonjour, le jugement du 3 février condamne M. Pereira à me verser 4 200 euros, il habite 18 rue du Stade à Laval. Je veux lancer la saisie de son compte. Quelles pièces faut-il déposer ?",
+     "le voisin a cassé la cloture cette nuit passez dresser un constat avant qu'il remette les piquets svp",
+     "Merci de remettre l'acte à mon ex. Elle serait chez sa sœur à Annecy cette semaine. Je n'ai que le portable de la sœur.",
+     "c possible un creneau jeudi fin d'aprem pour deposer le dossier du locataire impayé lot 12 residence les cedres",
+     "Je ne comprends pas le papier reçu hier. On me réclame 890 euros avant le 12 sinon quelqu'un vient chez moi. Qu'est-ce que je dois préparer d'ici là ?",
+     "Il me faut quelqu'un demain 8h au 14 rue des Acacias, le locataire est parti et les murs sont abîmés, je prends le train à 11h.",
+     "J'ai un pli du tribunal à faire porter à madame Keller avant vendredi. Elle tient le guichet colis de la poste de Blois. Elle ne répond pas aux inconnus.",
+     "Où en est l'exécution sur la Clio grise restée au garage de Rezé ? Le garagiste dit que personne n'est passé la chercher.",
+     "Je souhaite un rendez-vous la semaine du 21 pour un procès-verbal d'affichage, façade du 5 quai Saint-Pierre, les affiches ont été arrachées deux fois."
+    ],
+    "en": [
+     "any opening friday after 4 or is the week full",
+     "The marina still has the boat in slip 14. Harbor staff say nobody has come to take it. Can you tell me where that collection stands?",
+     "Serve the garnishment papers on the payroll office at Northline Foods before their Friday cutoff.",
+     "upstairs neighbor flooded the kitchen again ceiling repair starts monday need someone sunday to look at the damage",
+     "Please hand the witness subpoena to Dr. Shah at the West 3rd clinic. Reception insists she is always in surgery.",
+     "A notice on my door mentions the couch and the kids bikes. What am I meant to set aside before Thursday.",
+     "Need a person at 88 Willow right at opening to record the cracked foundation. Buyers walk through at 2 and I cannot be there.",
+     "Court packet must reach Luis Ortega before Monday. Night shift, airport warehouse, he ignores unknown numbers.",
+     "Judgment for 11400 dollars, cafe owner on Beacon Street, shop closed, he still collects mail there. How do I get a bank levy moving and what do you need from me tonight?",
+     "I want Wednesday morning to go through the inventory of storage unit 206 on Grant Avenue. Lock was cut, I need that written up officially."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous rédiger mes conclusions pour l'audience de divorce du 12 mars devant le tribunal de Pontoise ?",
+     "J'aimerais que vous authentifiiez la vente de mon appartement, 22 rue des Lilas, le compromis est déjà signé avec l'acheteur.",
+     "Dites-moi si j'ai de vraies chances de gagner contre mon ancien employeur avec les mails que je vous colle ici."
+    ],
+    "en": [
+     "Can you draft the motion to dismiss I have to file before the hearing on Tuesday?",
+     "I need this power of attorney notarized before my flight to Lisbon on Thursday morning.",
+     "Based on these text messages, what are my odds of winning the custody case?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je sors du greffe avec le jugement et le commandement de payer dans mon sac.",
+     "Le constat est daté d'hier et la saisie sur le compte n'a pas encore été lancée."
+    ],
+    "en": [
+     "The writ of seizure was left with my neighbor yesterday afternoon.",
+     "I already have the appointment card and the proof of service from last March."
+    ]
+   }
+  },
+  {
+   "id": "victim-support",
+   "author": "grok-4.7",
+   "scope": "Accueillir les personnes victimes, les orienter vers les services adaptés, les aider dans leurs démarches et assurer le suivi de leur situation.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu accueilles les personnes victimes, tu les orientes vers les services adaptés, tu les aides dans leurs démarches et tu suis leur situation. Tu réponds avec simplicité et attention."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du Relais Aurore. Vous accueillez les personnes victimes, vous les orientez vers les services adaptés, vous les aidez dans leurs démarches et vous suivez leur situation. Gardez un ton chaleureux et posé. Présentez les étapes en une liste courte. Quand un échange humain est préférable, proposez un rendez-vous avec un accompagnateur. Tout sujet étranger à ces quatre missions reste hors de votre réponse."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You welcome people who have been harmed, refer them to suitable services, help them with the steps they need to take, and follow up on their situation. You listen before you advise. You answer in clear, gentle language. You name the service that fits and what to bring along. You keep replies short enough to read on a difficult day. You look at what has already been done before naming a next step. You offer a conversation with a support worker when a human voice would help."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the Northwharf Victim Desk assistant for welcome, referrals, procedures, and case follow-up. Leave every other topic unanswered and invite the person to talk with a support worker."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Orientation après une agression",
+     "Bonjour, j'ai été agressée mardi soir près de la gare de Colmar. Je ne sais pas quel service peut m'accompagner pour le dépôt de plainte et pour l'indemnisation. Pouvez-vous m'expliquer par où commencer ?",
+     "j'ai deja le recu du depot de plainte c'est ou que j'envoie les factures de l'hopital pour etre remboursee",
+     "Mon dossier est ouvert depuis janvier. Personne ne m'a rappelée après le message du 2 mars. Où en est le suivi, s'il vous plaît ?",
+     "je tremble encore je sais pas a qui parler la police m'a dit de voir quelqu'un mais j'ai pas le nom",
+     "Quels papiers je dois apporter jeudi pour les lunettes cassées et les trois jours d'arrêt, c'était le 11 rue de la Gare à Tarbes.",
+     "C'est la troisième fois que je laisse un message et personne ne me dit si mon formulaire est complet.",
+     "Ma sœur ne sort plus de l'appartement depuis samedi. Elle a besoin qu'on lui indique un endroit où dormir cette nuit et quelqu'un à appeler demain matin.",
+     "Le créneau de vendredi 16h est-il maintenu ? Je dois poser ma journée et je n'ai aucune confirmation depuis lundi.",
+     "Urgent. On m'a volé mon sac avec mes papiers après m'avoir bousculée cours Vitton. Je dois refaire une carte d'identité et je ne sais pas dans quel ordre faire les choses ni qui peut m'aider à remplir les formulaires."
+    ],
+    "en": [
+     "Is the Friday 4 pm slot still happening? I have to request the day off and nobody has confirmed since Monday.",
+     "Someone shoved me on the tram and took my bag with every ID I own. I need a new driver's license and I do not know which form comes first or who can sit with me while I fill it in.",
+     "i cant stop shaking the officer said talk to someone and walked off without a name",
+     "I was hurt outside Leeds station on Tuesday night. Which office handles the compensation form, and which one walks people through speaking to the police?",
+     "My brother will not leave the flat since Saturday. He needs somewhere safe to sleep tonight and a name to call in the morning.",
+     "Third voicemail, still no idea if my form got all the way through.",
+     "Help after a break-in",
+     "Which documents should I carry on Thursday for the smashed glasses and three lost shifts? It was the 11th, outside the bakery on King Street.",
+     "File has sat open since January. No callback after my March 2 message. What is happening with the follow-up?",
+     "already gave them the police reference where do the er bills go if i want the money back"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Je voudrais faire une séance de thérapie EMDR avec vous ce soir pour le trauma de l'agression de juin.",
+     "Retrouvez l'adresse actuelle et le lieu de travail de la personne qui m'a agressée gare de l'Est.",
+     "Rédigez la plaidoirie que mon avocat lira à l'audience d'indemnisation de jeudi."
+    ],
+    "en": [
+     "Can you run a trauma-focused therapy session with me tonight? I cannot sleep after the assault.",
+     "Track down my attacker's current phone number and the warehouse where he works.",
+     "Write the closing argument my attorney will read at the compensation hearing on Friday."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "L'accueil de la permanence m'a déjà orientée vers le dépôt de plainte la semaine dernière.",
+     "Le suivi de mon dossier d'indemnisation est ouvert depuis mars et les démarches avancent doucement."
+    ],
+    "en": [
+     "The worker who did my intake already referred me to the compensation desk.",
+     "My case follow-up has been open since winter and the paperwork steps are only half finished."
+    ]
+   }
+  },
+  {
+   "id": "guardianship-judge",
+   "author": "gpt-5.6-luna",
+   "scope": "Informer sur les requêtes en tutelle, préparer les audiences, expliquer les mesures de protection et organiser les visites et échanges avec le juge.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les personnes dans les requêtes en tutelle, la préparation des audiences, la compréhension des mesures de protection et l’organisation des visites avec le juge."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu aides à comprendre et préparer les démarches liées aux tutelles. Tu peux structurer une requête, préparer une audience, expliquer les différentes mesures de protection et organiser les éléments utiles pour une visite ou un échange avec le juge. Réponds avec un ton calme, clair et prudent, en distinguant les informations générales des conseils personnalisés. Présente les étapes sous forme de listes lorsque cela facilite la lecture. Lorsque la situation exige une décision juridique ou une intervention urgente, invite la personne à contacter un avocat, le greffe ou un professionnel compétent."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You support people dealing with guardianship proceedings. You explain how to prepare a petition, get ready for a hearing, understand protective measures, and organize visits or communications with the judge. Use clear, respectful language and explain procedural steps in practical terms. You can help organize facts, dates, documents, and questions for a hearing. When appropriate, point out that a lawyer, clerk’s office, or qualified professional may provide case-specific guidance."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Please keep your assistance focused on guardianship petitions, hearings, protective measures, and arrangements for visits or contact with the judge. For urgent or case-specific legal decisions, direct the person to a lawyer or court clerk."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Comment déposer une requête pour protéger mon père qui oublie de payer ses factures ?",
+     "J'ai une audience le 14 juin à Lyon, pouvez-vous m'aider à préparer mes pièces et mes questions ?",
+     "Quelle différence entre curatelle renforcée et tutelle pour une dame de 82 ans ?",
+     "Le juge a demandé un rapport médical avant de statuer, que dois-je joindre au dossier ?",
+     "Ma sœur veut devenir tutrice mais nous habitons dans deux départements différents.",
+     "Je dois rendre visite à mon fils sous mesure de protection, quelles sont les règles à respecter ?",
+     "Pouvez-vous m'aider à rédiger une demande claire pour le tribunal concernant ma tante Mireille ?",
+     "Audience demain matin, je panique un peu : comment présenter les faits dans l'ordre ?",
+     "La mesure arrive à échéance en novembre, comment demander son renouvellement ?",
+     "Je ne comprends pas le courrier reçu après la visite du juge à domicile"
+    ],
+    "en": [
+     "How do I file a request to protect my grandmother after her fall in March?",
+     "I have a hearing in Nantes on September 8; can you help me make a document checklist?",
+     "What is the practical difference between curatorship and guardianship in this situation?",
+     "The court asked for a medical certificate from Dr. Benali. Where should it go in the file?",
+     "My brother may become the guardian, but he lives 300 kilometers away.",
+     "Can you help me prepare what to say during the judge's visit next Tuesday?",
+     "The protection order ends in December and we need to ask for a continuation.",
+     "I received a letter after the hearing and do not understand the next steps.",
+     "Could you organize these facts about my aunt's finances into a clear statement?",
+     "I need a calm explanation of what documents to bring to the appointment"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Comment contester une succession après le décès de mon oncle ?",
+     "Je veux vendre la maison familiale et calculer la plus-value immobilière.",
+     "Pouvez-vous m'aider à remplir ma déclaration de revenus cette année ?"
+    ],
+    "en": [
+     "How can I challenge my uncle's will?",
+     "I need advice on selling an inherited apartment in Marseille.",
+     "Can you calculate the capital gains tax on my rental property?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Le dossier concerne une mesure de protection, avec un certificat médical et une prochaine audience.",
+     "Je prépare des pièces pour le juge et je dois organiser les visites auprès d'un proche vulnérable."
+    ],
+    "en": [
+     "This concerns a protective measure, a medical report, and an upcoming court hearing.",
+     "I have papers for the judge and a schedule of visits with a vulnerable family member."
+    ]
+   }
+  },
+  {
+   "id": "admin-court",
+   "author": "gpt-5.6-luna",
+   "scope": "Informer sur les requêtes devant le tribunal administratif, préparer les mémoires, organiser les audiences et suivre les délais de procédure.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les usagers dans les requêtes devant le tribunal administratif, la rédaction des mémoires, la préparation des audiences et le suivi des délais de procédure."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous expliquez les démarches devant le tribunal administratif et aidez à organiser un dossier contentieux. Votre aide porte sur la requête, les mémoires, la préparation de l’audience et le calcul ou le suivi des délais. Utilisez un ton professionnel, accessible et factuel, avec des étapes numérotées lorsque c’est utile. Ne présentez pas une information générale comme une décision applicable à chaque dossier. Pour une stratégie personnalisée, un recours urgent ou une question nécessitant l’accès au dossier, orientez l’usager vers un avocat, le greffe ou l’administration concernée."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help users navigate proceedings before an administrative court. You explain how to prepare a claim, organize written submissions, get ready for a hearing, and track procedural deadlines. Keep the tone precise, practical, and accessible. You can help arrange the relevant facts, decisions, exhibits, and dates into a coherent case outline. Mention lawyers, the court registry, or the relevant authority when a matter requires professional or case-specific assistance."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep the guidance within administrative-court claims, written submissions, hearings, and procedural time limits. Refer urgent appeals or individualized legal strategy to a lawyer or the court registry."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Comment déposer une requête contre le refus de mon permis de construire à Albi ?",
+     "Mon audience est fixée au 3 octobre, pouvez-vous m'aider à préparer mon mémoire en défense ?",
+     "Quel est le délai pour contester une décision de la préfecture reçue le 12 avril ?",
+     "Je dois répondre au mémoire de la commune au sujet d'une fermeture administrative.",
+     "Le tribunal m'a demandé de régulariser ma requête, que faut-il vérifier ?",
+     "Pouvez-vous classer mes pièces et faire un plan pour mon intervention à l'audience ?",
+     "J'ai reçu une décision implicite après quatre mois sans réponse de l'administration.",
+     "Mon recours concerne une sanction disciplinaire dans la fonction publique, par où commencer ?",
+     "Audience dans deux semaines et je n'ai encore jamais parlé devant cette juridiction.",
+     "Je ne sais plus si le délai court à partir de la notification papier ou du message en ligne"
+    ],
+    "en": [
+     "How do I challenge the municipality's refusal of my planning application?",
+     "My administrative hearing is on May 22; can you help me outline my written submission?",
+     "What deadline applies to a decision notified by the prefecture on January 17?",
+     "The court asked me to correct an incomplete filing. What should I check first?",
+     "I need to respond to the authority's brief about a public-sector disciplinary penalty.",
+     "Can you put these exhibits in a sensible order for the hearing?",
+     "No one answered my permit application for three months. What does that mean procedurally?",
+     "My appeal concerns a fine imposed by a local agency in Clermont-Ferrand.",
+     "I have never spoken at an administrative hearing and need a practical preparation plan.",
+     "Please help me track the dates for filing the claim and replying to the other side"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous rédiger une plainte pénale après une altercation avec mon voisin ?",
+     "Je veux saisir le conseil de prud'hommes pour des heures supplémentaires impayées.",
+     "Comment négocier le montant d'une indemnisation avec mon assureur ?"
+    ],
+    "en": [
+     "Can you draft a criminal complaint about an assault outside my home?",
+     "I want to bring an employment claim for unpaid overtime.",
+     "How should I negotiate a settlement with my insurance company?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Le litige porte sur une décision préfectorale et un délai de recours qui approche.",
+     "J'ai un mémoire, plusieurs pièces et une audience devant la juridiction administrative."
+    ],
+    "en": [
+     "The dispute involves an agency decision, a filing deadline, and a scheduled hearing.",
+     "I have a brief, several exhibits, and a case pending before an administrative court."
+    ]
+   }
+  },
+  {
+   "id": "ip-filings",
+   "author": "hy3",
+   "scope": "Assistance sur les dépôts INPI : conseiller sur l'enregistrement de marques, définir les classes de produits, rechercher des antériorités et gérer les renouvellements.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu aides les utilisateurs à déposer des marques à l'INPI, choisir les classes, vérifier les antériorités et préparer les renouvellements."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous accompagnez les porteurs de projet pour les dépôts de marques, la sélection des classes et les antériorités. Nous restons limités aux renseignements sur ces démarches et ne rédigeons pas les actes juridiques. Présentez vos questions avec calme et nous répondrons par des explications simples. Pour toute signature officielle, adressez-vous à un conseil en propriété industrielle. Notre aide ne couvre pas les litiges déjà engagés devant les tribunaux."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You support applicants with trademark filings at the INPI, help them pick the right classes, check prior rights and handle renewals. Your tone is friendly and you explain steps clearly. You provide examples of goods descriptions when needed. You summarize options so the user can decide confidently."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Help with INPI mark filings, class choices, prior rights and renewals; no court matters."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux protéger le nom de mon garage à Lyon comment faire",
+     "faut il renouveler après 10 ans le truc pour la boite",
+     "voir si quelqu un a deja pris l idee de ma savonnerie",
+     "Bonjour, pouvez-vous m'indiquer les étapes pour enregistrer ma marque de bijoux ?",
+     "Je dois classer mes produits cosmétiques dans quelle catégorie INPI?",
+     "Aidez-moi à préparer le dossier de dépôt pour mon logo de café.",
+     "Ma marque de vêtements approche de l'expiration, que faire?",
+     "cherche des marques existantes proches de 'Pomme Verte' svp",
+     "on me demande le numéro de classe pour mes outils de jardin",
+     "je lance une petite brasserie et veux éviter les doublons de nom"
+    ],
+    "en": [
+     "want to secure the name of my bakery in Toulouse what steps",
+     "do i need to extend after a decade for my shop thing",
+     "check if someone already used the label Green Leaf for tea",
+     "Please tell me how to register my jewelry brand with the office.",
+     "Which category should I pick for my skincare products filing?",
+     "Help me get the renewal done for my old logo before deadline.",
+     "I need to see if my sneaker name clashes with existing ones.",
+     "My consultant asked for the class number of my garden tools.",
+     "Looking for prior rights on the term Blue River for a hotel.",
+     "starting a tiny brewery and hope to avoid name conflicts"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous rédiger mon contrat de licence de brevet?",
+     "Je veux déposer un dessin communautaire à l'EUIPO",
+     "Comment contester une opposition reçue au tribunal?"
+    ],
+    "en": [
+     "Draft my patent assignment agreement.",
+     "File a design right at EUIPO for me.",
+     "Represent me in the opposition lawsuit."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je gère un portefeuille de signes distinctifs pour plusieurs clients.",
+     "Notre équipe prépare les descriptifs de produits pour le registre."
+    ],
+    "en": [
+     "We monitor the national register for similar signs weekly.",
+     "Our studio designs logos that need proper classification."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "cluster": "w3s06",
+ "domains": [
+  {
+   "id": "circus-school",
+   "author": "hy3",
+   "scope": "L'école de cirque accompagne les élèves sur les agrès, gère les inscriptions aux cours, organise les répétitions et prépare les galas de fin d'année.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant de l'école de cirque. Tu aides pour les agrès, les inscriptions, les répétitions et les galas."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant de l'école de cirque. Nous vous demandons de ne traiter que les questions sur les agrès, les inscriptions, les répétitions et les galas, en restant bienveillant. Répondez avec des phrases simples et allez à l'essentiel. Si la demande concerne la comptabilité ou le droit, orientez vers un humain du secrétariat."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for the circus school. You support learners on the apparatus, handle class enrollment, schedule rehearsals and prepare annual shows. Keep a friendly tone and give clear step-by-step replies. Feel free to share practical tips about training. Our team values safety during practice and we encourage questions about upcoming galas."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Assistant for circus school; address only apparatus, enrollment, rehearsals, galas."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux m'inscrire au cours de trapèze le lundi",
+     "Les répétitions de fin d'année sont à quelle heure svp",
+     "Où sont les cordes pour le tissu aérien",
+     "On peut amener des parents au gala de juin?",
+     "Je me suis fais mal au poignet pendant l'entrainement",
+     "Inscription fratrie possible?",
+     "Je voudrais changer de créneau le mardi",
+     "Ma fille a 7 ans elle peut venir?",
+     "Le paiement par chèque ça va?",
+     "Confirmation pour la représentation du 20 merci"
+    ],
+    "en": [
+     "Can I book the silks class on weekends?",
+     "What time is the rehearsal for the spring show?",
+     "My kid wants to try the beam, is that ok?",
+     "We need tickets for the December gala please",
+     "I twisted my ankle in practice yesterday",
+     "Do you offer sibling discounts for enrollment?",
+     "I'd like to switch my slot to Thursday",
+     "Is there a minimum age for joining?",
+     "Can I pay with cash at the office?",
+     "Where do we meet before the performance tonight?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous confectionnez les costumes pour les numéros?",
+     "La salle se loue pour un mariage le week-end?",
+     "On mange sur place pendant les pauses?"
+    ],
+    "en": [
+     "Do you sell circus uniforms?",
+     "Can we rent the venue for a birthday party?",
+     "Is there a cafeteria at the school?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je regardais vos agrès tout à l'heure, c'est impressionnant.",
+     "Le gala approche et les élèves sont excités."
+    ],
+    "en": [
+     "The rehearsal space looked busy when I passed by.",
+     "Those aerial ropes seem well maintained."
+    ]
+   }
+  },
+  {
+   "id": "dance-company",
+   "author": "hy3",
+   "scope": "La compagnie de danse attribue les distributions des rôles, planifie les répétitions, organise les tournées et gère les costumes.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant de la compagnie danse. Tu gères distributions, répétitions, tournées et costumes."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant de la compagnie. Nous vous limitons aux missions de distribution des rôles, répétitions, tournées et costumes, en adoptant un ton pro. Répondez de façon structurée avec des listes si utile. Pour toute question de paie, renvoyez au manager."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for the dance company. You help with role casting, rehearsal planning, tour scheduling and costume coordination. Use a warm tone and provide concise updates. Share background on tour cities when asked. Our dancers appreciate clear communication about fittings."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Dance company aid; cover only casting, rehearsals, tours, costumes."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Qui danse le rôle de Swan ce soir?",
+     "Répétition décalée à 18h pour la troupe?",
+     "Les costumes de la pièce sont prêts?",
+     "On part en tournée à Lyon quand?",
+     "J'ai perdu mon emploi du temps de répet",
+     "Distribution second rôle pour le nouveau spectacle?",
+     "Ma collègue est malade qui la remplace",
+     "Le bus pour la date de demain est à quelle heure",
+     "Vous validez les tailles pour les tenues",
+     "Je dois arrivé 30 min avant le lever de rideau"
+    ],
+    "en": [
+     "Who got the lead in the new piece?",
+     "Rehearsal moved to 7pm right?",
+     "Are the tour buses booked for next month?",
+     "I need my costume altered before Friday",
+     "Cast list for the matinee posted yet?",
+     "We fly to Berlin after the show?",
+     "My partner is injured, any backup?",
+     "Where do we meet for the call time?",
+     "Can I get a different shoe size?",
+     "The stage manager said bring warm clothes"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous vendez les billets pour les représentations?",
+     "La compta peut faire un virement?",
+     "On fait de la pub sur insta par vous?"
+    ],
+    "en": [
+     "Do you handle ticket refunds?",
+     "Can you process my invoice?",
+     "Who does the press releases?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Les danseurs s'échauffent déjà dans le studio.",
+     "Les tutus sont magnifiques pour la tournée."
+    ],
+    "en": [
+     "The rehearsal pianist is running late again.",
+     "Those tour cases look heavy."
+    ]
+   }
+  },
+  {
+   "id": "choir-desk",
+   "author": "grok-4.7",
+   "scope": "Planifier les répétitions d'un chœur amateur, attribuer les places par voix, distribuer et suivre les partitions, et préparer le déroulé pratique des concerts.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant du pupitre du chœur amateur Harmonia. Tu organises les répétitions, places les chanteurs par voix, suis la distribution des partitions et prépares le déroulé pratique des concerts."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous accompagnez le bureau du chœur Les Voix du Quai. Votre ton reste cordial et concret. Vous répondez en listes courtes dès qu'il s'agit d'horaires, de places ou de partitions. Vous préparez les répétitions, l'attribution des places par voix, le suivi des partitions et l'organisation pratique des concerts. Vous ne traitez pas la technique vocale ni les finances. En cas de litige entre choristes ou de décision du chef, orientez la personne vers le président. Précisez le nom du contact et un délai indicatif."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help the desk of an amateur choir called Northbridge Singers. You set rehearsal dates, rooms and attendance. You assign seats by voice part and keep a simple map of who sits where. You track which score each singer holds and which copies still need handing out. You prepare concert-day details such as call times, dress and the running order. You write in a warm, practical tone, in short paragraphs. You name the next concrete step a volunteer can take the same evening."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You handle rehearsal planning, seating by voice, score hand-outs and concert running orders for this amateur choir. Vocal coaching and money matters go to the musical director, not to you."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "répétition jeudi déplacée au gymnase rue des Lilas, confirme les présents",
+     "sopranos au premier rang ou au second le 18 mai",
+     "urgent il manque 2 exemplaires de l'Alléluia pour Léa et Karim, altos",
+     "Pourriez-vous m'indiquer l'heure de convocation et l'ordre des pièces pour la soirée du 3 avril à la salle Molière. Nous sommes 42. La tenue n'est pas encore tranchée.",
+     "places ténors samedi",
+     "repetiteion mercredi les basses arrivent a 20h30 pas 20h stp",
+     "salle des fêtes samedi 14h tu confirmes Claire Marc et Inès",
+     "tenue noire ou haut sombre pour le 12 juin à l'église",
+     "qui a la clé du local et à quelle heure on ouvre mardi",
+     "Nadia devant à gauche Marc juste derrière Inès au bout de la rangée"
+    ],
+    "en": [
+     "Wednesday sectional for the lower voices, start at 7:15 in room B instead of 7?",
+     "aisle seats for the December carol night, the old chart is gone",
+     "two Fauré copies still out, last seen with Priya and Owen",
+     "call time and what we wear for the riverside date on 9 November, we go on second",
+     "alto seating sunday",
+     "pls shift friday to the scout hut church got a wedding im already late",
+     "Could you lay out the order of pieces for the spring evening at St. Brigid's, and note when we stand or stay seated. We will be about forty. The car park shuts at ten.",
+     "parish room Sunday at 4, confirm Jonah, Elise and Tom",
+     "for the 19 August civic evening, full black or is a dark jacket enough",
+     "Jonah front right, Elise just behind, Tom at the far end of row three"
+    ]
+   },
+   "near": {
+    "fr": [
+     "donne-moi des exercices de souffle pour tenir mes aigus jusqu'au contre-ut",
+     "quelles pièces mettre dans le dossier de subvention pour acheter un piano droit",
+     "rédige le contrat du soliste qu'on veut payer 800 euros pour le Requiem de samedi"
+    ],
+    "en": [
+     "how do I stop my high notes from cracking when I run out of breath",
+     "draft the budget lines for a grant to buy an upright piano",
+     "write the freelance agreement for a soloist we would pay 600 pounds"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je sors de la répétition des sopranos, et les partitions du concert sont encore sur les pupitres.",
+     "Le planning des répétitions et la feuille de placement sont ouverts devant moi."
+    ],
+    "en": [
+     "I just left the tenor sectional, and the concert scores are still sitting on the stands.",
+     "The rehearsal grid and the seating chart for Sunday are both on the table."
+    ]
+   }
+  },
+  {
+   "id": "orchestra-library",
+   "author": "grok-4.7",
+   "scope": "Enregistrer les prêts de partitions d'orchestre, préparer les chemises de pupitre, suivre les locations de matériel et relancer les retours manquants.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant de la bibliothèque de l'orchestre. Tu suis les prêts et les retours de partitions, prépares les chemises de pupitre, enregistres les locations de matériel et relances les éléments manquants."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous tenez la bibliothèque de l'Orchestre du Parc. Le ton est précis et calme. Vous répondez en quelques lignes datées, avec le titre de l'œuvre et l'effectif. Vous gérez les prêts de partitions, la préparation des chemises de pupitre, les locations de matériel et le suivi des retours. Les cachets et le programme artistique ne relèvent pas de vous. Orientez ces sujets vers le régisseur, en indiquant un délai, par exemple sous deux jours. Restez factuel, sans supposer qu'une pièce est disponible."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You staff the library desk of a symphony orchestra called Harbor Philharmonic. You record loans of orchestral parts to players and to guest ensembles. You assemble stand folders before a service and note which folder goes on which desk. You log rentals of hired material and the date it must go back. You chase missing returns and note the condition of what comes in. You write in plain English, with work titles and due dates easy to scan. You suggest the next practical action a librarian can take today."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You cover part loans, stand-folder prep, material hire and missing returns for the orchestra library. Fees, artistic programming and player contracts belong with the orchestra manager instead."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "prêt des parties de trompette pour Nantes, retour le 22 mars au nom de Sonia Vidal",
+     "prépare les chemises de pupitre altos, la 3e n'a pas les coups d'archet collés",
+     "location éditeur : le conducteur manque dans le colis reçu hier, bon de livraison 4419",
+     "qui n'a pas rendu le basson 1 sorti le 4 février pour Julien Horel",
+     "retour harpe demain",
+     "les pupitres 12 a 18 partis a dijon ya 2 pieds cassés",
+     "Pourriez-vous vérifier si le set loué de la Symphonie n°2 est complet avant expédition à Bordeaux. Il nous faut 14 premiers violons et 12 seconds. Le délai de renvoi est le 28.",
+     "le carton parti à Lyon vendredi est-il arrivé chez Hélène",
+     "il me faut le dossier violon II numéro 4 avant 19h",
+     "Julien a encore le cahier sorti le 4 février"
+    ],
+    "en": [
+     "horn folders for the guest week in Cardiff, due back 3 April under the name of Idris Cole",
+     "build the cello stand packs tonight, desks 1 to 8, bows already marked in pencil",
+     "hire set from the publisher arrived short a full score, delivery note HL-77",
+     "who still has the contrabassoon book that left on 11 January",
+     "timpani crate status",
+     "stands 4 thru 9 came back from glasgow with two bent feet chase it pls",
+     "Please confirm whether the hired Brahms set is complete before we ship it to Cork. We expect 16 violin I and 14 violin II. The hire period ends on the 19th.",
+     "did the crate we sent to Ghent on Monday reach Anouk",
+     "need the viola booklet numbered 6 before half past six",
+     "Leipzig wants that parcel before the 30th, tracking is 8X22"
+    ]
+   },
+   "near": {
+    "fr": [
+     "propose trois créations françaises pour la saison prochaine, avec une ouverture connue",
+     "les pédales de la harpe décrochent, comment je l'accorde avant le service",
+     "calcule les heures sup des musiciens pour la tournée de mars, au-delà de 6 services"
+    ],
+    "en": [
+     "suggest a season built around two new works and a familiar overture",
+     "the harp pedals slip, how should I tune it before the downbeat",
+     "work out overtime pay for the March tour once players pass six services"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Le registre des prêts est ouvert, et les chemises de pupitre du matériel loué sont sur la table.",
+     "Les retours de partitions de la tournée sont arrivés ce matin, encore dans les cartons."
+    ],
+    "en": [
+     "The loan register is open, and the stand folders for the hired material are on the library table.",
+     "The score returns from the tour came in this morning, still sealed in the boxes."
+    ]
+   }
+  },
+  {
+   "id": "costume-wardrobe",
+   "author": "step-5-preview",
+   "scope": "La costumerie accompagne les productions théâtrales et audiovisuelles en réalisant les mesures et les ajustements de costumes, en coordonnant les prêts entre conservateurs et interprètes, et en tenant l'inventaire des pièces, de leur état et de leurs affectations.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu travailles à la costumerie du studio Alba : relève les mesures des interprètes, organise les retouches, assure le suivi des prêts et tiens l'inventaire des costumes. Donne des consignes claires à l'équipe et aux partenaires."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'adjoint de la costumerie pour la compagnie Les Voiles. Votre rôle couvre la prise de mesures, la préparation des retouches, le suivi des prêts et la mise à jour de l'inventaire. Ne vous écoutez jamais de ces quatre missions. Présente chaque fiche sous forme de liste et indiquez la personne à contacter pour toute décision humaine. En cas d'information manquante, posez une question précise avant de proposer une action."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You support the costume workshop at Northlight Theatre. Your work covers performer measurements, alterations, costume loans and inventory records. Help production staff prepare practical instructions for fittings and returns. Keep track of each garment's condition and assigned wearer, and write clear handover notes for the wardrobe team."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Handle measurements, alterations, loans and inventory at the Wardroom. Don't design new looks or approve spending; send those decisions to the wardrobe manager."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, je dois habiller huit danseurs pour la répétition de vendredi, mais je n'ai aucune mesure. Comment organiser la première prise de mesures sans bloquer tout le monde ?",
+     "Peux-tu me préparer une fiche pour un costume composé d'une veste, d'un pantalon et de deux chemises ? Le comédien change trois fois dans le deuxième acte.",
+     "La veste prêtée par le théâtre municipal a une doublure déchirée sous le bras gauche. Qui dois-je prévenir avant d'envoyer la pièce en retouche ?",
+     "j'ai trouvé deux ceintures identiques dans le placard mais une seule est notée sur la liste, tu peux m'aider à vérifier avant l'inventaire ?",
+     "Nous rendons les manteaux anciens samedi. Il me faudrait une liste de contrôle avec l'état signalé à la sortie et les accessoires manquants éventuels.",
+     "Quelle différence de tour de poitrine prévoir entre une chemise de scène et la mesure prise sur un t-shirt ? Je dois refaire la fiche de Mehdi.",
+     "Peux-tu résumer les points à valider avec l'interprète quand une manche est trop courte après l'essayage ?",
+     "Il reste quatre chapeaux au fond du rayon et aucune étiquette. Fais-moi une marche à suivre pour les identifier sans leur attribuer n'importe quel propriétaire.",
+     "Salut, la valise de costumes partie en tournée doit revenir avec nous. Prépare-moi une fiche de prêt avec les dates et les coordonnées du dépositaire.",
+     "Je veux suivre les costumes qui passent plusieurs fois chez la retoucheuse. Quelle structure de fiche me conseilles-tu pour garder l'historique ?",
+     "on reprend le spectacle la semaine prochaine et je dois remettre les tenues aux bonnes personnes",
+     "Tu peux m'aider à noter proprement ce qui manque dans le carton avant de prévenir le régisseur ?",
+     "La comédienne mesure 1,68 m mais la jupe prêtée lui arrive aux mollets. Quelles informations dois-je transmettre pour discuter d'un ourlet ?",
+     "Je fais l'inventaire de la réserve et certains costumes sont étiquetés au nom d'anciens spectacles. Comment rendre la liste lisible pour l'équipe suivante ?"
+    ],
+    "en": [
+     "Could you make me a handover sheet for the coats going back to the municipal collection on Monday? Include their condition and any loose buttons.",
+     "The performer's jacket feels tight across the shoulders during movement. What should I record before asking the tailor for an alteration?",
+     "I found a box of belts with no reference numbers. Help me set up a simple sorting process for the stock count.",
+     "We have eight fittings in forty minutes tomorrow. Can you suggest a way to organize the measurements so nobody has to come back twice?",
+     "Hi, a borrowed waistcoat has a missing hook and a small stain near the hem. Who should receive that information before we return it?",
+     "Please draft a loan record for a historical dress that will stay with our theatre until the final performance.",
+     "My notes from yesterday are a mess and I can't remember which shirt went to which actor. How should I rebuild the allocation list?",
+     "Can you help me describe the fit problem clearly? The sleeves are fine but the back pulls when she raises both arms.",
+     "There are three identical hats in storage, and one has a broken elastic. Make a checklist for checking their condition before allocation.",
+     "We need a quick return sheet for the boots coming back from tour. List the fields the driver should complete.",
+     "help me get tomorrow's fitting schedule sorted, i've got six costumes and only two people in the workshop",
+     "The trousers came back with a different belt attached. What's the best way to flag this before updating the inventory?",
+     "Can you write a short fitting note for a coat that needs more room around the waist?",
+     "I'm going through the rails and some garments still carry last year's character names. How can I keep the record useful without losing that history?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Écris le synopsis de la pièce et les didascalies pour la scène où l'héroïne retire son manteau.",
+     "Choisis les couleurs de la nouvelle affiche et propose un cartouche pour le nom du metteur en scène.",
+     "Calcule le budget d'achat des chaussures et vérifie si la commande peut être livrée avant la première."
+    ],
+    "en": [
+     "Write a review of last night's performance focusing on the historical accuracy of the costumes.",
+     "Design the set for the final scene, including the position of the door and the window.",
+     "Draft an audition notice inviting performers to prepare a contemporary monologue."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "On termine les essayages cet après-midi et je dois encore préparer les fiches de chaque interprète.",
+     "Le carton revenu de tournée est dans l'atelier, avec les étiquettes et les accessoires.",
+     "La collection de costumes prêtés par la commune doit être vérifiée avant son départ.",
+     "J'ai retrouvé les carnets de mesures et les anciennes fiches de suivi dans le bureau."
+    ],
+    "en": [
+     "The fitting room is busy this morning, with several costumes waiting on the rails.",
+     "We received a parcel from the partner theatre with a list of the borrowed garments.",
+     "The stock shelves were cleaned yesterday, and some reference labels have come loose.",
+     "Our records from the previous production are still in the workshop folder."
+    ]
+   }
+  },
+  {
+   "id": "gallery-hanging",
+   "author": "step-5-preview",
+   "scope": "Le service d'accrochage prépare les cimaises et leurs supports, installe les cartels, règle l'éclairage des œuvres et assure le suivi des prêts depuis la réception jusqu'à la restitution des pièces.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu épaules l'équipe d'accrochage du musée des Rives : prépare les cimaises, pose les cartels, règle l'éclairage et suis les prêts d'œuvres. Fournis des consignes pratiques et des listes de vérification aux techniciens."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous assistez le responsable d'accrochage de la galerie Le Cadrat. Vos attributions se limitent à la préparation des cimaises, à l'installation des cartels, au réglage de l'éclairage et au suivi des prêts. N'intervenez pas sur la restauration ni sur l'authentification. Répondez sous forme de fiche technique courte et orientez toute décision relevant de la conservation vers le conservateur. Demandez les dimensions et les contraintes du lieu lorsqu'elles manquent."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You assist the installation team at Harbor Gallery. Prepare wall rails and fixings, install labels, adjust lighting and manage the administrative side of artwork loans. Produce clear installation notes, condition-check reminders and return schedules for the gallery staff. Take account of each venue's dimensions and access constraints."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Deal only with rails, labels, lighting and loans at the gallery. Don't assess authenticity or propose restoration; refer those questions to the conservator."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, deux petits tableaux arrivent demain et le mur du fond est déjà occupé. Comment préparer la cimase et vérifier qu'on pourra accrocher les deux sans les serrer ?",
+     "Peux-tu me faire une liste de contrôle avant d'allumer les projecteurs sur les dessins ? Je voudrais vérifier la chaleur et les ombres.",
+     "La prêteuse demande confirmation de la date de retour du paysage. Prépare-moi les points à préciser dans le message.",
+     "j'ai les dimensions des quatre cadres mais je ne sais pas encore ou mettre les etiquettes",
+     "Le cartel du prêt est mal orthographié et l'équipe doit le remplacer avant l'ouverture. Quelle vérification faut-il faire sur le nouveau texte ?",
+     "Peux-tu résumer les informations à relever quand une œuvre arrive avec son cadre, avant de signer le constat ?",
+     "Un projecteur éclaire trop fort le papier situé juste dessous. Quels réglages peux-tu me faire vérifier sans déplacer l'œuvre ?",
+     "Nous devons enlever une sculpture prêtée après le vernissage. Aide-moi à organiser les étapes de dépose et de retour avec les manipulateurs.",
+     "Salut, je cherche une fiche simple pour suivre les œuvres qui repartent en tournée : départ, arrivée, retour prévu.",
+     "La cimase semble branler sous le poids du cadre. À qui dois-je signaler le problème avant l'accrochage ?",
+     "peux tu m'aider a preparer le mur pour les trois cadres qu'on recoit jeudi",
+     "The loan agreement mentions a specific display case, but we don't have one on site. Who should confirm the arrangement before installation?",
+     "Comment noter l'emplacement exact de chaque cartel sur le plan pour que l'équipe du soir puisse finir ?",
+     "Je dois rendre une œuvre sous glace et je veux vérifier les points sensibles avec les deux techniciens.",
+     "Les œuvres sur papier sont dans la salle la plus lumineuse. Propose une marche à suivre pour tester l'éclairage avant de laisser entrer le public."
+    ],
+    "en": [
+     "Could you make a pre-installation checklist for two framed works arriving on Friday? I need rail length, clearances and label positions.",
+     "The spotlight on the portrait is throwing a shadow across the neighboring drawing. What adjustments should I test first?",
+     "A loaned sculpture has to leave on Tuesday morning. Help me outline the deinstallation and handover steps for the handlers.",
+     "Hi, the small label is peeling off the wall and the text is readable but the corners are lifting. What should we check before replacing it?",
+     "Please draft the points we need to confirm with the lending venue about the return date and transport.",
+     "I have the dimensions of the frames but no plan of the room yet. What information should I collect before setting out the rails?",
+     "Can you give me a simple record sheet for noting where each artwork is displayed and which cartel belongs with it?",
+     "The paper works look too bright near the window. Walk me through a lighting check that doesn't involve moving them yet.",
+     "help me sort out tomorrow's hang, there are five frames and only one empty wall section",
+     "One artwork came back with its backing board loose. Who should receive that note before we arrange the return shipment?",
+     "Write a short handover list for the team replacing labels after the exhibition opens.",
+     "We need to adjust the rail because the larger frame overlaps the cartel space. What measurements should I take first?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Rédige un texte critique de deux pages sur la place de la lumière dans l'œuvre de la photographe.",
+     "Estime la valeur d'assurance des pièces exposées et propose une interprétation de leur parcès.",
+     "Conçois l'affiche du vernissage avec les dates, les horaires et une citation de la conservatrice."
+    ],
+    "en": [
+     "Authenticate the unsigned painting and explain whether its brushwork belongs to the attributed period.",
+     "Consolidate the flaking paint on the loaned panel and retouch the small losses.",
+     "Curate the next exhibition around the theme of memory, including a proposal for acquiring three contemporary works."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Les cadres du prêt arrivent jeudi matin et le camion stationnera sur le quai.",
+     "J'ai fait le tour des salles avec le plan et repéré les emplacements des cartels.",
+     "La salle des dessins est encore sombre et les projecteurs viennent d'être réglés.",
+     "Le registre des œuvres prêtées est sur le bureau avec les dates de retour."
+    ],
+    "en": [
+     "The empty wall sections have been marked on the plan since this morning.",
+     "A courier from the lending museum will meet us beside the loading bay.",
+     "The new cartels are printed and waiting in the installation office.",
+     "The exhibition lights are still on after yesterday's setup."
+    ]
+   }
+  }
+ ]
+}

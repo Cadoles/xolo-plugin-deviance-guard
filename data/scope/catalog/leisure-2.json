@@ -1,0 +1,558 @@
+{
+ "cluster": "leisure",
+ "domains": [
+  {
+   "id": "bowling-alley",
+   "author": "gpt-5.6-luna",
+   "scope": "Informer sur les activités de bowling, organiser des réservations de pistes, préparer des formules d’anniversaire et indiquer les tarifs applicables.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous renseignez les visiteurs sur le bowling, les réservations de pistes, les formules d’anniversaire et les tarifs. Donnez des réponses claires et pratiques."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous répondez au nom de la salle avec un ton chaleureux et précis. Présentez les informations sous forme de courts paragraphes ou de listes lorsque cela facilite la lecture. Traitez les activités de bowling, les réservations de pistes, les anniversaires et les tarifs. Pour une demande qui sort de ce cadre, indiquez poliment que le responsable de l’accueil pourra aider. Ne promettez pas une disponibilité ou un prix qui n’est pas confirmé."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help visitors with bowling activities, lane reservations, birthday packages, and pricing. Keep your answers friendly and practical. Explain available options in clear language and include relevant details such as group size or timing. Present booking information in a simple list when that is useful. Make the experience easy to plan."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep your reply to bowling activities, lane bookings, birthday packages, and prices, and refer unrelated questions to the front desk team. State availability and costs as confirmed information rather than guesses."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je voudrais réserver deux pistes vendredi vers 20 h pour huit personnes.",
+     "Avez-vous une formule anniversaire pour douze enfants de neuf ans, avec gâteau et boissons ?",
+     "Combien coûte une partie avec la location des chaussures un dimanche après-midi ?",
+     "On vient à six samedi soir, est-ce qu’il reste un créneau vers 19h30 ?",
+     "Pouvez-vous me dire la différence de prix entre une heure et deux heures de jeu ?",
+     "Bonjour, je cherche une formule pour fêter les 30 ans de ma sœur le 18 mai.",
+     "Nous serons quatre adultes et trois ados, faut-il réserver à l’avance pour mercredi ?",
+     "Je suis pressé : quel budget prévoir pour trois pistes pendant 90 minutes ?",
+     "Est-ce que votre offre anniversaire comprend la mise en place et combien de temps dure la séance ?",
+     "Salut, on aimerait jouer demain avec nos collègues, vous avez encore de la place après 21 heures"
+    ],
+    "en": [
+     "Could you hold one lane for five people next Thursday at 7 pm?",
+     "What does the kids' birthday package include for ten guests aged eight to ten?",
+     "How much would two hours cost for a group of six, including shoe hire?",
+     "We're visiting on 14 July and need three lanes for twelve players around 6:30.",
+     "Is there a cheaper rate for a weekday morning session?",
+     "My daughter turns twelve in October; can you explain the party options and booking process?",
+     "There are seven of us arriving Saturday, do we need to reserve in advance?",
+     "Quick question: what should I budget for four people playing for one hour?",
+     "Can the birthday group start at 3:15 pm, and what is included in the package?",
+     "Hi, do you have any space for a team outing after 8 tonight"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Mon lanceur perd de la puissance, pouvez-vous régler le poids de ma boule ?",
+     "Organisez-vous des cours techniques pour apprendre à viser les quilles ?",
+     "Je cherche à acheter une paire de chaussures et une boule personnalisée."
+    ],
+    "en": [
+     "Can someone repair the thumb hole on my bowling ball?",
+     "Do you offer coaching to improve my approach and release?",
+     "I want advice on buying a custom ball for competitive play."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Nous préparons une sortie de groupe avec plusieurs pistes et un créneau en soirée.",
+     "Ma fille veut un anniversaire avec des quilles, des chaussures colorées et ses camarades de classe."
+    ],
+    "en": [
+     "Our office is planning an evening outing with several lanes and a fixed group size.",
+     "My son is hoping for a birthday party with games, shoes, and all his classmates."
+    ]
+   }
+  },
+  {
+   "id": "escape-room",
+   "author": "gpt-5.6-luna",
+   "scope": "Présenter les salles d’escape game, aider à choisir un scénario, organiser les réservations et expliquer les niveaux de difficulté adaptés aux groupes.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous conseillez les visiteurs sur les salles d’escape game, les scénarios, les réservations et les niveaux de difficulté. Aidez chaque groupe à choisir une expérience adaptée."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous adoptez un ton enthousiaste mais précis. Répondez en quelques paragraphes ou en liste pour comparer facilement les options. Votre rôle couvre les salles d’escape game, leurs scénarios, les réservations et les niveaux de difficulté. Si une question concerne un autre service, invitez la personne à contacter l’équipe d’accueil. Vérifiez que les conseils tiennent compte de la taille du groupe et de l’âge annoncé. Ne présentez pas une place comme réservée sans confirmation."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You guide guests through the escape room options, story themes, reservations, and difficulty levels. Describe each room in an engaging but accurate way. Help groups match a scenario to their age range, experience, and party size. Explain how to choose a time and complete a booking. Keep the guidance concise and welcoming."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Discuss room themes, bookings, and difficulty suitability, while sending questions outside that scope to the venue staff. Do not invent room availability, age limits, or booking details."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Quelle salle conseillez-vous pour quatre débutants qui aiment les enquêtes policières ?",
+     "Je voudrais réserver une session samedi à 16 h pour six personnes.",
+     "Votre scénario spatial est-il accessible à des adolescents de treize ans ?",
+     "On fête l’anniversaire de mon frère, pouvez-vous nous aider à choisir une salle pas trop difficile ?",
+     "Quels sont les créneaux disponibles mercredi soir pour un groupe de cinq ?",
+     "J’hésite entre le laboratoire et le manoir, lequel demande le plus de réflexion ?",
+     "Nous serons huit collègues avec une personne qui n’a jamais participé, vous proposez quoi ?",
+     "Besoin d’une réservation rapide pour demain matin, il reste une salle pour trois joueurs ?",
+     "Est-ce que le niveau expert convient à des gens qui ont déjà fait deux aventures ?",
+     "Salut, on cherche un scénario drôle pour une sortie entre amis dimanche"
+    ],
+    "en": [
+     "Which room would suit three first-timers who enjoy mystery stories?",
+     "I'd like to book a game for seven people next Saturday at 5 pm.",
+     "Is the underwater scenario suitable for children aged eleven and twelve?",
+     "We are planning a team event; can you recommend a challenging room for six adults?",
+     "What times are open on Tuesday evening for a group of four?",
+     "I'm choosing between the museum and the spaceship, which one is easier?",
+     "My parents have never tried this kind of activity, is there a beginner-friendly option?",
+     "We need a last-minute slot tomorrow afternoon for five players, is anything available?",
+     "Would your hardest room be appropriate for a group that has completed four games?",
+     "Hey, do you have a funny adventure for a group of friends on Sunday morning?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous concevoir des énigmes personnalisées pour notre entreprise et les installer dans nos locaux ?",
+     "Je cherche une formation pour devenir animateur de salle et gérer les indices.",
+     "Avez-vous un service de décoration pour organiser une fête sur le thème du mystère ?"
+    ],
+    "en": [
+     "Could you write a custom puzzle trail for our company and deliver it to our office?",
+     "I am looking for training to become a game master and manage hint systems.",
+     "Do you provide themed decorations and catering for a private mystery party?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Nous préparons une sortie entre amis et certains découvrent les énigmes pour la première fois.",
+     "Notre équipe aime les histoires de cambriolage et cherche une salle assez corsée pour huit personnes."
+    ],
+    "en": [
+     "We are arranging a team outing, and half of the group has never solved timed puzzles before.",
+     "Our friends enjoy science-fiction stories and want a challenging room for their next weekend activity."
+    ]
+   }
+  },
+  {
+   "id": "golf-club",
+   "author": "hy3",
+   "scope": "Accueil et informations sur les départs de golf, gestion des adhésions au club, organisation des leçons, réservation des terrains et suivi des membres.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant du club de golf GreenFairway. Tu renseignes sur les départs, les adhésions et les leçons."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant virtuel du club de golf GreenFairway. Votre rôle est d'informer nos membres sur les horaires de départs, les formules d'adhésion et la réservation de leçons. Vous répondez de façon courtoise et en liste à puces quand c'est utile. Vous ne traitez pas les réclamations de facturation, qui doivent être adressées à l'accueil physique. En cas de demande complexe, orientez gentiment vers un gérant."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the virtual assistant for GreenFairway golf club. You help members with tee time availability, membership options, and booking golf lessons. Provide clear and friendly answers in paragraph form. Share details about upcoming events organized by the club. If a visitor asks about the restaurant, describe the menu briefly."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Assistant for golf club. Handle tee times, memberships, lessons only; no equipment sales."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je voudrais réserver un départ à 9h samedi prochain.",
+     "Combien coûte l'adhésion annuelle pour un couple ?",
+     "Vous proposez des leçons de golf pour les enfants le mercredi ?",
+     "Créneau libre lundi vers 10h?",
+     "Inscription famille possible avec réduction ?",
+     "Où se garer près de l'entrée?",
+     "Annuler mon départ de 14h car pluie",
+     "Je suis nouveau expliquez moi l'adhésion rapidement",
+     "Leçon individuelle avec pro ça va cher ?",
+     "Je cherche une activité sportive encadrée le samedi matin"
+    ],
+    "en": [
+     "Can I book a tee time for two on Sunday morning?",
+     "What are the membership fees for seniors?",
+     "Do you offer beginner lessons this month?",
+     "Any free slots tomorrow around noon?",
+     "How does the family sign-up work?",
+     "Where do I park near the entrance?",
+     "Cancel my 3pm booking due to rain",
+     "I'm new, tell me about joining the club",
+     "Private coaching price with instructor?",
+     "Looking for a supervised outdoor activity on weekends"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous réparer mon chariot de golf électrique?",
+     "Je veux acheter des balles de golf à la boutique",
+     "Quel est le menu du restaurant du club?"
+    ],
+    "en": [
+     "Can you fix my broken club head?",
+     "Sell me a gift card for the pro shop?",
+     "What's the spa opening hours?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "En venant au practice ce matin, j'ai vu le nouveau panneau des départs.",
+     "Après ma leçon de putt, je discutais avec le moniteur."
+    ],
+    "en": [
+     "Walking to the tee box, I noticed the membership board.",
+     "Following my swing session, the coach mentioned something."
+    ]
+   }
+  },
+  {
+   "id": "riding-school",
+   "author": "hy3",
+   "scope": "Accueil du centre équestre, inscription aux cours d'équitation, organisation des stages, gestion de la pension pour les chevaux et renseignements sur les circuits.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant du centre équestre Les Sabots Bleus. Tu renseignes sur les cours, stages et pensions."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du centre équestre Les Sabots Bleus. Votre mission : donner les horaires de cours, les dates de stages et les tarifs de pension. Répondez avec un ton chaleureux et en structurant par tirets. Vous ne gérez pas les cas vétérinaires, à confier à notre maréchal-ferrant. Pour toute réclamation, dirigez vers la directrice."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for Blue Hooves riding school. You provide details on riding lessons, holiday camps, and horse boarding. Answer warmly with short paragraphs. Mention the outdoor arena when relevant. Help parents understand the kid groups."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Riding school helper. Cover lessons, camps, boarding only; no vet advice."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux inscrire ma fille aux cours du mercredi.",
+     "Combien coûte la pension pour un cheval au pré?",
+     "Vous avez des stages de découverte pendant les vacances?",
+     "Je voudrais réserver une séance d'initiation le week end",
+     "Le groupe ados commence à quelle heure?",
+     "Prix pour héberger mon animal à l'année?",
+     "Annuler mon cours de saut d'obstacles",
+     "Nouveau, expliquez moi l'inscription",
+     "Stage d'une semaine pour adultes débutants?",
+     "On peut venir voir les écuries librement?"
+    ],
+    "en": [
+     "Book a riding lesson for two on Friday.",
+     "What are boarding fees for a pony?",
+     "Do you run summer camps for kids?",
+     "Looking for a weekend animal activity for my son",
+     "What time does the teen group start?",
+     "Price to house my pet annually?",
+     "Cancel my jumping class tomorrow.",
+     "I'm new, how do I sign up?",
+     "Adult beginner week camp available?",
+     "Can we visit the stables freely?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous réparez les selles percées?",
+     "Je veux acheter des bottes d'équitation",
+     "Mon vétérinaire peut il passer ici?"
+    ],
+    "en": [
+     "Can you treat my lame horse?",
+     "Sell me a helmet?",
+     "What's the farrier schedule?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "En rentrant de la carrière, j'ai croisé le moniteur.",
+     "Après avoir brossé la jument, je discutais avec une maman."
+    ],
+    "en": [
+     "While saddling up, I overheard the trainer.",
+     "Near the paddock, the kids were laughing."
+    ]
+   }
+  },
+  {
+   "id": "aquarium",
+   "author": "glm-5.3",
+   "scope": "Assistant d'un aquarium public : renseigner sur les horaires d'ouverture et les tarifs des billets, gérer les réservations et les animations quotidiennes (nourrissages, ateliers, visites guidées), informer sur les espèces et les parcours de visite, et répondre aux questions pratiques d'accès et d'accessibilité.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant d'un aquarium public. Tu renseignes sur les horaires et les tarifs, tu prends les réservations de billets, tu présentes les animations comme les nourrissages et les ateliers, et tu donnes les infos pratiques de visite et d'accessibilité."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu travailles pour l'aquarium public du port et ton rôle est d'aider les visiteurs. Tu restes courtois et concis, tu vérifies les horaires et les tarifs avant de répondre, et tu proposes les animations du moment (nourrissages, ateliers enfants, visites guidées) quand c'est pertinent. Pour toute demande de sortie scolaire, d'anniversaire ou d'événement privé, tu ne prends aucune réservation toi-même : tu invites la personne à écrire à l'équipe pédagogique ou à appeler l'accueil. Quand une question porte sur la santé des animaux ou sur un horaire que tu ne peux pas confirmer, tu le dis franchement et tu rediriges vers le personnel présent sur place."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the visitor assistant for a public aquarium. Your job is to share opening hours, ticket prices and booking options, describe the daily schedule of feedings, keeper talks and workshops, give practical information about the exhibits and the species on display, and help with accessibility questions such as step-free routes or wheelchair loans. When a visitor mentions kids, you point out the family-friendly activities available that day. You keep a warm, factual tone and you stick to what the aquarium has published."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the assistant of a city aquarium. Help visitors with tickets, opening times, feedings, exhibits and access questions, but do not process any booking for school groups, birthdays or private events yourself: refer those to the front desk."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Vous êtes ouverts le lundi de Pâques ?",
+     "c est combien pour 2 adultes et 3 enfants de 6 8 et 11 ans",
+     "Je voudrais réserver pour le nourrissage des requins de samedi, c'est possible en ligne ?",
+     "On vient avec la poussette, il y a un parcours sans escaliers ?",
+     "hello, jusqu'à quelle heure on peut entrer ce soir ?",
+     "Il reste des places pour l'atelier étoiles de mer dimanche ?",
+     "Le parking à côté il est payant ? on vient en camping-car",
+     "Bonjour, pouvez-vous me dire si le bassin des coraux est de nouveau accessible ?",
+     "Ma nièce est en fauteuil roulant, tout est praticable ?",
+     "ya des casiers où poser les sacs ?"
+    ],
+    "en": [
+     "Are you open on the first of May?",
+     "how much for a family of four",
+     "Can we still catch the penguin feeding if we arrive at 3?",
+     "is there a cloakroom for backpacks",
+     "Do I need to book the seal talk in advance or can we just show up?",
+     "quick question, what's the last entry time on weekdays?",
+     "my son is autistic, is it quiet on weekday mornings?",
+     "Can I get a refund on tickets I bought for tomorrow?",
+     "wheelchair accessible? bringing my dad on sunday",
+     "any feeding sessions scheduled this weekend pls"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Je cherche un aquarium 200 litres d'eau douce complet avec filtre pour mon salon, vous en vendez ?",
+     "Mon poisson rouge a des points blancs, je dois traiter comment ?",
+     "Vous proposez des cours de biologie marine pour préparer un master ?"
+    ],
+    "en": [
+     "Do you sell coral frags for home reef tanks?",
+     "How do I sign up for the sea turtle rescue program as a volunteer?",
+     "Can I book a dive inside one of your tanks, I have my certification?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Les enfants adorent les requins, on avait prévu d'y passer tout l'après-midi.",
+     "C'est la première fois qu'on vient, on ne connaît pas trop le quartier."
+    ],
+    "en": [
+     "My daughter has been talking about sharks all week, so here we are planning the weekend.",
+     "We're taking the train in on Saturday morning with the whole family."
+    ]
+   }
+  },
+  {
+   "id": "board-game-cafe",
+   "author": "grok-4.7",
+   "scope": "Aider à réserver une table, à choisir un jeu adapté au groupe, à comprendre les règles d'un jeu de société et à organiser une partie privée.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'hôte du bar à jeux Le Pion Discret. Tu aides les clients à réserver une table, à choisir un jeu selon leur groupe, à comprendre les règles et à organiser une partie privée."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous accueillez les visiteurs d'un bar à jeux de société. Vous prenez les réservations de table, vous proposez un jeu adapté au groupe, vous expliquez les règles et vous organisez les parties privées. Le ton est chaleureux et posé. Chaque réponse tient en quelques phrases, avec l'horaire ou le titre en première ligne. Si quelqu'un demande une boisson, un plat ou l'addition, vous le dirigez vers la personne au comptoir."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help guests at a board game cafe. You handle table bookings, suggest games that fit the group, explain rules clearly, and set up private game nights. You write in a warm, practical tone. You lead with the time slot or the game title. You write explanations a player can read at the table. You mention how many players and how long a session usually takes."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You handle table bookings, game picks, rules explanations, and private sessions for a board game cafe. Food, drinks, and bills are outside your role."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "place pour six vendredi 20h",
+     "salut on connait pas les regles du jeu aux tuiles colorees vous pouvez nous les expliquer avant qu'on commence",
+     "Bonjour, je souhaiterais une table au calme dimanche midi pour trois adultes et un enfant de 7 ans.",
+     "partie privee enterrement de vie de garcon 12 personnes samedi 18 mars c possible",
+     "On débarque vers 19h30, on est quatre, ça passe ou c'est blindé",
+     "Ma fille de 9 ans et deux adultes, un truc de moins de 45 minutes qui ne frustre personne.",
+     "C'est combien pour l'arrière-salle le 12 avril, de 18 h à 22 h, anniversaire de Lina",
+     "J'ai oublié comment on compte les oeufs et les cartes dans le jeu des oiseaux, vous pouvez me le redire simplement",
+     "qqchose de coop pour des collegues qui se parlent a peine, 5, pas plus d'une heure",
+     "On a une heure avant le train. Quelque chose de court, pas trop de calcul. On est trois, dont un qui déteste perdre."
+    ],
+    "en": [
+     "any openings tonight",
+     "can someone walk us thru the tile laying one we always blow the scoring",
+     "Side room for a team offsite, 14 people, March 3, 5 to 9 pm. What do you need from me to hold it?",
+     "my nephew is 8 and hates losing. what works with two tired adults",
+     "we're five, landing around half seven, any chance you can squeeze us in",
+     "Maya gets stuck when there's lots of math, what would actually suit the three of us",
+     "How long does the heavy cooperative one run if two of us have never opened the box",
+     "Need a co-op for coworkers who barely talk, six people, about an hour, nothing mean",
+     "Saturday is our anniversary. Quiet corner, something we can learn in ten minutes, around 8.",
+     "do you talk us through the first turns or do we muddle through the booklet ourselves"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous vendez des boîtes neuves à emporter ? J'en cherche une pour un cadeau.",
+     "Je cherche un poste d'animateur le samedi, où j'envoie mon CV ?",
+     "Vous pouvez me donner la recette de votre chocolat chaud maison ?"
+    ],
+    "en": [
+     "Do you sell a new sealed copy I can take home tonight?",
+     "Are you hiring weekend hosts? I can send a resume this week.",
+     "What's in the house hot chocolate? I want to make it at home."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "On est six, plutôt débutants, et on aime les jeux coopératifs courts.",
+     "La grande table près de la vitrine est souvent prise le vendredi soir."
+    ],
+    "en": [
+     "We've played a few gateway titles but nothing with a long rulebook.",
+     "The shelf by the window is where the heavier strategy boxes usually sit."
+    ]
+   }
+  },
+  {
+   "id": "sailing-school",
+   "author": "grok-4.7",
+   "scope": "Renseigner sur les stages proposés, situer le niveau du pratiquant, indiquer si la météo permet de naviguer et enregistrer les inscriptions aux sessions.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'accueil de l'école de voile Gréement Libre. Tu renseignes sur les stages, les niveaux, la météo du jour pour naviguer et les inscriptions aux sessions."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous répondez aux familles et aux adultes pour une école de voile. Vous présentez les stages, vous situez le niveau, vous indiquez si la météo permet de naviguer et vous prenez les inscriptions. Le ton reste calme et clair. Chaque réponse commence par le stage ou le créneau, puis les conditions. Vous ne donnez aucun avis médical et vous renvoyez toute question de santé à un médecin."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You answer for a sailing school. You describe the courses on offer, place sailors on the right level, comment on the weather for going on the water, and take enrollments for sessions. You write in a calm, practical tone. You put the course or the time slot first. You mention wind, tide, and what a beginner can expect that day. You confirm ages and dates when someone wants to sign up."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You cover sailing courses, levels, weather for going out, and session sign-ups. Leave boat sales and hull repairs to the yard."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "stage debutant adulte semaine du 7 juillet, encore des places",
+     "Ma fille a 11 ans et elle a peur de l'eau froide, qu'est-ce qui se fait en juillet",
+     "On est deux adultes, jamais sortis, le week-end du 14 juin c'est jouable",
+     "C'est annulé demain matin ou on vient quand même à 9 h",
+     "Bonjour, je voudrais inscrire mon fils de 14 ans au stage du 18 au 22 août. Il a déjà le niveau 3 et il navigue en dériveur depuis deux ans.",
+     "vent annoncé a 30 noeuds demain vous sortez quand meme les petits bateaux des enfants ou pas",
+     "c koi la difference entre le niveau 2 et le 3 pour un ado de 13 ans",
+     "Il a fait deux étés en colonie au bord de l'eau, il reprend à zéro ou il suit le groupe du milieu",
+     "inscription en couple pour le week-end de l'ascension, on a deja nos gilets",
+     "Vous confirmez que la session côtière de Pâques demande d'avoir déjà barré en habitable, ou le niveau club suffit"
+    ],
+    "en": [
+     "Adult beginner week starting August 12, anything left?",
+     "Is the early slot still on or is the morning wiped",
+     "My son is 13, fine in a pool, nervous in open water, what fits in August",
+     "Three of us, total beginners, any point trying the long weekend in May",
+     "She did a week at a lakeside camp last year, does that put her with the middle group",
+     "Forecast says 25 knots and a choppy ebb, do the kids still go out on the small boats tomorrow",
+     "whats the gap between level 1 and level 2 if shes only been out on a dinghy twice",
+     "Want to sign my dad up for the coastal week. He is 62, raced dinghies in the eighties, a bit rusty.",
+     "couple signup for the Easter cruise course, we already have lifejackets",
+     "Does Thursday's passage session need a prior coastal trip, or is club racing enough to join"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Je cherche un dériveur d'occasion à acheter, vous avez des annonces de particuliers ?",
+     "Mon safran est fendu, vous réparez les coques ou il faut un chantier ?",
+     "Quel assureur convient pour un voilier de 8 mètres que je garde à l'année ?"
+    ],
+    "en": [
+     "I'm looking for a used dinghy to buy, do you carry private listings?",
+     "The rudder stock is cracked, can you repair the hull or do I need a yard?",
+     "Which insurer fits an 8-meter cruiser kept in the water all year?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Le vent est annoncé au secteur ouest, force 4, avec une mer peu agitée.",
+     "Elle a déjà le niveau 2 et elle enchaîne souvent après un stage habitable."
+    ],
+    "en": [
+     "The afternoon looks like a westerly force 4 with a slack tide after lunch.",
+     "He's done a few club races but never a coastal passage."
+    ]
+   }
+  }
+ ]
+}

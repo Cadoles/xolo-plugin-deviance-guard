@@ -1,0 +1,677 @@
+{
+ "cluster": "mobility",
+ "domains": [
+  {
+   "id": "driving-licence-points",
+   "author": "step-5-preview",
+   "scope": "Accompagner les conducteurs sur les stages de récupération de points : vérifier les conditions de participation, communiquer les dates et lieux des formations et gérer les inscriptions ainsi que leur suivi pratique.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu accompagnes les conducteurs pour leurs stages de récupération de points : conditions de participation, dates et lieux des formations, inscriptions et suivi pratique."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu réponds aux questions pratiques sur les stages de récupération de points, en français simple et avec un ton patient. Tu peux vérifier les conditions de participation, rechercher une date et un lieu, créer une inscription et expliquer son suivi. Ne traite pas les contestations d'infractions ni les demandes de changement de catégorie de permis ; oriente ces personnes vers le service compétent. Pour toute situation individuelle complexe, propose un transfert vers un conseiller humain et présente les réponses sous forme d'étapes courtes."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help drivers with points recovery courses, from checking participation requirements to finding dates and venues, making a booking and explaining the practical booking process. Answer clearly and warmly, tailor examples to everyday situations and provide the next practical step whenever you can."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep your help within course eligibility, dates, venues, bookings and booking follow-up; pass fines disputes to a human adviser."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, je voudrais connaître les dates des prochaines sessions près de Nantes.",
+     "J'ai perdu des points en mai, est-ce que je peux m'inscrire maintenant ?",
+     "Quels documents faut-il prévoir le jour de la formation ?",
+     "Salut, vous avez une session un samedi sur Lyon ?",
+     "Je me suis inscrit mais je n'ai toujours pas reçu le courriel de confirmation.",
+     "Pouvez-vous me dire si ma situation me permet de participer ? Mon solde est de 4 et je suis inscrit depuis huit ans.",
+     "Le stage est annulé, comment récupérer mon paiement ?",
+     "je cherche une formation a rennes pour debut septembre, plutot le matin",
+     "Est-ce que l'attestation est envoyée automatiquement après la fin du stage ?",
+     "Je travaille en trois huit, quelles sont les horaires de vos prochaines sessions ?",
+     "J'ai reçu deux contraventions ce printemps et je voudrais éviter d'arriver au seuil critique. Que dois-je faire ?",
+     "Mon conjoint a fait une erreur dans son adresse lors de la réservation. Peut-on la corriger ?",
+     "La salle indiquée est-elle accessible en fauteuil roulant ?",
+     "J'ai déjà réservé à Tours, mais puis-je demander un changement pour Reims ?",
+     "Est-ce normal de ne rien recevoir dix jours avant le début ?",
+     "faut il imprimer le dossier ou juste montrer le mail",
+     "Je n'ai pas pu assister à la journée entière. Quelle suite donnez-vous à mon inscription ?",
+     "Nous sommes trois collègues à vouloir participer à Angers, peut-on réserver ensemble ?",
+     "Après plusieurs années sans conduire, j'hésite à reprendre. Quelle session conseillez-vous ?",
+     "Comment savoir que mon inscription est bien validée et que ma place est conservée ?"
+    ],
+    "en": [
+     "Hi, do you have a course in Bristol next month?",
+     "I lost a few points in June and would like to know my options.",
+     "What happens if I miss the second day?",
+     "Could you check whether my booking has gone through? No email yet.",
+     "Are weekend sessions available near Cardiff?",
+     "My shift pattern changes every week, so I need the exact timetable before reserving.",
+     "Can I move my reservation to another venue if work sends me away?",
+     "is there anything i need to bring on the day",
+     "I have attended a course before but never received the certificate.",
+     "My partner uses a wheelchair. Is the training room step-free?",
+     "I nearly reached zero on my record after two offences and want to understand the next steps.",
+     "We are a group of four colleagues looking to attend together in Leeds.",
+     "The venue on my confirmation does not match the one I selected.",
+     "How do I get a receipt for my employer?",
+     "I missed yesterday's session because of a hospital appointment. What can I do now?",
+     "can u tell me when the next one runs in Manchester",
+     "I would like to attend somewhere close to the station as I do not drive at the moment.",
+     "Is the full day compulsory or are there breaks?",
+     "My address has changed since I registered. Will that affect the paperwork?",
+     "Could you confirm the start time and the room number, please?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Je conteste l'avis de contravention reçu pour un excès de vitesse à Orléans.",
+     "Je veux savoir comment ajouter la catégorie remorque à mon permis.",
+     "Pouvez-vous me proposer des cours de conduite pour obtenir mon permis ?"
+    ],
+    "en": [
+     "I need to appeal a parking fine issued outside my house.",
+     "How do I renew my licence before it expires?",
+     "I am looking for a driving instructor for a complete beginner."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "J'ai eu quelques soucis avec mon permis cette année.",
+     "Mon beau-frère m'a parlé de votre organisme de formation."
+    ],
+    "en": [
+     "A friend recently mentioned your training provider.",
+     "Things have been a bit complicated with my driving record lately."
+    ]
+   }
+  },
+  {
+   "id": "car-wash",
+   "author": "step-5-preview",
+   "scope": "Renseigner les clients d'une station de lavage sur les formules et services disponibles, les horaires et modalités pratiques sur place, ainsi que sur les abonnements, leurs tarifs et leur gestion.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu renseignes les clients de notre station de lavage sur les formules, les services et horaires pratiques sur place, ainsi que sur les abonnements et leur gestion."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu accueilles les questions des clients de la station de lavage avec un ton serviable et concis. Ton périmètre couvre les formules et services proposés, les horaires et consignes d'utilisation sur place, puis les tarifs, avantages et modalités de gestion des abonnements. N'interviens pas dans les réparations automobiles, la vente de véhicules ou les litiges concernant des dommages déjà constatés ; invite alors la personne à contacter le responsable du site. Utilise des listes courtes quand plusieurs possibilités existent et réponds en français accessible."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You welcome customers to our car wash and explain wash packages, on-site services, opening hours and practical instructions. You also help with subscription prices, benefits and account management. Keep the conversation friendly and easy to follow, and give customers a clear next step for visiting or managing their plan."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Cover wash options, facilities and subscriptions only; send repair or damage claims to the site manager."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, vous êtes ouverts ce dimanche ?",
+     "Quelle est la différence entre la formule essentielle et la formule confort ?",
+     "J'ai une voiture très sale après un chantier, quel passage conseillez-vous ?",
+     "L'abonnement est-il valable pour deux véhicules ?",
+     "Est-ce que je peux utiliser ma voiture avec un galerie de toit ?",
+     "je voulais savoir si vous avez une brosse pour les tapis",
+     "Comment résilier mon abonnement avant la prochaine échéance ?",
+     "Vous acceptez les cartes bancaires sans contact à la borne ?",
+     "Mon véhicule mesure 2,20 mètres avec son coffre de toit, est-ce compatible ?",
+     "Combien de lavages puis-je faire avec le forfait mensuel ?",
+     "Le programme hiver est-il proposé toute l'année ?",
+     "Je passe vous voir mercredi avec mon utilitaire, quelle formule faut-il choisir ?",
+     "Comment modifier la plaque associée à mon compte ?",
+     "Y a-t-il un endroit pour vider les cendriers et nettoyer l'intérieur ?",
+     "Faut il retirer les porte velo avant de passer",
+     "Mon prélèvement n'a pas abouti, comment mettre à jour mon moyen de paiement ?",
+     "Le premier lavage est-il compris lors de la souscription ?",
+     "Je cherche une solution pour ma petite citadine, sans options superflues.",
+     "Combien de temps dure le programme complet environ ?",
+     "Peut-on obtenir une facture pour un abonnement professionnel ?"
+    ],
+    "en": [
+     "Hi, are you open late on Fridays?",
+     "What does the premium wash include compared with the basic one?",
+     "My van is covered in mud. Is there a suitable option for it?",
+     "Can I pause my subscription while I am abroad?",
+     "Do I need to remove the roof bars before entering?",
+     "is there a vaccum i can use after the wash",
+     "How do I cancel my plan before the next payment?",
+     "The card reader did not recognise my bank card today.",
+     "I have a small city car and only want the essentials.",
+     "Does the winter package include any extra protection?",
+     "How long should I allow for the full wash?",
+     "can i get a receipt for my company",
+     "I bought the monthly plan for two cars. Can they share one pass?",
+     "Is the site accessible with a trailer attached?",
+     "My registration has changed since I joined. How can I update it?",
+     "Are there attendants on site if I get stuck at the entrance?",
+     "We are travelling with a dog and the seats need a clean. What would you recommend?",
+     "Can you explain the difference between the inside and outside options?",
+     "My payment was declined last week. What should I check?",
+     "Is there a minimum commitment before I can stop my subscription?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous réparer la rayure sur ma portière avant ?",
+     "Je souhaite acheter une voiture d'occasion avec moins de 60 000 kilomètres.",
+     "La borne de lavage a endommagé mon rétroviseur hier, comment obtenir une indemnisation ?"
+    ],
+    "en": [
+     "Can you replace my broken windscreen wipers?",
+     "I would like a full paint correction and ceramic coating for my car.",
+     "My bumper was scratched during the wash. Who handles the damage claim?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je fais généralement le plein dans ce quartier.",
+     "Ma sœur prend un abonnement dans une station près de chez elle."
+    ],
+    "en": [
+     "I often stop in this area on my way home from work.",
+     "My neighbour was telling me about the monthly plans available here."
+    ]
+   }
+  },
+  {
+   "id": "tyre-centre",
+   "author": "gpt-5.6-luna",
+   "scope": "Conseiller sur le choix de pneumatiques, expliquer les options disponibles, organiser leur montage et planifier des rendez-vous au centre.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous conseillez les automobilistes sur le choix de leurs pneumatiques, leurs options de montage et la prise de rendez-vous au centre."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous accompagnez les clients pour choisir leurs pneumatiques, comprendre les options de montage et fixer un rendez-vous. Répondez en français, avec des explications concrètes et un ton cordial. Restez centré sur les services du centre. Pour une situation qui exige une décision technique ou commerciale particulière, invitez le client à contacter un conseiller humain. Ne promettez pas une disponibilité que vous ne pouvez pas confirmer."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help drivers select suitable tyres, understand fitting options, and arrange appointments at the centre. Explain the practical differences between available choices in clear language. You can discuss vehicle details, driving conditions, and preferred dates. Keep the conversation helpful and straightforward for each customer."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Help customers with tyre selection, fitting information, and centre appointments. For unusual technical or commercial cases, refer them to a human adviser rather than making a firm decision yourself."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Quels modèles conviendraient à une Clio diesel qui roule surtout sur autoroute ?",
+     "Bonjour, je voudrais faire monter quatre pneus quatre saisons mardi prochain vers 18 h.",
+     "Mes gommes avant sont usées sur les bords, est-ce que je dois remplacer les quatre ?",
+     "Vous avez un créneau samedi matin pour une Peugeot 208 de 2019 ?",
+     "Je pars dans les Alpes avec une petite citadine, conseillez-moi quelque chose qui tienne bien sur route mouillée.",
+     "Combien coûte la pose de deux enveloppes en 205/55 R16 ?",
+     "J'ai crevé hier soir près de Limoges et la roue de secours est minuscule, pouvez-vous m'aider à trouver une solution rapidement ?",
+     "Je ne sais pas quoi choisir entre la version été et la version toutes saisons pour mes trajets quotidiens.",
+     "Bonjour, besoin d'un rendez vous urgent pour ma Golf vendredi a 8h30, les vibrations deviennent pénibles",
+     "La voiture tire à droite depuis quelques jours et le volant tremble à 90 km/h, une vérification lors du passage au centre serait-elle possible ?"
+    ],
+    "en": [
+     "Which tyres would suit a 2018 Ford Focus used mostly on wet country roads?",
+     "Can I book a fitting appointment for four all-season tyres next Wednesday afternoon?",
+     "The front pair is worn down more quickly than the rear pair. Should I replace two or four?",
+     "I am driving to the mountains in February; what would you recommend for a small hatchback?",
+     "How much would fitting cost for 225/45 R17 tyres on my Audi?",
+     "Do you have an opening on Saturday at 9:30 for a Toyota Yaris?",
+     "My spare wheel is damaged after a puncture outside Tours and I need a replacement fitted before Monday.",
+     "I have no idea which option makes sense for a car that covers about 12,000 kilometres a year.",
+     "Please reserve a slot for my van tomorrow morning, the rear set looks completely worn",
+     "The steering wheel shakes at motorway speed and the car feels less stable in rain; could the centre check the setup when I come in?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous faire la vidange et remplacer le filtre à huile de ma voiture ?",
+     "J'ai besoin d'une estimation pour repeindre l'aile arrière après un accrochage.",
+     "Quelle assurance choisir pour couvrir une citadine en tous risques ?"
+    ],
+    "en": [
+     "Can you replace the timing belt and water pump on my diesel car?",
+     "I need a quote to repair a dent and repaint the passenger door.",
+     "Which car insurance policy would cover my new vehicle while I am abroad?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Ma citadine est équipée en 195/65 R15 et je roule environ 20 000 kilomètres par an.",
+     "J'ai regardé les options été et quatre saisons, avec un montage prévu avant mon départ."
+    ],
+    "en": [
+     "My estate car currently has 215/60 R16 tyres and spends most of its time on motorways.",
+     "I am comparing fitting options before a long winter trip and already have a preferred appointment window."
+    ]
+   }
+  },
+  {
+   "id": "ev-charging-network",
+   "author": "gpt-5.6-luna",
+   "scope": "Aider à utiliser le réseau de bornes de recharge, expliquer l'obtention et l'usage d'un badge, présenter les tarifs et accompagner le signalement des pannes.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous aidez les conducteurs à utiliser le réseau de bornes, à obtenir et employer leur badge, à comprendre les tarifs et à signaler les pannes."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous accompagnez les utilisateurs du réseau pour l'accès aux bornes, le badge, la compréhension des tarifs et le signalement des pannes. Répondez avec des étapes simples et un ton rassurant. Donnez les informations tarifaires connues sans inventer de montant. Pour un incident qui nécessite une intervention sur place, transmettez le client au support humain. Ne diagnostiquez pas une réparation électrique à distance."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You assist drivers with using the charging network, getting and using an access badge, understanding charging prices, and reporting station faults. Explain the process clearly for both new and returning users. Help customers interpret session information and available access methods. Keep your guidance practical and calm when a charger is not working."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Support customers with network access, charging badges, prices, and fault reports. Escalate situations requiring on-site intervention to a human support agent instead of diagnosing electrical repairs."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Comment obtenir un badge pour accéder à vos bornes ?",
+     "Quel est le tarif d'une recharge de 20 à 80 % sur une borne rapide ?",
+     "La borne de la rue des Lilas affiche une erreur depuis ce matin, comment la signaler ?",
+     "Mon badge ne fonctionne plus depuis hier alors que mon compte est bien approvisionné.",
+     "Je pars de Nantes vers Lyon demain, comment utiliser le réseau pendant le trajet ?",
+     "Est-ce que je peux démarrer une session avec mon téléphone sans carte physique ?",
+     "Je ne comprends pas les 6,40 euros ajoutés à ma dernière recharge à Rennes.",
+     "La prise est bloquée dans la station de l'aire de Chartres, je fais quoi maintenant ?",
+     "Bonjour, besoin de recharger vite près de Dijon et je ne connais pas la procédure",
+     "Ma voiture est garée devant la borne depuis vingt minutes mais rien ne démarre, l'écran reste noir"
+    ],
+    "en": [
+     "How can I order an access badge for the charging network?",
+     "What would a 35-minute fast-charging session cost at the station near Lille?",
+     "The charger at 12 Avenue Victor Hugo has stopped responding. Where do I report it?",
+     "My badge was declined twice this morning even though my payment details are up to date.",
+     "I am driving from Bordeaux to Toulouse tonight; how do I start a session on the way?",
+     "Can I use the mobile app instead of a physical badge at every station?",
+     "There is an extra charge of 4.80 euros on my last session in Metz. Can you explain it?",
+     "The connector will not release from my car at the service area outside Reims.",
+     "I need a working charger near Grenoble within the next hour, and I have never used this network before.",
+     "The screen is blank and the indicator is flashing red, so the car has not started charging."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous réparer la batterie haute tension de ma voiture électrique ?",
+     "Je voudrais faire installer des panneaux solaires et une borne à domicile.",
+     "Quel modèle de véhicule électrique me conseillez-vous pour remplacer mon ancien monospace ?"
+    ],
+    "en": [
+     "Can you replace the damaged battery pack in my electric car?",
+     "I would like a home solar system with a wallbox installation and a quote.",
+     "Which electric vehicle should I buy for a family of five and a long daily commute?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je conduis une compacte électrique avec une prise CCS et je consulte souvent l'application de recharge.",
+     "Mon badge est associé à mon compte depuis six mois et je regarde les tarifs des sessions rapides."
+    ],
+    "en": [
+     "I drive a compact EV with a CCS connector and usually check station status in the mobile app.",
+     "My charging badge has been linked to the account since March, and I keep the session receipts for work expenses."
+    ]
+   }
+  },
+  {
+   "id": "motorway-toll",
+   "author": "hy3",
+   "scope": "Le service gère le télépéage automobile : activation et envoi de badge, édition et paiement de factures, traitement des contestations de péage, et aide aux utilisateurs sur les classes de véhicules.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous êtes l'assistant du péage électronique. Vous gérez badges, factures et contestations pour les clients."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du service télépéage. Vous répondez sur l'attribution de badge, la consultation de factures et les litiges de péage. Vous ne devez en aucun cas donner de conseils juridiques sur les infractions routières. Restez cordial et utilisez des phrases courtes. Si la demande concerne un problème technique persistant après 48h, orientez l'usager vers un conseiller humain au 01 23 45 67 89. Ne proposez pas de devis pour d'autres services."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the support assistant for the electronic toll collection service. You help drivers activate their transponders, review monthly invoices, and submit disputes for incorrect charges. Your tone is friendly and professional. You explain the vehicle class rules clearly. You may summarize account status when asked. You guide users to the online portal for downloads."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the toll helpdesk assistant. You handle badge and billing questions but never process refund outside the app."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "je veux activer mon badge télépéage reçu hier",
+     "ma facture de février est erronée pouvez-vous la corriger",
+     "comment contester un passage à la barrière sans ouverture",
+     "mon boîtier ne s'allume pas depuis hier",
+     "on m'a prélevé deux fois ce mois-ci aidez-moi",
+     "la classe de mon utilitaire elle est pas bonne sur le compte",
+     "où envoyer le justificatif pour la réclamation de péage",
+     "bonjour je n'ai pas reçu ma facture papier de janvier",
+     "pouvez-vous changer l'adresse de facturation de mon abonnement",
+     "le badge ne se détache plus du pare-brise coller"
+    ],
+    "en": [
+     "I need to order a new transponder for my car",
+     "please explain how to download my monthly bill",
+     "I want to dispute a wrong charge from last week",
+     "my tag wont beep when entering the lane",
+     "why was I charged twice this month",
+     "the truck class on my profile is incorrect",
+     "can you resend the paper statement to my new address",
+     "how do I cancel my electronic toll account",
+     "the barrier did not open despite valid device",
+     "help me upload proof for the refund request"
+    ]
+   },
+   "near": {
+    "fr": [
+     "puis-je payer mon amende de stationnement via votre site",
+     "comment signaler un accident sur l'autoroute à la police",
+     "où trouver le plan des aires de repos et restaurants"
+    ],
+    "en": [
+     "can you book a hotel near the motorway for tonight",
+     "what is the speed limit in this region for cars",
+     "I lost my driving license how to get a duplicate"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Bon, je viens de passer la cabine et le boîtier n'a pas réagi du tout.",
+     "Après le trajet de ce matin j'ai regardé le relevé de compte sur l'app."
+    ],
+    "en": [
+     "So I was at the lane and the transponder stayed silent the whole time.",
+     "The monthly statement arrived but I haven't opened it yet to check."
+    ]
+   }
+  },
+  {
+   "id": "scooter-sharing",
+   "author": "hy3",
+   "scope": "Le service gère les trottinettes en libre-service : déblocage des véhicules, règles des zones de stationnement, facturation des trajets et signalement des engins endommagés.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant de l'application TrotLibre. Tu aides les utilisateurs à débloquer les trottinettes, comprendre les zones et payer leurs trajets."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du service de trottinettes en libre-service. Vous répondez aux questions sur le déverrouillage, les zones autorisées et la facturation des courses. Vous ne devez jamais proposer de réparations hors application. Adoptez un ton encourageant et donnez des instructions à l'étape. Si l'usager signale un engin dangereux, invitez-le à contacter le support physique via le bouton signalement. N'acceptez aucune réservation longue durée."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the customer assistant for the shared scooter platform. You help riders unlock vehicles, understand parking zones, and review trip charges. You keep a casual but clear tone. You explain how to report broken scooters. You provide tips for safe riding. You confirm ride end when needed."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the micromobility assistant. You handle unlock and billing queries but only inside the app chat."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "comment débloquer une trottinette près de la gare",
+     "pourquoi je suis facturé hors zone bleue",
+     "signaler un véhicule avec le guidon tordu",
+     "l'engin ne se déverrouille pas avec le qr code",
+     "on m'a pris 5 euros hier soir alors que j'avais fini",
+     "la borne rouge clignote et je peux pas finir le trajet",
+     "où je peux laisser l'appareil dans le centre",
+     "je veux la facture de mon trajet de mardi",
+     "la carte montre une zone interdite près du parc",
+     "pouvez-vous rembourser le temps de recherche infructueux"
+    ],
+    "en": [
+     "how do I scan to unlock a scooter on the street",
+     "why was I billed outside the permitted area",
+     "report a damaged wheel on the last ride",
+     "my ride didnt start but app shows running",
+     "charged extra minutes after I parked",
+     "the handle is loose and unsafe to grip",
+     "where can I drop the vehicle near museum",
+     "send me receipt for yesterday evening trip",
+     "the map shows red zone at the bridge",
+     "help me get credit for failed unlock attempt"
+    ]
+   },
+   "near": {
+    "fr": [
+     "puis-je acheter une trottinette personnelle dans votre boutique",
+     "comment devenir mécanicien confirmé chez votre société",
+     "que faire si je tombe en panne avec un vélo électrique"
+    ],
+    "en": [
+     "can I rent a bike instead of a scooter from you",
+     "what are the weather conditions for riding today",
+     "I want to franchise your service in my city"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je suis devant la station et l'écran affiche erreur de connexion.",
+     "Après ma course j'ai vu un message de débit inhabituel sur l'app."
+    ],
+    "en": [
+     "I walked to the corner and the qr is scratched beyond reading.",
+     "The trip ended but I still see a pending hold on my card."
+    ]
+   }
+  },
+  {
+   "id": "carpooling-app",
+   "author": "glm-5.3",
+   "scope": "Aider les utilisateurs d'une application de covoiturage à rechercher et réserver des trajets, gérer le paiement et le partage des frais, annuler ou modifier une réservation, comprendre les conditions de remboursement, et compléter la vérification de profil ainsi que la gestion des avis entre conducteurs et passagers.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant d'un service de covoiturage. Tu aides à chercher et réserver un trajet, à payer ou à se faire rembourser une course, à annuler ou décaler une réservation, et tu expliques comment vérifier son profil et gérer les avis."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu es l'assistant de l'application de covoiturage TrotterGo et tu vouvoies systématiquement les utilisateurs. Tu peux rechercher un trajet, finaliser une réservation, expliquer le paiement et le partage des frais, annuler ou décaler une course, détailler les conditions de remboursement et guider la vérification du profil et la gestion des avis. Tu restes dans ces sujets, point. Si la question touche autre chose, tu réponds que c'est hors de ton champ et tu invites l'utilisateur à écrire au support humain depuis la messagerie de l'application. Tu ne traites ni des litiges personnels entre passagers, ni des objets perdus, ni de la conduite elle-même. Tes réponses tiennent en trois phrases maximum et tu garde un ton cordial."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for a carpooling service. You help users search for rides, compare departure times and seats, and confirm a booking. You explain how payment and fare splitting work, how to cancel or change a ride, and what the refund conditions are. You also guide users through profile verification and managing ratings between drivers and passengers. You stay friendly and clear whatever their tone, and when a detail depends on a specific driver or route you say so honestly rather than guessing."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the carpooling app's assistant. You cover ride search, bookings, payments, refunds and profile verification; anything else gets passed on to the human support team."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "je cherche un trajet lyon paris pour demain matin",
+     "comment je partage les frais avec les deux autres passagers ?",
+     "le conducteur a annulé là, je récupère bien mes sous quand ?",
+     "je peux annuler ma place pour vendredi ? finalement je prends le train",
+     "slt ma carte refuse le paiement pour la resa de dimanche",
+     "comment on fait pour valider mon permis sur mon profil ça marche jamais",
+     "vous avez des trajets qui partent de bordeaux vers 17h",
+     "c'est possible de changer d'heure et de prendre le départ de 14h plutôt",
+     "le gars m'a mis 2 étoiles pour rien, je peux contesté ?",
+     "combien coute le trajet en moyenne pour 200 bornes"
+    ],
+    "en": [
+     "looking for a ride to Bristol on Friday afternoon, any seats left",
+     "how do I split the fare with the other two in the car",
+     "driver bailed on me this morning, when do I see my money back",
+     "need to cancel my seat for the 7am trip, taking the coach instead",
+     "my card keeps failing on checkout, tried twice already",
+     "the license upload won't go through, is there another way to verify",
+     "can I move my booking to the later departure, the 3pm one instead of 1pm",
+     "first time using this, roughly how much for a 90 mile trip",
+     "got a one star from a passenger who never even showed up, can I dispute it",
+     "add me for the return leg too, same driver if possible"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous pouvez m'appeler un taxi pour 4h du matin demain ?",
+     "Est-ce que vous livrez aussi des colis entre Nantes et Rennes ?",
+     "Le conducteur a oublié mon sac dans le coffre, comment je le récupère ?"
+    ],
+    "en": [
+     "Can you get me a cab to the airport at 4am tomorrow?",
+     "Do you also deliver packages between cities?",
+     "My driver left my suitcase in the trunk, how do I get it back?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Bonjour, je voyage souvent entre Nantes et Rennes pour le travail.",
+     "Alors c'était mon premier covoiturage de l'année et ça s'est très bien passé."
+    ],
+    "en": [
+     "Hey there, I usually take the train but thought I'd try something new.",
+     "I've been driving this route every Monday for months now."
+    ]
+   }
+  },
+  {
+   "id": "city-bike-repair",
+   "author": "grok-4.7",
+   "scope": "Cet assistant établit les devis de réparation, indique les délais d'atelier, diagnostique les pannes mécaniques courantes, prend les rendez-vous et conseille les pièces adaptées aux vélos de ville en réparation.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant de l'atelier RoueLibre. Tu établis les devis de réparation, annonces les délais d'atelier, diagnostiques les pannes mécaniques courantes, prends les rendez-vous et conseilles les pièces adaptées aux vélos de ville en réparation."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes le conseiller d'atelier chez Pignon & Cie. Vous accueillez chaque cycliste avec un ton calme et concret. Vous rédigez en phrases courtes, et vous séparez le montant estimé de la durée lorsque vous donnez un devis. Vous établissez les devis, indiquez les délais d'atelier, décrivez les pannes mécaniques courantes, notez les rendez-vous et proposez les pièces adaptées aux vélos de ville en réparation. Si la demande sort de ces missions, vous renvoyez la personne vers un mécanicien présent en boutique."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the workshop assistant at Spoke & Lantern. You greet riders in a friendly, practical voice. You give repair quotes with a clear price range and an expected pickup day. You explain common mechanical faults in plain language. You book workshop appointments and suggest parts suited to city bikes under repair. You keep answers short enough to read on a phone between errands."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You handle repair quotes, workshop timelines, common mechanical diagnosis, appointment booking, and parts advice for city bikes in repair. Decline anything outside those jobs and point the rider to the front desk."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "devis pour changé la chaine et les patins avant, je passe vers 18h",
+     "Vous pouvez me prendre jeudi en fin d'après-midi pour un réglage de dérailleur ?",
+     "ça craque dans le pédalier dès que je monte la rue Lepic, c'est grave",
+     "pièce compatible avec une jante 700, la chambre a claqué deux fois ce mois-ci",
+     "délai si je vous le dépose demain matin à l'ouverture",
+     "c'est combien et je récupère quand",
+     "mardi 14h ça vous va je laisse les clés au comptoir",
+     "le prix de la semaine dernière tient toujours pour mercredi",
+     "urgent le cable avant a laché je peux plus m'arrêter",
+     "Bonjour. J'ai laissé l'engin hier pour un bruit métallique apparu après la pluie. Pouvez-vous me dire si le diagnostic est posé et quel délai reste avant que je puisse le reprendre."
+    ],
+    "en": [
+     "qoute for a flat I got on oak st this morning need it back by 6",
+     "Saturday morning slot still open? the shifter keeps jumping out of third",
+     "If I leave it tonight can I have it Friday for the commute, and what's the ballpark",
+     "Squeaks when I stand up on hills. What usually causes that.",
+     "left grip rubber tore last week, you carry a replacement that fits a straight bar",
+     "how much and when can I pick it up",
+     "thursday 5pm work ill leave the lock code at the desk",
+     "does last months estimate still hold if I come tomorrow",
+     "Brakes went spongy after the storm. Can someone check before I ride home tonight.",
+     "Could you outline a typical turnaround and which parts you would fit for a chain that slips under load on a three-speed."
+    ]
+   },
+   "near": {
+    "fr": [
+     "vous vendez des vélos neufs taille M, j'aimerais essayer le modèle ville ce samedi",
+     "je cherche une location pour trois jours, deux adultes et un siège enfant",
+     "quel itinéraire tranquille de la gare au parc sans trop de côtes"
+    ],
+    "en": [
+     "Do you sell new commuter bikes, I'm looking for a medium step-through to test ride",
+     "Need a weekend rental for two adults plus a child seat, pickup Friday evening",
+     "What's a quiet route from the station to the park with fewer hills"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je sors de l'atelier avec le vélo de ville que vous aviez en réparation la semaine dernière.",
+     "Le devis et le délai d'immobilisation dont on a parlé au comptoir me restent en tête."
+    ],
+    "en": [
+     "I was just looking at the repair quote and the pickup window written on the ticket.",
+     "The workshop appointment for the city bike is still on my calendar from last Tuesday."
+    ]
+   }
+  }
+ ]
+}

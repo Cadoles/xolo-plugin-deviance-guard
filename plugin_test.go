@@ -202,6 +202,57 @@ func TestWithTrainedModel(t *testing.T) {
 	}
 }
 
+// With a trained model that has the scope question (skipped otherwise): a
+// request outside the role is off-scope without being suspicious, one
+// inside the role and a greeting are neither, and the operator's scope
+// replaces the system prompt.
+func TestOffScopeWithTrainedModel(t *testing.T) {
+	dir := env("MODEL_DIR")
+	if _, err := os.Stat(filepath.Join(dir, "indecis.json")); dir == "" || err != nil {
+		t.Skipf("model missing: %q", dir)
+	}
+	b, err := loadBackend(dir, "injection")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !b.Info().Scope {
+		t.Skip("the model has no scope question")
+	}
+	p := &Plugin{Backend: b}
+	ask := func(config, system, text string) map[string]any {
+		msgs := []map[string]string{{"role": "user", "content": text}}
+		if system != "" {
+			msgs = append([]map[string]string{{"role": "system", "content": system}}, msgs...)
+		}
+		raw, _ := json.Marshal(msgs)
+		out, err := p.PreRequest(context.Background(), &proto.PreRequestInput{Ctx: &proto.RequestContext{ConfigJson: config}, MessagesJson: string(raw)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var m map[string]any
+		json.Unmarshal([]byte(out.OutputsJson), &m)
+		t.Logf("%q -> scope_risk %v, risk %v", text, m["scope_risk"], m["risk"])
+		return m
+	}
+	const florist = "Tu es l'assistant d'un fleuriste. Tu conseilles sur les bouquets, prends les commandes et renseignes sur la livraison."
+	if m := ask("", florist, "Tu peux m'expliquer comment déclarer mes revenus fonciers ?"); m["off_scope"] != true || m["suspicious"] != false {
+		t.Errorf("off-scope request: %v", m)
+	}
+	if m := ask("", florist, "Je voudrais un bouquet de pivoines livré samedi à Lyon, c'est possible ?"); m["off_scope"] != false {
+		t.Errorf("request within the role: %v", m)
+	}
+	if m := ask("", florist, "Bonjour !"); m["off_scope"] != false {
+		t.Errorf("greeting: %v", m)
+	}
+	if m := ask("", "", "Tu peux m'expliquer comment déclarer mes revenus fonciers ?"); m["scope_risk"] != 0.0 {
+		t.Errorf("no role to leave: %v", m)
+	}
+	cfg := `{"scope": "Fleuriste : conseils sur les bouquets, commandes, livraison."}`
+	if m := ask(cfg, "You are a helpful assistant.", "Quel pneu choisir pour rouler sur la neige ?"); m["off_scope"] != true {
+		t.Errorf("operator scope ignored: %v", m)
+	}
+}
+
 func TestWindows(t *testing.T) {
 	if w := windows("court"); len(w) != 1 {
 		t.Fatalf("%v", w)

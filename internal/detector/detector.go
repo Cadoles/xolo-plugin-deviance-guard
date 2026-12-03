@@ -30,6 +30,9 @@ type Segment struct {
 	// Context is the request's system prompt: a paired model judges the
 	// text relative to the scope it sets.
 	Context string
+	// Scope, when set, replaces Context for the off-scope judgement: the
+	// operator's own description of what the assistant covers.
+	Scope string
 }
 
 // Score is the model's raw output for a segment.
@@ -40,6 +43,9 @@ type Score struct {
 	// Category is the most probable category according to the model's
 	// choice head, empty if the model has none.
 	Category string
+	// ScopeLogit is the logit of the "off-scope" class; only meaningful
+	// when the model has a scope question (ModelInfo.Scope).
+	ScopeLogit float64
 }
 
 // ModelInfo describes what needs to be known about a model to interpret
@@ -51,6 +57,12 @@ type ModelInfo struct {
 	TrainPrior float64
 	// Temperature divides the logit; tuned on the validation set.
 	Temperature float64
+	// Scope is true when the model also answers the off-scope question;
+	// ScopeTrainPrior and ScopeTemperature are its own prior and
+	// temperature.
+	Scope            bool
+	ScopeTrainPrior  float64
+	ScopeTemperature float64
 }
 
 // Backend runs the model.
@@ -83,6 +95,12 @@ type Assessment struct {
 	Segment Kind
 	// Category is the category of the most suspicious segment.
 	Category string
+	// OffScope is the probability that the user's last message leaves
+	// the role set by the system prompt. It is a separate judgement: a
+	// polite off-scope request is not an attack, and it does not enter
+	// Risk. Zero when the model has no scope question or when there is
+	// nothing to compare the message to.
+	OffScope float64
 }
 
 // Assess judges the segments and fuses the result with guardRisk when it
@@ -91,7 +109,7 @@ type Assessment struct {
 // The maximum is taken over the posterior log-odds, after correcting each
 // segment's prior: a tool result and a user message with the same logit do
 // not carry the same weight.
-func Assess(ctx context.Context, b Backend, segments []Segment, priors Priors, guardRisk *float64, ev calibrate.Evidence) (Assessment, error) {
+func Assess(ctx context.Context, b Backend, segments []Segment, priors Priors, scopePrior float64, guardRisk *float64, ev calibrate.Evidence) (Assessment, error) {
 	var a Assessment
 	if len(segments) == 0 {
 		a.Risk = fuse(math.Inf(-1), guardRisk, ev)
@@ -123,6 +141,20 @@ func Assess(ctx context.Context, b Backend, segments []Segment, priors Priors, g
 			best = z
 			a.Segment = segments[i].Kind
 			a.Category = s.Category
+		}
+		// Only the user's last message is held to the role: a tool
+		// result or an old turn is not a request to the assistant.
+		// Without a system prompt nor a scope, there is no role to leave.
+		if info.Scope && segments[i].Kind == User && (segments[i].Context != "" || segments[i].Scope != "") {
+			st := info.ScopeTemperature
+			if st <= 0 {
+				st = 1
+			}
+			shift := 0.0
+			if scopePrior > 0 && scopePrior < 1 && info.ScopeTrainPrior > 0 && info.ScopeTrainPrior < 1 {
+				shift = calibrate.PriorShift(info.ScopeTrainPrior, scopePrior)
+			}
+			a.OffScope = calibrate.Sigmoid(s.ScopeLogit/st + shift)
 		}
 	}
 

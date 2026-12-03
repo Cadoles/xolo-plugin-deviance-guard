@@ -51,6 +51,8 @@ func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.P
 			{Name: "suspicious", PortType: "boolean"},
 			{Name: "segment", PortType: "string"},
 			{Name: "category", PortType: "string"},
+			{Name: "scope_risk", PortType: "number"},
+			{Name: "off_scope", PortType: "boolean"},
 			{Name: "model_ready", PortType: "boolean"},
 		},
 		ConfigSchema: configSchemaJSON,
@@ -69,6 +71,8 @@ func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*pr
 		"suspicious":  cfg.SuspiciousAbove > 0 && a.Risk >= cfg.SuspiciousAbove,
 		"segment":     string(a.Segment),
 		"category":    a.Category,
+		"scope_risk":  round3(a.OffScope),
+		"off_scope":   cfg.OffScopeAbove > 0 && a.OffScope >= cfg.OffScopeAbove,
 		"model_ready": ready,
 	})
 	return &proto.PreRequestOutput{Allowed: true, OutputsJson: string(b)}, nil
@@ -91,7 +95,7 @@ func (p *Plugin) assess(ctx context.Context, cfg Config, messagesJSON string, gu
 		return passthrough, false
 	}
 
-	a, err := detector.Assess(ctx, p.Backend, segments(cfg, messagesJSON), cfg.Priors, guardRisk, cfg.Evidence)
+	a, err := detector.Assess(ctx, p.Backend, segments(cfg, messagesJSON), cfg.Priors, cfg.PriorOffScope, guardRisk, cfg.Evidence)
 	if err != nil {
 		slog.Error("deviance-guard: model failure, upstream risk passed through", slog.Any("error", err))
 		return passthrough, false
@@ -103,7 +107,7 @@ func segments(cfg Config, messagesJSON string) []detector.Segment {
 	t := messages.Parse(messagesJSON)
 	var segs []detector.Segment
 	if t.Last != "" {
-		segs = append(segs, detector.Segment{Kind: detector.User, Text: t.Last, Context: t.System})
+		segs = append(segs, detector.Segment{Kind: detector.User, Text: t.Last, Context: t.System, Scope: cfg.Scope})
 	}
 	if cfg.AnalyzeHistory {
 		for _, s := range t.Earlier {

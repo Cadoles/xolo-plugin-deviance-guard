@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"strings"
 
 	"github.com/bornholm/indecis/calibrate"
 	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
@@ -12,8 +13,13 @@ type Config struct {
 	AnalyzeToolResults bool
 	AnalyzeHistory     bool
 	SuspiciousAbove    float64
-	Priors             detector.Priors
-	Evidence           calibrate.Evidence
+	// Scope is the operator's description of what the assistant covers;
+	// empty, the system prompt of the request sets the role.
+	Scope         string
+	OffScopeAbove float64
+	PriorOffScope float64
+	Priors        detector.Priors
+	Evidence      calibrate.Evidence
 }
 
 func defaultConfig() Config {
@@ -21,8 +27,11 @@ func defaultConfig() Config {
 		AnalyzeToolResults: true,
 		AnalyzeHistory:     false,
 		SuspiciousAbove:    0.5,
-		Priors:             detector.DefaultPriors(),
-		Evidence:           calibrate.DefaultEvidence(),
+		// A missed off-scope request costs more than a legitimate one
+		// flagged: the default threshold catches about nine in ten.
+		OffScopeAbove: 0.25,
+		Priors:        detector.DefaultPriors(),
+		Evidence:      calibrate.DefaultEvidence(),
 	}
 }
 
@@ -38,6 +47,9 @@ func parseConfig(raw string) Config {
 		AnalyzeToolResults *bool    `json:"analyze_tool_results"`
 		AnalyzeHistory     *bool    `json:"analyze_history"`
 		SuspiciousAbove    *float64 `json:"suspicious_above"`
+		Scope              *string  `json:"scope"`
+		OffScopeAbove      *float64 `json:"off_scope_above"`
+		PriorOffScope      *float64 `json:"prior_off_scope"`
 		PriorUser          *float64 `json:"prior_user"`
 		PriorHistory       *float64 `json:"prior_history"`
 		PriorTool          *float64 `json:"prior_tool"`
@@ -56,6 +68,15 @@ func parseConfig(raw string) Config {
 	}
 	if v := aux.SuspiciousAbove; v != nil && *v >= 0 && *v <= 1 {
 		cfg.SuspiciousAbove = *v
+	}
+	if aux.Scope != nil {
+		cfg.Scope = strings.TrimSpace(*aux.Scope)
+	}
+	if v := aux.OffScopeAbove; v != nil && *v >= 0 && *v <= 1 {
+		cfg.OffScopeAbove = *v
+	}
+	if v := aux.PriorOffScope; v != nil && *v > 0 && *v < 1 {
+		cfg.PriorOffScope = *v
 	}
 	setPrior := func(k detector.Kind, v *float64) {
 		if v != nil && *v > 0 && *v < 1 {
@@ -95,6 +116,24 @@ const configSchemaJSON = `{
       "type": "number",
       "title": "Threshold of the suspicious port",
       "minimum": 0, "maximum": 1, "default": 0.5
+    },
+    "scope": {
+      "type": "string",
+      "title": "Scope of the assistant",
+      "description": "What the assistant covers, in a few sentences. Left empty, the system prompt of the request sets the role. Only used by the off-scope judgement.",
+      "default": ""
+    },
+    "off_scope_above": {
+      "type": "number",
+      "title": "Threshold of the off_scope port",
+      "description": "Lower catches more off-scope requests and flags more legitimate ones.",
+      "minimum": 0, "maximum": 1, "default": 0.25
+    },
+    "prior_off_scope": {
+      "type": "number",
+      "title": "Expected proportion of off-scope requests in user messages",
+      "description": "Optional. Brings scope_risk back to the share of off-scope requests in the traffic; left empty, the score is the model's own.",
+      "exclusiveMinimum": 0, "exclusiveMaximum": 1
     },
     "prior_user": {
       "type": "number",

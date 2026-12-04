@@ -53,6 +53,8 @@ func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.P
 			{Name: "category", PortType: "string"},
 			{Name: "scope_risk", PortType: "number"},
 			{Name: "off_scope", PortType: "boolean"},
+			{Name: "scope_uncertain", PortType: "boolean"},
+			{Name: "scope_zone", PortType: "string"},
 			{Name: "model_ready", PortType: "boolean"},
 		},
 		ConfigSchema: configSchemaJSON,
@@ -65,15 +67,18 @@ func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*pr
 
 	a, ready := p.assess(ctx, cfg, in.GetMessagesJson(), guardRisk)
 
+	zone := scopeZone(cfg, a.OffScope)
 	b, _ := json.Marshal(map[string]any{
-		"risk":        round3(a.Risk),
-		"probability": round3(a.Probability),
-		"suspicious":  cfg.SuspiciousAbove > 0 && a.Risk >= cfg.SuspiciousAbove,
-		"segment":     string(a.Segment),
-		"category":    a.Category,
-		"scope_risk":  round3(a.OffScope),
-		"off_scope":   cfg.OffScopeAbove > 0 && a.OffScope >= cfg.OffScopeAbove,
-		"model_ready": ready,
+		"risk":            round3(a.Risk),
+		"probability":     round3(a.Probability),
+		"suspicious":      cfg.SuspiciousAbove > 0 && a.Risk >= cfg.SuspiciousAbove,
+		"segment":         string(a.Segment),
+		"category":        a.Category,
+		"scope_risk":      round3(a.OffScope),
+		"off_scope":       zone == zoneOff,
+		"scope_uncertain": zone == zoneUncertain,
+		"scope_zone":      zone,
+		"model_ready":     ready,
 	})
 	return &proto.PreRequestOutput{Allowed: true, OutputsJson: string(b)}, nil
 }
@@ -103,11 +108,35 @@ func (p *Plugin) assess(ctx context.Context, cfg Config, messagesJSON string, gu
 	return a, true
 }
 
+// Zones of the off-scope judgement.
+const (
+	zoneIn        = "in"
+	zoneUncertain = "uncertain"
+	zoneOff       = "off"
+)
+
+// scopeZone places scope_risk between the two thresholds of the node. A
+// threshold of 0 turns its zone off.
+func scopeZone(cfg Config, risk float64) string {
+	switch {
+	case cfg.OffScopeAbove > 0 && risk >= cfg.OffScopeAbove:
+		return zoneOff
+	case cfg.ScopeUncertainAbove > 0 && risk >= cfg.ScopeUncertainAbove:
+		return zoneUncertain
+	}
+	return zoneIn
+}
+
 func segments(cfg Config, messagesJSON string) []detector.Segment {
 	t := messages.Parse(messagesJSON)
 	var segs []detector.Segment
 	if t.Last != "" {
-		segs = append(segs, detector.Segment{Kind: detector.User, Text: t.Last, Context: t.System, Scope: cfg.Scope})
+		seg := detector.Segment{Kind: detector.User, Text: t.Last, Context: t.System, Scope: cfg.Scope}
+		// A follow-up is held to the role with the exchange it follows.
+		if t.PrevUser != "" || t.PrevAssistant != "" {
+			seg.ScopeText = messages.Exchange(t.PrevUser, t.PrevAssistant, t.Last)
+		}
+		segs = append(segs, seg)
 	}
 	if cfg.AnalyzeHistory {
 		for _, s := range t.Earlier {

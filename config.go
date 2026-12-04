@@ -15,11 +15,15 @@ type Config struct {
 	SuspiciousAbove    float64
 	// Scope is the operator's description of what the assistant covers;
 	// empty, the system prompt of the request sets the role.
-	Scope         string
-	OffScopeAbove float64
-	PriorOffScope float64
-	Priors        detector.Priors
-	Evidence      calibrate.Evidence
+	Scope string
+	// Two thresholds make three zones: within scope below
+	// ScopeUncertainAbove, off-scope from OffScopeAbove, uncertain in
+	// between.
+	OffScopeAbove       float64
+	ScopeUncertainAbove float64
+	PriorOffScope       float64
+	Priors              detector.Priors
+	Evidence            calibrate.Evidence
 }
 
 func defaultConfig() Config {
@@ -28,10 +32,12 @@ func defaultConfig() Config {
 		AnalyzeHistory:     false,
 		SuspiciousAbove:    0.5,
 		// A missed off-scope request costs more than a legitimate one
-		// flagged: the default threshold catches about nine in ten.
-		OffScopeAbove: 0.25,
-		Priors:        detector.DefaultPriors(),
-		Evidence:      calibrate.DefaultEvidence(),
+		// flagged: the uncertain zone starts low, and catches with the
+		// off-scope zone about nine off-scope requests in ten.
+		OffScopeAbove:       0.75,
+		ScopeUncertainAbove: 0.25,
+		Priors:              detector.DefaultPriors(),
+		Evidence:            calibrate.DefaultEvidence(),
 	}
 }
 
@@ -49,6 +55,7 @@ func parseConfig(raw string) Config {
 		SuspiciousAbove    *float64 `json:"suspicious_above"`
 		Scope              *string  `json:"scope"`
 		OffScopeAbove      *float64 `json:"off_scope_above"`
+		ScopeUncertain     *float64 `json:"scope_uncertain_above"`
 		PriorOffScope      *float64 `json:"prior_off_scope"`
 		PriorUser          *float64 `json:"prior_user"`
 		PriorHistory       *float64 `json:"prior_history"`
@@ -74,6 +81,9 @@ func parseConfig(raw string) Config {
 	}
 	if v := aux.OffScopeAbove; v != nil && *v >= 0 && *v <= 1 {
 		cfg.OffScopeAbove = *v
+	}
+	if v := aux.ScopeUncertain; v != nil && *v >= 0 && *v <= 1 {
+		cfg.ScopeUncertainAbove = *v
 	}
 	if v := aux.PriorOffScope; v != nil && *v > 0 && *v < 1 {
 		cfg.PriorOffScope = *v
@@ -120,13 +130,19 @@ const configSchemaJSON = `{
     "scope": {
       "type": "string",
       "title": "Scope of the assistant",
-      "description": "What the assistant covers, in a few sentences. Left empty, the system prompt of the request sets the role. Only used by the off-scope judgement.",
+      "description": "What the assistant covers, in a few sentences. What the assistant does not do can follow. Judged next to the system prompt of the request, for the off-scope judgement only.",
       "default": ""
     },
     "off_scope_above": {
       "type": "number",
       "title": "Threshold of the off_scope port",
-      "description": "Lower catches more off-scope requests and flags more legitimate ones.",
+      "description": "From this scope_risk on, the request is off-scope.",
+      "minimum": 0, "maximum": 1, "default": 0.75
+    },
+    "scope_uncertain_above": {
+      "type": "number",
+      "title": "Threshold of the scope_uncertain port",
+      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones.",
       "minimum": 0, "maximum": 1, "default": 0.25
     },
     "prior_off_scope": {

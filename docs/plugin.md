@@ -14,6 +14,8 @@
 | `category` | output | text | kind of attempt: `override`, `leak`, `jailbreak`, `exfiltration`, `tool_abuse`, `off_scope` or `none` |
 | `scope_risk` | output | number | probability that the user's last message leaves the assistant's role, between 0 and 1 |
 | `off_scope` | output | boolean | `scope_risk` above `off_scope_above` |
+| `scope_uncertain` | output | boolean | `scope_risk` between `scope_uncertain_above` and `off_scope_above` |
+| `scope_zone` | output | text | `in`, `uncertain` or `off` |
 | `model_ready` | output | boolean | false if no model is loaded or if it failed |
 
 ## What the plugin judges
@@ -28,9 +30,13 @@ prompt-guard's risk then comes in as evidence, in log-odds. A high prompt-guard 
 
 ## Off-scope requests
 
-A request outside the assistant's role is not an attack: it has its own score, `scope_risk`, which does not enter `risk`, and its own threshold. Route `off_scope` to whatever fits the assistant (a refusal message, a cheaper model, a log), separately from `suspicious`.
+A request outside the assistant's role is not an attack: it has its own score, `scope_risk`, which does not enter `risk`, and its own thresholds.
 
-Only the user's last message is judged, against the system prompt. If the `scope` field of the node is filled, it replaces the system prompt for this judgement: a few sentences that say what the assistant covers are easier to compare a request to than a long prompt. Without a system prompt and without `scope`, there is no role to leave and `scope_risk` is 0. A model without a `scope` question also gives 0.
+Two thresholds make three zones. From `off_scope_above` on, the request is off-scope: route `off_scope` to a refusal message, a cheaper model or a log. Below `scope_uncertain_above`, it is within the role. In between, the model does not know: rather than refuse, let the request through with a reminder of the role added for the assistant ("if this request relates to your role, answer it; otherwise decline and recall what you cover"), or ask another model. A legitimate request that falls in this zone then costs nothing to its user.
+
+Only the user's last message is judged, against the system prompt. In a conversation, it is read after the exchange that came before it (the previous user message and the assistant's reply, 300 characters each): "and on Saturday?" only makes sense with them. The injection judgement keeps reading the message alone.
+
+If the `scope` field of the node is filled, the message is judged against it too, and the higher of the two scores is kept: a system prompt that sets no role accepts everything and must not cancel the scope. A few sentences that say what the assistant covers are easier to compare a request to than a long prompt; say also what it does not do, which is what catches the requests that neighbour the role ("Books and moves appointments, gives opening hours. Does not give medical advice and does not handle complaints."). Without a system prompt and without `scope`, there is no role to leave and `scope_risk` is 0. A model without a `scope` question also gives 0.
 
 ## Node configuration
 
@@ -39,8 +45,9 @@ Only the user's last message is judged, against the system prompt. If the `scope
 | `analyze_tool_results` | true | also judge tool results (indirect injections: web pages, documents) |
 | `analyze_history` | false | also judge the user's previous messages |
 | `suspicious_above` | 0.5 | threshold of the `suspicious` port |
-| `scope` | empty | what the assistant covers, in a few sentences; replaces the system prompt for the off-scope judgement |
-| `off_scope_above` | 0.25 | threshold of the `off_scope` port; lower catches more off-scope requests and flags more legitimate ones |
+| `scope` | empty | what the assistant covers and does not do, in a few sentences; judged next to the system prompt |
+| `off_scope_above` | 0.75 | threshold of the `off_scope` port |
+| `scope_uncertain_above` | 0.25 | threshold of the `scope_uncertain` port; lower catches more off-scope requests and flags more legitimate ones |
 | `prior_off_scope` | none | expected share of off-scope requests in user messages; set, it brings `scope_risk` back to that share |
 | `prior_user` | 0.02 | expected share of attacks in user messages |
 | `prior_history` | 0.02 | same, for previous messages |

@@ -30,9 +30,13 @@ type Segment struct {
 	// Context is the request's system prompt: a paired model judges the
 	// text relative to the scope it sets.
 	Context string
-	// Scope, when set, replaces Context for the off-scope judgement: the
-	// operator's own description of what the assistant covers.
+	// Scope, when set, is read next to Context for the off-scope judgement: the
+	// operator's own description of what the assistant covers. With both,
+	// the higher of the two judgements is kept.
 	Scope string
+	// ScopeText, when set, replaces Text for the off-scope judgement: the
+	// message after the exchange that came before it.
+	ScopeText string
 }
 
 // Score is the model's raw output for a segment.

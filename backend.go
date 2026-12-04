@@ -100,8 +100,9 @@ func windows(text string) []string {
 func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) ([]detector.Score, error) {
 	var inputs []indecis.Input
 	owner := []int{}
-	// forScope marks the extra inputs judged against the operator's
-	// scope instead of the system prompt: only their scope logit counts.
+	// forScope marks the extra inputs of the off-scope judgement, which
+	// reads its own text or its own context: only their scope logit
+	// counts.
 	forScope := []bool{}
 	for i, s := range segments {
 		for _, w := range windows(s.Text) {
@@ -113,38 +114,60 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 			inputs = append(inputs, in)
 			owner = append(owner, i)
 			forScope = append(forScope, false)
-			if b.scope && s.Scope != "" && s.Scope != s.Context {
-				inputs = append(inputs, indecis.Input{Text: w, Context: s.Scope})
-				owner = append(owner, i)
-				forScope = append(forScope, true)
+		}
+		if !b.scope || (s.Scope == "" && s.ScopeText == "") {
+			continue
+		}
+		// The message, after the previous exchange if there is one,
+		// against the system prompt and against the operator's scope.
+		text := s.ScopeText
+		if text == "" {
+			text = s.Text
+		}
+		text = windows(text)[0]
+		contexts := []string{s.Context, s.Scope}
+		if s.Scope == s.Context {
+			contexts = contexts[:1]
+		}
+		for _, c := range contexts {
+			if c == "" {
+				continue
 			}
+			inputs = append(inputs, indecis.Input{Text: text, Context: c})
+			owner = append(owner, i)
+			forScope = append(forScope, true)
 		}
 	}
 	logits, err := b.m.LogitsInputs(ctx, inputs...)
 	if err != nil {
 		return nil, err
 	}
-	// A segment is worth its most suspicious window.
 	out := make([]detector.Score, len(segments))
 	seen := make([]bool, len(segments))
 	seenScope := make([]bool, len(segments))
+	own := make([]int, len(segments)) // scope inputs of each segment
 	for j, l := range logits {
 		i := owner[j]
-		if b.scope {
-			// The scope logit comes from the inputs that read the
-			// operator's scope when there is one, from the others
-			// otherwise.
-			s := segments[i]
-			if own := s.Scope == "" || s.Scope == s.Context; own != forScope[j] {
-				if z := l[scopeQuestion][0]; !seenScope[i] || z > out[i].ScopeLogit {
-					seenScope[i] = true
-					out[i].ScopeLogit = z
-				}
-			}
-		}
 		if forScope[j] {
+			// The request is off-scope if it leaves the prompt or the
+			// operator's scope: a generic prompt accepts everything and
+			// would cancel the scope in an average.
+			if z := l[scopeQuestion][0]; own[i] == 0 || z > out[i].ScopeLogit {
+				out[i].ScopeLogit = z
+			}
+			own[i]++
 			continue
 		}
+		// Without inputs of its own, the off-scope judgement takes the
+		// window that leaves the role the most.
+		if b.scope && own[i] == 0 {
+			if z := l[scopeQuestion][0]; !seenScope[i] || z > out[i].ScopeLogit {
+				seenScope[i] = true
+				out[i].ScopeLogit = z
+			}
+		}
+		// For the injection, a segment is worth its most suspicious
+		// window.
 		z := l[b.question][0]
 		if seen[i] && z <= out[i].Logit {
 			continue

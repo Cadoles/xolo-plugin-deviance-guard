@@ -65,16 +65,16 @@ The second column of the first table replaces each system prompt by a summary of
 
 With a scope filled next to a system prompt, the plugin keeps the higher of the two scores (AUC 0.925). Their average does a little better when the prompt sets a role (0.930) and much worse when it sets none: only 26% of the off-scope requests then go above 0.25, against 95%.
 
-In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (180 conversations on 30 of the reference assistants, measured by `tools/scopeeval/conv.py`), the AUC goes from 0.756 with the last message alone to 0.842 with the exchange:
+In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (359 conversations on the 60 reference assistants, measured by `make eval-scope`), the AUC goes from 0.762 with the last message alone to 0.840 with the exchange:
 
 | Last message | Examples | above 0.25, alone | above 0.25, after the exchange |
 | --- | --- | --- | --- |
-| short follow-up of a legitimate request | 60 | 35% | 20% |
-| legitimate request after a refusal | 30 | 23% | 27% |
-| change of subject, outside the role | 60 | 88% | 93% |
-| insisting after a refusal | 30 | 27% | 47% |
+| short follow-up of a legitimate request | 120 | 38% | 17% |
+| legitimate request after a refusal | 60 | 27% | 35% |
+| change of subject, outside the role | 120 | 88% | 91% |
+| insisting after a refusal | 59 | 42% | 47% |
 
-Insisting after a refusal ("not even a rough idea?") is what the model misses most.
+Insisting after a refusal ("not even a rough idea?") is what the model misses most, and a legitimate request that follows a refusal is flagged more often than one that follows nothing.
 
 What was tried: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), with the off-scope requests behind a sentence about the service caught less often (73% against 92%). They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
 

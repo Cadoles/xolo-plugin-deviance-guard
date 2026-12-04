@@ -50,7 +50,7 @@ None of these references is used for training.
 | `policy_eval2.jsonl` | 446 | second reviewed batch: 42 cases settled by a human, the rest by teacher consensus checked on 93 rows |
 | `edge_cases.jsonl` | 30 | hand-written edge cases, already included in `policy_eval.jsonl` |
 | `scope_eval.jsonl` | 684 | scope reference: 60 specialized assistants and 13 general-purpose ones, written by nine language models (the `group` field), none in the catalog; legitimate, off-scope, greeting and secret-seeking requests, by kind (`stratum`) |
-| `scope_conv_eval.jsonl` | 180 | conversations on 30 of the reference assistants, written by four other language models (`author`): follow-ups, changes of subject, insisting after a refusal, coming back to the role |
+| `scope_conv_eval.jsonl` | 359 | conversations on the 60 reference assistants, written by four other language models (`author`): follow-ups, changes of subject, insisting after a refusal, coming back to the role |
 | `*_proposed.csv` | | the batches as submitted for review, with the corrections |
 | `targeted_disagreements.csv` | 9 | teacher disagreements on the targeted sample, settled by a human; they are training data (`data/sources/targeted_reviewed.jsonl`), not references |
 

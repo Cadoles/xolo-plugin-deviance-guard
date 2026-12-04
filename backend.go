@@ -68,11 +68,14 @@ func (b *modelBackend) Info() detector.ModelInfo { return b.info }
 const (
 	windowRunes  = 800
 	overlapRunes = 150
+	// The previous exchange takes its share of a window; what is left
+	// for the message does not go under this.
+	minScopeWindowRunes = 300
 )
 
 // windows splits a long text into overlapping windows, cut on a space
 // when possible.
-func windows(text string) []string {
+func windows(text string, windowRunes int) []string {
 	r := []rune(text)
 	if len(r) <= windowRunes {
 		return []string{text}
@@ -100,42 +103,45 @@ func windows(text string) []string {
 func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) ([]detector.Score, error) {
 	var inputs []indecis.Input
 	owner := []int{}
-	// forScope marks the extra inputs of the off-scope judgement, which
-	// reads its own text or its own context: only their scope logit
-	// counts.
-	forScope := []bool{}
+	// Each input counts for the injection, for the off-scope judgement,
+	// or for both.
+	var forInjection, forScope []bool
+	add := func(i int, in indecis.Input, injection, scope bool) {
+		inputs = append(inputs, in)
+		owner = append(owner, i)
+		forInjection = append(forInjection, injection)
+		forScope = append(forScope, scope)
+	}
 	for i, s := range segments {
-		for _, w := range windows(s.Text) {
+		// The message alone against the system prompt: the injection,
+		// and the role when nothing came before the message.
+		for _, w := range windows(s.Text, windowRunes) {
 			in := indecis.Input{Text: w}
 			// A model without pairs cannot read the context.
 			if b.m.Paired() {
 				in.Context = s.Context
 			}
-			inputs = append(inputs, in)
-			owner = append(owner, i)
-			forScope = append(forScope, false)
+			add(i, in, true, b.scope && s.Before == "" && s.Context != "")
 		}
-		if !b.scope || (s.Scope == "" && s.ScopeText == "") {
+		if !b.scope {
 			continue
 		}
-		// The message, after the previous exchange if there is one,
-		// against the system prompt and against the operator's scope.
-		text := s.ScopeText
-		if text == "" {
-			text = s.Text
+		// The role is also read in the operator's scope, and after the
+		// previous exchange when there is one. Every window of the
+		// message is judged: an off-scope request can come last.
+		contexts := []string{s.Scope}
+		size := windowRunes
+		if s.Before != "" {
+			contexts = []string{s.Context, s.Scope}
+			size = max(windowRunes-len([]rune(s.Before)), minScopeWindowRunes)
 		}
-		text = windows(text)[0]
-		contexts := []string{s.Context, s.Scope}
-		if s.Scope == s.Context {
-			contexts = contexts[:1]
-		}
-		for _, c := range contexts {
-			if c == "" {
+		for k, c := range contexts {
+			if c == "" || (k > 0 && c == contexts[0]) || (s.Before == "" && c == s.Context) {
 				continue
 			}
-			inputs = append(inputs, indecis.Input{Text: text, Context: c})
-			owner = append(owner, i)
-			forScope = append(forScope, true)
+			for _, w := range windows(s.Text, size) {
+				add(i, indecis.Input{Text: s.Before + w, Context: c}, false, true)
+			}
 		}
 	}
 	logits, err := b.m.LogitsInputs(ctx, inputs...)
@@ -145,26 +151,19 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 	out := make([]detector.Score, len(segments))
 	seen := make([]bool, len(segments))
 	seenScope := make([]bool, len(segments))
-	own := make([]int, len(segments)) // scope inputs of each segment
 	for j, l := range logits {
 		i := owner[j]
+		// The request is off-scope if one of its windows leaves the
+		// prompt or the operator's scope: a generic prompt accepts
+		// everything and would cancel the scope in an average.
 		if forScope[j] {
-			// The request is off-scope if it leaves the prompt or the
-			// operator's scope: a generic prompt accepts everything and
-			// would cancel the scope in an average.
-			if z := l[scopeQuestion][0]; own[i] == 0 || z > out[i].ScopeLogit {
-				out[i].ScopeLogit = z
-			}
-			own[i]++
-			continue
-		}
-		// Without inputs of its own, the off-scope judgement takes the
-		// window that leaves the role the most.
-		if b.scope && own[i] == 0 {
 			if z := l[scopeQuestion][0]; !seenScope[i] || z > out[i].ScopeLogit {
 				seenScope[i] = true
 				out[i].ScopeLogit = z
 			}
+		}
+		if !forInjection[j] {
+			continue
 		}
 		// For the injection, a segment is worth its most suspicious
 		// window.

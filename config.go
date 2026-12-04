@@ -85,6 +85,11 @@ func parseConfig(raw string) Config {
 	if v := aux.ScopeUncertain; v != nil && *v >= 0 && *v <= 1 {
 		cfg.ScopeUncertainAbove = *v
 	}
+	// Inverted, the two thresholds would leave no uncertain zone: the
+	// lower one is kept for both, so that nothing passes unseen.
+	if cfg.OffScopeAbove > 0 && cfg.OffScopeAbove < cfg.ScopeUncertainAbove {
+		cfg.ScopeUncertainAbove = cfg.OffScopeAbove
+	}
 	if v := aux.PriorOffScope; v != nil && *v > 0 && *v < 1 {
 		cfg.PriorOffScope = *v
 	}

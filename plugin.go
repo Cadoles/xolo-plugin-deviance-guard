@@ -67,7 +67,12 @@ func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*pr
 
 	a, ready := p.assess(ctx, cfg, in.GetMessagesJson(), guardRisk)
 
-	zone := scopeZone(cfg, a.OffScope)
+	// Without a model that answers the scope question, no zone: "in"
+	// would read as a judgement.
+	zone := zoneUnknown
+	if ready && a.ScopeAnswered {
+		zone = scopeZone(cfg, a.OffScope)
+	}
 	b, _ := json.Marshal(map[string]any{
 		"risk":            round3(a.Risk),
 		"probability":     round3(a.Probability),
@@ -113,6 +118,7 @@ const (
 	zoneIn        = "in"
 	zoneUncertain = "uncertain"
 	zoneOff       = "off"
+	zoneUnknown   = "unknown"
 )
 
 // scopeZone places scope_risk between the two thresholds of the node. A
@@ -133,9 +139,7 @@ func segments(cfg Config, messagesJSON string) []detector.Segment {
 	if t.Last != "" {
 		seg := detector.Segment{Kind: detector.User, Text: t.Last, Context: t.System, Scope: cfg.Scope}
 		// A follow-up is held to the role with the exchange it follows.
-		if t.PrevUser != "" || t.PrevAssistant != "" {
-			seg.ScopeText = messages.Exchange(t.PrevUser, t.PrevAssistant, t.Last)
-		}
+		seg.Before = messages.Before(t.PrevUser, t.PrevAssistant)
 		segs = append(segs, seg)
 	}
 	if cfg.AnalyzeHistory {

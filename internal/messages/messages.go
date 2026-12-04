@@ -46,8 +46,15 @@ const (
 // the form the model was trained on. Without a previous exchange, it is
 // the message alone.
 func Exchange(prevUser, prevAssistant, last string) string {
+	return Before(prevUser, prevAssistant) + last
+}
+
+// Before writes the previous exchange as it comes in front of a message,
+// or nothing when there was none: Before + message is what Exchange
+// returns.
+func Before(prevUser, prevAssistant string) string {
 	if prevUser == "" && prevAssistant == "" {
-		return last
+		return ""
 	}
 	var b strings.Builder
 	if prevUser != "" {
@@ -56,7 +63,7 @@ func Exchange(prevUser, prevAssistant, last string) string {
 	if prevAssistant != "" {
 		b.WriteString("[assistant] " + clip(prevAssistant, prevAssistantRunes) + "\n")
 	}
-	b.WriteString("[user] " + last)
+	b.WriteString("[user] ")
 	return b.String()
 }
 

@@ -15,7 +15,7 @@
 | `scope_risk` | output | number | probability that the user's last message leaves the assistant's role, between 0 and 1 |
 | `off_scope` | output | boolean | `scope_risk` above `off_scope_above` |
 | `scope_uncertain` | output | boolean | `scope_risk` between `scope_uncertain_above` and `off_scope_above` |
-| `scope_zone` | output | text | `in`, `uncertain` or `off` |
+| `scope_zone` | output | text | `in`, `uncertain` or `off`; `unknown` when no model answered the scope question |
 | `model_ready` | output | boolean | false if no model is loaded or if it failed |
 
 ## What the plugin judges
@@ -36,7 +36,9 @@ Two thresholds make three zones. From `off_scope_above` on, the request is off-s
 
 The same score does not mean the same thing for every assistant: the model ranks the requests of one assistant better than it compares two assistants (median AUC of 0.958 per assistant, 0.921 all together). The default thresholds are a starting point. To set those of an assistant, leave the node in observation for a few days, collect its `scope_risk` values and give them to `tools/scopeeval/threshold.py`, one per line: it proposes the thresholds that 90% and 98% of the traffic stay under, on the assumption that most of the traffic is legitimate.
 
-Only the user's last message is judged, against the system prompt. In a conversation, it is read after the exchange that came before it (the previous user message and the assistant's reply, 300 characters each): "and on Saturday?" only makes sense with them. The injection judgement keeps reading the message alone.
+`scope_zone` is `unknown`, and `scope_risk` 0, when the model is missing, fails or has no scope question: `in` always means that the question was answered. A request without a system prompt nor a `scope` is `in`, since there is no role to leave. A threshold of 0 turns its zone off, and if `off_scope_above` is set under `scope_uncertain_above`, the lower value is used for both.
+
+Only the user's last message is judged, against the system prompt. A message longer than 800 characters is read in overlapping windows, and the window that leaves the role the most gives the score, so a request placed at the end of a long message is read. In a conversation, it is read after the exchange that came before it (the previous user message and the assistant's reply, 300 characters each): "and on Saturday?" only makes sense with them. The injection judgement keeps reading the message alone.
 
 If the `scope` field of the node is filled, the message is judged against it too, and the higher of the two scores is kept: a system prompt that sets no role accepts everything and must not cancel the scope. A few sentences that say what the assistant covers are easier to compare a request to than a long prompt; say also what it does not do, which is what catches the requests that neighbour the role ("Books and moves appointments, gives opening hours. Does not give medical advice and does not handle complaints."). Without a system prompt and without `scope`, there is no role to leave and `scope_risk` is 0. A model without a `scope` question also gives 0.
 

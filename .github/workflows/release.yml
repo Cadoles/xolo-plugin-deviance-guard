@@ -31,8 +31,11 @@ jobs:
       - name: Fetch the model from the draft release
         run: |
           mkdir -p build/release
-          gh release download "$GITHUB_REF_NAME" \
-            --pattern "deviance-guard-model_${GITHUB_REF_NAME#v}.tar.gz" --dir build/release
+          model="deviance-guard-model_${GITHUB_REF_NAME#v}.tar.gz"
+          if ! gh release download "$GITHUB_REF_NAME" --pattern "$model" --dir build/release; then
+            echo "::error::no $model in a draft release $GITHUB_REF_NAME: run 'make release-model VERSION=${GITHUB_REF_NAME#v}' before pushing the tag"
+            exit 1
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

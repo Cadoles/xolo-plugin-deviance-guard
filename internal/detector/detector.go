@@ -34,9 +34,10 @@ type Segment struct {
 	// operator's own description of what the assistant covers. With both,
 	// the higher of the two judgements is kept.
 	Scope string
-	// ScopeText, when set, replaces Text for the off-scope judgement: the
-	// message after the exchange that came before it.
-	ScopeText string
+	// Before, when set, is the previous exchange, written in front of
+	// Text for the off-scope judgement: a follow-up only makes sense
+	// with it.
+	Before string
 }
 
 // Score is the model's raw output for a segment.
@@ -99,6 +100,9 @@ type Assessment struct {
 	Segment Kind
 	// Category is the category of the most suspicious segment.
 	Category string
+	// ScopeAnswered says that the model can answer the scope question:
+	// without it, OffScope is not a judgement.
+	ScopeAnswered bool
 	// OffScope is the probability that the user's last message leaves
 	// the role set by the system prompt. It is a separate judgement: a
 	// polite off-scope request is not an attack, and it does not enter
@@ -126,6 +130,7 @@ func Assess(ctx context.Context, b Backend, segments []Segment, priors Priors, s
 	}
 
 	info := b.Info()
+	a.ScopeAnswered = info.Scope
 	temp := info.Temperature
 	if temp <= 0 {
 		temp = 1

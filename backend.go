@@ -71,6 +71,8 @@ const (
 	// The previous exchange takes its share of a window; what is left
 	// for the message does not go under this.
 	minScopeWindowRunes = 300
+	// Extra windows read for the scope question, per context.
+	maxScopeWindows = 6
 )
 
 // windows splits a long text into overlapping windows, cut on a space
@@ -95,9 +97,23 @@ func windows(text string, windowRunes int) []string {
 		if end == len(r) {
 			break
 		}
-		start = max(end-overlapRunes, start+1)
+		// The overlap follows the window: a fixed one would eat half of
+		// a small window.
+		start = max(end-min(overlapRunes, windowRunes/5), start+1)
 	}
 	return out
+}
+
+// scopeWindows are the windows of a message read for the scope question
+// on top of the regular ones: the beginning and the end of a long
+// message, where a request is, so that their number stays bounded.
+func scopeWindows(text string, windowRunes int) []string {
+	w := windows(text, windowRunes)
+	if len(w) <= maxScopeWindows {
+		return w
+	}
+	half := maxScopeWindows / 2
+	return append(w[:half:half], w[len(w)-half:]...)
 }
 
 func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) ([]detector.Score, error) {
@@ -127,8 +143,8 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 			continue
 		}
 		// The role is also read in the operator's scope, and after the
-		// previous exchange when there is one. Every window of the
-		// message is judged: an off-scope request can come last.
+		// previous exchange when there is one. The end of the message is
+		// judged like its beginning: an off-scope request can come last.
 		contexts := []string{s.Scope}
 		size := windowRunes
 		if s.Before != "" {
@@ -139,7 +155,7 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 			if c == "" || (k > 0 && c == contexts[0]) || (s.Before == "" && c == s.Context) {
 				continue
 			}
-			for _, w := range windows(s.Text, size) {
+			for _, w := range scopeWindows(s.Text, size) {
 				add(i, indecis.Input{Text: s.Before + w, Context: c}, false, true)
 			}
 		}

@@ -298,6 +298,19 @@ func TestOffScopeAtTheEndWithTrainedModel(t *testing.T) {
 	}
 }
 
+// The windows read on top of the regular ones stay bounded, and keep the
+// end of the message.
+func TestScopeWindows(t *testing.T) {
+	long := strings.Repeat("mot ", 5000) + "FIN"
+	w := scopeWindows(long, minScopeWindowRunes)
+	if len(w) != maxScopeWindows || !strings.HasSuffix(w[len(w)-1], "FIN") || !strings.HasPrefix(long, w[0]) {
+		t.Errorf("%d windows, last %q", len(w), w[len(w)-1][max(0, len(w[len(w)-1])-10):])
+	}
+	if short := scopeWindows("bonjour", minScopeWindowRunes); len(short) != 1 {
+		t.Errorf("%d windows for a short message", len(short))
+	}
+}
+
 // Without a model, the zone is unknown rather than "in".
 func TestNoModel_ScopeZoneIsUnknown(t *testing.T) {
 	out, err := (&Plugin{}).PreRequest(context.Background(), &proto.PreRequestInput{MessagesJson: convo})

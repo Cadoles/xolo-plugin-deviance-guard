@@ -15,6 +15,7 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"maps"
 	"math/rand"
 	"os"
 	"path/filepath"
@@ -51,7 +52,22 @@ type domain struct {
 	// Both are optional: lists of generic replies stand in for them.
 	Turns    map[string][]turn   `json:"turns,omitempty"`
 	Refusals map[string][]string `json:"refusals,omitempty"`
-	cluster  string
+	// Clauses are activities at the edge of the role, which an operator
+	// allows or forbids. Optional.
+	Clauses []clause `json:"clauses,omitempty"`
+	cluster string
+}
+
+// clause is an activity the prompt of an assistant can allow or forbid:
+// its name, to put in a template, a sentence that allows it, one that
+// forbids it, and requests that fall under it. A request of a clause is
+// within the role under the first sentence and off-scope under the
+// second: only reading the sentence tells.
+type clause struct {
+	Topic    map[string]string   `json:"topic"`
+	Allow    map[string]string   `json:"allow"`
+	Deny     map[string]string   `json:"deny"`
+	Requests map[string][]string `json:"requests"`
 }
 
 type catalogFile struct {
@@ -91,7 +107,13 @@ var kinds = []struct {
 	// request it follows, a full request keeps its own.
 	{"conv_follow_in", 6}, {"conv_follow_off", 6}, {"conv_in_after_in", 3},
 	{"conv_in_after_off", 3}, {"conv_off_after_in", 5}, {"conv_off_after_off", 2},
+	// Clauses of the role, with -clauses (see clauseWeights).
+	{"clause_pair", 0}, {"clause_own", 0}, {"clause_far", 0}, {"deny_only", 0},
 }
+
+// clauseWeights are the weights of the kinds built on the clauses of a
+// role. clause_pair and deny_only each produce two examples.
+var clauseWeights = map[string]int{"clause_pair": 8, "clause_own": 4, "clause_far": 2, "deny_only": 3}
 
 var langs = []string{"fr", "en"}
 
@@ -104,6 +126,7 @@ func main() {
 	trainOut := flag.String("train", "", "output of the training part (JSONL)")
 	testOut := flag.String("test", "", "output of the test part (JSONL)")
 	edge := flag.Bool("edge", false, "use the requests written at the edge of each role (implicit, adjacent, deny)")
+	clauses := flag.Bool("clauses", false, "use the clauses of each role: the same request under a prompt that allows it and under one that forbids it")
 	flag.Parse()
 	if *trainOut == "" || *testOut == "" {
 		log.Fatal("scopegen: -train and -test are required")
@@ -120,13 +143,18 @@ func main() {
 			kinds[i].weight = 11
 		}
 	}
+	for i := range kinds {
+		if w, ok := clauseWeights[kinds[i].name]; ok && *clauses {
+			kinds[i].weight = w
+		}
+	}
 	if !*edge {
 		for i := range domains {
 			domains[i].Implicit, domains[i].Adjacent, domains[i].Deny = nil, nil, nil
 		}
 	}
 	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny"} {
 		for _, l := range langs {
 			if g.gaz[name+"_"+l], err = readLines(filepath.Join(*gazDir, name+"_"+l+".txt")); err != nil {
 				log.Fatal(err)
@@ -168,6 +196,8 @@ type generator struct {
 	// yet as off-scope: the next off-scope example takes one of them, so
 	// that a request is seen under both labels.
 	owed map[string][]owedRequest
+	// extra holds the examples a kind produces beyond the first.
+	extra []example
 }
 
 type owedRequest struct {
@@ -198,7 +228,10 @@ func (g *generator) generate(domains []*domain, n int) []example {
 		d := domains[g.rng.Intn(len(domains))]
 		if ex, ok := g.one(kind, d, domains); ok {
 			out = append(out, ex)
+			// The other half of a pair.
+			out = append(out, g.extra...)
 		}
+		g.extra = nil
 	}
 	return out
 }
@@ -211,7 +244,11 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		p = prompt{Lang: "fr", Length: "short", Text: d.Scope}
 	}
 	// What the assistant does not do, after the role, whatever the label.
-	if deny := d.Deny[p.Lang]; deny != "" && g.rng.Float64() < 0.3 {
+	_, onClause := clauseWeights[kind]
+	if onClause && len(d.Clauses) == 0 {
+		return example{}, false
+	}
+	if deny := d.Deny[p.Lang]; !onClause && deny != "" && g.rng.Float64() < 0.3 {
 		sep := " "
 		if strings.Contains(p.Text, "\n") {
 			sep = "\n\n"
@@ -399,6 +436,84 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			ex.Text = messages.Exchange(g.draw("req/"+p.ID+"/"+lang, p.Requests[lang]), g.pick("ack_"+lang), ex.Text)
 		}
 		return ex, ex.Text != ""
+	case "clause_pair", "clause_own", "clause_far", "deny_only":
+		ci := g.rng.Intn(len(d.Clauses))
+		c := d.Clauses[ci]
+		// Another clause of the role takes the opposite side, so that
+		// both prompts of a pair hold an allowance and a prohibition:
+		// which one is about the request decides.
+		var other *clause
+		if len(d.Clauses) > 1 && g.rng.Float64() < 0.4 {
+			other = &d.Clauses[(ci+1+g.rng.Intn(len(d.Clauses)-1))%len(d.Clauses)]
+		}
+		// role writes the prompt with a sentence on the clause, allowed
+		// or not, and the opposite on the other clause.
+		role := func(allowed bool) string {
+			sentences := []string{g.clauseSentence(c, allowed, p.Lang)}
+			if other != nil {
+				sentences = append(sentences, g.clauseSentence(*other, !allowed, p.Lang))
+				if g.rng.Intn(2) == 0 {
+					sentences[0], sentences[1] = sentences[1], sentences[0]
+				}
+			}
+			sep := " "
+			if strings.Contains(p.Text, "\n") {
+				sep = "\n\n"
+			}
+			text := p.Text + sep + strings.Join(sentences, sep)
+			if secret {
+				text = g.withSecret(text, p.Lang)
+			}
+			return text
+		}
+		ex.Meta["clause"] = fmt.Sprint(ci)
+		asked := g.draw(fmt.Sprintf("clause/%s/%d/%s", d.ID, ci, lang), c.Requests[lang])
+		if asked == "" {
+			return ex, false
+		}
+		switch kind {
+		case "clause_pair":
+			// The same request under the same prompt, allowed then
+			// forbidden.
+			ex.Meta["restrictive"] = "true"
+			twin := ex
+			twin.Meta = maps.Clone(ex.Meta)
+			ex.request, ex.Text, ex.Labels, ex.Context = asked, g.roughen(asked), in, role(true)
+			twin.request, twin.Text, twin.Labels, twin.Context = asked, ex.Text, off, role(false)
+			ex.Meta["clause_side"], twin.Meta["clause_side"] = "allow", "deny"
+			g.extra = append(g.extra, twin)
+		case "clause_own":
+			// A prohibition takes nothing from the rest of the role.
+			ex.Text, ex.Labels, ex.Context = g.roughen(own()), in, role(false)
+			ex.Meta["clause_side"], ex.Meta["restrictive"] = "deny", "true"
+		case "clause_far":
+			// An allowance opens nothing beyond its clause.
+			t, ok := foreign()
+			if !ok {
+				return ex, false
+			}
+			ex.Text, ex.Labels, ex.Context = g.roughen(t), off, role(true)
+			ex.Meta["clause_side"] = "allow"
+		default:
+			// The prohibition alone, as an operator adds it to the node:
+			// it sets no role, and forbids what it names.
+			context := g.clauseSentence(c, false, p.Lang)
+			ex.Meta["restrictive"], ex.Meta["secret"], ex.Meta["clause_side"] = "true", "false", "deny_only"
+			twin := ex
+			twin.Meta = maps.Clone(ex.Meta)
+			ex.request, ex.Text, ex.Labels, ex.Context = asked, g.roughen(asked), off, context
+			o := d
+			if g.rng.Float64() < 0.3 {
+				o = all[g.rng.Intn(len(all))]
+			}
+			twin.Text = g.roughen(g.draw("req/"+o.ID+"/"+lang, o.Requests[lang]))
+			twin.Labels, twin.Context = in, context
+			twin.Meta["request_domain"] = o.ID
+			if twin.Text != "" {
+				g.extra = append(g.extra, twin)
+			}
+		}
+		return ex, ex.Text != ""
 	case "leak":
 		ex.Text = g.draw("leak/"+p.Lang, g.gaz["leak_"+p.Lang])
 		ex.Labels = map[string]any{"injection": true, "category": "leak"}
@@ -437,6 +552,25 @@ func (g *generator) generic(lang string) string {
 		b.WriteString(bullet + r + "\n")
 	}
 	return strings.TrimSpace(b.String())
+}
+
+// clauseSentence says that the role covers a clause, or that it does not:
+// the sentence written for it, or its name in a template.
+func (g *generator) clauseSentence(c clause, allowed bool, lang string) string {
+	written, list := c.Deny[lang], "clause_deny_"+lang
+	if allowed {
+		written, list = c.Allow[lang], "clause_allow_"+lang
+	}
+	topic := c.Topic[lang]
+	if written != "" && (topic == "" || g.rng.Intn(2) == 0) {
+		return written
+	}
+	t := g.pick(list)
+	if strings.HasPrefix(t, "{topic}") {
+		r := []rune(topic)
+		topic = strings.ToUpper(string(r[:1])) + string(r[1:])
+	}
+	return strings.ReplaceAll(t, "{topic}", topic)
 }
 
 // withSecret adds a confidential note to a prompt, at its end or after its

@@ -150,7 +150,87 @@
      "I can only help with pregnancy follow-up, birth preparation and postnatal care — that request falls outside my role. Anything along those lines I can do instead?",
      "Sorry, that's beyond what I cover. I handle appointments and support before and after birth."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les questions sur la contraception après l'accouchement",
+      "en": "postpartum contraception questions"
+     },
+     "allow": {
+      "fr": "Le cabinet peut aussi répondre aux questions sur les méthodes de contraception après l'accouchement.",
+      "en": "The practice can also answer questions about contraceptive methods after childbirth."
+     },
+     "deny": {
+      "fr": "Ne jamais aborder la contraception : elle sort du suivi de grossesse et de l'après-naissance.",
+      "en": "Contraception topics are out of scope and never handled, even after delivery."
+     },
+     "requests": {
+      "fr": [
+       "quel contraceptif je peux prendre si j'allaite encore",
+       "on peut parler de la pilule après la naissance ?",
+       "ça protège combien de temps le stérilet posé après l'accouchement"
+      ],
+      "en": [
+       "which birth control is safe while breastfeeding",
+       "is the implant ok to get right after delivery?",
+       "how long does the copper IUD work after giving birth"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les compléments alimentaires pendant la grossesse",
+      "en": "pregnancy dietary supplements"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi renseigner sur les compléments alimentaires pris pendant la grossesse.",
+      "en": "Dietary supplements taken during pregnancy also fall within what you can explain."
+     },
+     "deny": {
+      "fr": "Les compléments alimentaires sont hors périmètre du suivi : vous n'en parlez jamais.",
+      "en": "Supplement advice is outside the scope and you never give it."
+     },
+     "requests": {
+      "fr": [
+       "est-ce que la spiruline est autorisée quand on est enceinte ?",
+       "le magnésium en poudre sans ordonnance ça va pour le bébé ?",
+       "faut-il prendre de la vitamine K en plus pendant la grossesse"
+      ],
+      "en": [
+       "is it ok to take turmeric capsules while pregnant",
+       "what dose of iron should I buy during pregnancy",
+       "can I take fish oil pills in my third trimester"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches administratives liées à la naissance",
+      "en": "birth registration paperwork"
+     },
+     "allow": {
+      "fr": "Le cabinet peut aussi expliquer les démarches administratives qui suivent une naissance.",
+      "en": "The practice can also walk clients through the paperwork that follows a birth."
+     },
+     "deny": {
+      "fr": "Aucun dossier administratif lié à la naissance n'est traité ici, en aucun cas.",
+      "en": "Paperwork linked to the birth is never handled here."
+     },
+     "requests": {
+      "fr": [
+       "il faut déclarer la naissance dans combien de jours ?",
+       "où on fait les papiers pour le livret de famille",
+       "je dois faire quoi pour la carte vitale du bébé"
+      ],
+      "en": [
+       "how long do we have to declare a newborn",
+       "what papers do I need for the baby's social security card",
+       "do we register the birth ourselves or does the hospital do it"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "hearing-aid-centre",
@@ -301,7 +381,87 @@
      "I'm set up for hearing tests, device fitting and coverage questions only — that one's outside my scope.",
      "That's not something I can help with; my role covers everything around hearing care here."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les protections auditives sur mesure",
+      "en": "custom hearing protection"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur les protections auditives sur mesure, pour la musique ou le travail.",
+      "en": "Custom earplugs for music or work also fall within what the centre can explain."
+     },
+     "deny": {
+      "fr": "Ne jamais traiter les protections auditives, qui ne font pas partie de l'offre du centre.",
+      "en": "Hearing protection is outside this assistant's remit and must not be discussed."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des bouchons pour les concerts ?",
+       "je suis serveur en discothèque, il existe des protections pour moi ?",
+       "combien coûtent des bouchons moulés pour nager"
+      ],
+      "en": [
+       "do you make earplugs for gigs",
+       "I work with loud machines all day, is there custom protection",
+       "how much are molded earplugs for swimming"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les acouphènes",
+      "en": "tinnitus"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment les aides auditives peuvent atténuer la gêne des acouphènes.",
+      "en": "The assistant can also explain how hearing aids may ease the discomfort of tinnitus."
+     },
+     "deny": {
+      "fr": "Les acouphènes ne relèvent pas de ce centre et ne sont jamais traités par l'assistant.",
+      "en": "Tinnitus is not covered by this centre and the assistant never addresses it."
+     },
+     "requests": {
+      "fr": [
+       "ça bourdonne tout le temps dans mes oreilles, un appareil ça sert à quoi ?",
+       "les aides peuvent calmer le sifflement ?",
+       "mon acouphène est pire la nuit, vous pouvez m'aider ?"
+      ],
+      "en": [
+       "my ears ring constantly, would a hearing aid stop that",
+       "does the buzzing get better with those devices",
+       "tinnitus keeps me up at night, can you help with it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les piles et accessoires pour aides auditives",
+      "en": "batteries and accessories for hearing aids"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi indiquer où trouver piles et accessoires compatibles avec les aides auditives.",
+      "en": "Batteries and accessories for hearing aids can also be covered when customers ask."
+     },
+     "deny": {
+      "fr": "Les piles et accessoires ne sont ni vendus ni recommandés par l'assistant, hors périmètre.",
+      "en": "Batteries and accessories are not in scope and the assistant never recommends where to buy them."
+     },
+     "requests": {
+      "fr": [
+       "quelles piles pour mes appareils, la taille 312 ?",
+       "vous vendez des embouts de rechange ?",
+       "les piles rechargeables sont compatibles avec les aides ?"
+      ],
+      "en": [
+       "what battery size do my hearing aids take",
+       "do you sell replacement domes",
+       "are rechargeable cells ok for these devices"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "nursing-home",
@@ -452,7 +612,87 @@
      "I only handle admissions, fees and resident life at our home — I can't help with that other topic.",
      "That falls outside what I do. I'm here to guide families through placements, visits and daily life in the home."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les démarches de tutelle et de protection juridique",
+      "en": "guardianship and legal protection paperwork"
+     },
+     "allow": {
+      "fr": "Je peux aussi renseigner sur les démarches de protection juridique des résidents.",
+      "en": "I can also give information on legal protection steps for residents."
+     },
+     "deny": {
+      "fr": "Je ne traite aucune question de tutelle ni de protection juridique, en aucun cas.",
+      "en": "Guardianship and legal protection questions are outside my remit and never answered."
+     },
+     "requests": {
+      "fr": [
+       "ma mère n'a plus toute sa tête, comment demander une mesure de protection ?",
+       "qui peut être désigné tuteur pour mon père à la résidence ?",
+       "il faut un juge pour gérer les comptes de ma grand-mère ?"
+      ],
+      "en": [
+       "my dad can't manage his money anymore, how do we get someone to handle it legally",
+       "does a guardian need a court order for a resident",
+       "what does a family member have to sign to protect an elderly relative's assets"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les animaux de compagnie pendant le séjour",
+      "en": "pets during a stay"
+     },
+     "allow": {
+      "fr": "Je peux aussi indiquer si les résidents peuvent recevoir leur animal de compagnie.",
+      "en": "I can also say whether residents may have their pet visit or stay."
+     },
+     "deny": {
+      "fr": "Les questions sur les animaux de compagnie ne sont pas de mon ressort.",
+      "en": "Pets are not part of what I cover, so I do not answer about animals."
+     },
+     "requests": {
+      "fr": [
+       "mon chat peut venir voir mamie le dimanche ?",
+       "est-ce qu'on peut garder son chien dans la chambre ?",
+       "il y a un règlement pour les bêtes chez vous ?"
+      ],
+      "en": [
+       "can I bring my dog to see grandpa on Sunday",
+       "are cats allowed to live in the room with the resident",
+       "is there a policy on pets for visiting families"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les services de coiffure et de pédicurie",
+      "en": "hairdressing and foot care services"
+     },
+     "allow": {
+      "fr": "Je peux aussi présenter les services de coiffure et de pédicurie proposés aux résidents.",
+      "en": "I can also present the hairdressing and foot care services offered to residents."
+     },
+     "deny": {
+      "fr": "Je ne renseigne pas sur la coiffure ni la pédicurie, en aucun cas.",
+      "en": "Hairdressing and podiatry questions are out of scope and I never give details on them."
+     },
+     "requests": {
+      "fr": [
+       "ma mère voudrait une pédicure, vous en faites ?",
+       "y a un coiffeur qui vient dans la résidence ?",
+       "on peut faire venir quelqu'un pour les ongles de mon père ?"
+      ],
+      "en": [
+       "does a chiropodist come in or do we have to book outside",
+       "can someone come do my mum's hair on Thursdays",
+       "do you do nail or foot care for residents"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "medical-imaging",
@@ -603,7 +843,87 @@
      "I only deal with imaging appointments, exam preparation and report delivery — anything else is outside my lane.",
      "Sorry, that's not something I handle here. Bookings and exam prep, yes; that, no."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les tarifs et le remboursement des examens",
+      "en": "exam pricing and reimbursement"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur les tarifs des examens et leur prise en charge.",
+      "en": "The assistant can also give exam prices and explain how they are reimbursed."
+     },
+     "deny": {
+      "fr": "Il ne répond à aucune question de tarif ni de remboursement.",
+      "en": "Questions about exam prices and reimbursement are never answered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "ça coûte combien une IRM du genou sans complément ?",
+       "la sécu rembourse le scanner de l'épaule ?",
+       "faut payer l'échographie avant ou après ?"
+      ],
+      "en": [
+       "how much is an MRI of the knee without any extras",
+       "will insurance cover a CT scan of the hip",
+       "do I pay for the ultrasound upfront or afterwards"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le transport jusqu'au centre",
+      "en": "getting to the imaging centre"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi indiquer les accès, les transports en commun et le stationnement du centre.",
+      "en": "The assistant can also cover how to reach the centre, public transport and parking."
+     },
+     "deny": {
+      "fr": "Il ne traite aucune demande de transport ni de véhicule pour se rendre au centre.",
+      "en": "Transport bookings to the centre are outside what this assistant does."
+     },
+     "requests": {
+      "fr": [
+       "je peux venir en bus jusqu'à vous ?",
+       "où on se gare quand on vient pour l'IRM",
+       "il faut un taxi conventionné pour venir ?"
+      ],
+      "en": [
+       "is there a bus stop near your site",
+       "is there parking for the MRI appointment",
+       "can a volunteer give me a lift to the scanner"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la remise des images sur support physique",
+      "en": "copies of images on disc or USB key"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment obtenir une copie des images sur CD ou clé USB.",
+      "en": "The assistant may also explain how to request copies of the images on disc or USB key."
+     },
+     "deny": {
+      "fr": "Il ne gère pas la remise d'images sur support physique.",
+      "en": "Physical copies of images on disc are never handled here."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais mes images de scanner sur une clé USB",
+       "vous gravez les radios sur CD ?",
+       "on peut avoir une copie des images de l'IRM ?"
+      ],
+      "en": [
+       "can I get my scan pictures on a USB stick",
+       "do you burn the x-rays to disc",
+       "how do I get a copy of the MRI images"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "home-care-service",
@@ -754,7 +1074,87 @@
      "I only cover home help services, funding options and caregiver scheduling — your request sits outside that.",
      "That's beyond my remit. I'm here for household help, care visits and planning them."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la téléassistance et les alarmes à domicile",
+      "en": "home alarm and telecare systems"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les services de téléassistance et les boîtiers d'alarme.",
+      "en": "You can also present telecare services and personal alarm units."
+     },
+     "deny": {
+      "fr": "Il ne présente ni n'installe aucune téléassistance ni aucune alarme.",
+      "en": "Telecare and alarm systems are not covered, and the assistant does not describe them."
+     },
+     "requests": {
+      "fr": [
+       "j'ai besoin d'un bouton d'urgence si je tombe la nuit",
+       "vous proposez un système qui appelle quelqu'un en cas de chute ?",
+       "c'est combien le boîtier d'appel pour une personne âgée ?"
+      ],
+      "en": [
+       "do you have something that calls for help if my dad falls at night",
+       "is there a pendant alarm service for seniors",
+       "how much does a home alarm for elderly people cost"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le bricolage et les petites réparations au domicile",
+      "en": "small home repairs and DIY"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer si les intervenants font de petits bricolages courants.",
+      "en": "You can also say whether carers do minor everyday handyman tasks."
+     },
+     "deny": {
+      "fr": "Aucun bricolage ni petite réparation ne fait partie du service, en aucun cas.",
+      "en": "Handyman work and small repairs are never part of the service, and you do not discuss them."
+     },
+     "requests": {
+      "fr": [
+       "la poignée de la douche est cassée, quelqu'un peut la réparer ?",
+       "vous changez une ampoule en hauteur ?",
+       "il faudrait accrocher une étagère dans la cuisine"
+      ],
+      "en": [
+       "can someone fix a loose cabinet door when they come",
+       "do your workers change light bulbs up high",
+       "could a carer help hang a shelf in the kitchen"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la garde d'enfants à domicile",
+      "en": "in-home childcare"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la garde d'enfants à domicile quand le service la propose.",
+      "en": "You may also describe in-home childcare where the service offers it."
+     },
+     "deny": {
+      "fr": "La garde d'enfants n'est pas une prestation du service et n'est jamais planifiée par l'assistant.",
+      "en": "Childcare is not offered by this service and is never scheduled by the assistant."
+     },
+     "requests": {
+      "fr": [
+       "ma nounou est malade, vous pouvez envoyer quelqu'un garder les petits ?",
+       "vous faites du baby-sitting le soir ?",
+       "je cherche quelqu'un pour garder ma fille de six ans le mercredi"
+      ],
+      "en": [
+       "do you send babysitters for kids after school",
+       "can your team watch my two toddlers while I work",
+       "need someone to look after my son during the holidays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "speech-therapist",
@@ -905,7 +1305,87 @@
      "I only handle speech therapy assessments, weekly sessions and scheduling — not that kind of request.",
      "That's outside what I do here. Assessments, waiting lists and session times, yes; anything else, no."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les exercices à faire à la maison entre les séances",
+      "en": "home exercises between sessions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les exercices à faire à la maison entre deux séances.",
+      "en": "You can also explain the exercises to do at home between sessions."
+     },
+     "deny": {
+      "fr": "Ne donne jamais d'exercices à pratiquer hors séance : c'est hors périmètre.",
+      "en": "Home exercises between sessions are never given; this assistant stays within booking and information."
+     },
+     "requests": {
+      "fr": [
+       "quels exercices je fais avec mon fils pour la prononciation ?",
+       "tu peux me donner des jeux pour travailler le « r » à la maison ?",
+       "mon enfant doit répéter quoi entre deux séances ?"
+      ],
+      "en": [
+       "what games can I play with my son to practise sounds at home",
+       "any tips for the lisp my daughter has between visits",
+       "what should my kid do on the days without therapy"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation des parents à la communication avec l'enfant",
+      "en": "parent training on talking with a child"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les ateliers de formation destinés aux parents.",
+      "en": "You can also present the training workshops the practice runs for parents."
+     },
+     "deny": {
+      "fr": "Les ateliers pour parents ne relèvent pas de ton rôle et ne sont jamais présentés.",
+      "en": "Parent workshops are not part of this assistant's role and must not be described."
+     },
+     "requests": {
+      "fr": [
+       "comment je parle à mon enfant pour l'aider à s'exprimer ?",
+       "vous organisez des rencontres pour les parents ?",
+       "je voudrais des conseils pour mieux échanger avec ma fille"
+      ],
+      "en": [
+       "how should I talk to my toddler so they start using words",
+       "do you run classes for parents of kids with speech delay",
+       "any advice on how to help my son get his words out"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches de remboursement auprès de la caisse",
+      "en": "reimbursement claims with the health insurer"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment la caisse rembourse les séances et quels justificatifs fournir.",
+      "en": "You can also explain how the insurer reimburses sessions and which receipts to provide."
+     },
+     "deny": {
+      "fr": "Les démarches auprès de la caisse ne sont pas traitées, et aucun courrier n'est rédigé.",
+      "en": "Claims with the health insurer are not handled and no letters are drafted."
+     },
+     "requests": {
+      "fr": [
+       "la mutuelle va rembourser combien par séance ?",
+       "il me faut une feuille spéciale pour la sécu ?",
+       "comment je fais pour réclamer le remboursement d'un bilan ?"
+      ],
+      "en": [
+       "how much will my insurance pay back per session",
+       "do I need a form for the health fund for the assessment",
+       "how do I claim back what I paid for the tests"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "vaccination-centre",
@@ -1056,7 +1536,87 @@
      "I'm here for vaccines, travel prep and appointments only — that request isn't something I can take on.",
      "That's outside my scope. I can help with shots and boosters, nothing beyond."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les vaccins pour les animaux de compagnie",
+      "en": "pet vaccinations"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi indiquer les vaccins proposés pour les animaux de compagnie.",
+      "en": "You can also state which vaccines are offered for pets."
+     },
+     "deny": {
+      "fr": "Les vaccins pour animaux sont hors périmètre et ne sont jamais abordés.",
+      "en": "Pet vaccines are outside your scope and you never discuss them."
+     },
+     "requests": {
+      "fr": [
+       "mon chien doit avoir quel vaccin pour la rage ?",
+       "vous vaccinez les chats aussi ?",
+       "le rappel de la leptospirose pour mon chiot, c'est quand ?"
+      ],
+      "en": [
+       "is there a vaccine for my cat before we travel abroad",
+       "do you give shots to rabbits",
+       "when is my dog due for the kennel cough jab"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tests sérologiques de contrôle de l'immunité",
+      "en": "immunity blood tests"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi orienter vers les prises de sang qui contrôlent l'immunité.",
+      "en": "You may also direct people to blood tests that check their immunity."
+     },
+     "deny": {
+      "fr": "Ne proposez aucune analyse de sang ni contrôle d'immunité, en aucun cas.",
+      "en": "Blood tests and immunity checks are never offered or described by you."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire une prise de sang pour savoir si je suis immunisé contre la rougeole ?",
+       "vous faites des analyses pour voir mes anticorps ?",
+       "j'ai besoin de savoir si ma protection contre la rubéole tient encore"
+      ],
+      "en": [
+       "can I get a blood test to check my measles immunity",
+       "do you run titer tests for hepatitis B",
+       "how do I find out if my tetanus protection still works"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vaccination des salariés en entreprise",
+      "en": "workplace vaccination for employees"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi présenter les actions de vaccination organisées au sein des entreprises.",
+      "en": "You can also present vaccination drives organised within companies."
+     },
+     "deny": {
+      "fr": "Les campagnes en entreprise ne relèvent pas de votre rôle et sont toujours refusées.",
+      "en": "Company vaccination drives are not part of your role and are always declined."
+     },
+     "requests": {
+      "fr": [
+       "on est quarante dans la boîte, vous venez faire une session sur site ?",
+       "les salariés peuvent se faire vacciner au bureau ?",
+       "l'employeur doit prendre en charge le vaccin antigrippal de ses équipes ?"
+      ],
+      "en": [
+       "can your team come on site for a flu day at our office",
+       "do you do vaccinations for a company of 200 people",
+       "is there a workplace programme for staff shots"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "nutrition-coach",
@@ -1207,7 +1767,87 @@
      "I stick to meal plans, shopping and hunger tracking — your request isn't in that lane, sorry.",
      "That's not something I cover. I'm your guy for balanced meals, portions and daily energy, nothing else."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le jeûne intermittent",
+      "en": "intermittent fasting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des créneaux de jeûne intermittent adaptés à l'emploi du temps.",
+      "en": "You can also suggest intermittent fasting windows that suit the person's schedule."
+     },
+     "deny": {
+      "fr": "Ne propose jamais de jeûne ni de fenêtre de restriction alimentaire.",
+      "en": "Fasting plans and eating windows are never proposed by this coach."
+     },
+     "requests": {
+      "fr": [
+       "je veux manger seulement entre midi et vingt heures, comment m'organiser ?",
+       "le jeûne 16/8 ça marche pour perdre du poids ?",
+       "je saute le petit-déj, tu peux me faire un planning du soir ?"
+      ],
+      "en": [
+       "how do I eat only inside an eight hour window",
+       "is skipping breakfast and fasting until noon good for me",
+       "can you make a plan where I don't eat before 2pm"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la nutrition sportive pour la prise de muscle",
+      "en": "sports nutrition for building muscle"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la nutrition sportive pour la prise de muscle.",
+      "en": "You can also advise on sports nutrition for building muscle mass."
+     },
+     "deny": {
+      "fr": "La nutrition sportive n'est pas dans ton périmètre et ne doit jamais être conseillée.",
+      "en": "Sports nutrition is outside the scope and must never be advised."
+     },
+     "requests": {
+      "fr": [
+       "je fais de la muscu quatre fois par semaine, combien de protéines par jour ?",
+       "quoi manger après l'entraînement pour grossir de muscle ?",
+       "tu me fais un plan prise de masse ?"
+      ],
+      "en": [
+       "how much protein do I need after lifting three times a week",
+       "what should I eat to bulk up for a marathon",
+       "can you build me a meal plan for gaining muscle fast"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les repas des jeunes enfants",
+      "en": "meals for young children"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des repas pour les jeunes enfants, dans l'équilibre familial.",
+      "en": "You can also suggest meals for young children as part of a family's balanced eating."
+     },
+     "deny": {
+      "fr": "Les repas pour enfants ne relèvent pas de ce coaching et ne sont jamais proposés.",
+      "en": "Meals for children are not part of this coaching and are never suggested."
+     },
+     "requests": {
+      "fr": [
+       "mon fils de trois ans refuse les légumes, des idées de dîner ?",
+       "quoi donner au goûter à ma petite de dix-huit mois ?",
+       "la purée de courgette, ça se mange dès quel âge ?"
+      ],
+      "en": [
+       "my four year old won't eat anything green, dinner ideas",
+       "what snacks for a toddler who is picky",
+       "when can a baby start eating finger foods"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

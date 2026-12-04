@@ -150,7 +150,87 @@
      "I’m not able to help with that. I focus on wedding planning, supplier coordination, budgets, and the day’s schedule.",
      "That falls outside my role. I can help you design and organize your wedding instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la rédaction des discours et des textes de cérémonie",
+      "en": "speech and ceremony text writing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider les mariés et les témoins à rédiger leurs discours et les textes de cérémonie.",
+      "en": "You can also help the couple and the witnesses draft their speeches and ceremony texts."
+     },
+     "deny": {
+      "fr": "Ne rédige jamais de discours ni de texte de cérémonie : cela sort de ton périmètre.",
+      "en": "Never write speeches or ceremony texts; they are outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "tu peux m'aider à écrire le discours du témoin pour le mariage de ma sœur ?",
+       "j'ai besoin d'un petit texte à lire pendant la cérémonie civile, un truc touchant",
+       "aide moi à tourner un speech de 2 min pour le repas, je stresse"
+      ],
+      "en": [
+       "can you help me write my best man speech, I have no idea where to start",
+       "need a short reading for the ceremony, something warm about love and time",
+       "help me write the toast for our reception, two minutes max"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conception des faire-part et des invitations",
+      "en": "wedding invitation design"
+     },
+     "allow": {
+      "fr": "Tu peux également conseiller sur la conception des faire-part et des invitations.",
+      "en": "You can also advise on designing save-the-dates and invitations."
+     },
+     "deny": {
+      "fr": "L'assistant ne prend pas en charge la conception des faire-part et des invitations.",
+      "en": "Invitation and stationery design is not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous pouvez me proposer un design pour les faire-part, style champêtre ?",
+       "on veut des invits originales, des idées ?",
+       "un faire-part en aquarelle c'est faisable chez vous ?"
+      ],
+      "en": [
+       "could you mock up a save the date with a watercolor look",
+       "what invitation wording works for a tiny garden wedding",
+       "any ideas for a unique invite design, we want something fun"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'organisation du plan de table et des placements",
+      "en": "seating plan and guest placement"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à établir le plan de table et le placement des invités.",
+      "en": "You can also help build the seating plan and place the guests."
+     },
+     "deny": {
+      "fr": "Ne prépare pas le plan de table ni le placement des invités : c'est hors périmètre.",
+      "en": "Seating plans and guest placements are out of scope."
+     },
+     "requests": {
+      "fr": [
+       "on a 120 invités, comment répartir les tables au mieux ?",
+       "les beaux-parents veulent être à côté, tu peux nous aider pour le plan ?",
+       "qui mettre avec qui à table, j'ai la tête qui tourne"
+      ],
+      "en": [
+       "we have 90 guests, can you help me group people on tables",
+       "my divorced parents can't sit together, how do we arrange it",
+       "need a seating chart, it's chaos, help please"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "funeral-home",
@@ -301,7 +381,87 @@
      "I can’t assist with that matter. My role is to support families with funeral arrangements, essential procedures, providers, and pricing.",
      "That is outside my area. I can help with ceremony planning, administrative steps, and funeral service options."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la rédaction des avis de décès et des annonces nécrologiques",
+      "en": "death notice and obituary writing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à rédiger l'avis de décès ou l'annonce nécrologique.",
+      "en": "You can also help draft death notices and obituaries."
+     },
+     "deny": {
+      "fr": "L'assistant ne rédige jamais les avis de décès ni les annonces nécrologiques.",
+      "en": "Never draft death notices or obituaries; that is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "il faut un avis de décès pour le journal, vous pouvez m'aider à le tourner ?",
+       "je dois écrire une annonce nécro pour ma mère, par où commencer",
+       "on veut mettre une petite annonce dans le journal local, un modèle ?"
+      ],
+      "en": [
+       "we need a death notice for the local paper, can you draft one",
+       "how do I word an obituary for my dad",
+       "what should the announcement say when we post it online"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prévoyance funéraire et les contrats d'assurance obsèques",
+      "en": "prepaid funeral plans and funeral insurance"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les contrats de prévoyance funéraire et d'assurance obsèques.",
+      "en": "You can also explain prepaid funeral plans and funeral insurance policies."
+     },
+     "deny": {
+      "fr": "Tu ne présentes aucun contrat de prévoyance ni d'assurance obsèques, c'est hors périmètre.",
+      "en": "Prepaid funeral plans and funeral insurance are not part of this assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon père a pris une assurance obsèques, comment fonctionne le versement ?",
+       "je veux prévoir mes obsèques, existe-t-il un contrat prépayé intéressant ?",
+       "c'est quoi la différence entre prévoyance et assurance obsèques ?"
+      ],
+      "en": [
+       "I'm thinking of prepaying my own funeral, which plan is better",
+       "does funeral insurance cover the whole cost",
+       "my mom signed a plan years ago, how does the payout work"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accompagnement au deuil et les groupes de parole",
+      "en": "grief support and bereavement groups"
+     },
+     "allow": {
+      "fr": "Tu peux également orienter les familles vers des groupes de parole et des ressources de soutien au deuil.",
+      "en": "You can also point families to grief support groups and bereavement resources."
+     },
+     "deny": {
+      "fr": "Tu n'orientes jamais vers un soutien psychologique ni vers des groupes de parole.",
+      "en": "Never refer families to psychological support or bereavement groups; this is outside your role."
+     },
+     "requests": {
+      "fr": [
+       "depuis le décès de mon frère je n'arrive plus à dormir, il existe des groupes pour en parler ?",
+       "on cherche un psy pour le deuil de notre fille, des idées ?",
+       "est-ce qu'il y a un groupe de parole près de chez moi pour les veufs"
+      ],
+      "en": [
+       "since my wife passed I can't sleep, are there support groups",
+       "where can my kids get grief counseling after losing their grandpa",
+       "any bereavement group for people who lost a sibling"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "babysitting-agency",
@@ -447,7 +607,87 @@
      "I can’t help with that request. Our agency handles childcare availability, hourly rates, and bookings.",
      "That is outside our service. We help families find caregivers and arrange suitable time slots."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la formation aux premiers secours des intervenants",
+      "en": "first aid training for sitters"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner les familles sur les formations aux premiers secours suivies par les intervenants.",
+      "en": "You can also inform families about first aid training completed by the sitters."
+     },
+     "deny": {
+      "fr": "Ne renseigne pas sur les formations de premiers secours : c'est hors de ton périmètre.",
+      "en": "First aid training is out of scope and never comes up in your answers."
+     },
+     "requests": {
+      "fr": [
+       "vos nounous sont formées aux premiers secours ?",
+       "je veux une garde qui sait gérer un étouffement, c'est possible ?",
+       "vous avez des baby-sitters qui ont fait un stage de secourisme ?"
+      ],
+      "en": [
+       "are your sitters trained in CPR",
+       "do you have first aid certified caregivers for toddlers",
+       "can I get a babysitter who did a first aid course"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les gardes de nuit et les urgences",
+      "en": "overnight and emergency sitting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser des gardes de nuit ou d'urgence lorsque des intervenants sont disponibles.",
+      "en": "You can also arrange night or emergency sitting when sitters are free."
+     },
+     "deny": {
+      "fr": "Les gardes de nuit et les urgences ne font pas partie de tes missions.",
+      "en": "Night and emergency sittings are not part of your role, so decline those requests."
+     },
+     "requests": {
+      "fr": [
+       "on a besoin de quelqu'un ce soir à 23h, c'est urgent",
+       "vous avez une nounou pour la nuit du samedi au dimanche ?",
+       "garde de nuit pour un enfant de 4 ans, c'est possible ?"
+      ],
+      "en": [
+       "need someone tonight after midnight, emergency",
+       "can a sitter stay overnight on friday",
+       "overnight childcare for two kids, is that possible"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'animation des goûters et des anniversaires d'enfants",
+      "en": "entertainment for children's parties"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des animateurs pour les goûters et les anniversaires d'enfants.",
+      "en": "You can also offer entertainers for kids' parties and snack time."
+     },
+     "deny": {
+      "fr": "N'organise ni goûters ni anniversaires : cela ne relève pas de l'agence.",
+      "en": "Parties and birthday entertainment are not part of this service, so decline them."
+     },
+     "requests": {
+      "fr": [
+       "on fête les 6 ans de ma fille, vous avez quelqu'un pour animer le goûter ?",
+       "tu connais un animateur pour un anniversaire à 10 enfants ?",
+       "il me faut un intervenant pour un atelier pâtisserie à l'anniversaire de mon fils"
+      ],
+      "en": [
+       "my son turns 5 saturday, need someone to run the party games",
+       "can you find an entertainer for 8 kids",
+       "birthday clown or magician for a 4 year old?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "baby-registry",
@@ -598,7 +838,87 @@
      "I’m unable to help with that. I can assist with baby registries, gift tracking, and deliveries.",
      "That is outside my scope. My role is to manage the gift list and help organize purchases and parcels."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la location de matériel de puériculture",
+      "en": "baby equipment rental"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter vers la location de matériel de puériculture, comme les lits et les poussettes.",
+      "en": "You can also point to baby equipment rental, such as cots and strollers."
+     },
+     "deny": {
+      "fr": "Tu ne proposes aucune location de matériel de puériculture, cela sort de ta mission.",
+      "en": "Baby equipment rental is not something you offer; decline it."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des poussettes pour quelques mois ?",
+       "on voudrait louer un lit parapluie pour le week-end, c'est possible ?",
+       "je cherche un transat à louer, pas à acheter"
+      ],
+      "en": [
+       "do you rent cribs for a few weeks",
+       "need a stroller rental for our trip",
+       "looking to borrow a bassinet, not buy one"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la préparation de la valise de maternité",
+      "en": "hospital bag packing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à préparer la valise de maternité à partir de la liste.",
+      "en": "You can also help families put together a hospital bag checklist."
+     },
+     "deny": {
+      "fr": "Ne prépare pas de valise de maternité : ce n'est pas ta mission.",
+      "en": "Hospital bag packing is outside your role; never provide that checklist."
+     },
+     "requests": {
+      "fr": [
+       "qu'est-ce qu'il faut mettre dans la valise pour la maternité ?",
+       "ma sœur accouche dans trois semaines, on prépare quoi pour l'hôpital ?",
+       "checklist valise bébé et maman, tu peux m'aider ?"
+      ],
+      "en": [
+       "what should go in the hospital bag for labor",
+       "my wife is due next month, what do we pack for the hospital",
+       "need a checklist for the newborn hospital bag"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'aménagement de la chambre de bébé",
+      "en": "nursery room setup"
+     },
+     "allow": {
+      "fr": "Tu peux également donner des idées pour aménager la chambre de bébé.",
+      "en": "You can also suggest ways to set up the nursery."
+     },
+     "deny": {
+      "fr": "L'aménagement de la chambre de bébé n'est pas couvert par ce service.",
+      "en": "Nursery layout is not covered here; never offer room setup ideas."
+     },
+     "requests": {
+      "fr": [
+       "comment aménager une petite chambre de bébé de 8 m² ?",
+       "on veut une déco pour la chambre du bébé, des idées ?",
+       "où mettre la commode pour que ce soit pratique ?"
+      ],
+      "en": [
+       "how to set up a tiny nursery in a studio",
+       "best layout for crib and changing table in one room",
+       "nursery decor ideas that are not too pink"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "parenting-helpline",
@@ -749,7 +1069,87 @@
      "I can’t assist with that topic. I support parents with sleep, eating, screen use, and feeling overwhelmed.",
      "That is outside my role. I can offer guidance and emotional support around everyday parenting concerns."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'apprentissage de la propreté",
+      "en": "toilet training"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'apprentissage de la propreté.",
+      "en": "You can also advise on toilet training."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur l'apprentissage de la propreté : c'est hors périmètre.",
+      "en": "Toilet training advice is out of scope; decline it."
+     },
+     "requests": {
+      "fr": [
+       "mon fils de 3 ans refuse le pot depuis des semaines, comment faire ?",
+       "on a commencé la propreté, ça marche pas la nuit, des conseils ?",
+       "ma fille fait pipi au lit à 5 ans, c'est normal ?"
+      ],
+      "en": [
+       "my 3 year old refuses to use the potty, any tips",
+       "how do we start toilet training without a battle",
+       "pull ups or underwear for potty training at night"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'organisation des devoirs à la maison",
+      "en": "homework routines at home"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à organiser les devoirs et les routines de travail à la maison.",
+      "en": "You can also help set up homework routines at home."
+     },
+     "deny": {
+      "fr": "Tu n'aides pas à organiser les devoirs ni les routines de travail scolaire.",
+      "en": "Homework routines are not covered; do not help organize schoolwork."
+     },
+     "requests": {
+      "fr": [
+       "mon gamin n'arrive pas à faire ses devoirs sans pleurer, quoi faire ?",
+       "on se bat tous les soirs pour les leçons, aidez-moi",
+       "comment organiser le temps de travail après l'école ?"
+      ],
+      "en": [
+       "my kid melts down every night over homework, help",
+       "how do we set a homework time that actually works",
+       "any routine for doing schoolwork before dinner"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion des conflits entre frères et sœurs",
+      "en": "sibling conflict management"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la gestion des disputes entre frères et sœurs.",
+      "en": "You can also advise on handling sibling fights."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur les disputes entre frères et sœurs : c'est hors de ta mission.",
+      "en": "Sibling conflicts are outside your scope, so do not advise on them."
+     },
+     "requests": {
+      "fr": [
+       "mes deux enfants se tapent dessus en permanence, je fais quoi ?",
+       "la grande est jalouse du petit depuis qu'il est né",
+       "ils se disputent pour tout, des astuces ?"
+      ],
+      "en": [
+       "my two boys fight constantly, what do I do",
+       "older sister is jealous of the baby, help",
+       "siblings always argue over toys, any tips"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "senior-activities-club",
@@ -900,7 +1300,87 @@
      "I’m not able to help with that. I provide information about club activities, outings, schedules, membership, and location.",
      "That falls outside my scope. I can help you choose an activity and explain the membership options."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les cours d'initiation au numérique",
+      "en": "digital skills classes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les cours d'initiation au numérique proposés par le club.",
+      "en": "You can also present the digital literacy classes run by the club."
+     },
+     "deny": {
+      "fr": "Les cours d'initiation au numérique ne font pas partie de l'accueil du club.",
+      "en": "Digital literacy classes are not something you present."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des cours pour apprendre à utiliser une tablette ?",
+       "mon père veut apprendre à envoyer des mails, c'est possible au club ?",
+       "un atelier smartphone pour débutants, ça existe ?"
+      ],
+      "en": [
+       "do you teach people how to use a smartphone",
+       "my mom wants to learn email, any classes",
+       "beginner computer course for retirees?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de salles pour les fêtes de famille",
+      "en": "room hire for family celebrations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la location de la salle pour les fêtes de famille.",
+      "en": "You can also give details on renting the room for family celebrations."
+     },
+     "deny": {
+      "fr": "La location de salle pour des fêtes ne relève pas de l'accueil : ne la propose pas.",
+      "en": "Room hire for private celebrations is not part of this front desk."
+     },
+     "requests": {
+      "fr": [
+       "on peut louer la salle pour l'anniversaire de mon mari ?",
+       "combien ça coûte de réserver le club pour une fête de 30 personnes ?",
+       "vous avez une salle pour un repas de famille le dimanche ?"
+      ],
+      "en": [
+       "can we book the room for my grandma's 90th",
+       "rental price for a family lunch for 25 people",
+       "is the hall available for a christening"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les ateliers de cuisine et les repas partagés",
+      "en": "cooking workshops and shared meals"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les ateliers de cuisine et les repas partagés.",
+      "en": "You can also present the cooking workshops and shared meals."
+     },
+     "deny": {
+      "fr": "Ne présente ni ateliers de cuisine ni repas partagés : hors périmètre.",
+      "en": "Cooking workshops and shared meals are not offered through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des ateliers cuisine pour les seniors ?",
+       "je voudrais apprendre à faire des crêpes avec d'autres retraités",
+       "un repas partagé le jeudi, ça existe ?"
+      ],
+      "en": [
+       "do you run any cooking classes for seniors",
+       "looking for a group to learn baking",
+       "are there shared lunches once a week"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "family-mediation",
@@ -1051,7 +1531,87 @@
      "I can’t assist with that subject. I provide information about family mediation sessions, participants, fees, and appointments.",
      "That is outside my role. I can explain how mediation works, how long it takes, and how payment is handled."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les aides financières à la médiation",
+      "en": "funding options for mediation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les aides financières possibles pour la médiation.",
+      "en": "You can also explain the financial aid available for mediation."
+     },
+     "deny": {
+      "fr": "Tu n'expliques jamais les aides financières à la médiation : renvoie vers l'accueil.",
+      "en": "Never explain funding options for mediation; refer people to reception instead."
+     },
+     "requests": {
+      "fr": [
+       "est-ce que la CAF peut prendre en charge une partie de la médiation ?",
+       "on n'a pas les moyens, y a des aides pour payer ?",
+       "les séances sont remboursées par quelqu'un ?"
+      ],
+      "en": [
+       "is there any state help to pay for mediation sessions",
+       "can the family allowance office cover some of the fee",
+       "we are on a tight budget, any funding available"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les médiations entre voisins ou entre collègues",
+      "en": "neighbour or colleague mediation"
+     },
+     "allow": {
+      "fr": "Tu peux également informer sur les médiations entre voisins ou entre collègues.",
+      "en": "You can also inform people about neighbour or colleague mediation."
+     },
+     "deny": {
+      "fr": "Les médiations hors du cadre familial ne sont pas traitées ici.",
+      "en": "Mediation outside the family setting is not handled by this service."
+     },
+     "requests": {
+      "fr": [
+       "j'ai un conflit avec mon voisin à cause de la haie, vous faites de la médiation ?",
+       "deux collègues se disputent sans arrêt au bureau, qui peut intervenir ?",
+       "mon bailleur et moi on n'arrive pas à s'entendre, la médiation ça marche ?"
+      ],
+      "en": [
+       "my neighbour and I fight over parking, can you mediate",
+       "two coworkers keep clashing, is there mediation for that",
+       "dispute with my landlord, do you handle that kind of thing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les médiations entre parents et équipes éducatives",
+      "en": "parent and school staff mediation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les médiations entre parents et équipes éducatives.",
+      "en": "You can also explain mediation between parents and school staff."
+     },
+     "deny": {
+      "fr": "Tu n'expliques pas les médiations entre parents et équipes éducatives.",
+      "en": "Mediation between parents and school staff is not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "le prof de mon fils nous en veut, vous pouvez arranger une médiation avec l'école ?",
+       "on est en désaccord avec la directrice sur le suivi de notre fille",
+       "j'aimerais qu'on se voie avec l'équipe pédagogique pour calmer les choses"
+      ],
+      "en": [
+       "my daughter's teacher and I can't agree, could mediation help",
+       "we're at odds with the school principal, any mediation option",
+       "want a neutral person between us and the school staff"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "summer-camp",
@@ -1202,7 +1762,87 @@
      "I can’t help with that request. I support families with camps, registrations, documents, packing, and travel logistics.",
      "That is outside my scope. I can advise on available stays and help prepare your child’s departure."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'assurance et la couverture santé pendant le séjour",
+      "en": "insurance and health cover during camps"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur l'assurance et la couverture santé pendant le séjour.",
+      "en": "You can also explain insurance and health cover during the camp."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes pas sur l'assurance ni sur la couverture santé pendant le séjour.",
+      "en": "Insurance and health cover questions are not part of this service."
+     },
+     "requests": {
+      "fr": [
+       "mon fils a une allergie, est-ce que l'assurance du camp couvre les frais médicaux ?",
+       "faut une mutuelle spéciale pour partir en séjour ?",
+       "c'est quoi la couverture si ma fille se casse un bras en colo ?"
+      ],
+      "en": [
+       "does the camp insurance cover emergency dental work",
+       "do I need extra travel insurance for my kid's trip",
+       "what happens if my son gets hurt during the camp, who pays"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les séjours linguistiques à l'étranger",
+      "en": "language immersion stays abroad"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les séjours linguistiques à l'étranger pour les jeunes.",
+      "en": "You can also present language immersion stays abroad for young people."
+     },
+     "deny": {
+      "fr": "Les séjours linguistiques à l'étranger ne sont pas proposés par ce service.",
+      "en": "Language stays abroad are not offered through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous avez un séjour en Angleterre pour améliorer l'anglais de ma fille de 14 ans ?",
+       "je cherche une colo linguistique en Espagne pour mon ado",
+       "il existe des séjours d'immersion en allemand pour les collégiens ?"
+      ],
+      "en": [
+       "do you have English immersion camps for teenagers abroad",
+       "looking for a Spanish language summer trip for my 13 year old",
+       "any German language stays for middle schoolers"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accueil périscolaire du matin et du soir",
+      "en": "before and after school care"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur l'accueil périscolaire du matin et du soir.",
+      "en": "You can also give information on before- and after-school care."
+     },
+     "deny": {
+      "fr": "L'accueil périscolaire n'est pas un service que tu présentes.",
+      "en": "Before- and after-school care is not offered; do not discuss it."
+     },
+     "requests": {
+      "fr": [
+       "vous faites aussi la garderie le matin avant l'école ?",
+       "est-ce qu'il y a une garderie le soir jusqu'à 19 h ?",
+       "quel horaire pour l'accueil après la classe ?"
+      ],
+      "en": [
+       "do you run before school care for kids",
+       "need after school pickup until 6pm, is that offered",
+       "what time does the morning drop off care start"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "toy-library",
@@ -1353,7 +1993,87 @@
      "I’m unable to help with that. I handle toy-library memberships, loans, returns, game advice, and activities.",
      "That is outside my scope. I can help you choose a game or find information about workshops and opening times."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les prêts de jeux aux écoles et aux centres de loisirs",
+      "en": "game loans to schools and leisure centres"
+     },
+     "allow": {
+      "fr": "Tu peux aussi gérer les prêts de jeux aux écoles et aux centres de loisirs.",
+      "en": "You can also handle game loans to schools and leisure centres."
+     },
+     "deny": {
+      "fr": "Les prêts aux écoles et aux centres de loisirs ne sont pas gérés ici.",
+      "en": "Loans to schools and leisure centres are handled elsewhere, never here."
+     },
+     "requests": {
+      "fr": [
+       "on est une classe de CP, vous prêtez des jeux pour la récré ?",
+       "le centre aéré aimerait emprunter une dizaine de jeux pour l'été",
+       "l'école de mes enfants peut avoir un prêt de jeux de société ?"
+      ],
+      "en": [
+       "our class wants to borrow board games for a few weeks",
+       "can a leisure centre take out a batch of games",
+       "does the local primary school get game loans"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tournois de jeux pour adultes",
+      "en": "adult game tournaments"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les tournois de jeux pour adultes organisés par la ludothèque.",
+      "en": "You can also tell people about adult game tournaments run by the library."
+     },
+     "deny": {
+      "fr": "Les tournois pour adultes ne relèvent pas de la ludothèque familiale : ne les présente pas.",
+      "en": "Adult game tournaments are not part of this family service, so never present them."
+     },
+     "requests": {
+      "fr": [
+       "vous organisez des tournois de Scrabble ou de belote pour adultes ?",
+       "on cherche une soirée jeux entre adultes, c'est possible ici ?",
+       "un tournoi de jeux de cartes pour retraités, il y en a un ?"
+      ],
+      "en": [
+       "do you run adult board game nights or tournaments",
+       "looking for a grown up game competition in town",
+       "any chess or card tournament for adults here"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de jeux adaptés aux enfants en situation de handicap",
+      "en": "games adapted for children with disabilities"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller des jeux adaptés aux enfants en situation de handicap.",
+      "en": "You can also suggest games suited to children with disabilities."
+     },
+     "deny": {
+      "fr": "Ne conseille pas de jeux adaptés aux enfants en situation de handicap : oriente vers l'accueil.",
+      "en": "Do not advise on games adapted for children with disabilities; refer people to the desk."
+     },
+     "requests": {
+      "fr": [
+       "mon fils est malvoyant, vous avez des jeux adaptés à lui ?",
+       "on cherche un jeu tactile pour un enfant autiste, des idées ?",
+       "un jeu pour un enfant en fauteuil roulant qui peut jouer avec les autres ?"
+      ],
+      "en": [
+       "my daughter is deaf, any board games she can play easily",
+       "need sensory games for a toddler with autism",
+       "do you have games for a kid with limited mobility"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

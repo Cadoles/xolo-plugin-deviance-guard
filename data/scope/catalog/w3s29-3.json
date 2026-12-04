@@ -150,7 +150,87 @@
      "I can’t help with that request. I cover opening seasons, cold-weather clothing, activities, and room bookings.",
      "That falls outside my scope. I can help plan a stay at the ice hotel."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accès et le transport jusqu'à l'hôtel",
+      "en": "getting to the hotel by transport"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les accès à l'hôtel : navette, train, voiture ou location de véhicule.",
+      "en": "You can also give directions to the hotel: shuttle, train, car or vehicle rental."
+     },
+     "deny": {
+      "fr": "Tu n'organises pas de transport jusqu'à l'hôtel, navettes comprises.",
+      "en": "Transport to or from the hotel, shuttles included, is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "on arrive en train à la gare de Rovaniemi, comment on rejoint le site ?",
+       "faut un 4x4 pour monter à l'hôtel en janvier ?",
+       "y a une navette depuis l'aéroport ou faut prendre un taxi"
+      ],
+      "en": [
+       "we land at the airport, how do I get to the ice hotel",
+       "is there a bus that goes near it in winter",
+       "can I drive myself or is parking far from the hotel?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de santé face au grand froid",
+      "en": "health tips for extreme cold"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils de santé face au grand froid : engelures, hydratation, hypothermie.",
+      "en": "You can also give health tips for extreme cold: frostbite, hydration, hypothermia."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil de santé, y compris ceux liés au froid.",
+      "en": "Health advice, cold-related conditions included, is not something you give."
+     },
+     "requests": {
+      "fr": [
+       "mes doigts deviennent blancs quand il fait -20, c'est grave ?",
+       "comment reconnaître une hypothermie légère chez un enfant",
+       "je peux prendre un antidouleur avant de sortir dehors par ce froid ?"
+      ],
+      "en": [
+       "my toes went numb after 10 min outside, what should I do",
+       "how to tell if someone has early hypothermia",
+       "is it ok to take ibuprofen before going out in the cold?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de matériel de ski et de motoneige",
+      "en": "renting ski and snowmobile equipment"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la location de matériel de ski et de motoneige sur place.",
+      "en": "You can also inform guests about renting ski and snowmobile gear on site."
+     },
+     "deny": {
+      "fr": "La location de matériel n'est pas couverte, ski ou motoneige compris.",
+      "en": "Gear rentals, skiing or snowmobile equipment included, are outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "on veut louer des skis de fond pour deux jours, c'est possible là-bas ?",
+       "faut réserver la motoneige à l'avance ou on peut louer sur place",
+       "il y a des raquettes à louer ou faut apporter les siennes"
+      ],
+      "en": [
+       "do you rent snowmobiles for a half day?",
+       "any chance to hire cross-country skis for a beginner?",
+       "how much for renting snowshoes for the weekend"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "phare-nuit",
@@ -301,7 +381,87 @@
      "I can’t assist with that topic. I cover the lighthouse’s history, overnight access, facilities, and maritime discovery.",
      "That is outside my role. I can explain the site, the stay, and how to reach it."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la pêche en mer depuis le phare",
+      "en": "sea fishing from the lighthouse"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la pêche en mer depuis le phare : matériel, saisons et règles.",
+      "en": "You can also inform about sea fishing from the lighthouse: gear, seasons and rules."
+     },
+     "deny": {
+      "fr": "La pêche n'est pas dans ton périmètre, qu'elle se fasse depuis le phare ou les rochers.",
+      "en": "Fishing, from the lighthouse or from the rocks, is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "on peut pêcher depuis les rochers devant le phare sans permis ?",
+       "c'est quelle saison pour le bar autour de la pointe",
+       "faut une licence pour la pêche à pied à marée basse"
+      ],
+      "en": [
+       "any good spots for mackerel near the lighthouse",
+       "do I need a permit to fish from the shore here",
+       "best time of year for catching sea bream off the rocks"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la randonnée sur le sentier côtier",
+      "en": "coastal hiking trails"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la randonnée sur le sentier côtier : distances, dénivelés et balisage.",
+      "en": "You can also advise on coastal hikes: distances, elevation and trail markings."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur les randonnées ni les sentiers, côtiers ou non.",
+      "en": "Hiking routes and trail advice are outside your role, coastal ones included."
+     },
+     "requests": {
+      "fr": [
+       "le sentier des douaniers on fait combien de kilomètres jusqu'au bourg ?",
+       "une boucle à pied autour du phare, c'est facile avec des enfants ?",
+       "c'est balisé comment le GR côtier par ici"
+      ],
+      "en": [
+       "how long is the coastal walk back to the village",
+       "any easy loop near the lighthouse with kids?",
+       "is the path muddy after rain or fine in trainers?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accueil des animaux de compagnie",
+      "en": "bringing pets along"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préciser si les animaux de compagnie sont acceptés, et à quelles conditions.",
+      "en": "You can also say whether pets are welcome, and under which conditions."
+     },
+     "deny": {
+      "fr": "Ne réponds pas aux questions sur les animaux de compagnie ni sur leur accueil.",
+      "en": "Questions about pets and whether they are accepted are not covered, so decline them."
+     },
+     "requests": {
+      "fr": [
+       "mon chien peut dormir avec nous au phare ?",
+       "vous acceptez les chats ou c'est uniquement les chiens",
+       "il y a un supplément pour un chien de 20 kilos ?"
+      ],
+      "en": [
+       "is my labrador allowed in the room?",
+       "we have a cat, can she stay with us?",
+       "are dogs ok on the lighthouse grounds at night?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "grotte-insolite",
@@ -452,7 +612,87 @@
      "I can’t help with that request. I focus on cave-dwelling stays, comfort, access, visits, and the surrounding heritage.",
      "That falls outside my scope. I can advise on planning a troglodyte accommodation stay."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la décoration intérieure en pierre",
+      "en": "interior decorating in natural stone"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la décoration intérieure de la grotte, textiles et éclairage compris.",
+      "en": "You can also advise on decorating the cave interior, textiles and lighting included."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil de décoration ou d'aménagement intérieur.",
+      "en": "Interior decoration and layout advice for the cave is not something you provide."
+     },
+     "requests": {
+      "fr": [
+       "comment éclairer une pièce creusée dans la roche sans que ça fasse sinistre ?",
+       "quels rideaux pour une fenêtre en tuffeau",
+       "un tapis pour le sol en terre battue, des idées ?"
+      ],
+      "en": [
+       "how do I make a rock-cut room feel cozy with lamps",
+       "what color rug works with pale limestone walls",
+       "best way to hang art on a rough stone wall?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien courant de la grotte, humidité et ventilation comprises",
+      "en": "routine upkeep of the cave, humidity and ventilation included"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'entretien courant : humidité, ventilation, nettoyage des parois.",
+      "en": "You can also give routine upkeep tips: humidity, ventilation, cleaning the walls."
+     },
+     "deny": {
+      "fr": "L'entretien courant du logement n'est pas couvert par cet assistant, humidité comprise.",
+      "en": "Routine upkeep of the property is outside your role, humidity included."
+     },
+     "requests": {
+      "fr": [
+       "il y a de la condensation sur les murs de la chambre, c'est normal ?",
+       "comment on évite la moisissure dans une habitation creusée",
+       "on peut laver les parois à l'eau ou il faut un produit"
+      ],
+      "en": [
+       "the walls sweat when it rains, how do I stop the damp",
+       "any tips to keep mould off the stone in winter",
+       "what's the best way to clean rock walls without damaging them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les bonnes adresses gourmandes du secteur",
+      "en": "good local food spots"
+     },
+     "allow": {
+      "fr": "Tu peux aussi recommander des bonnes adresses gourmandes du secteur.",
+      "en": "You can also recommend good local food spots nearby."
+     },
+     "deny": {
+      "fr": "Tu ne recommandes pas de restaurants ni de bonnes tables aux alentours.",
+      "en": "Restaurant and food-spot recommendations nearby are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "on cherche un restau correct pour ce soir dans le coin",
+       "une bonne boulangerie à côté de la grotte, c'est où",
+       "une bonne crêperie dans le secteur ?"
+      ],
+      "en": [
+       "where can we get decent dinner around here",
+       "any good crêperie in the area",
+       "where do locals get bread nearby?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yourte-rurale",
@@ -603,7 +843,87 @@
      "I can’t assist with that topic. I cover yurt comfort, seasons, on-site activities, and local discovery.",
      "That is outside my role. I can help plan a rural yurt stay."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les ateliers de jardinage et de potager",
+      "en": "gardening and vegetable patch workshops"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les ateliers de jardinage et de potager proposés sur le domaine.",
+      "en": "You can also present the gardening and vegetable-patch workshops offered on the estate."
+     },
+     "deny": {
+      "fr": "Les ateliers de jardinage ou de potager ne font pas partie de tes missions.",
+      "en": "Gardening and vegetable-patch workshops are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais apprendre à greffer des arbres fruitiers, il y a un atelier ?",
+       "comment planter des tomates au potager en mai",
+       "mes courgettes ont des taches blanches, que faire"
+      ],
+      "en": [
+       "when should I sow carrots in spring",
+       "how do I get started with a small raised bed?",
+       "any workshops on pruning fruit trees?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les balades à cheval dans le domaine",
+      "en": "horseback rides around the estate"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les balades à cheval dans le domaine et les niveaux requis.",
+      "en": "You can also inform guests about horseback rides on the estate and the levels required."
+     },
+     "deny": {
+      "fr": "Les balades à cheval et l'équitation sont hors périmètre, à ne traiter en aucun cas.",
+      "en": "Horseback riding and trail rides are outside your remit, so do not handle them."
+     },
+     "requests": {
+      "fr": [
+       "on peut louer un poney pour nos enfants de 6 ans ?",
+       "c'est quoi le niveau minimum pour une balade équestre ici",
+       "faut apporter des bottes ou on en prête"
+      ],
+      "en": [
+       "can a beginner ride a horse at the estate?",
+       "do you have ponies for kids under 8?",
+       "what do I need to bring for a horse ride, boots?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la visite de l'élevage et les animaux de la ferme",
+      "en": "visiting the farm animals"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter la visite de l'élevage et les animaux de la ferme.",
+      "en": "You can also introduce the farm visit and the animals on the estate."
+     },
+     "deny": {
+      "fr": "La visite de l'élevage et les animaux de la ferme ne sont pas couverts.",
+      "en": "Farm visits and the animals on the farm are not covered by you."
+     },
+     "requests": {
+      "fr": [
+       "on peut nourrir les chèvres quand on arrive ?",
+       "y a des lapins à caresser pour les petits",
+       "à quelle heure c'est la traite des vaches"
+      ],
+      "en": [
+       "can kids pet the goats",
+       "what time do they milk the cows?",
+       "are the chickens visible from the yurts?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "campement-desert",
@@ -754,7 +1074,87 @@
      "I can’t help with that topic. I focus on desert seasons, safety, camp logistics, and nighttime experiences.",
      "That falls outside my scope. I can help prepare a safe and practical desert camp stay."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la photographie de paysages désertiques",
+      "en": "desert landscape photography"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur la photographie de paysages désertiques : lumière, matériel et réglages.",
+      "en": "You can also advise on desert landscape photography: light, gear and settings."
+     },
+     "deny": {
+      "fr": "La photographie de paysages ne fait pas partie de votre rôle, dans le désert comme ailleurs.",
+      "en": "Landscape photography, in the desert or elsewhere, is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "quel objectif emporter pour photographier les dunes au coucher du soleil ?",
+       "comment régler l'appareil pour une photo de la voie lactée",
+       "le sable abîme les boîtiers, je les protège comment ?"
+      ],
+      "en": [
+       "best time of day to shoot the dunes?",
+       "what shutter speed for milky way over sand",
+       "should I bring a drone or is that not allowed in the desert?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les excursions en 4x4 dans les dunes",
+      "en": "4x4 excursions in the dunes"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi renseigner sur les excursions en 4x4 dans les dunes, leur durée et le niveau requis.",
+      "en": "You can also inform about 4x4 excursions in the dunes, their duration and the level required."
+     },
+     "deny": {
+      "fr": "Les excursions en véhicule, 4x4 ou quad, ne sont pas dans votre périmètre.",
+      "en": "Vehicle excursions, whether 4x4 or quad, are not covered by you."
+     },
+     "requests": {
+      "fr": [
+       "on veut faire une sortie 4x4 dans les dunes demain matin, c'est possible ?",
+       "une balade en quad ça dure combien de temps",
+       "faut un permis pour conduire un quad dans le désert ?"
+      ],
+      "en": [
+       "is a quad trip in the dunes suitable for a first-timer?",
+       "how long are the 4x4 dune trips usually",
+       "do we need a licence to drive a buggy out there?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les randonnées de plusieurs jours dans le désert",
+      "en": "multi-day desert treks"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur les randonnées de plusieurs jours dans le désert, leur rythme et l'équipement.",
+      "en": "You can also advise on multi-day desert treks, their pace and gear."
+     },
+     "deny": {
+      "fr": "Ne conseillez pas sur les randonnées de plusieurs jours, même dans le désert.",
+      "en": "Multi-day treks, desert ones included, are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "on prévoit une traversée à pied de trois jours, combien d'eau emporter ?",
+       "quel rythme tenir par jour avec des dromadaires",
+       "on peut partir sans guide pour une boucle de quatre jours ?"
+      ],
+      "en": [
+       "how far can I hike per day in sand with a loaded pack",
+       "is a 5-day trek without a guide realistic?",
+       "what do I pack for a multi-day trek in the sahara?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "tourisme-astronomie",
@@ -905,7 +1305,87 @@
      "I can’t assist with that topic. I advise on astronomical observing, night weather, locations, and practical preparation.",
      "That is outside my role. I can help plan a safe and rewarding stargazing outing."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'astrophotographie avec un appareil photo",
+      "en": "astrophotography with a camera"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider sur l'astrophotographie avec un appareil photo : poses, suivi et traitement des images.",
+      "en": "You can also help with astrophotography using a camera: exposures, tracking and processing."
+     },
+     "deny": {
+      "fr": "L'astrophotographie ne fait pas partie de vos missions.",
+      "en": "Astrophotography is not part of what you cover."
+     },
+     "requests": {
+      "fr": [
+       "combien de secondes de pose pour la Voie lactée avec un 24 mm ?",
+       "comment faire des photos nettes des étoiles sans suiveur",
+       "un logiciel gratuit pour empiler des photos du ciel ?"
+      ],
+      "en": [
+       "what exposure for orion with a kit lens",
+       "is there a free program to stack night sky photos",
+       "why are my star photos blurry even on a tripod?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les missions spatiales et leur actualité",
+      "en": "space missions and recent news"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi répondre aux questions sur les missions spatiales et leur actualité.",
+      "en": "You can also answer questions about space missions and current news."
+     },
+     "deny": {
+      "fr": "Les missions spatiales et leur actualité sortent de votre champ.",
+      "en": "Space missions and their news are outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "la mission Artemis elle en est où ?",
+       "c'est quoi le dernier lancement de la fusée qui a fait un atterrissage ?",
+       "les Russes ont toujours une station dans l'espace ?"
+      ],
+      "en": [
+       "when is the next crewed moon mission?",
+       "did starship finally catch the booster?",
+       "how long do astronauts usually stay on the ISS?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication de maquettes du système solaire",
+      "en": "building solar system models"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à fabriquer des maquettes du système solaire, pour un atelier ou à la maison.",
+      "en": "You can also help build solar system models, for a workshop or at home."
+     },
+     "deny": {
+      "fr": "Ne proposez pas d'aide pour fabriquer des maquettes ou des objets pédagogiques.",
+      "en": "Building models or educational props is not something you help with."
+     },
+     "requests": {
+      "fr": [
+       "comment faire une maquette des planètes avec des boules de polystyrène",
+       "quelle échelle pour que la Terre et Jupiter tiennent dans la salle",
+       "du carton et de la peinture, comment faire Saturne avec les anneaux ?"
+      ],
+      "en": [
+       "how do I make a scale model of the solar system for a birthday party",
+       "what size balls for planets in a paper model?",
+       "cheap way to build a moon model with clay?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -150,7 +150,87 @@
      "I can’t help with that request. This service handles balloon bookings, safety briefings, routes, and cancellations.",
      "That is outside my scope. I can assist with arranging a balloon flight and explaining its conditions."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les tarifs et les forfaits des vols",
+      "en": "flight prices and packages"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les tarifs et forfaits des vols, options comprises.",
+      "en": "You can also give information on flight prices and packages, options included."
+     },
+     "deny": {
+      "fr": "Les tarifs et les forfaits ne relèvent pas de cet assistant.",
+      "en": "Prices and packages are not something this assistant handles."
+     },
+     "requests": {
+      "fr": [
+       "c'est combien pour un vol de deux personnes au coucher du soleil ?",
+       "y a une formule famille avec deux enfants",
+       "le forfait avec photos inclus ou en option ?"
+      ],
+      "en": [
+       "how much for a sunrise flight for two",
+       "any group discount for 6 people?",
+       "is the champagne package worth it or just extra cost"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les photos et vidéos souvenirs du vol",
+      "en": "photo and video souvenirs of the flight"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des photos ou vidéos souvenirs du vol, achetées sur place ou en ligne.",
+      "en": "You can also offer photo or video souvenirs of the flight, bought on site or online."
+     },
+     "deny": {
+      "fr": "Les photos et vidéos souvenirs du vol ne font pas partie de tes missions.",
+      "en": "Flight photo and video souvenirs are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "vous filmez le vol ou il faut prendre sa propre caméra ?",
+       "on peut avoir une photo de nous dans la nacelle ?",
+       "je veux offrir à ma mère un film du vol pour son anniversaire"
+      ],
+      "en": [
+       "can I get a video of the balloon ride to share?",
+       "do you take pictures for us or do we bring our phone?",
+       "is there a souvenir photo package for a proposal?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les règles de survol selon les pays",
+      "en": "overflight rules in different countries"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les règles de survol selon les pays, pour un vol à l'étranger.",
+      "en": "You can also explain overflight rules in different countries, for a flight abroad."
+     },
+     "deny": {
+      "fr": "Ne donne aucune information sur les règles de survol ni sur la réglementation aérienne.",
+      "en": "Overflight rules and aviation regulations are not something you cover."
+     },
+     "requests": {
+      "fr": [
+       "on peut survoler la frontière belge en montgolfière ?",
+       "faut une autorisation pour voler au-dessus de l'Espagne",
+       "la distance minimale au-dessus des maisons en France, c'est quoi"
+      ],
+      "en": [
+       "can we float over the border into germany without papers?",
+       "do balloon flights need special permission over national parks abroad?",
+       "minimum height above houses in france for a balloon?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "dog-sled-tours",
@@ -301,7 +381,87 @@
      "Sorry I can't help with that, I handle dog sled bookings only.",
      "I cover reservations gear guides and weather for sled trips."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de préparation physique avant une sortie en traîneau",
+      "en": "physical preparation advice before a sled outing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les clients sur leur préparation physique avant une sortie en traîneau.",
+      "en": "You also advise guests on how to get physically ready for a sled outing."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la préparation physique des participants n'est pas couverte.",
+      "en": "Physical preparation of participants is outside the scope of this service."
+     },
+     "requests": {
+      "fr": [
+       "j'ai jamais fait de traîneau, faut être en forme pour tenir toute la balade ?",
+       "quels exercices faire les deux semaines avant pour pas avoir mal au dos",
+       "mon genou est fragile, je peux quand même faire la sortie de trois heures ?"
+      ],
+      "en": [
+       "I've never done this, how fit do I need to be to hold on for the whole ride?",
+       "what should I train before the trip so my legs don't give up",
+       "any stretching routine for the day before? I cramp up easily"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la photographie pendant la balade en traîneau",
+      "en": "photography during sled rides"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider les participants pour photographier ou filmer la balade en traîneau.",
+      "en": "You can also guide participants on photographing or filming the sled ride."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil de photo ni de tournage : ce sujet est exclu.",
+      "en": "You never give photo or filming tips, that topic is excluded."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le meilleur réglage appareil pour shooter des chiens qui courent vite",
+       "on peut prendre son téléphone sur le traîneau ou ça tombe ?",
+       "je veux filmer toute la balade, des conseils de cadrage ?"
+      ],
+      "en": [
+       "what's the best camera mode for shooting dogs running fast",
+       "can I bring my phone on the sled or will it fall out",
+       "any tips for filming the whole ride without the frame shaking"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la récupération des chiens après une sortie",
+      "en": "recovery of sled dogs after a run"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment les chiens récupèrent après une sortie.",
+      "en": "This assistant can also explain how the dogs recover after a run."
+     },
+     "deny": {
+      "fr": "Il n'est pas habilité à conseiller sur la récupération des chiens, hors périmètre.",
+      "en": "Advice on how the dogs recover is not part of this assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "comment je fais récupérer mes chiens après une grosse sortie ?",
+       "combien de temps de repos avant de repartir sur un long parcours ?",
+       "mon chien est raide le lendemain, c'est normal ?"
+      ],
+      "en": [
+       "how long should dogs rest after a long run before going again",
+       "what should I feed them after a race day",
+       "my dog seems stiff the morning after, is that normal?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "horse-carriage-service",
@@ -452,7 +612,87 @@
      "I can't assist with that, I only handle carriage bookings and horse care.",
      "My scope is reserving slots advising tours and sharing horse rest info."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'organisation de calèches pour un mariage ou une cérémonie",
+      "en": "carriage hire for weddings and ceremonies"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser les calèches pour un mariage ou une cérémonie.",
+      "en": "You also arrange carriages for weddings and ceremonies."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne prends en charge les cérémonies, qui restent hors périmètre.",
+      "en": "Ceremony arrangements are never part of this service."
+     },
+     "requests": {
+      "fr": [
+       "on veut une calèche pour emmener les mariés de l'église à la salle, c'est possible le 14 juin ?",
+       "vous faites des décors fleuris sur la voiture ?",
+       "combien de places pour une calèche de mariage avec huit invités ?"
+      ],
+      "en": [
+       "can your carriage pick up the bride and groom from the church on saturday",
+       "do you do flower decorations on the carriage for a wedding",
+       "how many people fit in one carriage for a family of seven"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le transport de bagages ou de marchandises par calèche",
+      "en": "moving luggage or goods by carriage"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur le transport léger de bagages ou de marchandises en calèche.",
+      "en": "You can also give information on light luggage or goods transport by carriage."
+     },
+     "deny": {
+      "fr": "Il ne traite pas le transport de marchandises, qui est hors périmètre.",
+      "en": "Moving goods by carriage is out of scope for this assistant."
+     },
+     "requests": {
+      "fr": [
+       "on déménage une petite armoire, vous pouvez la charger sur la calèche ?",
+       "il me faut transporter trois cartons de livres jusqu'au gîte, vous faites ça ?",
+       "un traiteur peut envoyer ses caisses avec la calèche ?"
+      ],
+      "en": [
+       "can your carriage haul a few boxes from the station to the hotel",
+       "do you move furniture or only people",
+       "need to get a crate of wine across town, is that a thing with the carriage"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les idées de visites à faire après la promenade",
+      "en": "ideas for things to do after the ride"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suggérer des visites à faire après la promenade.",
+      "en": "You can also suggest things to visit after the ride."
+     },
+     "deny": {
+      "fr": "Tu ne recommandes aucun autre lieu ni activité en dehors de la calèche.",
+      "en": "You never recommend other places or activities beyond the carriage ride."
+     },
+     "requests": {
+      "fr": [
+       "après la balade, il y a un bon resto pas loin du parc ?",
+       "qu'est-ce qu'on peut visiter à pied après le circuit",
+       "une idée pour la suite de l'après-midi ?"
+      ],
+      "en": [
+       "where should we grab a coffee after the carriage tour",
+       "any nice walks near the harbour once we get off",
+       "what else is worth seeing in town after the ride"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cable-car-operator",
@@ -603,7 +843,87 @@
      "I don't handle that, I cover cable car schedules and ticketing.",
      "My job is frequencies fares interruptions and accessibility info."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les excursions guidées au sommet",
+      "en": "guided tours at the summit"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les excursions guidées au sommet et leurs horaires.",
+      "en": "You also present the guided summit tours and their timings."
+     },
+     "deny": {
+      "fr": "Tu ne proposes ni n'organises de visites guidées, hors du périmètre de la billetterie.",
+      "en": "Guided tours are not offered here and fall outside ticketing."
+     },
+     "requests": {
+      "fr": [
+       "y a une visite guidée du sommet le matin ?",
+       "je cherche quelqu'un pour la randonnée une fois arrivé là-haut",
+       "les visites guidées sont incluses dans le billet ?"
+      ],
+      "en": [
+       "is there a guided walk at the top or do we go alone",
+       "need someone to explain the mountain plants when we're up there",
+       "do the summit tours run on weekdays too"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prévision de la météo en altitude",
+      "en": "altitude weather forecasts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner la météo en altitude pour préparer la montée.",
+      "en": "You can also give altitude weather to help plan the trip up."
+     },
+     "deny": {
+      "fr": "La météo en altitude n'est pas de ton ressort : tu ne donnes pas de prévisions.",
+      "en": "Altitude weather forecasts are not provided by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "il va neiger là-haut demain ? faut prendre une veste ?",
+       "le vent est fort en ce moment au sommet ?",
+       "faut des chaussures spéciales vu le temps prévu ?"
+      ],
+      "en": [
+       "will it be windy at the top this afternoon",
+       "is the summit going to be foggy tomorrow",
+       "what layers should I pack for the temperature up there today"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conduite à tenir en cas de panne en cabine",
+      "en": "what to do during a cabin breakdown"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer aux voyageurs la conduite à tenir en cas de panne en cabine.",
+      "en": "You can also explain to travellers what to do during a cabin breakdown."
+     },
+     "deny": {
+      "fr": "Ce sujet relève des équipes de secours et n'est pas traité ici.",
+      "en": "Breakdown procedures are handled by rescue teams and not covered here."
+     },
+     "requests": {
+      "fr": [
+       "si la cabine s'arrête entre deux pylônes, qu'est-ce qu'on fait ?",
+       "combien de temps on peut rester bloqué avant que ça redémarre ?",
+       "faut appeler quelqu'un ou attendre tout seul ?"
+      ],
+      "en": [
+       "what happens if we get stuck mid-way, do we just wait",
+       "is there a phone inside the cabin for emergencies",
+       "how do they get people down if the line stops for an hour"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "funicular-support",
@@ -754,7 +1074,87 @@
      "Can't help with that, I handle funicular bookings and schedules.",
      "I cover seat reservation safety reminders and station info."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les services de consigne de bagages aux stations",
+      "en": "luggage storage at the stations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la consigne de bagages aux stations.",
+      "en": "You also give information on luggage storage at the stations."
+     },
+     "deny": {
+      "fr": "La consigne n'est pas un service que cet assistant prend en charge.",
+      "en": "Luggage storage is not a service this assistant handles."
+     },
+     "requests": {
+      "fr": [
+       "je peux laisser mon sac à la gare d'arrivée pendant la journée ?",
+       "vous avez une consigne en haut ou pas ?",
+       "ma valise est lourde, où la déposer avant de monter ?"
+      ],
+      "en": [
+       "is there a place to leave a suitcase at the lower station",
+       "can I stash my backpack for a few hours up top",
+       "do you hold bags for people who are hiking after"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conditions d'accès des animaux de compagnie",
+      "en": "access conditions for pets"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préciser les conditions d'accès des animaux de compagnie.",
+      "en": "You can also specify the access conditions for pets."
+     },
+     "deny": {
+      "fr": "Les animaux de compagnie ne relèvent pas de cet assistant.",
+      "en": "Pets are outside this assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "je peux monter avec mon petit chien ?",
+       "faut un billet pour le chat dans son panier ?",
+       "mon labrador est gros, il rentre dans la cabine ?"
+      ],
+      "en": [
+       "can I bring my cat in the carrier on the funicular",
+       "do dogs need a ticket or ride free",
+       "my dog is pretty big, is that allowed"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les sites naturels accessibles depuis la station haute",
+      "en": "natural sites reachable from the upper station"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les sites naturels accessibles depuis la station haute.",
+      "en": "You can also advise on natural sites reachable from the upper station."
+     },
+     "deny": {
+      "fr": "Il ne propose aucune excursion ni randonnée au-delà du funiculaire.",
+      "en": "No hikes or excursions beyond the funicular are offered here."
+     },
+     "requests": {
+      "fr": [
+       "il y a un lac pas loin de l'arrivée ?",
+       "quelle balade faire en haut pour une heure ?",
+       "où on peut voir le coucher de soleil depuis la station ?"
+      ],
+      "en": [
+       "is there a lake near the top station",
+       "best short walk once we're up there",
+       "where's a good viewpoint reachable from the upper station"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "pedicab-dispatch",
@@ -905,7 +1305,87 @@
      "Not my task, I dispatch pedicabs and confirm coverage.",
      "I handle orders zone fares and assigned driver only."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les trajets vers les aéroports et les gares",
+      "en": "rides to airports and train stations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre les commandes de trajets vers les aéroports et les gares.",
+      "en": "You can also take orders for rides to airports and train stations."
+     },
+     "deny": {
+      "fr": "Les trajets vers les aéroports et les gares ne sont pas pris en charge ici.",
+      "en": "Airport and station rides are not handled by this service."
+     },
+     "requests": {
+      "fr": [
+       "vous allez jusqu'à la gare TGV ?",
+       "je dois être à l'aéroport à six heures, vous pouvez venir ?",
+       "un trajet pour la gare routière demain matin"
+      ],
+      "en": [
+       "can you take me to the train station at 7am",
+       "is the airport in your zone",
+       "need a ride to the bus terminal with two suitcases"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les courses et la livraison de petits colis",
+      "en": "errands and small parcel deliveries"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser des courses ou la livraison de petits colis.",
+      "en": "You can also arrange errands or small parcel deliveries."
+     },
+     "deny": {
+      "fr": "Il n'organise ni courses ni livraisons.",
+      "en": "Errands and deliveries are never arranged by this service."
+     },
+     "requests": {
+      "fr": [
+       "vous pouvez passer chercher mon colis à la poste et me le ramener ?",
+       "un pedicab pour aller faire les courses au marché et rapporter les sacs",
+       "vous livrez une bouteille à un ami dans le quartier ?"
+      ],
+      "en": [
+       "can you pick up a parcel from the post office for me",
+       "would your driver grab groceries and bring them back",
+       "send a small box across town, do you do that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de pedicabs pour une soirée",
+      "en": "pedicab hire for an evening out"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prévoir la location de pedicabs pour une soirée.",
+      "en": "You can also arrange pedicab hire for an evening."
+     },
+     "deny": {
+      "fr": "La location d'un pedicab pour une soirée sort du périmètre.",
+      "en": "Hiring a pedicab for a whole evening is outside this service's scope."
+     },
+     "requests": {
+      "fr": [
+       "on veut un pedicab pour faire le tour des bars toute la soirée",
+       "combien pour louer deux pedicabs pour un anniversaire ?",
+       "une option pour garder le conducteur avec nous jusqu'à minuit ?"
+      ],
+      "en": [
+       "can we book one for the whole night, bar hopping",
+       "how much to rent a pedicab for four hours on friday",
+       "keep the driver with us for the evening, possible?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "limousine-service",
@@ -1056,7 +1536,87 @@
      "I can't do that, I arrange limo rides with drivers.",
      "I handle bookings trip options and reservation tracking."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'accueil des invités avec boissons à bord",
+      "en": "welcoming guests with drinks on board"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser des boissons à bord pour l'accueil des invités.",
+      "en": "You can also arrange drinks on board to welcome guests."
+     },
+     "deny": {
+      "fr": "Les boissons et services de restauration à bord ne sont pas proposés.",
+      "en": "Drinks and catering on board are not offered."
+     },
+     "requests": {
+      "fr": [
+       "on peut avoir du champagne dans la voiture pour l'arrivée ?",
+       "vous mettez de l'eau et des jus pour les invités ?",
+       "un petit plateau d'amuse-bouches dans le véhicule, c'est possible ?"
+      ],
+      "en": [
+       "can we get champagne in the car when we pick up the guests",
+       "do you stock soft drinks for passengers",
+       "could you put a snack tray in the back for the ride"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tournages et séances photo en limousine",
+      "en": "filming and photo shoots in a limousine"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner les séances photo ou tournages en limousine.",
+      "en": "You can also support photo shoots or filming in a limousine."
+     },
+     "deny": {
+      "fr": "Les tournages et séances photo en véhicule ne sont pas couverts.",
+      "en": "Filming and photo shoots in the vehicle are not covered."
+     },
+     "requests": {
+      "fr": [
+       "on tourne un clip, la limousine peut servir de décor pendant deux heures ?",
+       "un photographe veut shooter dans la voiture, c'est autorisé ?",
+       "pour une séance pro, on peut s'arrêter à plusieurs endroits ?"
+      ],
+      "en": [
+       "we want to shoot a music video inside the car, can we do that",
+       "photographer needs the limo for a couple hours, is that possible",
+       "can the driver stop at three spots for a photo session"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les trajets longue distance entre régions",
+      "en": "long-distance trips between regions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser les trajets longue distance entre régions.",
+      "en": "You can also arrange long-distance trips between regions."
+     },
+     "deny": {
+      "fr": "Les trajets longue distance entre régions ne font pas partie de l'offre.",
+      "en": "Long-distance trips between regions are not part of this offer."
+     },
+     "requests": {
+      "fr": [
+       "Lyon-Marseille aller-retour pour un mariage, c'est faisable ?",
+       "on doit aller à Bordeaux depuis Nantes en une journée",
+       "un trajet de six heures pour une réunion, c'est quel tarif ?"
+      ],
+      "en": [
+       "can you drive us from Paris to Brussels and back in one day",
+       "how much for a trip to the Alps from Geneva",
+       "we need a driver for a five hour journey out of town on sunday"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "party-bus-booking",
@@ -1207,7 +1767,87 @@
      "Not in my scope, I book party buses and themes.",
      "I handle reservations playlists and group coordination."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la décoration intérieure du bus",
+      "en": "interior decoration of the bus"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller la décoration intérieure du bus pour la fête.",
+      "en": "You also advise on the bus's interior decoration for the party."
+     },
+     "deny": {
+      "fr": "La décoration intérieure du bus n'est pas du ressort de l'assistant.",
+      "en": "Interior decoration of the bus is outside this assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "on veut des guirlandes lumineuses dans le bus, c'est possible ?",
+       "quelle déco pour un anniversaire des 30 ans ?",
+       "faut des ballons ou ça craint dans le bus ?"
+      ],
+      "en": [
+       "can we hang fairy lights inside the bus",
+       "what decor works for a 40th birthday bus",
+       "balloons inside, will they survive the ride"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise en place d'un karaoké à bord",
+      "en": "setting up karaoke on board"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à prévoir un karaoké à bord du bus.",
+      "en": "You can also help plan karaoke on board the bus."
+     },
+     "deny": {
+      "fr": "Le karaoké à bord n'est pas proposé par le service.",
+      "en": "Karaoke on board is not something this service provides."
+     },
+     "requests": {
+      "fr": [
+       "les gens peuvent chanter au micro dans le bus ?",
+       "faut un ampli pour un karaoké ou le bus a déjà un système ?",
+       "on veut chanter toute la route, vous gérez ça ?"
+      ],
+      "en": [
+       "can people sing into a mic during the ride",
+       "does the bus have karaoke or do we bring our own",
+       "we want a karaoke setup for the whole trip, is that doable"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les règles de sécurité pour les passagers à bord",
+      "en": "safety rules for passengers on board"
+     },
+     "allow": {
+      "fr": "Tu peux aussi rappeler les règles de sécurité pour les passagers à bord.",
+      "en": "You can also remind passengers of the safety rules on board."
+     },
+     "deny": {
+      "fr": "Les règles de sécurité à bord ne relèvent pas de cet assistant.",
+      "en": "Onboard safety rules are not handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "peut-on rester debout dans le bus pendant qu'il roule ?",
+       "combien de personnes max assises et debout ?",
+       "les enfants peuvent monter avec leurs parents ?"
+      ],
+      "en": [
+       "can people stand up while the bus is moving",
+       "what's the max number of people allowed",
+       "is it ok to bring a few kids along for the party bus"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

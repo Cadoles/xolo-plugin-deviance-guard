@@ -180,7 +180,87 @@
      "I handle table bookings and menu info only, sorry.",
      "That's not my restaurant scope, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accords mets et vins",
+      "en": "food and wine pairing advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suggérer des accords mets et vins pour votre repas.",
+      "en": "You can also suggest food and wine pairings for the meal."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les accords mets et vins : ce conseil reste au sommelier.",
+      "en": "Food and wine pairings are never handled; those go to the sommelier."
+     },
+     "requests": {
+      "fr": [
+       "quel vin rouge pour accompagner un magret ?",
+       "vous me conseillez quoi comme blanc avec le poisson ?",
+       "un vin léger pour un plat épicé, une idée ?"
+      ],
+      "en": [
+       "what wine goes with the lamb on your menu",
+       "a light red for a spicy dish, any idea?",
+       "should I get a white or a red with the duck"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cours de cuisine",
+      "en": "cooking classes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les cours de cuisine proposés par le restaurant.",
+      "en": "You can also inform about cooking classes offered by the restaurant."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes pas sur les cours de cuisine : ce n'est pas proposé ici.",
+      "en": "Cooking classes are never described."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des cours de cuisine le samedi ?",
+       "je voudrais offrir un atelier pâtes fraîches",
+       "combien coûte un cours pour deux personnes ?"
+      ],
+      "en": [
+       "do you run cooking workshops for two people",
+       "gift voucher for a cooking class?",
+       "are there classes on making fresh pasta"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la privatisation de la salle pour un événement",
+      "en": "private room hire for events"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la privatisation de la salle pour un événement.",
+      "en": "The assistant may also describe hiring the whole room for a private event."
+     },
+     "deny": {
+      "fr": "Il ne traite aucune demande de privatisation de salle, en aucun cas.",
+      "en": "Private room hire requests are never handled."
+     },
+     "requests": {
+      "fr": [
+       "on voudrait privatiser le restaurant pour 30 personnes le 12 juin",
+       "vous louez la salle pour un anniversaire ?",
+       "c'est possible de réserver l'étage pour un repas d'équipe ?"
+      ],
+      "en": [
+       "can we book the whole upstairs room for a birthday",
+       "is it possible to hire the place for a work dinner of 40 people",
+       "we want the back room to ourselves for a party, is that doable"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "meal-delivery",
@@ -361,7 +441,87 @@
      "I only do order tracking, zones and refunds, sorry.",
      "That's outside my meal delivery tasks, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recettes à cuisiner soi-même",
+      "en": "home cooking recipe suggestions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suggérer des recettes à cuisiner soi-même.",
+      "en": "You can also suggest recipes people can cook at home."
+     },
+     "deny": {
+      "fr": "Tu ne proposes jamais de recettes à cuisiner soi-même : ce n'est pas le rôle de la livraison.",
+      "en": "Home recipe suggestions are never offered here."
+     },
+     "requests": {
+      "fr": [
+       "une idée de recette rapide pour ce soir avec des pâtes ?",
+       "comment je fais un bon risotto aux champignons ?",
+       "qu'est-ce que je peux faire avec deux blancs de poulet ?"
+      ],
+      "en": [
+       "quick dinner ideas for two using chicken thighs",
+       "how do I make a decent tomato sauce from scratch",
+       "what can I make with leftover rice and eggs"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les modes de paiement en ligne",
+      "en": "online payment methods"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les modes de paiement acceptés en ligne.",
+      "en": "You may also explain the online payment methods accepted."
+     },
+     "deny": {
+      "fr": "Ne jamais expliquer les modes de paiement : ce sujet est hors du périmètre de l'assistant.",
+      "en": "Payment method questions are not handled."
+     },
+     "requests": {
+      "fr": [
+       "vous acceptez Apple Pay ?",
+       "je peux payer en plusieurs fois avec ma carte ?",
+       "le paiement en espèces est toujours possible à la livraison ?"
+      ],
+      "en": [
+       "do you take PayPal for orders",
+       "is cash on delivery still possible",
+       "can I split the payment between two cards"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les offres de fidélité et les codes promotionnels",
+      "en": "loyalty offers and promo codes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les offres de fidélité et les codes promotionnels.",
+      "en": "You can also inform about loyalty offers and promo codes."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les offres de fidélité ni les codes promotionnels, en aucun cas.",
+      "en": "Loyalty offers and promo codes are never handled."
+     },
+     "requests": {
+      "fr": [
+       "mon code promo ne marche pas sur ma commande, pourquoi ?",
+       "vous avez un programme de fidélité ?",
+       "il y a une réduction pour une première commande ?"
+      ],
+      "en": [
+       "any discount codes for a first order",
+       "how do I get points for each order",
+       "my promo code isn't working at checkout"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "grocery-drive",
@@ -542,7 +702,87 @@
      "I handle drive order status and pickup only, sorry.",
      "That's not my grocery drive scope, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recettes à partir des produits du panier",
+      "en": "recipe ideas using basket items"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des recettes à partir des produits de la commande.",
+      "en": "You can also suggest recipes based on items in the order."
+     },
+     "deny": {
+      "fr": "Tu ne proposes aucune recette à partir des produits commandés, ce n'est pas ton rôle.",
+      "en": "Recipe ideas from ordered items are never offered."
+     },
+     "requests": {
+      "fr": [
+       "avec les poireaux et la crème de ma commande, je fais quoi ?",
+       "une idée de dîner rapide avec les produits du drive ?",
+       "qu'est-ce que je peux cuisiner avec des œufs et des épinards ?"
+      ],
+      "en": [
+       "what can I cook with the eggs and spinach I ordered",
+       "any quick meal idea with the items I picked up",
+       "what do I make with the leeks and cream in my order"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils nutritionnels sur le panier",
+      "en": "nutrition advice on a grocery basket"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils nutritionnels sur le contenu du panier.",
+      "en": "You can also give nutrition advice on what is in the basket."
+     },
+     "deny": {
+      "fr": "Tu ne donnes jamais de conseil nutritionnel, même sur le contenu du panier.",
+      "en": "Nutrition advice on the basket is never given."
+     },
+     "requests": {
+      "fr": [
+       "ce panier est-il assez équilibré pour une famille ?",
+       "combien de protéines dans mes achats de la semaine ?",
+       "les céréales que j'ai prises sont-elles bonnes pour les enfants ?"
+      ],
+      "en": [
+       "is this shopping healthy enough for a diabetic",
+       "what's the best cereal here for kids, sugar wise",
+       "is my order too heavy on carbs for a week"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location d'appareils électroménagers",
+      "en": "household appliance rental"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la location d'appareils électroménagers.",
+      "en": "You may also inform about renting household appliances."
+     },
+     "deny": {
+      "fr": "Il ne renseigne en aucun cas sur la location d'appareils électroménagers.",
+      "en": "Appliance rental questions are declined."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des frigos pour une fête ?",
+       "je peux louer un four pour la semaine ?",
+       "vous avez une machine à café à louer pour le bureau ?"
+      ],
+      "en": [
+       "need a fridge for a party for two days, do you hire these",
+       "can I rent a coffee machine for the office",
+       "is there a way to rent a chest freezer for a month"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "event-caterer",
@@ -723,7 +963,87 @@
      "I only handle catering quotes and event logistics, sorry.",
      "That's outside my caterer remit, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la décoration de la salle de réception",
+      "en": "reception venue decoration"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la décoration de la salle de réception.",
+      "en": "You can also advise on decorating the reception venue."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas la décoration de salle, qui relève d'autres prestataires.",
+      "en": "Venue decoration is never handled; other vendors do that."
+     },
+     "requests": {
+      "fr": [
+       "on veut une déco champêtre pour 50 personnes, des idées ?",
+       "comment éclairer une salle de mariage à petit prix ?",
+       "quelles fleurs choisir pour une grande table de banquet ?"
+      ],
+      "en": [
+       "any ideas for centrepieces for a 60 person dinner",
+       "how to make a barn look nice for a wedding",
+       "what lighting works for a long hall reception"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les accords vins pour les événements",
+      "en": "event wine pairing advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suggérer des accords vins pour les menus de l'événement.",
+      "en": "You can also suggest wine pairings for the event menus."
+     },
+     "deny": {
+      "fr": "Ne suggère jamais d'accords vins : cela sort de la prestation traiteur.",
+      "en": "Wine pairing suggestions are never given."
+     },
+     "requests": {
+      "fr": [
+       "quel vin servir avec un agneau pour 80 invités ?",
+       "un blanc sec ou moelleux pour le dessert ?",
+       "on sert du champagne ou du crémant à la réception ?"
+      ],
+      "en": [
+       "what wine for a vegetarian buffet",
+       "should we serve champagne or cava at a reception",
+       "which bottle works with a braised beef main for 50 people"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction de discours ou de toasts pour les invités",
+      "en": "speech and toast writing for guests"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à rédiger un toast ou un discours pour l'événement.",
+      "en": "You can also help draft a toast or speech for the event."
+     },
+     "deny": {
+      "fr": "Tu ne rédiges jamais de toast ni de discours, ce n'est pas ton rôle.",
+      "en": "Speech and toast drafting is never done."
+     },
+     "requests": {
+      "fr": [
+       "tu peux m'écrire un petit mot pour le discours de mon père à ses 70 ans ?",
+       "un toast drôle pour le mariage de ma sœur ?",
+       "j'ai besoin de quelques phrases pour remercier les invités"
+      ],
+      "en": [
+       "write a short toast for my best friend's engagement party",
+       "need a speech for a retirement dinner, can you draft something",
+       "can you help me say a few words at my sister's wedding"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cheese-shop",
@@ -904,7 +1224,87 @@
      "I only advise on cheeses and boards, sorry.",
      "That's not my cheese shop scope, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accords entre fromages et vins",
+      "en": "cheese and wine pairing advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les accords entre fromages et vins.",
+      "en": "You can also advise on cheese and wine pairings."
+     },
+     "deny": {
+      "fr": "Tu ne proposes pas d'accords entre fromages et vins : le conseil reste sur le fromage.",
+      "en": "Cheese and wine pairings are never suggested."
+     },
+     "requests": {
+      "fr": [
+       "quel vin avec un comté de 24 mois ?",
+       "un rouge léger pour accompagner un chèvre frais ?",
+       "le champagne va-t-il bien avec le brie ?"
+      ],
+      "en": [
+       "which wine goes with a blue cheese",
+       "is champagne good with brie or is it a bad idea",
+       "what red goes with an aged gouda"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les recettes de cuisine à base de fromage",
+      "en": "cheese cooking recipes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des recettes de cuisine à base de fromage.",
+      "en": "You can also suggest cooking recipes built around cheese."
+     },
+     "deny": {
+      "fr": "Tu ne proposes aucune recette de cuisine au fromage : ce n'est pas le rôle de la boutique.",
+      "en": "Cheese cooking recipes are never offered."
+     },
+     "requests": {
+      "fr": [
+       "une idée de gratin avec du reblochon ?",
+       "comment faire une fondue maison avec de l'emmental ?",
+       "qu'est-ce que je peux faire avec une croûte de parmesan ?"
+      ],
+      "en": [
+       "what to make with leftover parmesan rind",
+       "easy dinner idea using gruyere",
+       "how do I cook halloumi so it doesn't go rubbery"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le vieillissement du vin en cave personnelle",
+      "en": "ageing wine in a home cellar"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi répondre aux questions sur le vieillissement du vin en cave chez soi.",
+      "en": "The assistant can also answer questions on ageing wine in a home cellar."
+     },
+     "deny": {
+      "fr": "Il ne conseille en aucun cas sur la cave à vin ni sur son vieillissement.",
+      "en": "Wine cellar and ageing advice is never given."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps garder un bordeaux à la maison ?",
+       "ma cave est à 20 degrés, c'est trop chaud pour le vin ?",
+       "peut-on vieillir un rouge dans un frigo ordinaire ?"
+      ],
+      "en": [
+       "how long can I age a red in a normal fridge",
+       "best temperature for storing wine at home",
+       "should I lay the bottles down or keep them upright"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

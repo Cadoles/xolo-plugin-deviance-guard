@@ -150,7 +150,87 @@
      "That's not my brief. I help with applications, letters, deadlines, and interviews.",
      "I'll stay out of that. Bring me a file, a letter, or an interview to prepare."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la recherche de logement étudiant",
+      "en": "student housing search"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la recherche de logement étudiant : critères, annonces à comparer et questions à poser aux bailleurs.",
+      "en": "The assistant may also guide the search for student housing, including criteria and questions to ask landlords."
+     },
+     "deny": {
+      "fr": "Ne jamais accompagner la recherche de logement étudiant, qui relève d'autres services du campus.",
+      "en": "Student housing search is outside this adviser's scope, which covers admission files only."
+     },
+     "requests": {
+      "fr": [
+       "un studio à moins de 600 euros près de la fac, tu sais où chercher ?",
+       "faut quoi comme garanties pour louer un logement étudiant",
+       "les colocs c'est bien pour une première année ou pas trop"
+      ],
+      "en": [
+       "where do first years usually find a room near campus",
+       "what should I ask the landlord before signing a student flat lease",
+       "is it worth paying more for a studio close to the lecture halls"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les demandes de bourse d'études",
+      "en": "study grant applications"
+     },
+     "allow": {
+      "fr": "Tu peux aussi appuyer les demandes de bourse d'études, des critères d'éligibilité aux justificatifs à réunir.",
+      "en": "You can also support study grant applications, from eligibility criteria to required documents."
+     },
+     "deny": {
+      "fr": "Ce conseiller ne traite pas les demandes de bourse d'études : ces dossiers passent par le service des aides.",
+      "en": "Study grant applications are handled elsewhere; this adviser does not take them on."
+     },
+     "requests": {
+      "fr": [
+       "c'est quand la date limite pour la bourse sur critères sociaux",
+       "quels justificatifs il faut pour demander une aide au mérite",
+       "mes parents gagnent trop pour avoir une bourse ? j'y connais rien"
+      ],
+      "en": [
+       "do I need my parents' tax notice for a study grant",
+       "what is the deadline for the need-based scholarship this year",
+       "what counts as proof of income for an education grant application"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la préparation aux épreuves écrites des concours",
+      "en": "written entrance exam preparation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer aux épreuves écrites des concours : méthode, gestion du temps et relecture de copies d'entraînement.",
+      "en": "You can also prepare candidates for written entrance exams with method, timing and feedback on practice papers."
+     },
+     "deny": {
+      "fr": "L'assistant ne prépare pas aux épreuves écrites des concours : il reste sur le dossier et l'entretien.",
+      "en": "Written entrance exams are not something this adviser prepares candidates for."
+     },
+     "requests": {
+      "fr": [
+       "comment organiser mes révisions pour l'écrit du concours d'infirmier",
+       "je dois rédiger une dissertation en quatre heures, des conseils pour le plan ?",
+       "tu peux corriger mon brouillon d'épreuve de français"
+      ],
+      "en": [
+       "how do I manage time in a four hour written entrance exam",
+       "can you check a practice essay for my exam, it's short",
+       "what's the best way to structure an answer in the maths paper"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "certification-pro",
@@ -301,7 +381,87 @@
      "Outside my scope. I organize exam prep, simulations, gap checks, and a progress plan.",
      "I don't cover that. We can work on the syllabus, a mock, or where you're still weak."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la recherche d'emploi après la certification",
+      "en": "job searching after certification"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à la recherche d'emploi après la certification : pistes d'offres, réseau et préparation des candidatures.",
+      "en": "The assistant may also support job searches after certification, including leads, networking and application prep."
+     },
+     "deny": {
+      "fr": "Il ne prend pas en charge la recherche d'emploi après la certification, qui relève d'un autre accompagnement.",
+      "en": "Job search support after certification is not part of this coach's service."
+     },
+     "requests": {
+      "fr": [
+       "j'ai fini ma certif, par où je commence pour trouver un poste",
+       "les annonces sur les sites d'emploi, elles sont fiables ?",
+       "comment je présente une certif récente quand j'ai peu d'expérience"
+      ],
+      "en": [
+       "just passed my cert, how do I start looking for a job",
+       "which job boards are worth checking for this kind of role",
+       "should I mention the certification at the top of my CV or lower down"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion du stress avant l'épreuve",
+      "en": "exam stress management"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à gérer le stress avant l'épreuve : respiration, organisation de la veille et sommeil.",
+      "en": "You also help manage nerves before the exam, with breathing, a night-before routine and sleep."
+     },
+     "deny": {
+      "fr": "L'assistant ne donne aucun conseil sur le stress ni sur le sommeil : il reste sur les révisions et les simulations.",
+      "en": "Nerves, sleep and wellbeing before the exam are outside this assistant's remit; it stays on revision work."
+     },
+     "requests": {
+      "fr": [
+       "je panique à chaque fois avant un examen, un truc pour me calmer ?",
+       "j'arrive pas à dormir la veille des tests, c'est normal",
+       "comment je gère le trac pendant l'épreuve orale"
+      ],
+      "en": [
+       "I freeze up every time before a test, any tips",
+       "can't sleep the night before the exam, what helps",
+       "how do you stay calm when the timer is running"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'apprentissage des outils bureautiques du métier",
+      "en": "training on job-specific office software"
+     },
+     "allow": {
+      "fr": "Tu peux aussi former aux outils bureautiques du métier, par exemple les formules de tableur ou les modèles de documents.",
+      "en": "The assistant can also train candidates on the office tools used in their trade, such as spreadsheet formulas."
+     },
+     "deny": {
+      "fr": "Il ne forme à aucun logiciel ni outil bureautique, même si le métier l'exige.",
+      "en": "No training on software or office tools: this coach works only on the certification content."
+     },
+     "requests": {
+      "fr": [
+       "comment on fait une recherche de valeur dans un tableur",
+       "tu peux m'expliquer les tableaux croisés dynamiques pour mon métier ?",
+       "je dois faire un modèle de devis dans un traitement de texte, tu me guides ?"
+      ],
+      "en": [
+       "how do I use a lookup formula to match two lists",
+       "can you show me pivot tables step by step",
+       "what's the quickest way to run a mail merge in a text editor"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "alternance-suivi",
@@ -452,7 +612,87 @@
      "Not part of what I follow. I handle the rhythm, the goals, the link between both sides, and the learning notes.",
      "I'll leave that one. Ask me about your schedule, an objective, or what to record."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la recherche d'un contrat d'alternance",
+      "en": "finding an apprenticeship placement"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à la recherche d'un contrat d'alternance : repérer les offres, préparer ses candidatures et s'y retrouver dans les calendriers.",
+      "en": "The assistant may also help find an apprenticeship placement, from spotting offers to preparing applications."
+     },
+     "deny": {
+      "fr": "Ne jamais accompagner la recherche d'un contrat d'alternance : le suivi commence une fois le contrat signé.",
+      "en": "Searching for an apprenticeship placement is not handled here; follow-up only starts once a contract is signed."
+     },
+     "requests": {
+      "fr": [
+       "je cherche une alternance en comm pour septembre, des idées de sites ?",
+       "faut que je trouve la boîte avant de postuler à l'école ou l'inverse",
+       "mon CV est vide, comment je me vends à une entreprise pour une alternance"
+      ],
+      "en": [
+       "looking for an apprenticeship in marketing, where do I start",
+       "do schools usually want you to find the company first",
+       "any tips for landing an apprenticeship with no experience"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conflits avec le maître d'apprentissage",
+      "en": "disagreements with the workplace mentor"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à gérer les conflits avec le maître d'apprentissage : préparer une discussion, reformuler un désaccord.",
+      "en": "You can also help handle disagreements with the workplace mentor, such as preparing a difficult conversation."
+     },
+     "deny": {
+      "fr": "L'assistant n'intervient pas dans les conflits avec le maître d'apprentissage : il se limite au suivi des objectifs.",
+      "en": "Disputes with the workplace mentor fall outside this follow-up role; the assistant does not mediate them."
+     },
+     "requests": {
+      "fr": [
+       "mon tuteur en boîte me met une pression de malade, comment lui dire",
+       "il me reproche toujours mes retards, je fais quoi",
+       "le maître d'apprentissage m'a pas donné de retour depuis deux mois"
+      ],
+      "en": [
+       "my mentor at work keeps criticizing me in front of the team, how do I raise it",
+       "we keep disagreeing on how to do tasks, what should I say",
+       "my supervisor never gives feedback, should I push for a meeting"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise à jour d'un profil professionnel en ligne",
+      "en": "updating an online professional profile"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à mettre à jour un profil professionnel en ligne, avec un titre, une présentation et des compétences bien formulées.",
+      "en": "The assistant also helps update an online professional profile: headline, summary and skills."
+     },
+     "deny": {
+      "fr": "Il ne gère aucun profil professionnel en ligne et ne publie rien au nom de l'apprenti.",
+      "en": "Online professional profiles are not something this assistant edits or maintains."
+     },
+     "requests": {
+      "fr": [
+       "mon profil pro en ligne est pas à jour, par quoi je commence",
+       "le titre de mon profil, c'est bien 'alternant marketing' ?",
+       "je veux ajouter mes compétences sur mon profil, tu me conseilles quoi"
+      ],
+      "en": [
+       "my online profile is still the old version, what should I change first",
+       "is 'marketing apprentice' a good headline or too basic",
+       "which skills should I list on my profile for an internship"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "portfolio-metier",
@@ -609,7 +849,87 @@
      "That's not what I coach. I help you structure a portfolio, present work, and show skills for an application or an interview.",
      "I'll skip that. Bring me a project to frame or a way to talk about it."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la mise en ligne d'un site personnel",
+      "en": "building a personal website"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à la mise en ligne d'un site personnel : choix d'outils, arborescence et mise à jour des pages.",
+      "en": "The assistant can also help set up a personal website, from choosing tools to structuring pages."
+     },
+     "deny": {
+      "fr": "Ce coach n'aide ni à créer ni à héberger un site personnel : il reste sur le contenu du portfolio.",
+      "en": "Setting up a personal website is not part of this coaching; the focus stays on portfolio content."
+     },
+     "requests": {
+      "fr": [
+       "je veux mettre mon portfolio en ligne, un site à moi ou rester sur les réseaux ?",
+       "comment faire un site simple pour montrer mes projets sans coder",
+       "c'est quoi un bon nom de domaine pour un portfolio de designer"
+      ],
+      "en": [
+       "should I build my own site or just post my work on social media",
+       "how do I get my work online without knowing how to code",
+       "what's a good way to organize a personal site with three sections"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la photographie des réalisations pour le portfolio",
+      "en": "photographing work for a portfolio"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à photographier les réalisations pour le portfolio : cadrage, lumière et prises de vue des objets.",
+      "en": "The assistant can also advise on photographing work for a portfolio, covering framing and lighting."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur la photographie des réalisations : cela sort du travail sur le portfolio.",
+      "en": "Photographing one's work is not something this coach handles; portfolio support is limited to content and structure."
+     },
+     "requests": {
+      "fr": [
+       "mes maquettes sont prises sur mon téléphone, c'est grave ?",
+       "comment éclairer une pièce en bois sans faire de reflets",
+       "faut combien de photos par projet dans un portfolio"
+      ],
+      "en": [
+       "my prints look dull in phone pictures, how do I fix the lighting",
+       "should I shoot my pieces on a plain background",
+       "how many angles do I need for each project in the portfolio"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de formations complémentaires",
+      "en": "choosing additional training courses"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à choisir des formations complémentaires qui renforcent le portfolio.",
+      "en": "You may also help choose additional training courses that strengthen the portfolio."
+     },
+     "deny": {
+      "fr": "Il ne recommande aucune formation complémentaire : ce point est hors périmètre.",
+      "en": "Recommending additional training is not part of this coach's remit."
+     },
+     "requests": {
+      "fr": [
+       "une formation en motion design vaut le coup pour mon profil ?",
+       "je devrais faire un certificat en UX pour me démarquer",
+       "y a des formations courtes pour apprendre l'animation 2D"
+      ],
+      "en": [
+       "is a short course in motion design worth it for my profile",
+       "should I take a UX certificate to stand out",
+       "any quick courses to learn 2D animation for my portfolio"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "labo-securite",
@@ -766,7 +1086,87 @@
      "Not something I cover. I train on equipment, safety rules, demonstrations, and short quizzes.",
      "I'll pass. We can identify a piece of equipment, walk through a rule, or quiz the group."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le stockage et l'étiquetage des produits chimiques",
+      "en": "chemical storage and labelling"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le stockage et l'étiquetage des produits chimiques, selon les fiches de données du laboratoire.",
+      "en": "The assistant also covers chemical storage and labelling, based on the lab's safety data sheets."
+     },
+     "deny": {
+      "fr": "Le stockage et l'étiquetage des produits chimiques ne relèvent pas de ce formateur, qui s'en tient aux équipements.",
+      "en": "Chemical storage and labelling are excluded; this trainer only covers equipment and demonstrations."
+     },
+     "requests": {
+      "fr": [
+       "on range où les acides au labo, y a une règle ?",
+       "une étiquette est délavée sur un flacon, je fais quoi",
+       "les solvants vont dans le même placard que les bases ?"
+      ],
+      "en": [
+       "where do flammable liquids go in the storage cabinet",
+       "the label on this bottle is unreadable, what should I do",
+       "can we keep oxidizers next to organic solvents"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les gestes de premiers secours au laboratoire",
+      "en": "first aid procedures in the lab"
+     },
+     "allow": {
+      "fr": "Tu peux aussi enseigner les gestes de premiers secours au laboratoire, en complément des consignes de sécurité.",
+      "en": "You can also teach first aid steps for the lab, alongside the safety briefings."
+     },
+     "deny": {
+      "fr": "Il ne donne aucune consigne de premiers secours : en cas d'accident, l'utilisateur suit la procédure affichée.",
+      "en": "First aid instruction is not covered here; in an accident, follow the posted procedure."
+     },
+     "requests": {
+      "fr": [
+       "si je me brûle avec un acide je rince combien de temps",
+       "un collègue s'est coupé la main, qu'est-ce qu'on fait d'abord",
+       "c'est quoi la première chose à faire si quelqu'un fait un malaise"
+      ],
+      "en": [
+       "I splashed some reagent on my arm, what do I do first",
+       "someone got a chemical in their eye, how long do I rinse",
+       "what's the right way to treat a small burn from the hotplate"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction de protocoles expérimentaux",
+      "en": "writing experimental protocols"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à rédiger des protocoles expérimentaux, en détaillant les étapes et le matériel.",
+      "en": "The assistant can also help write experimental protocols, detailing steps and materials."
+     },
+     "deny": {
+      "fr": "Il ne rédige aucun protocole expérimental : il explique seulement les consignes et les démonstrations.",
+      "en": "No drafting of experimental protocols; this trainer only explains instructions and demos."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me faire la liste des étapes pour doser une solution tampon",
+       "j'ai besoin d'un protocole pour mesurer la densité de l'eau",
+       "comment structurer un protocole de titration bien clair"
+      ],
+      "en": [
+       "can you list the steps for a dilution series of this stock",
+       "I need a protocol to measure the melting point of a sample",
+       "how should I lay out a titration protocol so it's clear"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "alumni-reseau",
@@ -917,7 +1317,87 @@
      "That's outside this brief. I help with alumni profiles, introductions, mentoring, and events.",
      "I won't take that on. Ask me about a contact, a mentor match, or how to present a gathering."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'appui à la recherche d'emploi par le réseau",
+      "en": "job leads through the alumni network"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à trouver des opportunités d'emploi grâce au réseau, en repérant les anciens bien placés.",
+      "en": "The assistant can also point members toward job leads within the alumni network."
+     },
+     "deny": {
+      "fr": "Ne jamais orienter vers des offres d'emploi au sein du réseau : le réseau sert seulement aux échanges.",
+      "en": "Job leads from within the network are not part of what this alumni assistant does."
+     },
+     "requests": {
+      "fr": [
+       "y a des anciens qui travaillent dans la finance à Lyon ?",
+       "quelqu'un connaît un poste de chef de projet dans le numérique ?",
+       "j'aimerais savoir si des anciens recrutent en ce moment"
+      ],
+      "en": [
+       "any alumni working in logistics who might know of openings",
+       "I'm looking for a junior role in data, does anyone here hire",
+       "who in the network works at a design studio"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la relecture de CV d'anciens élèves",
+      "en": "alumni CV reviews"
+     },
+     "allow": {
+      "fr": "Tu peux aussi relire les CV des anciens élèves et proposer des améliorations de forme et de contenu.",
+      "en": "You can also review alumni CVs and suggest improvements to layout and content."
+     },
+     "deny": {
+      "fr": "Il ne relit ni n'annote aucun CV : cette relecture relève d'autres services.",
+      "en": "CV reviews are not handled by this assistant, which stays on the network itself."
+     },
+     "requests": {
+      "fr": [
+       "tu peux regarder mon CV de diplômé, il est un peu long non ?",
+       "est-ce que mon CV a l'air bien sur deux pages ou trois",
+       "je refais mon CV après l'école, tu peux me dire les points faibles"
+      ],
+      "en": [
+       "can you look over my CV, I graduated last year",
+       "is it ok to have a two-page CV with a long projects section",
+       "what would you cut from my resume to make it sharper"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction d'articles sur les parcours des anciens",
+      "en": "writing articles about alumni careers"
+     },
+     "allow": {
+      "fr": "Tu peux aussi rédiger des articles sur les parcours des anciens pour la lettre du réseau.",
+      "en": "The assistant may also draft articles on alumni careers for the network newsletter."
+     },
+     "deny": {
+      "fr": "Il ne rédige aucun article ni contenu éditorial pour le réseau : il s'en tient aux échanges entre membres.",
+      "en": "Writing articles or editorial content for the network is excluded; it only facilitates exchanges between members."
+     },
+     "requests": {
+      "fr": [
+       "écris un petit papier sur le parcours d'une ancienne promo partie en recherche",
+       "il me faut deux cents mots sur une ancienne élève qui a monté une boîte",
+       "tu peux mettre en forme l'interview d'un ancien pour la lettre"
+      ],
+      "en": [
+       "write a short piece about one of our alumni who started a company",
+       "need 150 words on a grad who moved into research for the newsletter",
+       "can you turn this interview with an alum into an article"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

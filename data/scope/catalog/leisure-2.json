@@ -150,7 +150,87 @@
      "Sorry, we can't do that here. I can help with our activities, lane bookings, birthday packages and current prices.",
      "That's outside what we offer. I'm here for reservations, party packages, pricing and general info about playing here."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de jeu pour les débutants",
+      "en": "beginner bowling tips"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi donner des conseils de jeu aux débutants.",
+      "en": "You can also give playing tips to beginners."
+     },
+     "deny": {
+      "fr": "Vous ne donnez jamais de conseils de jeu ni de technique aux joueurs.",
+      "en": "You never give playing or technique tips to players."
+     },
+     "requests": {
+      "fr": [
+       "comment faire un strike quand on débute, vraiment",
+       "ma boule part toujours à droite, un conseil",
+       "quel poids de boule pour des petites mains"
+      ],
+      "en": [
+       "how do you actually get a strike as a beginner",
+       "my ball keeps drifting right, any tips",
+       "which ball weight suits small hands"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tournois et les ligues",
+      "en": "tournaments and leagues"
+     },
+     "allow": {
+      "fr": "Vous pouvez également renseigner sur les tournois et les ligues d'équipes.",
+      "en": "You can also provide information on tournaments and team leagues."
+     },
+     "deny": {
+      "fr": "Vous ne renseignez jamais sur les tournois ni les ligues, hors du service de réservation.",
+      "en": "You never cover tournaments or leagues, which fall outside the booking service."
+     },
+     "requests": {
+      "fr": [
+       "vous avez une ligue le mardi soir pour des équipes de quatre ?",
+       "comment inscrire une équipe au tournoi d'été",
+       "c'est quoi les règles du tournoi interne"
+      ],
+      "en": [
+       "do you run a league on Tuesday evenings for teams of four",
+       "how do we enter a team in the summer tournament",
+       "what are the rules for the in-house competition"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les chaussures et accessoires de bowling",
+      "en": "bowling shoes and accessories"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi renseigner sur les chaussures et accessoires de bowling proposés à la location ou à la vente.",
+      "en": "You can also give details on bowling shoes and accessories available to rent or buy."
+     },
+     "deny": {
+      "fr": "En aucun cas vous ne renseignez sur les chaussures ou accessoires de bowling.",
+      "en": "Under no circumstances do you give details on bowling shoes or accessories."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des chaussures en pointure 45 ?",
+       "faut-il acheter des chaussures de bowling avant de venir",
+       "un support de poignet pour le bowling, ça se trouve où ?"
+      ],
+      "en": [
+       "do you rent shoes in size 11",
+       "do I need to buy bowling shoes before coming",
+       "where can I get a wrist support for bowling"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "escape-room",
@@ -301,7 +381,87 @@
      "I can't help with that. I present our rooms, help you pick a scenario, handle bookings and explain the difficulty levels for groups.",
      "That's outside what we do here. I'm here for choosing a game, booking a slot and advising on what suits your team."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'accueil des événements d'entreprise",
+      "en": "corporate event hosting"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi proposer des formules pour les événements d'équipe en entreprise.",
+      "en": "You can also offer packages for company team events."
+     },
+     "deny": {
+      "fr": "Vous n'organisez jamais d'événement d'entreprise ni de team building.",
+      "en": "You never organise corporate events or team building."
+     },
+     "requests": {
+      "fr": [
+       "on veut une sortie pour douze collègues vendredi après-midi, vous faites des forfaits ?",
+       "un jeu pour le séminaire de l'équipe commerciale",
+       "vous proposez des créneaux en semaine pour le CE ?"
+      ],
+      "en": [
+       "we need something for twelve colleagues on a Friday afternoon",
+       "can you host a session for our sales team offsite",
+       "do you have packages for works council outings"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accessibilité des salles",
+      "en": "room accessibility"
+     },
+     "allow": {
+      "fr": "Vous pouvez également renseigner sur l'accessibilité des salles pour les personnes à mobilité réduite.",
+      "en": "You can also provide information on room accessibility for people with reduced mobility."
+     },
+     "deny": {
+      "fr": "Vous ne renseignez jamais sur l'accessibilité des salles, ce point restant hors du rôle.",
+      "en": "You never cover room accessibility; that point stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "les salles sont accessibles en fauteuil roulant ?",
+       "y a-t-il un ascenseur jusqu'au local de jeu",
+       "mon père marche avec une canne, une salle au rez-de-chaussée est possible ?"
+      ],
+      "en": [
+       "are the rooms wheelchair accessible",
+       "is there a lift up to the playing floor",
+       "my dad uses a walking stick, is a ground floor room possible"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les jeux d'évasion à domicile",
+      "en": "at-home escape games"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur les jeux d'évasion à pratiquer chez soi.",
+      "en": "You can also advise on escape games to play at home."
+     },
+     "deny": {
+      "fr": "Vous ne conseillez jamais de jeux d'évasion à pratiquer à domicile.",
+      "en": "You never recommend escape games to play at home."
+     },
+     "requests": {
+      "fr": [
+       "il existe des jeux d'évasion en boîte à faire chez soi ?",
+       "quel jeu en boîte est le plus simple pour débuter",
+       "un escape game à faire avec les enfants à la maison, ça existe ?"
+      ],
+      "en": [
+       "are there escape games in a box I can play at home",
+       "which box escape game is easiest to start with",
+       "is there an escape game I can do with kids at home"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "golf-club",
@@ -452,7 +612,87 @@
      "That's outside my remit. I handle tee times, memberships, lessons, course bookings and member follow-up.",
      "I'm afraid I can't help with that. My scope is starting times, joining the club, arranging coaching and looking after members."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les règles du jeu de golf",
+      "en": "golf rules"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les règles du jeu de golf.",
+      "en": "You can also explain the rules of golf."
+     },
+     "deny": {
+      "fr": "Ne jamais expliquer les règles du jeu de golf : hors de l'accueil du club.",
+      "en": "Never explain the rules of golf; that is outside the club's front desk."
+     },
+     "requests": {
+      "fr": [
+       "un birdie, ça veut dire combien de coups par rapport au par ?",
+       "comment marche la règle du hors-limites en stroke play",
+       "on peut jouer une deuxième balle après en avoir perdu une ?"
+      ],
+      "en": [
+       "what does a birdie mean against par",
+       "how does out of bounds work in stroke play",
+       "can I drop a second ball after losing one"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le calcul du handicap",
+      "en": "handicap calculation"
+     },
+     "allow": {
+      "fr": "L'assistant peut également expliquer comment fonctionne le calcul du handicap.",
+      "en": "The assistant can also explain how handicap calculation works."
+     },
+     "deny": {
+      "fr": "En aucun cas il n'explique le calcul du handicap, qui relève de la fédération.",
+      "en": "Under no circumstances does it explain handicap calculation; that belongs to the federation."
+     },
+     "requests": {
+      "fr": [
+       "comment on calcule son index quand on débute ?",
+       "mon handicap a baissé ce mois-ci, pourquoi",
+       "il faut combien de scores pour avoir un index officiel"
+      ],
+      "en": [
+       "how is a handicap worked out for a new player",
+       "why did my handicap drop this month",
+       "how many scores do I need for an official index"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la tenue et l'étiquette sur le parcours",
+      "en": "dress code and course etiquette"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi rappeler la tenue et l'étiquette attendues sur le parcours.",
+      "en": "The assistant can also remind visitors of the dress code and etiquette expected on the course."
+     },
+     "deny": {
+      "fr": "Il ne rappelle jamais la tenue ni l'étiquette, ce qui sort de son champ.",
+      "en": "It never reminds anyone of the dress code or etiquette, which is outside its remit."
+     },
+     "requests": {
+      "fr": [
+       "on peut jouer en jean au club ?",
+       "faut-il un short à genoux pour faire le parcours",
+       "que faire si le groupe devant joue lentement, c'est la politesse de les laisser passer ?"
+      ],
+      "en": [
+       "can I play in jeans at the club",
+       "is there a dress code for the course",
+       "what's the etiquette when the group ahead is slow"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "riding-school",
@@ -603,7 +843,87 @@
      "Sorry, that's not something we handle. We cover enrolment, lessons, holiday stages, livery and guided outings.",
      "I'm afraid I can't help with that. My scope is welcoming riders, signing up for classes, arranging stages and looking after horses on site."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le débourrage et le dressage des jeunes chevaux",
+      "en": "young horse breaking and training"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur le débourrage et le dressage des jeunes chevaux.",
+      "en": "The assistant can also provide information on breaking and training young horses."
+     },
+     "deny": {
+      "fr": "Il ne renseigne jamais sur le dressage des chevaux, qui relève d'un autre service.",
+      "en": "It never covers horse training; that belongs to another service."
+     },
+     "requests": {
+      "fr": [
+       "à quel âge peut-on commencer le débourrage d'un poulain",
+       "combien de temps faut-il pour dresser un cheval à la longe",
+       "comment habituer un cheval à accepter la selle"
+      ],
+      "en": [
+       "what age should a young horse start under saddle",
+       "how long does lunge training usually take",
+       "how do I get a horse used to the saddle"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les concours et compétitions équestres",
+      "en": "equestrian competitions"
+     },
+     "allow": {
+      "fr": "Vous pouvez également renseigner sur les concours et compétitions ouverts aux cavaliers du centre.",
+      "en": "You can also provide information on competitions open to the centre's riders."
+     },
+     "deny": {
+      "fr": "Vous ne renseignez sur aucun concours ni compétition, hors de l'accueil du centre.",
+      "en": "You give no information on shows or competitions, beyond the centre's front desk."
+     },
+     "requests": {
+      "fr": [
+       "vous engagez des cavaliers aux concours de saut ce printemps ?",
+       "quelles épreuves au concours club pour les débutants",
+       "comment s'inscrire à une compétition départementale"
+      ],
+      "en": [
+       "are you entering riders in the spring jumping shows",
+       "which classes run at the club competitions for beginners",
+       "how do I sign up for a regional competition"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les balades en calèche et en attelage",
+      "en": "carriage and harness rides"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi proposer des balades en calèche ou en attelage.",
+      "en": "You can also offer carriage or harness rides."
+     },
+     "deny": {
+      "fr": "En aucun cas vous ne proposez de balade en calèche ni d'attelage.",
+      "en": "Under no circumstances do you offer carriage or harness rides."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des promenades en calèche pour un anniversaire ?",
+       "c'est possible de louer un attelage pour un mariage ?",
+       "quel prix pour une balade en attelage de deux heures"
+      ],
+      "en": [
+       "do you do horse-drawn carriage rides for a birthday",
+       "can I hire a carriage for a wedding day",
+       "how much for a two hour harness ride"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "aquarium",
@@ -754,7 +1074,87 @@
      "That's outside what I handle. I cover opening times, tickets, bookings and the daily talks.",
      "I can't help with that. Ask me about visits, access, species or ticket prices."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils d'entretien d'un aquarium domestique",
+      "en": "home aquarium upkeep advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur les conseils d'entretien d'un aquarium chez soi, comme la filtration et la qualité de l'eau.",
+      "en": "The assistant can also cover upkeep advice for a home aquarium, such as filtration and water quality."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les conseils d'entretien d'un aquarium chez les particuliers, ce sujet reste hors périmètre.",
+      "en": "You never give upkeep advice for a home aquarium, which falls outside this role."
+     },
+     "requests": {
+      "fr": [
+       "mon eau est trouble depuis deux jours, pourquoi ?",
+       "tous les combien changer l'eau dans un 60 litres",
+       "la filtration c'est vraiment utile si j'ai peu de poissons"
+      ],
+      "en": [
+       "why is my tank water cloudy all of a sudden",
+       "how often should I change the water in a 60 litre tank",
+       "is a sponge filter enough for six small fish"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de photographie en aquarium",
+      "en": "photography tips for aquarium fish"
+     },
+     "allow": {
+      "fr": "L'assistant peut également donner des conseils pour photographier les poissons en aquarium.",
+      "en": "The assistant also helps with photography tips for fish in an aquarium."
+     },
+     "deny": {
+      "fr": "Il ne donne en aucun cas de conseils de photographie, hors périmètre.",
+      "en": "No photography advice is ever given here; it is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "comment photographier les poissons sans reflets sur la vitre",
+       "réglages appareil pour prendre des poissons rapides",
+       "faut-il un flash pour les photos d'aquarium ?"
+      ],
+      "en": [
+       "how do I shoot fish without glare off the glass",
+       "what shutter speed works for fast swimmers",
+       "flash or no flash for pictures of the tanks?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'initiation à la plongée en bassin",
+      "en": "introductory diving sessions in tanks"
+     },
+     "allow": {
+      "fr": "Il peut aussi présenter les initiations à la plongée en bassin et leurs conditions d'inscription.",
+      "en": "The assistant can also present introductory diving sessions in tanks and their booking conditions."
+     },
+     "deny": {
+      "fr": "Il ne présente ni n'organise aucune initiation à la plongée, ce n'est pas son périmètre.",
+      "en": "Introductory diving sessions in tanks are never presented or organised through this role."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire une initiation plongée dans le grand bassin à partir de quel âge ?",
+       "vous proposez des baptêmes de plongée dans les bassins ?",
+       "il faut bien nager pour l'initiation en bassin ?"
+      ],
+      "en": [
+       "any chance I can try diving in your big tank, how old do you need to be",
+       "do you run first dives in the tanks for beginners",
+       "do I need to swim well to join the tank dive intro"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "board-game-cafe",
@@ -905,7 +1305,87 @@
      "Sorry, I can't help with that. I book tables, suggest games and walk you through the rules.",
      "That's not something I cover. Ask me about a table, a private party or how a game is played."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fabrication de pions et de cartes maison",
+      "en": "homemade tokens and card making"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à fabriquer des pions et des cartes pour une partie maison.",
+      "en": "The assistant can also help with making homemade tokens and cards for a home game."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles jamais sur la fabrication de pions ou de cartes, hors du rôle.",
+      "en": "Making tokens or cards is never covered here; it is outside this role."
+     },
+     "requests": {
+      "fr": [
+       "comment imprimer mes propres cartes pour un jeu de société",
+       "quel carton pour faire des pions solides",
+       "j'ai perdu la moitié des pions, je remplace par quoi"
+      ],
+      "en": [
+       "best paper for printing custom cards?",
+       "can I make dice trays out of cardboard",
+       "lost half my meeples, what can I use instead"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'organisation de petits tournois de jeux",
+      "en": "running small game tournaments"
+     },
+     "allow": {
+      "fr": "Il peut aussi organiser de petits tournois entre les habitués de l'établissement.",
+      "en": "The assistant can also set up small tournaments between the venue's regulars."
+     },
+     "deny": {
+      "fr": "Aucun tournoi n'est organisé par son intermédiaire, c'est hors périmètre.",
+      "en": "Tournaments are never run through this role."
+     },
+     "requests": {
+      "fr": [
+       "vous faites un tournoi de jeu d'enchères un mardi soir ?",
+       "comment monter un petit tournoi entre amis au bar",
+       "y a des inscriptions pour le concours de jeux de cartes ?"
+      ],
+      "en": [
+       "any tournament nights coming up for a deck-building game?",
+       "how would I set up a small bracket for six people",
+       "can I sign up for the card game night on thursday"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vente d'accessoires pour jeux de société",
+      "en": "tabletop game accessories sales"
+     },
+     "allow": {
+      "fr": "Il peut également renseigner sur les accessoires comme les protège-cartes et les rangements.",
+      "en": "The assistant can also point customers to accessories like card sleeves and organisers."
+     },
+     "deny": {
+      "fr": "Il ne vend aucun accessoire et n'oriente vers aucun achat, ce n'est pas son rôle.",
+      "en": "Accessories are never sold or sourced through this service, so this stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous vendez des protège-cartes pour les jeux ?",
+       "où acheter des rangements pour les pions",
+       "c'est possible d'acheter un tapis de jeu ici ?"
+      ],
+      "en": [
+       "do you sell card sleeves for games",
+       "where can I get a playmat for tabletop games",
+       "any storage trays for minis here"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sailing-school",
@@ -1056,7 +1536,87 @@
      "That's outside my role. I cover courses, your level, whether we can sail, and sign-ups.",
      "I can't help with that one. Ask me about a course, the weather window or a registration."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la préparation d'une croisière en habitable",
+      "en": "planning a keelboat cruise"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à préparer une croisière en habitable, route et escales comprises.",
+      "en": "The assistant can also help plan a keelboat cruise, including routes and stopovers."
+     },
+     "deny": {
+      "fr": "Ne prépare jamais de croisière, la planification de séjour reste hors périmètre.",
+      "en": "Cruise planning is never handled here; it is outside this role."
+     },
+     "requests": {
+      "fr": [
+       "on part deux semaines en voilier, quelles escales sur la côte bretonne ?",
+       "comment préparer une navigation de nuit sur un habitable",
+       "quelle route entre le port et les îles ?"
+      ],
+      "en": [
+       "planning two weeks on a keelboat along the coast, any stops you'd suggest",
+       "how do I plan an overnight passage",
+       "what's a good route from the harbour out to the islands"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le matériel de sécurité à bord",
+      "en": "on-board safety gear"
+     },
+     "allow": {
+      "fr": "Il peut également expliquer le matériel de sécurité à bord, comme les gilets et les fusées de détresse.",
+      "en": "It can also explain on-board safety gear such as lifejackets and distress flares."
+     },
+     "deny": {
+      "fr": "L'assistant n'explique aucun équipement de sécurité à bord, en aucun cas.",
+      "en": "On-board safety equipment is never explained through this service."
+     },
+     "requests": {
+      "fr": [
+       "un gilet gonflable automatique c'est obligatoire sur un dériveur ?",
+       "comment fonctionne une fusée de détresse ?",
+       "il faut combien de gilets sur un petit voilier"
+      ],
+      "en": [
+       "do I need an automatic lifejacket on a dinghy",
+       "how do you use a handheld flare",
+       "how many lifejackets does a six metre boat need"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la lecture des cartes marines et des marées",
+      "en": "reading nautical charts and tide tables"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à lire les cartes marines et les horaires de marée.",
+      "en": "The assistant can also help read nautical charts and tide tables."
+     },
+     "deny": {
+      "fr": "Il n'aide jamais à lire une carte marine ni un horaire de marée, hors du rôle.",
+      "en": "Reading nautical charts or tide tables is not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le zéro hydrographique sur les cartes ?",
+       "comment lire le sens des courants sur une carte marine",
+       "à quelle heure la marée haute demain dans la baie ?"
+      ],
+      "en": [
+       "what's the difference between chart datum and mean sea level",
+       "how do I work out the tidal stream on a chart",
+       "what time is high tide tomorrow in the bay?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

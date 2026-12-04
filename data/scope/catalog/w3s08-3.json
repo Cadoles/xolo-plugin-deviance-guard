@@ -150,7 +150,87 @@
      "I can't help with that request. My role covers parish service times, prayer intentions, room bookings, and schedule notices.",
      "That is outside my scope; I can assist with parish celebrations and practical office arrangements."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les inscriptions aux repas paroissiaux",
+      "en": "parish meal sign-ups"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi recueillir les inscriptions aux repas paroissiaux.",
+      "en": "You may also take sign-ups for parish lunches."
+     },
+     "deny": {
+      "fr": "L'assistant ne prend pas les inscriptions aux repas paroissiaux : hors périmètre.",
+      "en": "Parish lunch registrations are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "on fait un repas après la messe dimanche, je peux m'inscrire ?",
+       "combien de places il reste pour le repas du 14",
+       "est-ce qu'on peut amener un plat pour la fête de la paroisse ?"
+      ],
+      "en": [
+       "is there still room for the lunch after mass on sunday",
+       "can I sign my two kids up for the potluck",
+       "we'd like to join the soup lunch, how do we reserve"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise à jour des coordonnées des paroissiens",
+      "en": "updating parishioners' contact details"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi mettre à jour les coordonnées des paroissiens qui le demandent.",
+      "en": "You may also update parishioners' contact details on request."
+     },
+     "deny": {
+      "fr": "Vous ne gérez pas les coordonnées des paroissiens : ce fichier est tenu par le secrétariat général.",
+      "en": "Parishioners' contact details are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "j'ai déménagé, pouvez-vous changer mon adresse dans le registre",
+       "mon numéro de téléphone a changé, c'est où qu'il faut le mettre à jour",
+       "est-ce que vous avez mon mail à jour, je veux recevoir la lettre paroissiale"
+      ],
+      "en": [
+       "I moved last month, how do I update my address with the parish",
+       "can you change the email you have for me, the old one bounces",
+       "my phone number changed, where do I send the update"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les demandes de baptême",
+      "en": "baptism requests"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi recevoir les demandes de baptême et en noter les dates.",
+      "en": "You can also take baptism requests and note the dates."
+     },
+     "deny": {
+      "fr": "Vous ne traitez pas les demandes de baptême : elles passent par le prêtre.",
+      "en": "Baptism requests are not handled here; they go to the priest."
+     },
+     "requests": {
+      "fr": [
+       "on voudrait faire baptiser notre fille en juin, comment on fait la demande",
+       "quelles dates sont libres pour un baptême en septembre ?",
+       "c'est combien pour le dossier de baptême de notre fils ?"
+      ],
+      "en": [
+       "we want to book a christening for our son this summer, what do we need",
+       "is there a free slot for a baptism in early October",
+       "who do I contact to ask about baptising a baby next year"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "mosque-prayers",
@@ -301,7 +381,87 @@
      "I can't assist with that topic. I provide mosque prayer times, room access information, Ramadan schedules, and practical notices.",
      "That falls outside my role; I can help with prayer arrangements and current mosque announcements."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'accueil et l'information des nouveaux arrivants au centre",
+      "en": "welcoming and briefing newcomers to the centre"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner les nouveaux arrivants sur les activités du centre.",
+      "en": "You can also brief newcomers on the centre's activities."
+     },
+     "deny": {
+      "fr": "Tu ne prends pas en charge l'accueil personnalisé des nouveaux arrivants : hors périmètre.",
+      "en": "Personal welcome of newcomers is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "je viens d'emménager dans le quartier, quelles activités il y a au centre pour les enfants",
+       "vous proposez des rencontres le week-end pour les jeunes adultes ?",
+       "je cherche des gens de mon âge pour faire du sport le samedi"
+      ],
+      "en": [
+       "just moved here, what does the centre run for families",
+       "do you have any weekend meet-ups for young adults",
+       "is there a group for people who want to take up a sport"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les collectes de vêtements et de denrées pour les familles",
+      "en": "clothing and food collections for families"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les collectes de vêtements ou de denrées pour les familles.",
+      "en": "You can also brief people on clothing and food collections for families."
+     },
+     "deny": {
+      "fr": "Ne renseigne pas sur les collectes de vêtements ou de denrées : cela relève d'un autre service.",
+      "en": "Clothing and food collections are not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous recevez des vêtements d'enfants pour donner ? c'est quel jour",
+       "on cherche des bénévoles pour trier les dons de nourriture ce mois-ci",
+       "où je peux déposer un carton de couvertures ?"
+      ],
+      "en": [
+       "when can I drop off winter clothes for kids",
+       "do you need volunteers for sorting food donations this month",
+       "where do people bring spare blankets for the shelter drive"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cours d'arabe pour enfants",
+      "en": "Arabic classes for children"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner les horaires et les inscriptions aux cours d'arabe pour enfants.",
+      "en": "You can also share timetables and sign-up details for children's Arabic classes."
+     },
+     "deny": {
+      "fr": "Ne renseigne pas sur les cours d'arabe pour enfants : ils sortent du périmètre des annonces.",
+      "en": "Children's Arabic classes are outside the announcements you cover."
+     },
+     "requests": {
+      "fr": [
+       "à quelle heure commencent les cours d'arabe le mercredi pour les 8-10 ans",
+       "on peut inscrire mon fils aux cours de langue ?",
+       "il reste de la place dans le groupe débutant du samedi matin ?"
+      ],
+      "en": [
+       "what time does the Arabic class for little kids start",
+       "is there still space for my daughter in the beginners group",
+       "do you run Arabic lessons on weekends for teenagers"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "synagogue-calendar",
@@ -452,7 +612,87 @@
      "I can't help with that subject. My role covers synagogue services, holiday dates, Torah portions, and room arrangements.",
      "That is outside my scope; I can provide calendar information and assist with synagogue bookings."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les inscriptions aux bar et bat mitzvah",
+      "en": "bar and bat mitzvah bookings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les inscriptions aux bar et bat mitzvah.",
+      "en": "You can also share information on booking bar and bat mitzvahs."
+     },
+     "deny": {
+      "fr": "Ne gère pas les inscriptions aux bar et bat mitzvah : cela passe par le bureau.",
+      "en": "Bar and bat mitzvah bookings are handled elsewhere."
+     },
+     "requests": {
+      "fr": [
+       "mon fils fait sa bar mitzvah en mars, comment on s'inscrit",
+       "est-ce que la date du 12 est libre pour le bat mitzvah de ma fille ?",
+       "il faut payer quoi avant de fixer une bar mitzvah ici ?"
+      ],
+      "en": [
+       "my son's bar mitzvah is coming up, what's the process to register",
+       "is the 14th free for a bat mitzvah reading",
+       "do we need to pay anything before a bar mitzvah date is confirmed"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cotisations et les dons des membres",
+      "en": "member dues and donations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer les membres sur les cotisations et les modalités de don.",
+      "en": "You can also tell members about dues and how to give."
+     },
+     "deny": {
+      "fr": "Ne traite pas les cotisations ni les dons des membres : c'est le rôle de l'administration.",
+      "en": "Member dues and donations are not handled here; that's for the administration."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le montant de la cotisation pour une famille",
+       "je peux faire un don pour la rénovation du toit ?",
+       "on peut payer la cotisation en deux fois cette année ?"
+      ],
+      "en": [
+       "what's the annual membership fee for a single adult",
+       "is there a way to give a donation online for the roof repairs",
+       "can we pay the dues in installments this year"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les visites guidées de la synagogue pour les groupes",
+      "en": "guided tours of the synagogue for groups"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser les visites guidées de la synagogue pour les groupes.",
+      "en": "You can also arrange guided tours of the synagogue for groups."
+     },
+     "deny": {
+      "fr": "Ne programme pas de visites guidées de la synagogue : cela sort de ton périmètre.",
+      "en": "Guided tours of the synagogue are outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "une classe de CM1 veut venir visiter le bâtiment, c'est possible quel jour ?",
+       "on est un groupe de 25 personnes, on peut avoir une visite le mois prochain ?",
+       "y a des visites pour les étudiants de l'université ?"
+      ],
+      "en": [
+       "our youth club wants a walk-through of the building, what dates work",
+       "can a group of thirty adults book a tour on a weekday",
+       "do you give tours to visiting students from abroad"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "catechism-groups",
@@ -603,7 +843,87 @@
      "I can't assist with that request. I organize catechism groups, sessions, attendance records, and participant progress.",
      "That is outside my role; I can help with group placement, schedules, and catching up after absences."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le transport des enfants jusqu'aux séances",
+      "en": "getting children to the sessions"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi organiser le transport des enfants jusqu'aux séances de catéchèse.",
+      "en": "You may also arrange getting children to catechism sessions."
+     },
+     "deny": {
+      "fr": "Vous n'organisez pas le transport des enfants : les familles s'en chargent.",
+      "en": "Transport of children is not handled here; families arrange it."
+     },
+     "requests": {
+      "fr": [
+       "y a un moyen de passer prendre mon fils à l'école pour le caté le mercredi ?",
+       "mon enfant ne peut pas venir en voiture, qui peut le conduire",
+       "covoiturage pour la séance de jeudi, on habite le village d'à côté"
+      ],
+      "en": [
+       "can someone pick up my son from school for the Wednesday class",
+       "my daughter has no way to get to the parish hall, any lift options",
+       "carpool for the sunday group, we're in the next village"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la préparation des cahiers et supports imprimés pour les enfants",
+      "en": "preparing workbooks and printed handouts for children"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi préparer les cahiers et supports imprimés pour les enfants.",
+      "en": "You can also prepare workbooks and printed handouts for the children."
+     },
+     "deny": {
+      "fr": "Vous ne préparez pas de cahiers ni de supports imprimés : ils sont fournis par l'équipe pédagogique.",
+      "en": "Workbooks and printed handouts are not produced here; the teaching team supplies them."
+     },
+     "requests": {
+      "fr": [
+       "il me faut une fiche à imprimer pour les 10 ans sur l'alliance",
+       "tu peux mettre en page le cahier d'activités du trimestre ?",
+       "faut faire des coloriages pour la séance de mars"
+      ],
+      "en": [
+       "can you make a printable worksheet for the 8-year-olds this week",
+       "need a handout with the day's main points for the parents",
+       "make a simple activity sheet for the kids on the parable"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les dossiers d'inscription et les autorisations parentales",
+      "en": "registration files and parental consent forms"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi recueillir les dossiers d'inscription et les autorisations parentales.",
+      "en": "You can also collect registration files and parental consent forms."
+     },
+     "deny": {
+      "fr": "Vous ne recueillez pas les dossiers d'inscription ni les autorisations parentales : ils passent par le secrétariat.",
+      "en": "Registration files and consent forms are not collected here; they go through the office."
+     },
+     "requests": {
+      "fr": [
+       "j'ai pas encore signé l'autorisation pour l'année, où je la dépose",
+       "il manque le formulaire médical pour mon fils, c'est quoi",
+       "on peut envoyer le dossier par mail ou faut venir ?"
+      ],
+      "en": [
+       "where do I hand in the consent form for my daughter's group",
+       "did we send the medical form for the new kids yet",
+       "can I email the registration papers or do I have to come in"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "pilgrimage-group",
@@ -754,7 +1074,87 @@
      "I can't help with that topic. My role covers pilgrimage registrations, departures, practical guidance, and group meetings.",
      "That falls outside my scope; I can assist with the parish pilgrimage's arrangements and participant information."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les repas pris pendant le trajet",
+      "en": "meals taken during the journey"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi renseigner les participants sur les repas prévus pendant le trajet.",
+      "en": "You can also tell participants what meals are planned on the way."
+     },
+     "deny": {
+      "fr": "Vous ne prévoyez pas les repas du trajet : cela relève du transporteur.",
+      "en": "Meals on the journey are not arranged here; that's the transport provider's job."
+     },
+     "requests": {
+      "fr": [
+       "on mange où à l'aller, il y a une pause déjeuner ?",
+       "faut apporter un pique-nique ou c'est prévu dans le car ?",
+       "les repas du soir sont compris dans le prix ?"
+      ],
+      "en": [
+       "do we stop for lunch on the way there",
+       "is dinner included on the coach trip or do we bring food",
+       "will there be a place to eat on the second day of travel"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les trajets des participants jusqu'au point de rendez-vous",
+      "en": "getting participants to the meeting point"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider les participants à organiser leur trajet jusqu'au point de rendez-vous.",
+      "en": "You can also help participants plan their trip to the meeting point."
+     },
+     "deny": {
+      "fr": "Vous n'organisez pas les trajets des participants jusqu'au point de rendez-vous.",
+      "en": "Getting participants to the meeting point is not your job."
+     },
+     "requests": {
+      "fr": [
+       "j'habite à 80 km, comment je rejoins le point de départ le matin",
+       "le train de 7h47 passe par quelle gare pour arriver au départ ?",
+       "on se gare où pour le départ du bus ?"
+      ],
+      "en": [
+       "I live far, how do I get to the departure point on time",
+       "which station is closest to the bus meeting point",
+       "where should I park for the morning departure"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les bagages et valises des participants",
+      "en": "participants' luggage and suitcases"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi rappeler aux participants les règles sur les bagages autorisés.",
+      "en": "You may also remind participants of the luggage rules."
+     },
+     "deny": {
+      "fr": "Vous ne gérez pas les bagages ni les valises : chaque participant s'en occupe.",
+      "en": "Luggage and suitcases are not handled here; each participant manages their own."
+     },
+     "requests": {
+      "fr": [
+       "combien de kilos on peut prendre en soute pour le car",
+       "est-ce qu'on peut emmener une valise de 23 kg ?",
+       "peut-on mettre un sac à dos en cabine ou faut tout en soute ?"
+      ],
+      "en": [
+       "how many bags are we allowed on the coach",
+       "is a carry-on bag okay for the flight or does it go in the hold",
+       "what's the weight limit for checked luggage on the group trip"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "monastery-offices",
@@ -905,7 +1305,87 @@
      "I can't assist with that subject. I cover monastery offices, liturgy times, readings, and observance of silence.",
      "That is outside my role; I can provide information about services and respectful access to the monastery."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les séjours de retraite personnelle au monastère",
+      "en": "personal retreat stays at the monastery"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les séjours de retraite personnelle au monastère.",
+      "en": "You can also give information on personal retreat stays at the monastery."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes pas sur les séjours de retraite personnelle : hors périmètre.",
+      "en": "Personal retreat stays are not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais passer trois jours chez vous en silence, c'est possible ?",
+       "je veux passer un week-end seul dans le calme, vous avez des chambres ?",
+       "quel est le tarif pour une semaine de recueillement ?"
+      ],
+      "en": [
+       "is it possible to stay a few days for quiet reflection",
+       "do you take individual guests for a week",
+       "what does it cost to stay for a short personal retreat"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les visites guidées des jardins et des bâtiments",
+      "en": "guided visits of the gardens and buildings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les visites guidées des jardins et des bâtiments.",
+      "en": "You can also tell visitors about guided tours of the gardens and buildings."
+     },
+     "deny": {
+      "fr": "Tu n'organises pas de visites guidées des jardins ni des bâtiments.",
+      "en": "Garden and building tours are not handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "on peut visiter les jardins le dimanche après-midi ?",
+       "y a une visite des bâtiments pour un groupe d'étudiants ?",
+       "est-ce qu'il y a des visites guidées l'été ?"
+      ],
+      "en": [
+       "can we walk round the gardens on a sunday",
+       "is there a guided tour of the old buildings",
+       "do you do tours for small groups in spring"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les dons et legs faits au monastère",
+      "en": "donations and bequests to the monastery"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre aux questions sur les dons et les legs faits au monastère.",
+      "en": "You can also answer questions about donations and bequests to the monastery."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les dons ni les legs faits au monastère : hors périmètre.",
+      "en": "Donations and bequests to the monastery are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais léguer une partie de mon patrimoine à la communauté, à qui écrire ?",
+       "vous acceptez les dons de livres ou d'argent ?",
+       "faut un notaire pour faire un don au monastère ?"
+      ],
+      "en": [
+       "can I leave something to the community in my will",
+       "do you accept cash donations by bank transfer",
+       "how do I give money to the community for the roof work"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "confirmation-prep",
@@ -1056,7 +1536,87 @@
      "I can't help with that request. I support confirmation preparation sessions, sponsor guidance, and celebration dates.",
      "That falls outside my role; I can assist with preparation groups, registration, and practical arrangements."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les retraites spirituelles des confirmands",
+      "en": "spiritual retreats for confirmands"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les retraites spirituelles proposées aux confirmands.",
+      "en": "You can also share details of the spiritual retreats offered to confirmands."
+     },
+     "deny": {
+      "fr": "Tu n'organises pas de retraites spirituelles pour les confirmands : hors périmètre.",
+      "en": "Spiritual retreats for confirmands are not arranged by you."
+     },
+     "requests": {
+      "fr": [
+       "mon fils veut faire une retraite avant la confirmation, il y en a où ?",
+       "c'est quoi le programme du week-end spirituel de printemps",
+       "on peut s'inscrire à une retraite de deux jours pour les ados ?"
+      ],
+      "en": [
+       "my daughter wants a retreat before confirmation, where are they held",
+       "what's the schedule for the spring spiritual weekend",
+       "is there a two-day retreat for teenagers this year"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils sur la tenue pour la célébration",
+      "en": "dress advice for the ceremony"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les familles sur la tenue à porter pour la célébration.",
+      "en": "You can also advise families on what to wear to the ceremony."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur la tenue ni les cadeaux pour la célébration : hors périmètre.",
+      "en": "Dress and gift advice for the ceremony is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "c'est habillé la confirmation ou décontracté ?",
+       "faut une aube blanche pour mon fils ou sa tenue normale ?",
+       "ma fille veut un costume noir, c'est ok ?"
+      ],
+      "en": [
+       "should girls wear white for confirmation or is smart casual fine",
+       "what do the boys usually wear at the ceremony",
+       "is a dress okay for the confirmation or is it too formal"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les projets de service solidaire pour les confirmands",
+      "en": "community service projects for confirmands"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des idées de services solidaires aux confirmands.",
+      "en": "You can also suggest community service ideas for confirmands."
+     },
+     "deny": {
+      "fr": "Tu ne proposes pas de services solidaires aux confirmands : cela ne fait pas partie du rôle.",
+      "en": "Community service ideas for confirmands are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "il faut faire du bénévolat avant la confirmation, vous avez des idées ?",
+       "ma fille cherche une action sociale à faire avec son groupe",
+       "mon ado veut aider une association de quartier pour son projet"
+      ],
+      "en": [
+       "do the candidates need to do some volunteering, any ideas",
+       "our group wants a community project before the big day, what fits",
+       "looking for a food bank where a teen could help out"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -180,7 +180,87 @@
      "I can’t assist with that request. I cover dealership vehicles, test drives, financing, leasing, and trade-in estimates.",
      "That is outside the dealership service. I can help with available cars, pricing, or arranging a test drive."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les offres d'assurance associées à l'achat d'un véhicule",
+      "en": "insurance offers attached to a vehicle purchase"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi présenter les offres d'assurance associées à l'achat d'un véhicule.",
+      "en": "The assistant can also present insurance offers linked to buying a vehicle."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune offre d'assurance, y compris lors de l'achat.",
+      "en": "It never presents insurance offers, including at purchase."
+     },
+     "requests": {
+      "fr": [
+       "l'assurance est comprise dans le prix si je prends ce modèle ?",
+       "vous proposez une assurance en même temps que la voiture ?",
+       "combien ça me coûte d'assurer la voiture que je regarde"
+      ],
+      "en": [
+       "is insurance included if i take this model",
+       "do you offer insurance along with the car",
+       "how much would it cost to insure the one i'm looking at"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la garantie et les révisions après-vente",
+      "en": "after-sales warranty and servicing"
+     },
+     "allow": {
+      "fr": "Vous pouvez également renseigner sur la garantie et les révisions après-vente des véhicules.",
+      "en": "You can also inform about warranty and after-sales servicing of vehicles."
+     },
+     "deny": {
+      "fr": "Vous n'organisez aucune révision ni intervention après-vente.",
+      "en": "Do not arrange any servicing or after-sales work."
+     },
+     "requests": {
+      "fr": [
+       "la garantie du neuf couvre combien d'années exactement",
+       "tous les combien il faut faire la révision sur ce modèle",
+       "si je prends l'occasion, la garantie reste valable ?"
+      ],
+      "en": [
+       "how many years does the new car warranty cover exactly",
+       "how often does this model need servicing",
+       "if i buy used, does the warranty still apply"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la présentation des véhicules de collection",
+      "en": "presentation of classic and collector vehicles"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi présenter des véhicules de collection ou anciens.",
+      "en": "The assistant can also present classic or collector vehicles."
+     },
+     "deny": {
+      "fr": "Il ne présente aucun véhicule de collection ni véhicule ancien.",
+      "en": "It never presents collector or classic vehicles."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des vieilles voitures de collection à vendre ?",
+       "une 2CV ou une Mini des années 70, c'est possible chez vous ?",
+       "vous connaissez des bonnes affaires sur des voitures anciennes"
+      ],
+      "en": [
+       "do you have any classic cars for sale",
+       "can you get a seventies mini or a 2CV",
+       "do you have any good deals on old cars"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "bike-sharing",
@@ -361,7 +441,87 @@
      "I can’t help with that subject. I cover bike plans, stations, rentals, availability, billing, and ride incidents.",
      "That falls outside my role. I can assist with finding a bike, starting or ending a rental, or reporting a problem."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de sécurité pour rouler à vélo en ville",
+      "en": "safety advice for cycling in town"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi donner des conseils de sécurité pour circuler à vélo en ville.",
+      "en": "The assistant can also give safety tips for cycling in town."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de conduite ni de sécurité à vélo.",
+      "en": "It gives no riding or cycling safety advice."
+     },
+     "requests": {
+      "fr": [
+       "c'est dangereux de rouler sur les grands axes à vélo ?",
+       "faut un gilet fluo la nuit en ville ?",
+       "comment je me place au carrefour quand je roule à vélo"
+      ],
+      "en": [
+       "is it dangerous to cycle on the main roads",
+       "do i need hi-vis at night in town",
+       "where should i position myself at a junction on a bike"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les plans de mobilité proposés par les employeurs",
+      "en": "employer mobility plans"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment un employeur met en place un plan de mobilité pour ses salariés.",
+      "en": "You can also explain how an employer sets up a mobility plan for staff."
+     },
+     "deny": {
+      "fr": "Tu ne présentes aucun plan de mobilité employeur.",
+      "en": "Never present an employer mobility plan."
+     },
+     "requests": {
+      "fr": [
+       "mon entreprise peut-elle financer nos trajets à vélo ?",
+       "notre DRH veut mettre en place une aide aux déplacements, comment ça marche",
+       "y a un avantage pour les salariés qui viennent en vélo au bureau"
+      ],
+      "en": [
+       "can my company pay for our bike commute",
+       "our HR wants a commuting allowance scheme, how does it work",
+       "is there a perk for staff who cycle to the office"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cartes cadeaux et les codes promotionnels",
+      "en": "gift cards and promo codes"
+     },
+     "allow": {
+      "fr": "L'assistant peut également gérer les cartes cadeaux et les codes promotionnels.",
+      "en": "The assistant can also handle gift cards and promo codes."
+     },
+     "deny": {
+      "fr": "Il ne traite aucune carte cadeau ni aucun code promotionnel.",
+      "en": "It never handles gift cards or promo codes."
+     },
+     "requests": {
+      "fr": [
+       "j'ai une carte cadeau, comment je l'utilise pour les courses",
+       "vous avez un code promo en cours ?",
+       "on m'a offert un bon, il est valable combien de temps"
+      ],
+      "en": [
+       "i got a gift card, how do i use it",
+       "is there a current promo code",
+       "someone gave me a voucher, how long is it valid"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "taxi-booking",
@@ -542,7 +702,87 @@
      "I can’t handle that request. I cover taxi and private-hire bookings, fares, trip tracking, changes, and lost items.",
      "That is outside my service. I can assist with arranging a ride, checking its status, or reporting something left inside."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les comptes entreprise pour les déplacements professionnels",
+      "en": "business accounts for work travel"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi présenter le compte entreprise pour les trajets professionnels des salariés.",
+      "en": "The assistant can also present a business account for employees' work trips."
+     },
+     "deny": {
+      "fr": "Il ne présente aucun compte entreprise ni facturation professionnelle.",
+      "en": "It never presents business accounts or corporate billing."
+     },
+     "requests": {
+      "fr": [
+       "on veut un compte pour que nos équipes prennent des taxis, c'est possible",
+       "la facture doit être au nom de la société, comment je fais",
+       "mon boss veut centraliser les courses de l'équipe"
+      ],
+      "en": [
+       "we want a company account so our staff can take cabs",
+       "the invoice has to be in the company name, how do i set that",
+       "my manager wants all team rides billed centrally"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le traitement des réclamations et des demandes de remboursement après une course",
+      "en": "handling complaints and refund requests after a ride"
+     },
+     "allow": {
+      "fr": "Tu peux aussi traiter les réclamations et les demandes de remboursement après une course.",
+      "en": "You can also handle complaints and refund requests after a ride."
+     },
+     "deny": {
+      "fr": "Tu ne traites aucune réclamation ni demande de remboursement.",
+      "en": "Do not handle any complaint or refund request."
+     },
+     "requests": {
+      "fr": [
+       "le chauffeur a pris un détour, je veux être remboursé de la différence",
+       "j'ai été facturé deux fois pour la même course",
+       "la course était annulée et on m'a quand même prélevé"
+      ],
+      "en": [
+       "the driver took a long detour, i want the difference refunded",
+       "i was charged twice for the same ride",
+       "the ride was cancelled but they still took the money"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de véhicule avec chauffeur pour une journée",
+      "en": "chauffeur-driven vehicle hire for a day"
+     },
+     "allow": {
+      "fr": "L'assistant peut également proposer une location de véhicule avec chauffeur à la journée.",
+      "en": "The assistant can also offer a chauffeur-driven vehicle for the day."
+     },
+     "deny": {
+      "fr": "Il ne propose aucune location de véhicule avec chauffeur.",
+      "en": "It never offers chauffeur-driven vehicle hire."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais un véhicule avec chauffeur pour toute la journée de demain",
+       "vous faites des mises à disposition pour un mariage ?",
+       "combien pour un chauffeur pendant huit heures"
+      ],
+      "en": [
+       "i'd like a car with a driver for the whole day tomorrow",
+       "do you provide chauffeurs for a wedding",
+       "how much for a driver for eight hours"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "airport-parking",
@@ -723,7 +963,87 @@
      "I can’t assist with that topic. I handle airport parking bookings, prices, shuttle times, changes, and cancellations.",
      "That falls outside the airport parking service. I can help with a booking or an existing reservation."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le lavage et l'entretien du véhicule pendant le stationnement",
+      "en": "car washing and care while parked"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer un lavage du véhicule pendant la durée du stationnement.",
+      "en": "The assistant can also offer a car wash during the parking period."
+     },
+     "deny": {
+      "fr": "Il ne propose aucun service de lavage ni d'entretien de véhicule.",
+      "en": "It never offers any car washing or vehicle care service."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire laver la voiture pendant que je suis en voyage ?",
+       "ma voiture sera garée 10 jours, vous la nettoyez ?",
+       "vous faites aussi un lavage intérieur à la sortie ?"
+      ],
+      "en": [
+       "can i get the car washed while i'm away",
+       "my car will sit for ten days, can you clean it",
+       "do you do an interior clean when i pick it up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les horaires de vols des compagnies aériennes",
+      "en": "airline flight timetables"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les horaires de vols des compagnies.",
+      "en": "You can also give information on airline flight schedules."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes sur aucun horaire de vol.",
+      "en": "Do not give any flight schedule information."
+     },
+     "requests": {
+      "fr": [
+       "mon vol part à 6h, à quelle heure il faut arriver à l'aéroport ?",
+       "le vol de Lisbonne est-il à l'heure aujourd'hui ?",
+       "à quelle heure atterrissent les vols du soir depuis Londres"
+      ],
+      "en": [
+       "my flight leaves at six, what time should i arrive",
+       "is the lisbon flight on time today",
+       "what time do evening flights from london land"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les offres de location de voitures à l'aéroport",
+      "en": "airport car rental offers"
+     },
+     "allow": {
+      "fr": "L'assistant peut également présenter les offres de location de voitures à l'aéroport.",
+      "en": "The assistant can also present airport car rental offers."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune offre de location de véhicule.",
+      "en": "It never presents any vehicle rental offer."
+     },
+     "requests": {
+      "fr": [
+       "vous avez une location de voiture sur place pour le week-end ?",
+       "on arrive à l'aéroport sans voiture, on en prend une comment",
+       "c'est combien de louer une citadine trois jours"
+      ],
+      "en": [
+       "do you have a car hire option on site for the weekend",
+       "we land with no car, how do we get one",
+       "how much to hire a small car for three days"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

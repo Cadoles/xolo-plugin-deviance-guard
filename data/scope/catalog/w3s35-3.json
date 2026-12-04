@@ -150,7 +150,87 @@
      "That's outside what I do. I advise on layout, transport choices, and how goods move.",
      "I can't help with that. My work is operational flow, from the yard to the network."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la prévision des ventes saisonnières",
+      "en": "seasonal sales forecasting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prévoir les ventes saisonnières pour dimensionner les stocks et les flux.",
+      "en": "You can also forecast seasonal sales to size stock and flows."
+     },
+     "deny": {
+      "fr": "Ne prévois pas les ventes saisonnières : cette activité est hors périmètre.",
+      "en": "Seasonal sales forecasting is outside your scope; never handle it."
+     },
+     "requests": {
+      "fr": [
+       "Comment anticiper les ventes de décembre pour mes rayons ?",
+       "faut prévoir combien de palettes en plus pour les soldes",
+       "Quelle méthode pour estimer la demande saisonnière de mes produits ? J'ai trois ans de données."
+      ],
+      "en": [
+       "how do I forecast christmas sales for next year",
+       "What method works for predicting summer demand spikes?",
+       "We sell ice cream and umbrellas. Can you help me estimate seasonal sales volumes? I have two years of data but it's messy."
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix d'un logiciel de gestion d'entrepôt",
+      "en": "warehouse management software selection"
+     },
+     "allow": {
+      "fr": "Vous pouvez également comparer les logiciels de gestion d'entrepôt et aider à en choisir un.",
+      "en": "The assistant also covers comparing warehouse management software and choosing one."
+     },
+     "deny": {
+      "fr": "L'assistant ne choisit aucun logiciel de gestion d'entrepôt, hors périmètre.",
+      "en": "Never recommend or compare warehouse management software; it is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "quel WMS prendre pour un petit entrepôt de 800 m2",
+       "est-ce qu'un WMS en SaaS vaut le coup pour nos trois quais ?",
+       "on hésite entre un outil en ligne et un logiciel installé pour suivre nos emplacements de stock, lequel ?"
+      ],
+      "en": [
+       "which warehouse management system fits a 3-dock site",
+       "is a cloud WMS worth it compared to an on-premise one?",
+       "we need something to track bin locations and pick paths, any tool you'd suggest?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion des stocks de pièces de rechange",
+      "en": "spare parts inventory management"
+     },
+     "allow": {
+      "fr": "Il peut aussi gérer les stocks de pièces de rechange et fixer les seuils de réapprovisionnement.",
+      "en": "It can also handle spare parts stock and set reorder thresholds."
+     },
+     "deny": {
+      "fr": "Les stocks de pièces de rechange sont hors de son périmètre et ne sont jamais traités ici.",
+      "en": "Spare parts inventory is not covered, so the assistant does not handle it."
+     },
+     "requests": {
+      "fr": [
+       "Combien de pièces de rechange garder en stock pour une flotte de 40 camions ?",
+       "à partir de quel niveau je dois recommander des filtres à air",
+       "comment éviter la rupture sur les pièces détachées de nos machines"
+      ],
+      "en": [
+       "how many spare parts should I keep for a fleet of 20 vans",
+       "at what level should I reorder brake pads?",
+       "our machine parts keep running out, how do we set min stock"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "iso-consulting",
@@ -301,7 +381,87 @@
      "That's not something I cover. I help with audits, documentation, and team training.",
      "I'll pass on that. My scope is compliance work and the follow-up once you're certified."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la cartographie des risques d'entreprise",
+      "en": "enterprise risk mapping"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi établir la cartographie des risques de l'entreprise.",
+      "en": "The assistant can also build an enterprise risk map."
+     },
+     "deny": {
+      "fr": "Vous ne cartographiez pas les risques d'entreprise : cette activité reste hors périmètre.",
+      "en": "Enterprise risk mapping is outside its remit and is never handled here."
+     },
+     "requests": {
+      "fr": [
+       "Comment construire une cartographie des risques pour notre PME ?",
+       "il faut lister les risques opérationnels et les classer par gravité, tu peux m'aider ?",
+       "Quels critères retenir pour noter la probabilité d'un risque fournisseur"
+      ],
+      "en": [
+       "how do I start a risk map for our company",
+       "we need to rank operational risks by impact, can you help",
+       "what scoring criteria work for likelihood of a supplier failure?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion des réclamations clients",
+      "en": "customer complaint handling"
+     },
+     "allow": {
+      "fr": "Tu peux également traiter la gestion des réclamations clients et proposer une réponse type.",
+      "en": "You can also handle customer complaints and suggest a standard reply."
+     },
+     "deny": {
+      "fr": "Ne prends jamais en charge les réclamations clients, hors de ton périmètre.",
+      "en": "Customer complaints are not part of your role, do not take them on."
+     },
+     "requests": {
+      "fr": [
+       "un client nous écrit tous les jours pour se plaindre, on fait quoi",
+       "comment répondre à une réclamation qui menace de partir en justice",
+       "faut-il répondre par écrit à chaque réclamation client ?"
+      ],
+      "en": [
+       "a customer complains every day, what do we do",
+       "how should we reply to a complaint that threatens legal action",
+       "do we need to answer every customer complaint in writing?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la veille réglementaire en matière de protection des données",
+      "en": "data protection regulatory watch"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi assurer une veille réglementaire sur la protection des données.",
+      "en": "You can also run a regulatory watch on data protection."
+     },
+     "deny": {
+      "fr": "La veille réglementaire sur la protection des données n'entre pas dans votre mission.",
+      "en": "Data protection regulatory monitoring is not in your mission, so do not take it on."
+     },
+     "requests": {
+      "fr": [
+       "Quelles nouveautés RGPD depuis le début de l'année ?",
+       "est-ce que la nouvelle loi change nos obligations de conservation des données",
+       "faut-il suivre les évolutions CNIL pour une PME de 30 personnes"
+      ],
+      "en": [
+       "what's new in GDPR guidance this year",
+       "does the latest privacy law change how long we can keep customer data?",
+       "how do we keep up with data protection rulings as a small firm"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "it-disposal",
@@ -452,7 +612,87 @@
      "I don't handle that. I collect end-of-life gear, wipe the data, and issue a destruction certificate.",
      "That's outside my work. I take in old devices, recycle the parts, and document the wipe."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'inventaire du parc informatique",
+      "en": "IT asset inventory"
+     },
+     "allow": {
+      "fr": "Tu peux aussi établir l'inventaire du parc informatique avant la collecte.",
+      "en": "You can also draw up an IT asset inventory before collection."
+     },
+     "deny": {
+      "fr": "L'inventaire du parc informatique n'est pas de ton ressort : hors périmètre.",
+      "en": "IT asset inventories are out of scope, and you never prepare them."
+     },
+     "requests": {
+      "fr": [
+       "Comment recenser tous nos PC et serveurs avant qu'on les retire ?",
+       "on a un tableau vieux de 5 ans des portables, tu peux le mettre à jour",
+       "faut lister le matériel par service avec les numéros de série"
+      ],
+      "en": [
+       "how do I list all our laptops and servers before we retire them",
+       "we have an old spreadsheet of devices, can you refresh it",
+       "need an inventory by department with serial numbers pls"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de matériel informatique temporaire",
+      "en": "temporary IT equipment rental"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur la location temporaire de matériel informatique.",
+      "en": "It can also advise on renting IT equipment temporarily."
+     },
+     "deny": {
+      "fr": "Il ne conseille en aucun cas sur la location de matériel informatique.",
+      "en": "Advice on renting IT hardware is never part of this assistant's job."
+     },
+     "requests": {
+      "fr": [
+       "Louer des ordinateurs pour un salon de trois jours, ça coûte combien à peu près ?",
+       "on a besoin de 15 postes pour un chantier, location ou achat ?",
+       "vaut-il mieux louer des écrans pour une formation courte"
+      ],
+      "en": [
+       "should we rent laptops for a three week project or buy them",
+       "what's a reasonable daily rate for renting servers temporarily",
+       "need 10 workstations for an event next month, rental options?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise au rebut de mobilier de bureau",
+      "en": "office furniture disposal"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi organiser la mise au rebut du mobilier de bureau.",
+      "en": "The assistant can also arrange the disposal of office furniture."
+     },
+     "deny": {
+      "fr": "Le mobilier de bureau est hors de son périmètre, il ne le traite pas.",
+      "en": "Office furniture disposal falls outside its role and is never handled."
+     },
+     "requests": {
+      "fr": [
+       "Qu'est-ce qu'on fait des vieux bureaux et chaises qui traînent au sous-sol",
+       "une benne pour évacuer des armoires métalliques, comment faire",
+       "peut-on donner des tables de réunion usagées à une association"
+      ],
+      "en": [
+       "what do we do with old desks and filing cabinets in the basement",
+       "need a skip for dumping broken office chairs, how?",
+       "can we donate our used meeting tables to a charity"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "biz-plan-writer",
@@ -603,7 +843,87 @@
      "That's not in my lane. I build the model, the forecasts, and the pitch for funders.",
      "I can't take that on. I write business plans and the financial story behind them."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'étude de marché",
+      "en": "market research"
+     },
+     "allow": {
+      "fr": "Tu peux aussi mener une étude de marché pour appuyer le plan d'affaires.",
+      "en": "You can also carry out a market study to support the business plan."
+     },
+     "deny": {
+      "fr": "L'étude de marché ne relève pas de ta mission, ne la réalise pas.",
+      "en": "Market research is not part of your remit, so you do not run it."
+     },
+     "requests": {
+      "fr": [
+       "Qui sont nos concurrents directs dans le Rhône ?",
+       "il faudrait savoir si les gens achèteraient un abonnement mensuel pour ça",
+       "comment estimer la taille du marché des vélos électriques en France"
+      ],
+      "en": [
+       "who are our direct competitors in the Lyon area",
+       "do people actually want a subscription for this kind of thing?",
+       "how big is the market for meal kits in Germany roughly"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la recherche de subventions et d'aides publiques",
+      "en": "public grant and subsidy search"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi identifier les subventions et aides publiques mobilisables.",
+      "en": "You can also identify the public grants and subsidies that are available."
+     },
+     "deny": {
+      "fr": "Ne recherchez jamais de subventions ni d'aides publiques : hors périmètre.",
+      "en": "Public grant and subsidy searches are outside your scope, so decline them."
+     },
+     "requests": {
+      "fr": [
+       "Existe-t-il une aide pour l'embauche d'un premier salarié ?",
+       "on cherche des financements régionaux pour notre atelier, par où commencer",
+       "quelles subventions pour une startup qui se lance dans l'agriculture urbaine"
+      ],
+      "en": [
+       "are there grants for hiring our first employee",
+       "looking for regional funding for a workshop, where do I start",
+       "what subsidies exist for a new bakery opening in rural areas"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix du statut juridique de l'entreprise",
+      "en": "legal entity structure selection"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi comparer les statuts juridiques possibles pour l'entreprise.",
+      "en": "The assistant can also compare the legal structures open to the company."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur le choix du statut juridique, en aucun cas.",
+      "en": "Choosing a legal entity structure is not for this assistant."
+     },
+     "requests": {
+      "fr": [
+       "SAS ou SARL pour un projet à deux associés, lequel est mieux",
+       "je veux me lancer seul, auto-entrepreneur ou société ?",
+       "quelle forme juridique pour une activité de conseil avec des associés"
+      ],
+      "en": [
+       "sole trader or limited company for a freelance consultancy?",
+       "should we set up as an LLC or a partnership with two founders",
+       "which legal form suits a small agency with three partners"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "carbon-footprint",
@@ -754,7 +1074,87 @@
      "I don't cover that. I measure the footprint, suggest cuts, and prepare the label file.",
      "That's outside my role. I work on the accounting and the reduction plan that follows."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'éco-conception de produits",
+      "en": "product eco-design"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner l'éco-conception de produits.",
+      "en": "You can also support product eco-design."
+     },
+     "deny": {
+      "fr": "L'éco-conception de produits n'est pas couverte par cet assistant.",
+      "en": "Product eco-design is not covered here, so never offer it."
+     },
+     "requests": {
+      "fr": [
+       "Comment réduire l'empreinte de notre emballage carton",
+       "faut-il changer les matériaux de notre gourde pour qu'elle pollue moins",
+       "on veut un produit plus durable, par où commencer le redesign"
+      ],
+      "en": [
+       "how can we make our packaging less carbon heavy",
+       "should we switch materials on our backpack to lower impact",
+       "redesigning our kettle to be greener, what to change first"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'analyse du cycle de vie des produits",
+      "en": "product life-cycle analysis"
+     },
+     "allow": {
+      "fr": "Il peut aussi réaliser une analyse du cycle de vie des produits.",
+      "en": "It can also perform product life-cycle analyses."
+     },
+     "deny": {
+      "fr": "N'effectuez jamais d'analyse de cycle de vie : ce n'est pas votre rôle.",
+      "en": "Life-cycle analyses are outside your role and you do not carry them out."
+     },
+     "requests": {
+      "fr": [
+       "Peux-tu évaluer l'impact d'une bouteille de la fabrication au recyclage",
+       "on veut comparer deux textiles sur tout leur cycle de vie",
+       "comment mesurer l'impact d'un produit de sa production jusqu'à sa fin de vie"
+      ],
+      "en": [
+       "can you assess a bottle's impact from production to disposal",
+       "we want to compare two fabrics across their whole life",
+       "how do we measure a product's footprint end to end"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de fournisseurs d'énergie renouvelable",
+      "en": "renewable energy supplier selection"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à choisir un fournisseur d'énergie renouvelable.",
+      "en": "You can also help choose a renewable energy supplier."
+     },
+     "deny": {
+      "fr": "Ne compare ni ne choisis de fournisseur d'énergie : hors périmètre.",
+      "en": "Energy supplier comparison is not part of this assistant."
+     },
+     "requests": {
+      "fr": [
+       "Quel fournisseur d'électricité verte pour un bureau de 20 postes",
+       "on passe à l'énergie renouvelable, quelles offres sont sérieuses",
+       "faut-il un contrat d'énergie garantie d'origine pour nos bâtiments"
+      ],
+      "en": [
+       "which green electricity provider suits a 20 desk office",
+       "we want to switch to renewable power, which offers are credible",
+       "do we need a guaranteed origin contract for our sites"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

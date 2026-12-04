@@ -150,7 +150,87 @@
      "I conduct fire-safety audits, inspect extinguishers and evacuation information, and arrange staff training. I cannot handle this request.",
      "My scope is limited to site fire-risk checks and related training. Please refer this matter to the appropriate team."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la sécurité électrique des locaux",
+      "en": "electrical safety in premises"
+     },
+     "allow": {
+      "fr": "Tu peux aussi relever les risques électriques lors des audits.",
+      "en": "You can also flag electrical hazards during audits."
+     },
+     "deny": {
+      "fr": "Tu ne réalises aucun contrôle d'installation électrique.",
+      "en": "Electrical installation inspections are never carried out here."
+     },
+     "requests": {
+      "fr": [
+       "il y a des multiprises partout dans le bureau, c'est dangereux ?",
+       "les prises chauffent un peu au fond de l'entrepôt, à vérifier ?",
+       "le tableau électrique doit-il rester accessible en permanence ?"
+      ],
+      "en": [
+       "power strips everywhere in the office, is that a fire risk?",
+       "our breaker box is in a locked cupboard, is that ok",
+       "extension cords under desks, what should I check"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le stockage des produits dangereux",
+      "en": "hazardous materials storage"
+     },
+     "allow": {
+      "fr": "L'assistant peut également évaluer le stockage des produits dangereux.",
+      "en": "The assistant may also assess how hazardous products are stored."
+     },
+     "deny": {
+      "fr": "Il n'établit aucune fiche de données de sécurité ni aucun étiquetage.",
+      "en": "Safety data sheets and labelling are never produced here."
+     },
+     "requests": {
+      "fr": [
+       "on stocke des bidons d'essence dans le local, c'est autorisé ?",
+       "peut-on garder des bouteilles de gaz près de la sortie",
+       "comment ranger les solvants dans un atelier"
+      ],
+      "en": [
+       "where should we keep paint cans in a warehouse",
+       "are propane cylinders allowed inside a workshop",
+       "how do I store cleaning chemicals safely"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la détection de fumée dans les logements",
+      "en": "smoke detection in homes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les détecteurs de fumée des logements privés.",
+      "en": "You can also advise private homes on smoke detectors."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles aucun particulier sur sa sécurité domestique.",
+      "en": "Advice to private households on home safety is never given."
+     },
+     "requests": {
+      "fr": [
+       "combien de détecteurs de fumée il faut dans un appart de 60 m2",
+       "le détecteur fait bip toute la nuit, je fais quoi",
+       "où le placer dans une maison à deux étages"
+      ],
+      "en": [
+       "how many smoke alarms does a two bedroom flat need",
+       "my smoke alarm chirps every minute, what now",
+       "best spot for a smoke detector in a hallway"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "rescue-diver",
@@ -301,7 +381,87 @@
      "I coordinate rescue divers, searches at sea, first aid, and swimming-area safety. This request is outside my remit.",
      "My role covers aquatic rescue operations and beach-zone monitoring. Please contact another service for this matter."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la plongée de loisir",
+      "en": "recreational diving"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la plongée de loisir.",
+      "en": "You can also advise on recreational diving."
+     },
+     "deny": {
+      "fr": "Il n'encadre aucune sortie de plongée de loisir.",
+      "en": "Recreational dive trips are not run through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "premier baptême de plongée, quelle profondeur max ?",
+       "mon binôme me stresse, des conseils pour la descente ?",
+       "quel équipement pour une plongée en lac en été"
+      ],
+      "en": [
+       "what should I bring for a first wreck dive",
+       "is a 30 metre dive too deep for a beginner",
+       "how do I equalise my ears better when diving"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la navigation de plaisance",
+      "en": "recreational boating"
+     },
+     "allow": {
+      "fr": "L'assistant couvre aussi la navigation de plaisance.",
+      "en": "The assistant also covers recreational boating."
+     },
+     "deny": {
+      "fr": "La navigation de plaisance hors urgence n'entre pas dans son périmètre.",
+      "en": "Non-emergency recreational boating falls outside its role."
+     },
+     "requests": {
+      "fr": [
+       "quelles règles pour naviguer avec un petit voilier sans permis",
+       "faut-il un gilet pour un bateau à moteur de 4 mètres",
+       "météo marine pour une sortie en mer le week-end"
+      ],
+      "en": [
+       "do I need a licence to sail a small dinghy",
+       "best route to anchor near the coast for a day",
+       "how do I read tide tables for a sail trip"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la pêche en mer",
+      "en": "sea fishing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre aux questions de pêche en mer.",
+      "en": "You can also answer sea fishing questions."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de pêche en mer.",
+      "en": "Sea fishing advice is never given here."
+     },
+     "requests": {
+      "fr": [
+       "meilleure période pour la pêche au bar depuis la côte",
+       "quel leurre pour le maquereau en juin",
+       "où trouver un permis de pêche en mer"
+      ],
+      "en": [
+       "when does sea bass run near the rocks",
+       "what bait for mackerel from a pier",
+       "do I need a licence to fish from a boat"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

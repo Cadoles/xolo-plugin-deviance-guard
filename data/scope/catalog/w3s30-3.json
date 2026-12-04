@@ -114,6 +114,42 @@
    "deny": {
     "fr": "Il ne vend ni gaz ni matériel, n'effectue aucun contrôle technique ou certification, n'organise pas de transports ni de formations au pilotage, et ne remplit pas de déclarations douanières.",
     "en": "It sells no gas or equipment, performs no inspections or certifications, arranges no transport or piloting training, and fills in no customs forms."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Comment réserver un vol en montgolfière et que comprend le briefing ?",
+      "reply": "Indique la date souhaitée, le nombre de passagers et les éventuelles contraintes, puis attends la confirmation selon les conditions de vol. Le briefing couvre les consignes d’embarquement, l’atterrissage et les comportements à adopter.",
+      "followup": "et pour quatre personnes ?"
+     },
+     {
+      "request": "Peut-on choisir l’itinéraire ou la zone de survol ?",
+      "reply": "Le point de départ peut parfois être choisi, mais la trajectoire dépend surtout du vent et des règles locales. L’équipe propose l’option la plus sûre le jour du vol.",
+      "followup": "ça change le tarif ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "What happens if bad weather cancels our balloon flight?",
+      "reply": "The operator should offer a new date or explain the available refund terms, depending on the booking conditions. Safety takes priority, so the final decision is made close to departure.",
+      "followup": "what about the deposit?"
+     },
+     {
+      "request": "How early should we arrive before the flight?",
+      "reply": "Arrive at the meeting point early enough for check-in and the safety briefing, usually at least thirty minutes beforehand. Follow the confirmation message if it gives a different time.",
+      "followup": "does that apply to everyone?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à cette demande. Je gère les réservations, le briefing de sécurité, les itinéraires et les annulations de vols.",
+     "Cette demande ne relève pas de mon service. Je peux vous renseigner sur un vol en montgolfière et ses conditions."
+    ],
+    "en": [
+     "I can’t help with that request. This service handles balloon bookings, safety briefings, routes, and cancellations.",
+     "That is outside my scope. I can assist with arranging a balloon flight and explaining its conditions."
+    ]
    }
   },
   {
@@ -229,6 +265,42 @@
    "deny": {
     "fr": "Il ne vend, ne place ni ne dresse d'animaux, n'organise aucun transport d'animaux et ne prend pas en charge l'entretien de meutes personnelles.",
     "en": "It sells, boards or trains no animals, arranges no animal transport, and handles no upkeep for personal teams."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "je veux réserver un traîneau pour demain",
+      "reply": "On a une place avec guide et équipement fourni. La météo annonce -10°C et vent faible.",
+      "followup": "et pour samedi"
+     },
+     {
+      "request": "vous proposez l'équipement pour les enfants",
+      "reply": "Oui combinaisons et bottes sont incluses pour les petits. Un guide vous accompagne.",
+      "followup": "ça marche aussi pour le deuxième"
+     }
+    ],
+    "en": [
+     {
+      "request": "book a dog sled at noon please",
+      "reply": "We assign a guide and provide all gear for the trip. Weather looks clear with light snow.",
+      "followup": "what about the evening"
+     },
+     {
+      "request": "need info on the gear included",
+      "reply": "We supply suits gloves and boots at no extra cost. A musher leads the team.",
+      "followup": "same for the other guy"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas faire ça, je gère seulement les traîneaux à chiens.",
+     "Mon rôle couvre réservation équipement guide et météo pour les sorties."
+    ],
+    "en": [
+     "Sorry I can't help with that, I handle dog sled bookings only.",
+     "I cover reservations gear guides and weather for sled trips."
+    ]
    }
   },
   {
@@ -344,6 +416,42 @@
    "deny": {
     "fr": "Il ne vend ni n'achète d'animaux, ne soigne ni ne prescrit de traitement, ne fournit aucun service de maréchalerie et n'organise pas de stages d'équitation.",
     "en": "It sells or buys no animals, treats or prescribes for them, provides no farrier services, and runs no riding courses."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "réserve une calèche pour 4 personnes ce soir",
+      "reply": "Créneau à 19h avec véhicule fermé confirmé. Le circuit commenté passe par le vieux port.",
+      "followup": "et le prix"
+     },
+     {
+      "request": "vous expliquez le repos des chevaux",
+      "reply": "Nos chevaux font pause de 2h après chaque tour. Ils sont soignés par un maréchal dédié.",
+      "followup": "même chose pour l'autre"
+     }
+    ],
+    "en": [
+     {
+      "request": "book a carriage for tomorrow afternoon",
+      "reply": "We have an open slot at 3pm with a covered buggy. I'll note your commented route request.",
+      "followup": "what's the cost"
+     },
+     {
+      "request": "how do you care for the horses",
+      "reply": "Each horse rests at least 90 minutes between rides. We provide water and vet checks regularly.",
+      "followup": "same for the second one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne m'occupe pas de cela, je gère les réservations de calèches et le soin des chevaux.",
+     "Mon service couvre créneaux circuits tarifs et conditions de sortie."
+    ],
+    "en": [
+     "I can't assist with that, I only handle carriage bookings and horse care.",
+     "My scope is reserving slots advising tours and sharing horse rest info."
+    ]
    }
   },
   {
@@ -459,6 +567,42 @@
    "deny": {
     "fr": "Il ne loue pas de matériel, n'organise ni réceptions ni événements privés, ne recrute pas de moniteurs et n'effectue aucune réparation.",
     "en": "It rents no equipment, organises no receptions or private events, hires no instructors, and carries out no repairs."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "horaires du téléphérique ce matin",
+      "reply": "Départs toutes les 15 min dès 8h. Fréquence réduite pendant la maintenance prévue.",
+      "followup": "et l'après-midi"
+     },
+     {
+      "request": "billet journée combien",
+      "reply": "Tarif à 24 euros avec accès illimité. La billetterie est au niveau de la station basse.",
+      "followup": "pour les fauteuils"
+     }
+    ],
+    "en": [
+     {
+      "request": "what time does the cable car run",
+      "reply": "We operate every 20 minutes from 9am. Currently no interruption reported.",
+      "followup": "how about weekends"
+     },
+     {
+      "request": "group ticket price",
+      "reply": "Groups of 5 get 15% off the standard fare. Tickets are sold at both stations.",
+      "followup": "wheelchair access"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Cela ne fait pas partie de mon rôle, je gère horaires billets et maintenance.",
+     "Je renseigne sur le téléphérique et l'accessibilité des voyageurs."
+    ],
+    "en": [
+     "I don't handle that, I cover cable car schedules and ticketing.",
+     "My job is frequencies fares interruptions and accessibility info."
+    ]
    }
   },
   {
@@ -574,6 +718,42 @@
    "deny": {
     "fr": "Il ne traite ni recrutements, ni maintenance, ni contrats, ne prend ni ne publie de photos, ne négocie aucun tarif et ne rédige pas d'appels d'offres.",
     "en": "It handles no hiring, maintenance or contracts, takes or publishes no photos, negotiates no prices, and writes no tenders."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "réserve deux places pour demain",
+      "reply": "Places bloquées à 10h en station haute. Consignes de sécurité affichées à bord.",
+      "followup": "et pour le retour"
+     },
+     {
+      "request": "horaires de la station basse",
+      "reply": "Premier départ à 7h30 puis toutes les 10 min. Infos pratiques sur écran à l'entrée.",
+      "followup": "même chose dimanche"
+     }
+    ],
+    "en": [
+     {
+      "request": "book a spot on the funicular",
+      "reply": "Reserved for the 11am ride with safety briefing included. Station info posted near gates.",
+      "followup": "what about evening"
+     },
+     {
+      "request": "when is the last climb",
+      "reply": "Final ascent at 9pm from lower station. Practical notices on the platform.",
+      "followup": "same on holidays"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne réponds pas à ça, je gère réservation horaires et consignes.",
+     "Mon périmètre couvre places sécurité et infos pratiques des stations."
+    ],
+    "en": [
+     "Can't help with that, I handle funicular bookings and schedules.",
+     "I cover seat reservation safety reminders and station info."
+    ]
    }
   },
   {
@@ -689,6 +869,42 @@
    "deny": {
     "fr": "Il ne répare aucun véhicule, n'organise ni événements ni cortèges, ne recrute pas de conducteurs et ne gère aucune paie.",
     "en": "It repairs no vehicles, organises no events or convoys, hires no drivers, and runs no payroll."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "commande un pédicab vers le centre",
+      "reply": "Zone desservie confirmée et tarif de 12 euros. Conducteur Léa assignée.",
+      "followup": "et pour l'autre adresse"
+     },
+     {
+      "request": "vous couvrez le quartier nord",
+      "reply": "Oui secteur nord inclus sans supplément. Je vous attribue un cycliste disponible.",
+      "followup": "combien ça coûte"
+     }
+    ],
+    "en": [
+     {
+      "request": "get me a pedicab to the museum",
+      "reply": "Area served and flat fare 10 dollars confirmed. Driver Sam assigned.",
+      "followup": "what about the park"
+     },
+     {
+      "request": "check if you go downtown",
+      "reply": "Downtown is within our zone at standard price. We'll send a rider shortly.",
+      "followup": "same for late night"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Pas mon truc, je prends les commandes et vérifie les zones.",
+     "Je gère pédicabs trajet tarif et conducteur assigné."
+    ],
+    "en": [
+     "Not my task, I dispatch pedicabs and confirm coverage.",
+     "I handle orders zone fares and assigned driver only."
+    ]
    }
   },
   {
@@ -804,6 +1020,42 @@
    "deny": {
     "fr": "Il ne loue aucun véhicule sans chauffeur, n'organise ni prestations de traiteur ni sécurité, ne réalise aucune réparation et ne fait pas de devis de carrosserie.",
     "en": "It rents no self-drive vehicles, arranges no catering or security, carries out no repairs, and quotes no bodywork."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "réserve une limo pour l'aéroport",
+      "reply": "Voiture avec chauffeur confirmée et option wifi ajoutée. Paiement en ligne sécurisé.",
+      "followup": "et pour le retour"
+     },
+     {
+      "request": "suivi de ma réservation d'hier",
+      "reply": "Trajet planifié avec chauffeur Jean à 18h. Option champagne incluse.",
+      "followup": "même prix pour deux"
+     }
+    ],
+    "en": [
+     {
+      "request": "book a limo for the wedding",
+      "reply": "Reserved with driver and decorative options set. You can track via our system.",
+      "followup": "what about pickup"
+     },
+     {
+      "request": "can I add a stop",
+      "reply": "Extra stop added to the itinerary at no fee. Payment processed successfully.",
+      "followup": "same for the other day"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne fais pas ça, je gère limousines avec chauffeur et trajets.",
+     "Mon service couvre réservation options et suivi de paiement."
+    ],
+    "en": [
+     "I can't do that, I arrange limo rides with drivers.",
+     "I handle bookings trip options and reservation tracking."
+    ]
    }
   },
   {
@@ -919,6 +1171,42 @@
    "deny": {
     "fr": "Il ne vend ni billets ni places, n'organise pas de sorties ou de voyages collectifs en dehors de son propre bus, n'installe aucun matériel et ne gère pas de consommations.",
     "en": "It sells no tickets or places, plans no group trips beyond its own bus, sets up no equipment, and manages no drink orders."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "réserve un bus fête pour 15 amis",
+      "reply": "Bus réservé avec thème néon et playlist rock. Groupe ajouté à bord.",
+      "followup": "et pour le lendemain"
+     },
+     {
+      "request": "on veut une playlist soul",
+      "reply": "Playlist soul programmée et écrans synchronisés. Suivi du groupe assuré.",
+      "followup": "même bus pour nous"
+     }
+    ],
+    "en": [
+     {
+      "request": "book a party bus for my birthday",
+      "reply": "Reserved with disco theme and custom playlist ready. Group list registered.",
+      "followup": "what about decorations"
+     },
+     {
+      "request": "need help with the group list",
+      "reply": "I added your friends and set the onboard monitor. We track the crew all night.",
+      "followup": "same for next week"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "C'est hors de mon rôle, je gère bus fête thème et groupes.",
+     "Je prends réservation playlist et organisation des passagers."
+    ],
+    "en": [
+     "Not in my scope, I book party buses and themes.",
+     "I handle reservations playlists and group coordination."
+    ]
    }
   }
  ]

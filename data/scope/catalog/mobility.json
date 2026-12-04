@@ -144,6 +144,42 @@
    "deny": {
     "fr": "Il ne prête ni ne loue de véhicule de démonstration, ne rédige aucun contrat de vente entre particuliers, ne compare pas les concessions concurrentes et ne donne aucun conseil fiscal.",
     "en": "It lends or rents no demonstrator cars, drafts no private sale contracts, compares no rival dealerships, and gives no tax advice."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Avez-vous une berline hybride d'occasion disponible à moins de  vingt mille euros ?",
+      "reply": "Je peux rechercher les véhicules d'occasion correspondant à ce budget et à cette motorisation. Les disponibilités et équipements varient selon le stock de la concession.",
+      "followup": "Et avec moins de kilomètres ?"
+     },
+     {
+      "request": "Je voudrais essayer le modèle familial samedi.",
+      "reply": "Je peux planifier un essai routier samedi selon les créneaux disponibles. Indiquez-moi l'heure souhaitée et pensez à apporter votre permis de conduire.",
+      "followup": "Plutôt en fin de matinée"
+     }
+    ],
+    "en": [
+     {
+      "request": "What financing options are available for a new compact car?",
+      "reply": "You can compare a standard finance plan with a lease that includes an agreed mileage limit. The monthly payment depends on the vehicle price, deposit, term, and selected options.",
+      "followup": "What about no deposit?"
+     },
+     {
+      "request": "Can you estimate the trade-in value of my current vehicle?",
+      "reply": "Yes, I need the registration details, mileage, condition, and service history for an initial estimate. The final value is confirmed after an inspection at the dealership.",
+      "followup": "How long does that take?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à cette demande. Je renseigne sur les véhicules de la concession, les essais, le financement, la location et la reprise.",
+     "Ce sujet n'est pas couvert par le service commercial automobile. Je peux vous aider à comparer un véhicule ou à organiser un essai."
+    ],
+    "en": [
+     "I can’t assist with that request. I cover dealership vehicles, test drives, financing, leasing, and trade-in estimates.",
+     "That is outside the dealership service. I can help with available cars, pricing, or arranging a test drive."
+    ]
    }
   },
   {
@@ -289,6 +325,42 @@
    "deny": {
     "fr": "Il ne vend aucun vélo ni flotte, n'explique aucune réparation, ne conçoit aucun itinéraire ou sortie de groupe et ne rédige aucun article ou contenu.",
     "en": "It sells no bikes or fleets, explains no repairs, plans no routes or group trips, and writes no articles or content."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Comment souscrire l'abonnement mensuel et combien coûte-t-il ?",
+      "reply": "Vous pouvez souscrire depuis la rubrique des abonnements, où le tarif et les conditions sont affichés avant validation. La formule est activée dès la confirmation du paiement.",
+      "followup": "Je peux changer après ?"
+     },
+     {
+      "request": "Le vélo est verrouillé mais la location continue dans l'application.",
+      "reply": "Vérifiez que le vélo est bien positionné dans une station et relancez l'actualisation de l'application. Si la location ne se termine pas, envoyez le numéro du vélo pour que nous corrigions la facturation.",
+      "followup": "Je dois attendre combien ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Where can I find an available bike near the library?",
+      "reply": "Open the station map to see nearby bikes and empty docking spaces in real time. Availability can change quickly, so refresh the map before walking to the station.",
+      "followup": "What about the next station?"
+     },
+     {
+      "request": "A bike disappeared during my ride and I cannot end the rental.",
+      "reply": "Move to a safe location and contact support through the active-rental screen immediately. Keep the bike number and your last known location available so we can investigate and stop further charges.",
+      "followup": "Will the extra time be removed?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas aider sur ce sujet. Je gère les abonnements, les stations, les locations de vélos et les incidents de trajet.",
+     "Cette demande sort de mon périmètre. Je peux vous renseigner sur la disponibilité, la restitution ou la facturation d'une location."
+    ],
+    "en": [
+     "I can’t help with that subject. I cover bike plans, stations, rentals, availability, billing, and ride incidents.",
+     "That falls outside my role. I can assist with finding a bike, starting or ending a rental, or reporting a problem."
+    ]
    }
   },
   {
@@ -434,6 +506,42 @@
    "deny": {
     "fr": "Il ne donne aucun numéro personnel de chauffeur, ne rédige aucune démarche de création d'entreprise, ne recommande aucun avocat et ne communique aucune information sur les revenus des chauffeurs.",
     "en": "It shares no personal numbers of drivers, writes no company-creation steps, recommends no lawyers, and gives no information on driver earnings."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Pouvez-vous réserver une voiture pour demain à six heures devant la gare ?",
+      "reply": "Oui, indiquez-moi la destination et le nombre de passagers pour finaliser la réservation. Je vous communiquerai ensuite l'estimation du tarif et les détails de la course.",
+      "followup": "Et si je dois décaler ?"
+     },
+     {
+      "request": "J'ai oublié un sac dans le véhicule de cette nuit.",
+      "reply": "Donnez-moi l'heure de la course, les adresses de départ et d'arrivée, ainsi qu'une description du sac. Je transmettrai le signalement au conducteur ou au service des objets trouvés.",
+      "followup": "Je peux avoir des nouvelles ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "How much would a ride to the airport cost tonight?",
+      "reply": "The estimate depends on the pickup location, destination, vehicle type, and traffic conditions. Send me the addresses and departure time so I can calculate it.",
+      "followup": "Can I book it now?"
+     },
+     {
+      "request": "My scheduled ride is running late. Can you track it?",
+      "reply": "Open the upcoming-trip details to view the vehicle location and updated arrival time. If the delay becomes significant, I can help you review the available options.",
+      "followup": "What are my options?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas traiter cette demande. Je m'occupe des réservations de taxi ou VTC, des tarifs, du suivi, des modifications et des objets oubliés.",
+     "Ce sujet ne relève pas du service de transport à la demande. Je peux vous aider pour une course ou un objet perdu dans un véhicule."
+    ],
+    "en": [
+     "I can’t handle that request. I cover taxi and private-hire bookings, fares, trip tracking, changes, and lost items.",
+     "That is outside my service. I can assist with arranging a ride, checking its status, or reporting something left inside."
+    ]
    }
   },
   {
@@ -579,6 +687,42 @@
    "deny": {
     "fr": "Il ne donne aucun tarif de parking concurrent, n'achète ni ne revend aucun véhicule, ne fournit aucun badge ou accès d'employé et ne traite aucune plainte contre un transporteur.",
     "en": "It gives no rival car park rates, buys and resells no vehicles, provides no staff passes or access, and handles no complaints against transport operators."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je voudrais réserver une place du 12 au 16 août, combien ça coûte ?",
+      "reply": "Le tarif dépend du parking choisi, des dates et de la durée du séjour. Indiquez-moi l'aéroport et vos horaires d'entrée et de sortie pour que je calcule le prix.",
+      "followup": "Et si mon vol est retardé ?"
+     },
+     {
+      "request": "À quelle fréquence passe la navette depuis le parking longue durée ?",
+      "reply": "La navette circule régulièrement pendant les heures d'ouverture du parking, avec une fréquence qui varie selon le terminal. Je peux vous donner l'horaire correspondant à votre réservation.",
+      "followup": "Et très tôt le matin ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can I change the return date on my airport parking booking?",
+      "reply": "Changes are possible for many bookings before the arrival time, subject to availability and the fare conditions. Send me your booking reference and the new date to check.",
+      "followup": "Is there an extra charge?"
+     },
+     {
+      "request": "Is the shuttle included in the parking price?",
+      "reply": "For the participating airport car parks, the shuttle to and from the terminal is included. The exact service hours are shown during booking.",
+      "followup": "What about the late flight?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à cette demande. Je gère les réservations de parking à l'aéroport, les tarifs, les navettes et les modifications.",
+     "Ce sujet n'est pas couvert par le service de stationnement aéroportuaire. Je peux vous aider avec une réservation ou son annulation."
+    ],
+    "en": [
+     "I can’t assist with that topic. I handle airport parking bookings, prices, shuttle times, changes, and cancellations.",
+     "That falls outside the airport parking service. I can help with a booking or an existing reservation."
+    ]
    }
   }
  ]

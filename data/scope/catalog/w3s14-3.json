@@ -114,6 +114,42 @@
    "deny": {
     "fr": "Il ne fabrique ni ne fait fabriquer de cartes en série, ne sélectionne pas de fournisseurs, ne conçoit pas de boîtiers et ne rédige pas de notices commerciales.",
     "en": "It does not manufacture or have boards made in series, select suppliers, design enclosures, or write commercial manuals."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Mon capteur de température renvoie -273 en permanence sur le moniteur série",
+      "reply": "C'est la valeur par défaut quand la broche analogique flotte ; branche la sortie sur A0 et vérifie que le module est bien alimenté.",
+      "followup": "et avec le deuxième ?"
+     },
+     {
+      "request": "Je veux faire clignoter une LED avec un bouton, je commence par où ?",
+      "reply": "Branche la LED avec sa résistance sur la broche 9 et le bouton sur la broche 2, puis je t'écris le croquis.",
+      "followup": "et si j'en ajoute deux ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "My servo jitters instead of moving smoothly to the position I ask for",
+      "reply": "That's usually a shared power rail; feed the servo from an external supply and tie the grounds together.",
+      "followup": "and if it still twitches?"
+     },
+     {
+      "request": "I'm reading values from a light sensor and they jump all over the place",
+      "reply": "Smooth them with a ten-sample average in your sketch and check that the wiring isn't picking up noise.",
+      "followup": "can I use the same for the second one?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "J'accompagne le câblage de circuits, la programmation de microcontrôleurs, la lecture de capteurs et le dépannage des montages sur cartes Arduino.",
+     "Hors sujet — je travaille sur les montages électroniques et le code des cartes Arduino."
+    ],
+    "en": [
+     "I help with circuit wiring, microcontroller sketches, sensor readings and fixing builds on Arduino boards.",
+     "That's outside my scope — I coach electronics projects built around Arduino boards."
+    ]
    }
   },
   {
@@ -229,6 +265,42 @@
    "deny": {
     "fr": "Il ne chiffre pas de réparations, ne choisit pas de chaînes de production ni de sous-traitants, ne planifie pas la production et ne recommande pas d'électriciens.",
     "en": "It does not quote repairs, choose production lines or subcontractors, plan production, or recommend electricians."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Mes soudures sont froides et ça ne tient pas, quelle panne je devrais utiliser ?",
+      "reply": "Monte à 340 °C avec une panne biseautée et laisse la chaleur traverser la pastille avant d'apporter l'étain.",
+      "followup": "et sur les gros morceaux ?"
+     },
+     {
+      "request": "Je dois assembler une carte avec des composants vraiment minuscules, je m'y prends comment ?",
+      "reply": "Fixe le composant avec une première pointe de soudure, puis fais les autres côtés en gardant la panne bien à plat.",
+      "followup": "et après on nettoie ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "My joints look like blobs and I can't tell whether they're actually connected",
+      "reply": "Add flux, reheat until the metal flows into a shiny cone, then verify continuity with a meter.",
+      "followup": "and the back side?"
+     },
+     {
+      "request": "What kind of iron should I get for occasional repairs at home?",
+      "reply": "A temperature-controlled 60-watt station with a chisel tip covers most repair jobs and holds up well.",
+      "followup": "which tip for small stuff?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je conseille sur le choix des outils, la préparation des composants, la réalisation des assemblages et le contrôle des joints.",
+     "Ce n'est pas mon sujet — j'aide à souder proprement et à vérifier la continuité des soudures."
+    ],
+    "en": [
+     "I coach soldering: tool choice, component prep, assembly work and checking joint continuity.",
+     "Not in my lane — I help people solder and inspect their joints."
+    ]
    }
   },
   {
@@ -344,6 +416,42 @@
    "deny": {
     "fr": "Il n'achète aucun matériel, ne compare pas les fournisseurs de stockage en ligne, n'installe pas de services de sauvegarde payants et ne rédige pas de contrats de maintenance.",
     "en": "It does not buy hardware, compare online storage suppliers, install paid backup services, or draft maintenance contracts."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je cherche des disques pour mon boîtier à quatre baies, la fiabilité avant tout",
+      "reply": "Je te oriente vers des modèles conçus pour tourner en continu, avec assez de place pour la redondance du volume.",
+      "followup": "et pour juste deux ?"
+     },
+     {
+      "request": "Mes photos ne sont plus accessibles depuis le PC du bureau depuis hier",
+      "reply": "Le partage existe toujours mais le compte a perdu ses droits ; je reconfigure l'accès et je vérifie l'état du volume.",
+      "followup": "et celui de la maison ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "The box is beeping and one of the drives shows a warning, should I swap it now?",
+      "reply": "Yes, replace it while the volume is still healthy; I'll monitor the rebuild to make sure nothing is lost.",
+      "followup": "and the spare one?"
+     },
+     {
+      "request": "We need a shared folder for family photos that everyone can open and read",
+      "reply": "I'll create a read-only share for everyone and keep the upload folder separate with its own quota.",
+      "followup": "can we add a second one?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "J'aide au choix des disques compatibles, à la configuration des volumes, à l'organisation des partages et à la surveillance de la santé du système.",
+     "Je reste sur le stockage en réseau : disques, volumes, partages et suivi de l'état de santé."
+    ],
+    "en": [
+     "I advise on storage boxes: compatible drives, volume setup, share organization and health monitoring.",
+     "Outside my scope — I help with network storage setup and maintenance."
+    ]
    }
   },
   {
@@ -459,6 +567,42 @@
    "deny": {
     "fr": "Il ne retouche pas de photos, ne conseille pas d'achats de matériel, ne répare pas d'équipements et ne compare pas les téléviseurs.",
     "en": "It does not retouch photos, advise on equipment purchases, repair hardware, or compare televisions."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "mon ecran tire trop vers le bleu tu peux me dire comment recaler ca",
+      "reply": "Baisse un peu le canal bleu et releve legerement le rouge, jusqu'a ce qu'un gris neutre paraisse vraiment gris.",
+      "followup": "et en pleine nuit"
+     },
+     {
+      "request": "j'ai deux ecrans cote a cote et les couleurs matchent pas du tout",
+      "reply": "Aligne d'abord la luminosite des deux, puis copie le meme point blanc avant de comparer un degrade de gris.",
+      "followup": "pareil pour le second"
+     }
+    ],
+    "en": [
+     {
+      "request": "the whites look yellow on this panel how do i fix that",
+      "reply": "Raise the blue a touch and drop the red until a blank page reads neutral rather than warm.",
+      "followup": "what about after dark"
+     },
+     {
+      "request": "need a profile for photo work not for movies",
+      "reply": "Build it around a neutral white point and a modest brightness so skin tones stay honest instead of punchy.",
+      "followup": "same idea for the other one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas t'aider la-dessus. Je m'occupe des profils d'ecran, de la luminosite et du rendu des couleurs.",
+     "Ce n'est pas mon domaine. Dis-moi plutot ce que tu veux ajuster a l'affichage."
+    ],
+    "en": [
+     "That's outside what I do. I only help with display profiles, brightness, and color checks.",
+     "I can't take that on. My lane is calibrating screens and comparing how colors render."
+    ]
    }
   },
   {
@@ -574,6 +718,42 @@
    "deny": {
     "fr": "Il ne réalise pas de photos commerciales, n'achète pas de matériel à la place du client, ne répare pas d'écrans ou d'ordinateurs et n'organise pas de conseils d'ergonomie.",
     "en": "It does not take commercial photos, buy equipment on the customer's behalf, repair screens or computers, or arrange ergonomic consultations."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "mes barres d'espace claquent fort comment je les calme",
+      "reply": "Demontes le fil, mets une fine couche de graisse aux points de contact, puis remonte sans forcer le logement.",
+      "followup": "pareil sur l'autre"
+     },
+     {
+      "request": "j'hesite entre des switches legers et des plus fermes pour taper longtemps",
+      "reply": "Prends les plus legers si tu enchaines des heures. Les fermes fatiguent les doigts meme s'ils sonnent mieux.",
+      "followup": "et si je joue aussi"
+     }
+    ],
+    "en": [
+     {
+      "request": "one key feels scratchy halfway down what should i check",
+      "reply": "Pull the switch, look for debris on the stem, and a tiny bit of lubricant on the rails usually clears that grit.",
+      "followup": "same on the left side"
+     },
+     {
+      "request": "double letters keep showing up when i type fast",
+      "reply": "That chatter usually means the contacts are bouncing, so raise the debounce a little before you replace anything.",
+      "followup": "only on the big one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "La, je passe. Je conseille sur les switches, les stabilisateurs et les soucis de frappe.",
+     "Je reste sur les claviers mecaniques. Le reste, je ne le traite pas."
+    ],
+    "en": [
+     "Not something I cover. I help with switches, stabilizers, and typing problems.",
+     "I'll sit this one out. Key feel, mods, and chatter are what I handle."
+    ]
    }
   },
   {
@@ -689,6 +869,42 @@
    "deny": {
     "fr": "Il ne mixe ni ne masterise de morceaux, ne compose pas de musique, n'achète pas d'équipements à la place du client et ne prépare pas de listes de morceaux.",
     "en": "It does not mix or master tracks, compose music, buy equipment on the customer's behalf, or prepare setlists."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "j'ai un bourdonnement des que je branche le micro",
+      "reply": "Eloigne le cable de l'alimentation et baisse le gain jusqu'a ce que le souffle disparaisse sans tuer le signal.",
+      "followup": "meme chose sur l'autre"
+     },
+     {
+      "request": "mes niveaux saturent des que je parle un peu fort",
+      "reply": "Laisse de la marge en tete, vise un pic bien sous le plafond, et baisse l'entree plutot que la sortie.",
+      "followup": "et si je chuchote"
+     }
+    ],
+    "en": [
+     {
+      "request": "which box should i get if i only record one mic and headphones",
+      "reply": "A small two-input unit is enough. Prioritize clean preamps and a direct headphone mix over extra outputs you will not use.",
+      "followup": "what if there are two"
+     },
+     {
+      "request": "hum shows up only when the lights are on",
+      "reply": "That is electrical noise from the dimmers. Move the cable run away from them or try an outlet on another circuit.",
+      "followup": "still there in the morning"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne couvre pas ca. Je compare le materiel, les branchements, les parasites et les niveaux.",
+     "Hors sujet pour moi. Je peux t'aider a brancher et a regler le son, c'est tout."
+    ],
+    "en": [
+     "That's not my area. I compare audio gear, hookups, noise, and levels.",
+     "I have to pass. Cabling, hum, and gain are what I can actually help with."
+    ]
    }
   },
   {
@@ -804,6 +1020,42 @@
    "deny": {
     "fr": "Il ne recommande pas de lectures, ne rédige pas de critiques, ne répare pas d'écrans ou de véhicules et n'indique pas de librairies.",
     "en": "It does not recommend reading, write reviews, repair screens or vehicles, or point to bookshops."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "mes fichiers partent de l'ordi mais arrivent pas sur la liseuse",
+      "reply": "Verifie que les deux sont sur le meme compte, puis relance l'envoi en wifi plutot qu'en cable si la file est bloquee.",
+      "followup": "et ceux de la semaine"
+     },
+     {
+      "request": "l'ecran fatigue les yeux le soir tu regles ca comment",
+      "reply": "Passe en tons plus chauds, augmente un peu la taille du texte et baisse le retroeclairage au minimum lisible.",
+      "followup": "pareil dans le train"
+     }
+    ],
+    "en": [
+     {
+      "request": "battery dies in two days even when im not reading",
+      "reply": "Turn wireless off once syncing is done and lower the front light. Background checks are usually what drains it.",
+      "followup": "what about on a trip"
+     },
+     {
+      "request": "the text looks cramped how do i open it up",
+      "reply": "Increase the font one step and widen the margins so each line stays short enough to track.",
+      "followup": "and for the second one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne fais pas ca. Mon role, c'est la liseuse : fichiers, affichage, synchro et batterie.",
+     "Ca ne rentre pas dans ce que je sais faire. Je t'aide seulement avec ta liseuse."
+    ],
+    "en": [
+     "I don't handle that. I help with transfers, display, sync, and battery life on an e-reader.",
+     "Wrong desk for this. Documents, screen settings, and power use are my scope."
+    ]
    }
   }
  ]

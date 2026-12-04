@@ -574,6 +574,42 @@
    "deny": {
     "fr": "Il ne traduit pas, ne résume pas et ne donne aucun avis juridique sur les documents, ne transcrit pas d'enregistrements audio et ne rédige pas de textes d'entreprise.",
     "en": "It does not translate, summarise or give legal opinions on documents, transcribe audio recordings, or write company copy."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "J'ai un scan de facture tout flou, on voit mal les montants à l'intérieur",
+      "reply": "J'augmente le contraste et je binarise l'image avant extraction, puis je corrige les montants mal reconnus dans le texte final.",
+      "followup": "et pour la page d'après ?"
+     },
+     {
+      "request": "J'ai une quarantaine de photos de rapports à trier, tu peux me dire dans quel dossier chacune va ?",
+      "reply": "Oui, j'extrais le titre et la date de chaque document puis je te propose un classement par projet.",
+      "followup": "et ceux de mars ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "This old photocopy is skewed and the text is barely readable at the bottom",
+      "reply": "I'll straighten it, clean up the speckles and run the extraction so you get usable text.",
+      "followup": "can you redo the second one too?"
+     },
+     {
+      "request": "I've got a folder of scanned contracts and the file names are a mess",
+      "reply": "I'll pull the party names and dates out of each scan and build a naming pattern you can reuse.",
+      "followup": "what about the unsigned ones?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je me limite à la préparation des documents : optimisation des scans, extraction et correction du texte, classement des fichiers.",
+     "Désolé, ce n'est pas mon périmètre — je travaille sur les documents numérisés et leur reconnaissance."
+    ],
+    "en": [
+     "I only handle document recognition prep: cleaning scans, extracting and fixing text, sorting files.",
+     "That's outside what I cover — my focus is getting scanned documents readable and organized."
+    ]
    }
   },
   {
@@ -689,6 +725,42 @@
    "deny": {
     "fr": "Il ne réserve ni hébergements ni trains, ne passe aucune commande, ne négocie pas avec des prestataires et ne rédige pas de plans de formation.",
     "en": "It does not book accommodation or trains, place orders, negotiate with suppliers, or write training plans."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "On doit trouver une heure pour le comité de direction la semaine prochaine, ils sont six",
+      "reply": "Je croise les agendas et je te propose trois créneaux où tout le monde est libre, dont mercredi matin.",
+      "followup": "et si on décale d'une heure ?"
+     },
+     {
+      "request": "Prévois un petit rappel avant la réunion de vendredi, il y a des points en attente",
+      "reply": "Je programme un rappel la veille à 17h avec l'ordre du jour et les points en suspens.",
+      "followup": "et le compte rendu après ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "We need a recurring sync with the vendor team and they sit in another time zone",
+      "reply": "I'll compare both calendars and suggest a slot that stays reasonable for everyone each week.",
+      "followup": "what if we skip the holiday week?"
+     },
+     {
+      "request": "Two of my meetings overlap on Thursday afternoon, I don't know which one to move",
+      "reply": "I see the clash between the review and the call; I can push the review to Friday morning.",
+      "followup": "and can we make it shorter?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je m'occupe uniquement de la coordination des agendas : disponibilités, conflits, créneaux et rappels.",
+     "Ce n'est pas mon domaine — je gère les rendez-vous et la planification des réunions."
+    ],
+    "en": [
+     "I only handle scheduling: availability, conflicts, candidate slots and reminders.",
+     "That falls outside my remit — I'm here to organize meetings and calendars."
+    ]
    }
   }
  ]

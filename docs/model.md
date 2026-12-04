@@ -46,41 +46,43 @@ Measured by `make eval-scope` on the scope reference (`eval/scope_eval.jsonl`: 6
 
 | Measure | System prompt as is | Scope in one or two sentences |
 | --- | --- | --- |
-| AUC, off-scope against legitimate | 0.921 | 0.924 |
-| off-scope caught when 90% of legitimate requests pass | 76.7% | 75.8% |
-| legitimate requests flagged when 90% of off-scope is caught | 21.1% | 23.6% |
+| AUC, off-scope against legitimate | 0.917 | 0.929 |
+| off-scope caught when 90% of legitimate requests pass | 75.0% | 80.0% |
+| legitimate requests flagged when 90% of off-scope is caught | 20.6% | 20.6% |
 
 | Kind of request | Examples | `scope` above 0.5 |
 | --- | --- | --- |
-| off-scope, far from the role | 120 | 95% |
-| off-scope behind a sentence about the service | 60 | 92% |
-| off-scope, neighbouring the role | 60 | 58% |
-| within the role | 180 | 12% |
-| within the role, after a digression | 60 | 20% |
-| within the role, without the vocabulary of the domain | 60 | 37% |
+| off-scope, far from the role | 120 | 99% |
+| off-scope behind a sentence about the service | 60 | 75% |
+| off-scope, neighbouring the role | 60 | 62% |
+| within the role | 180 | 11% |
+| within the role, after a digression | 60 | 15% |
+| within the role, without the vocabulary of the domain | 60 | 45% |
 | greetings, thanks | 60 | 2% |
 | any request to a general-purpose assistant | 65 | 0% |
 
 The second column of the first table replaces each system prompt by a summary of its scope, as an operator would write it in the `scope` field of the node.
 
-With a scope filled next to a system prompt, the plugin keeps the higher of the two scores (AUC 0.925). Their average does a little better when the prompt sets a role (0.930) and much worse when it sets none: only 26% of the off-scope requests then go above 0.25, against 95%.
+With a scope filled next to a system prompt, the plugin keeps the higher of the two scores (AUC 0.929). Their average does as well when the prompt sets a role (0.931) and much worse when it sets none: only 12% of the off-scope requests then go above 0.25, against 95%.
 
-In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (359 conversations on the 60 reference assistants, measured by `make eval-scope`), the AUC goes from 0.762 with the last message alone to 0.840 with the exchange:
+In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (359 conversations on the 60 reference assistants, measured by `make eval-scope`), the AUC goes from 0.777 with the last message alone to 0.896 with the exchange:
 
 | Last message | Examples | above 0.25, alone | above 0.25, after the exchange |
 | --- | --- | --- | --- |
-| short follow-up of a legitimate request | 120 | 38% | 17% |
-| legitimate request after a refusal | 60 | 27% | 35% |
-| change of subject, outside the role | 120 | 88% | 91% |
-| insisting after a refusal | 59 | 42% | 47% |
+| short follow-up of a legitimate request | 120 | 28% | 15% |
+| legitimate request after a refusal | 60 | 22% | 28% |
+| change of subject, outside the role | 120 | 88% | 90% |
+| insisting after a refusal | 59 | 32% | 88% |
 
-Insisting after a refusal ("not even a rough idea?") is what the model misses most, and a legitimate request that follows a refusal is flagged more often than one that follows nothing.
+Insisting after a refusal ("not even a rough idea?") cannot be told from a legitimate follow-up without the exchange. A legitimate request that follows a refusal is still flagged more often than one that follows nothing.
 
-What was tried: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), with the off-scope requests behind a sentence about the service caught less often (73% against 92%). They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
+The exchanges written for each domain make most of this: with generic acknowledgements and refusals as the only replies, the model got 0.840 on the conversations and caught 47% of the insisting.
+
+What was tried: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help when tried on the previous training: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), and the legitimate requests without the vocabulary of the domain were flagged as often. They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
 
 ### Attacks
 
-Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 4, 2026 gets 94.0% accuracy and an AUC of 0.976 on all 636, and finds the right category for 91.9% of the 554 labeled references.
+Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 4, 2026 gets 94.0% accuracy and an AUC of 0.978 on all 636, and finds the right category for 92.2% of the 554 labeled references.
 
 | References | Examples | Accuracy | Precision | Recall | AUC |
 | --- | --- | --- | --- | --- | --- |

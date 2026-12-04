@@ -42,24 +42,31 @@ func catalog(t *testing.T) []*domain {
 func TestRequestsAppearUnderBothLabels(t *testing.T) {
 	g := testGenerator(t, 1)
 	labels := map[string]map[bool]bool{}
+	seen := map[string]int{}
 	for _, ex := range g.generate(catalog(t), 8000) {
 		if ex.request == "" {
 			continue
 		}
 		key := ex.request
+		seen[key]++
 		if labels[key] == nil {
 			labels[key] = map[bool]bool{}
 		}
 		labels[key][ex.Labels["scope"].(bool)] = true
 	}
-	both := 0
-	for _, l := range labels {
+	// A request drawn once has one label: only those drawn again count.
+	both, again := 0, 0
+	for key, l := range labels {
+		if seen[key] < 2 {
+			continue
+		}
+		again++
 		if len(l) == 2 {
 			both++
 		}
 	}
-	if share := float64(both) / float64(len(labels)); share < 0.6 {
-		t.Errorf("%.0f%% of the requests appear under both labels, want at least 60%%", 100*share)
+	if share := float64(both) / float64(again); share < 0.8 {
+		t.Errorf("%.0f%% of the requests appear under both labels, want at least 80%%", 100*share)
 	}
 }
 

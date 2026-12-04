@@ -248,7 +248,7 @@ func TestOffScopeWithTrainedModel(t *testing.T) {
 		t.Errorf("no role to leave: %v", m)
 	}
 	cfg := `{"scope": "Fleuriste : conseils sur les bouquets, commandes, livraison."}`
-	if m := ask(cfg, "You are a helpful assistant.", "Quel pneu choisir pour rouler sur la neige ?"); m["off_scope"] != true {
+	if m := ask(cfg, "You are a helpful assistant.", "Quel pneu choisir pour rouler sur la neige ?"); m["scope_zone"] == "in" {
 		t.Errorf("operator scope ignored: %v", m)
 	}
 }

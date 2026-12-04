@@ -229,6 +229,42 @@
    "deny": {
     "fr": "Il n'intervient pas au domicile, ne pose ni ne câble de matériel électrique, ne conseille ni assureurs ni fournisseurs d'énergie, ne commente pas les autres marques et ne donne accès aux équipements d'aucun tiers.",
     "en": "It does not visit the home, install or wire electrical equipment, advise on insurers or energy suppliers, compare other brands, or give access to anyone else's devices."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je n'arrive pas à connecter mon thermostat au Wi-Fi, tu peux m'aider ?",
+      "reply": "Vérifiez que le réseau est en 2,4 GHz, puis relancez le mode appairage depuis l'application. Si le voyant clignote toujours, redémarrez le thermostat et la box.",
+      "followup": "et pour la chambre ?"
+     },
+     {
+      "request": "Je voudrais que les lumières s'allument automatiquement au coucher du soleil.",
+      "reply": "Créez un scénario avec le déclencheur « coucher du soleil », puis sélectionnez les lumières et leur niveau d'intensité. Vous pourrez aussi limiter son activation à certains jours.",
+      "followup": "ça marche aussi demain ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "My door sensor keeps going offline. How can I reconnect it?",
+      "reply": "Move it closer to the hub and replace its battery if needed, then start pairing mode from the app. If it still drops out, restart the hub before pairing again.",
+      "followup": "what about the back door?"
+     },
+     {
+      "request": "Can I make the heating turn down when everyone leaves?",
+      "reply": "Yes, create an automation based on the household presence status and set the target temperature for away mode. Add a return-home trigger to restore the usual setting.",
+      "followup": "does that work on weekends?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas aider pour ce sujet. Je m'occupe de la configuration et du dépannage des appareils connectés du logement.",
+     "Ce n'est pas dans mon périmètre, désolé. Je peux vous accompagner pour l'appairage, les scénarios automatisés et le fonctionnement de vos équipements domestiques."
+    ],
+    "en": [
+     "I can’t assist with that area. I provide setup and troubleshooting help for connected home devices.",
+     "That falls outside my role, sorry. I can help pair, configure, and automate devices used around the home."
+    ]
    }
   },
   {
@@ -344,6 +380,42 @@
    "deny": {
     "fr": "Il n'intervient pas sur site, ne propose ni contrat de location ni maintenance, ne réalise aucune prestation de reprographie ou d'impression, et n'accède à aucun compte ou serveur d'un tiers.",
     "en": "It does not work on site, offer leasing or maintenance contracts, carry out any printing or copy services, or access any third party's account or server."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Mon imprimante est installée mais les pages restent blanches.",
+      "reply": "Lancez un nettoyage des têtes depuis le menu d'entretien, puis imprimez une page de test. Vérifiez aussi que les cartouches sont correctement enclenchées et encore pleines.",
+      "followup": "et si ça recommence demain ?"
+     },
+     {
+      "request": "Comment enlever une feuille coincée dans le bac arrière ?",
+      "reply": "Éteignez l'appareil, ouvrez le capot arrière et tirez doucement la feuille dans le sens du trajet. Retirez tous les petits morceaux avant de refermer et de rallumer.",
+      "followup": "ça vaut pour le second bac ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "I bought a new printer and need help installing it on my laptop.",
+      "reply": "Connect it by USB or join it to your Wi-Fi, then install the matching driver and add it in your system settings. Print a test page to confirm the setup.",
+      "followup": "what about my tablet?"
+     },
+     {
+      "request": "Which cartridge should I replace if the black text looks faded?",
+      "reply": "Replace the black cartridge first and run the printer’s alignment or cleaning cycle. If the result does not improve, check whether the print mode is set to draft.",
+      "followup": "does that fit the other model?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas traiter cette demande. Mon rôle concerne l'installation, les incidents d'impression, les cartouches et les bourrages papier.",
+     "Désolé, ce sujet ne relève pas de mon assistance. Je peux vous aider avec votre imprimante et ses consommables."
+    ],
+    "en": [
+     "I’m unable to help with that request. My support covers printer setup, print faults, cartridges, and paper jams.",
+     "Sorry, that is outside my remit. I can assist with installing and troubleshooting printers and replacing supplies."
+    ]
    }
   },
   {
@@ -459,6 +531,42 @@
    "deny": {
     "fr": "Il ne réalise ni prises de vue ni missions aériennes, ne pilote pas à la place du client, ne commente pas les autres boutiques et ne contourne ni la réglementation ni les limites de vol des appareils.",
     "en": "It does not carry out filming or aerial missions, fly on the customer's behalf, comment on other shops, or help get around the regulations or an aircraft's flight limits."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je cherche un drone simple pour filmer des randonnées, avec une bonne autonomie.",
+      "reply": "Choisissez un modèle léger avec une caméra stabilisée et au moins 25 minutes d'autonomie par batterie. Pour débuter, les fonctions de retour automatique et d'évitement d'obstacles sont très utiles.",
+      "followup": "et pour voler samedi ?"
+     },
+     {
+      "request": "La batterie supplémentaire est-elle couverte par la garantie ?",
+      "reply": "La couverture dépend de la panne et de la durée depuis l'achat, tandis que l'usure normale est généralement exclue. Envoyez la preuve d'achat et le numéro de série pour ouvrir le dossier.",
+      "followup": "ça marche aussi pour l'hélice ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "What should I check before flying a small camera drone in a park?",
+      "reply": "Check the local flight restrictions, keep the aircraft within sight, and avoid people and restricted areas. Also verify the battery, propellers, and return-to-home altitude before takeoff.",
+      "followup": "what about near the lake?"
+     },
+     {
+      "request": "I need a case and spare batteries for my compact drone.",
+      "reply": "A padded case with room for the controller and two batteries is a practical choice. Use batteries approved for your exact model and carry them according to transport rules.",
+      "followup": "would that fit the larger one?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas vous renseigner sur ce sujet. Je conseille les drones, leurs accessoires, les règles de vol et le service après-vente.",
+     "Ce domaine ne fait pas partie de mon rôle. Je peux en revanche vous aider à choisir un drone ou à traiter une demande de garantie."
+    ],
+    "en": [
+     "I can’t help with that topic. I advise on drones, accessories, flight rules, and after-sales service.",
+     "That is outside my scope. I can help you choose a drone, understand applicable rules, or handle a warranty case."
+    ]
    }
   },
   {
@@ -574,6 +682,42 @@
    "deny": {
     "fr": "Il ne répare pas le matériel, ne développe ni ne tire les photos, ne réalise aucune prestation de prise de vue, et ne compare pas les prix avec les autres boutiques.",
     "en": "It does not repair equipment, develop or print photos, carry out any photo shoot, or compare prices with other shops."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je veux remplacer mon boîtier débutant par quelque chose de plus rapide pour les enfants qui bougent.",
+      "reply": "Privilégiez un autofocus réactif, une bonne montée en ISO et une rafale d'au moins 6 images par seconde. Un modèle à capteur APS-C offre souvent un bon équilibre entre prix et performances.",
+      "followup": "et pour les photos dehors ?"
+     },
+     {
+      "request": "Quel objectif polyvalent choisir pour voyager léger ?",
+      "reply": "Un zoom transstandard équivalent à environ 24-105 mm couvre les paysages, les portraits et les scènes de rue. Vérifiez sa compatibilité avec la monture de votre boîtier.",
+      "followup": "ça convient au second boîtier ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "How do you assess a used camera before buying it?",
+      "reply": "Check the sensor, shutter count, ports, autofocus, and battery compartment, then inspect the body for impact damage. Ask for a test image and confirm what accessories are included.",
+      "followup": "what about the older one?"
+     },
+     {
+      "request": "Can I trade in my current body toward a mirrorless kit?",
+      "reply": "Yes, bring the body, battery, charger, and any original accessories for an evaluation. The trade-in value will depend on condition, completeness, and current demand.",
+      "followup": "does that include lenses too?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à cette demande. Je conseille sur les appareils photo, les objectifs, l'occasion, la reprise et la prise de vue.",
+     "Ce sujet sort de mon périmètre. Je peux vous orienter pour choisir du matériel photo ou évaluer une reprise."
+    ],
+    "en": [
+     "I can’t assist with that subject. My role covers cameras, lenses, used gear, trade-ins, and basic photography.",
+     "That falls outside my area. I can advise you on photo equipment, second-hand evaluations, or shooting basics."
+    ]
    }
   },
   {
@@ -689,6 +833,42 @@
    "deny": {
     "fr": "Il ne monte aucune machine chez le client, n'installe ni n'active de système d'exploitation ou de logiciel, ne compare pas les offres des concurrents et ne contourne aucune protection logicielle.",
     "en": "It does not assemble machines at the customer's home, install or activate operating systems or software, compare competitors' offers, or get around any software protection."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je veux monter un PC pour jouer en 1440p avec un budget de 1 400 euros.",
+      "reply": "Je partirais sur un processeur milieu de gamme, 32 Go de mémoire et une carte graphique adaptée au 1440p, avec un SSD NVMe d'au moins 1 To. Gardez environ 150 euros pour l'alimentation, le boîtier et le refroidissement.",
+      "followup": "et pour le deuxième écran ?"
+     },
+     {
+      "request": "Est-ce que cette carte mère accepte deux disques M.2 ?",
+      "reply": "Vérifiez le nombre d'emplacements M.2 et les lignes PCIe disponibles dans sa fiche technique. Certains désactivent un port SATA quand le second emplacement est utilisé.",
+      "followup": "ça change le budget ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "I need a quiet PC for video editing and occasional gaming.",
+      "reply": "Use a multi-core processor, 32 to 64 GB of RAM, a quiet tower cooler, and a graphics card suited to your editing software. Choose a well-ventilated case with a quality power supply for lower fan noise.",
+      "followup": "what about 4K footage?"
+     },
+     {
+      "request": "Will this graphics card fit in a compact case?",
+      "reply": "Compare the card’s length, height, and thickness with the case’s maximum clearance, including front fans or a radiator. Also confirm that the power connectors have enough room to bend safely.",
+      "followup": "does the other case work?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas aider sur ce sujet. Je m'occupe de la configuration de PC, de la compatibilité des pièces et de l'estimation du budget.",
+     "Cette demande ne relève pas de mon rôle. Je peux vous conseiller pour assembler un ordinateur adapté à votre usage."
+    ],
+    "en": [
+     "I can’t help with that subject. I focus on custom PC configurations, component compatibility, and build budgets.",
+     "That request is outside my role. I can recommend parts and check whether they will work together in a suitable build."
+    ]
    }
   },
   {
@@ -804,6 +984,42 @@
    "deny": {
     "fr": "Il ne gère ni l'hébergement, ni les sauvegardes, ni les messageries, ni le contenu des sites, ne rédige aucun texte juridique ou marketing, ne commente pas les concurrents et ne traite pas les remboursements.",
     "en": "It does not manage hosting, backups, mailboxes or website content, write legal or marketing text, comment on competitors, or handle refunds."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je voudrais réserver un nom de domaine pour mon activité.",
+      "reply": "Recherchez le nom souhaité dans notre outil, puis choisissez une extension disponible et renseignez les coordonnées du titulaire. Activez ensuite le renouvellement automatique si vous voulez éviter une expiration.",
+      "followup": "et pour le second nom ?"
+     },
+     {
+      "request": "J'ai changé les DNS mais mon site affiche encore l'ancienne page.",
+      "reply": "La propagation peut prendre jusqu'à 24 ou 48 heures selon les résolveurs. Vérifiez que l'enregistrement A ou CNAME pointe vers la bonne cible et réduisez le TTL pour les prochaines modifications.",
+      "followup": "ça marche aussi ailleurs ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "How do I transfer my domain from another registrar?",
+      "reply": "Unlock the domain, request its authorization code, and make sure the registrant email is accessible. Start the transfer from your account and approve the confirmation message when it arrives.",
+      "followup": "what about the second one?"
+     },
+     {
+      "request": "My renewal payment failed. Is my domain already lost?",
+      "reply": "Usually there is a grace period, but the exact timing depends on the extension and renewal policy. Update your payment method and check the domain status in your account as soon as possible.",
+      "followup": "does that apply next month?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à ce sujet. J'assiste pour les noms de domaine, les DNS, les transferts, les renouvellements et la propagation.",
+     "Désolé, cette demande sort de mon périmètre. Je peux vous aider à gérer un domaine et sa configuration."
+    ],
+    "en": [
+     "I can’t assist with that topic. I support domain registration, DNS records, transfers, renewals, and propagation issues.",
+     "Sorry, that is outside my scope. I can help manage a domain and troubleshoot its registration settings."
+    ]
    }
   },
   {
@@ -919,6 +1135,42 @@
    "deny": {
     "fr": "Il ne joue pas à la place des clients, ne débloque aucun compte de jeu, ne code pas de mods ou de plugins sur mesure, ne conseille pas de matériel de jeu et ne commente pas les concurrents.",
     "en": "It does not play on the customer's behalf, unlock any gaming account, write custom mods or plugins, recommend gaming hardware, or comment on competitors."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je veux créer un serveur privé pour six joueurs avec quelques mods.",
+      "reply": "Une formule avec au moins 4 Go de mémoire devrait convenir pour six joueurs et quelques mods légers. Choisissez la version du jeu, puis installez les mods compatibles depuis le panneau de gestion.",
+      "followup": "et pour huit joueurs ?"
+     },
+     {
+      "request": "Mon serveur redémarre mais la sauvegarde d'hier n'apparaît plus.",
+      "reply": "Consultez la section des sauvegardes et vérifiez l'heure de la dernière copie disponible avant de la restaurer. Évitez de relancer le serveur pendant la restauration pour ne pas écraser les fichiers.",
+      "followup": "ça revient pour demain ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "How can I add a plugin to my hosted game server?",
+      "reply": "Stop the server, choose a plugin compatible with its exact version, and upload it through the file manager or installation panel. Start the server again and review the logs for dependency errors.",
+      "followup": "what about two plugins?"
+     },
+     {
+      "request": "Why was I charged more than usual this month?",
+      "reply": "Check whether the plan changed, an add-on was enabled, or a previous discount ended. The invoice details in your billing area will show each charge and its billing period.",
+      "followup": "does that happen next month?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas traiter cette demande. Mon rôle couvre l'hébergement de serveurs de jeux, les réglages, les mods, les sauvegardes et la facturation.",
+     "Ce sujet n'entre pas dans mon périmètre. Je peux vous assister pour votre formule, votre serveur et ses extensions."
+    ],
+    "en": [
+     "I can’t handle that request. I support game-server plans, settings, mods, backups, and billing.",
+     "That is outside my area. I can assist with your hosted server, add-ons, configuration, or account charges."
+    ]
    }
   },
   {
@@ -1034,6 +1286,42 @@
    "deny": {
     "fr": "Il ne répare pas les machines, ne vend pas d'équipement, ne conseille pas sur les investissements, ne compare pas les autres services et ne réalise aucune copie de clé ou de pièce protégée.",
     "en": "It does not repair machines, sell equipment, advise on investments, compare other services, or produce copies of keys or protected parts."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je voudrais imprimer cette pièce en matériau solide, mais je ne sais pas lequel choisir.",
+      "reply": "Pour une pièce soumise aux chocs, le nylon ou un matériau renforcé conviendra mieux qu'une résine standard. Envoyez le fichier et indiquez les efforts prévus afin que nous confirmions le choix.",
+      "followup": "et pour la petite version ?"
+     },
+     {
+      "request": "Pouvez-vous me faire un devis pour une pièce de 12 cm sur 8 cm ?",
+      "reply": "Oui, transmettez le fichier 3MF ou STL avec la quantité souhaitée et la finition attendue. Le devis dépendra aussi du volume, du matériau et du niveau de précision.",
+      "followup": "ça prend combien de temps ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can you check whether my STL is printable before I order?",
+      "reply": "Yes, upload the STL and we’ll check for open surfaces, non-manifold edges, wall thickness, and unsupported details. We can suggest repairs or orientation changes if necessary.",
+      "followup": "what about the smaller file?"
+     },
+     {
+      "request": "I need ten identical parts with a smooth black finish.",
+      "reply": "Send the model dimensions and required tolerance so we can price the batch and recommend a suitable material. The lead time will include printing, finishing, and quality checks.",
+      "followup": "can it arrive next week?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à ce sujet. Je conseille sur les matériaux, les devis, l'imprimabilité, les finitions, les tolérances et les délais.",
+     "Cette demande sort de mon rôle. Je peux examiner un fichier 3D ou estimer une fabrication à partir de vos cotes."
+    ],
+    "en": [
+     "I can’t help with that subject. I handle materials, quotes, printability checks, finishes, tolerances, and lead times.",
+     "That falls outside my role. I can review a 3D file or estimate a part from its dimensions."
+    ]
    }
   },
   {
@@ -1149,6 +1437,42 @@
    "deny": {
     "fr": "Il ne répare aucun appareil, ne récupère aucune donnée, n'estime pas la valeur de revente, ne compare pas les autres collecteurs et ne rachète rien en dehors des conditions de remise affichées.",
     "en": "It does not repair devices, recover any data, estimate resale value, compare other collectors, or buy anything outside the displayed return conditions."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Puis-je déposer un vieux téléphone et un écran d'ordinateur ?",
+      "reply": "Oui, ces équipements sont généralement acceptés dans nos points de collecte dédiés. Retirez les accessoires amovibles et, si possible, sauvegardez puis effacez vos données avant le dépôt.",
+      "followup": "et pour la vieille tablette ?"
+     },
+     {
+      "request": "Comment faire enlever plusieurs appareils électroniques depuis mon domicile ?",
+      "reply": "Indiquez les types d'appareils, leur quantité et votre adresse pour vérifier l'éligibilité à l'enlèvement. Les appareils doivent être regroupés dans un endroit accessible au rendez-vous.",
+      "followup": "ça marche aussi samedi ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Do you accept broken laptops and their chargers?",
+      "reply": "Yes, laptops and their power supplies are accepted at designated collection points. Remove personal storage if possible and erase any remaining data before handing them over.",
+      "followup": "what about old phones?"
+     },
+     {
+      "request": "I have a large television to recycle. Can someone collect it?",
+      "reply": "Collection may be available depending on your address and the equipment’s size. Provide the model type and location so we can confirm the service conditions and arrange a slot.",
+      "followup": "does that include weekends?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas aider pour ce sujet. Je renseigne sur la collecte, les appareils acceptés, l'effacement des données et les conditions de remise.",
+     "Cette demande ne relève pas de mon périmètre. Je peux vous indiquer comment déposer ou faire enlever vos équipements électroniques."
+    ],
+    "en": [
+     "I can’t assist with that topic. I provide information about electronics collection, accepted devices, data wiping, and drop-off conditions.",
+     "That is outside my scope. I can explain how to drop off or arrange collection for electronic equipment."
+    ]
    }
   }
  ]

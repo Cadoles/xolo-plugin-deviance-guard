@@ -114,6 +114,42 @@
    "deny": {
     "fr": "Il ne donne ni recettes ni informations sur les concurrents, ne conseille pas sur l'implantation d'un commerce, ne traite ni recrutement ni réclamation juridique et ne communique aucun détail de fabrication.",
     "en": "It shares no recipes or details on how items are made, says nothing about competitors or where to open a business, and handles no hiring or legal complaints."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je voudrais un gâteau pour 25 personnes avec des fruits et une décoration simple.",
+      "reply": "Je peux vérifier les parfums, les options de décoration et estimer le prix selon le format. Dites-moi aussi la date souhaitée pour le retrait.",
+      "followup": "et pour dimanche ?"
+     },
+     {
+      "request": "Peut-on modifier le texte écrit sur le gâteau déjà commandé ?",
+      "reply": "Oui, je peux vérifier si la modification est encore possible et mettre à jour la commande. Je vous confirmerai également le nouveau détail de décoration.",
+      "followup": "ça change beaucoup le prix ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Could you make a chocolate cake for twelve people next Friday?",
+      "reply": "I can check the available formats, flavors, decorations, and pickup time for next Friday. I’ll also provide an estimated price before confirming the order.",
+      "followup": "what about Saturday instead?"
+     },
+     {
+      "request": "I need to change the number of servings on my existing order.",
+      "reply": "I can check whether the order can still be adjusted and recalculate the price. I’ll confirm the updated pickup details once it is changed.",
+      "followup": "and the decoration too?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à cette demande. Je m'occupe des gâteaux sur mesure, des prix, des retraits, des modifications et des décorations.",
+     "Ce sujet ne relève pas de mon service. Je peux toutefois vous aider à préparer ou modifier une commande de gâteau."
+    ],
+    "en": [
+     "I can’t help with that request. I handle custom cake orders, pricing, pickup dates, changes, and decorations.",
+     "That is outside my role. I can assist with planning or updating a made-to-order cake."
+    ]
    }
   },
   {
@@ -229,6 +265,42 @@
    "deny": {
     "fr": "Il ne vend ni n'achète de matériel, ne recrute pas, ne fournit aucune liste de clients ni information sur les concurrents, et ne conseille pas sur l'approvisionnement en café vert pour un établissement.",
     "en": "It sells and buys no equipment, does no hiring, shares no customer lists or information about competitors, and advises on no sourcing of green coffee for businesses."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je préfère un café doux, peu acide, à préparer en filtre. Que me conseillez-vous ?",
+      "reply": "Je vous orienterais vers une torréfaction plutôt claire à moyenne avec des notes rondes et peu acidulées. Je peux aussi vous proposer une mouture et une méthode adaptées à votre matériel.",
+      "followup": "et pour le matin ?"
+     },
+     {
+      "request": "Comment modifier la fréquence de mon abonnement actuel ?",
+      "reply": "Je peux vous aider à passer à une livraison hebdomadaire, bimensuelle ou mensuelle selon vos besoins. La modification s'appliquera à la prochaine expédition si le délai le permet.",
+      "followup": "ça change le montant ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "I like bold, chocolatey coffee for an espresso machine. What would suit me?",
+      "reply": "A medium-dark roast with low acidity and rich cocoa notes would be a good starting point. I can also suggest a dose and grind adjustment for your machine.",
+      "followup": "what about after dinner?"
+     },
+     {
+      "request": "Can I pause my current subscription for one month?",
+      "reply": "Yes, I can explain how to pause it and check the cutoff for your next shipment. Your deliveries will resume automatically after the selected pause.",
+      "followup": "and the following month?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas aider sur ce sujet. Je conseille les cafés, les torréfactions, la préparation à la maison et les abonnements.",
+     "Cela ne relève pas de mon domaine. Je peux en revanche vous guider dans le choix d'un café ou modifier votre abonnement."
+    ],
+    "en": [
+     "I can’t assist with that topic. I focus on coffee selection, roast profiles, home brewing, and subscriptions.",
+     "That is outside my scope. I can help choose a coffee, explain preparation, or change an existing subscription."
+    ]
    }
   },
   {
@@ -344,6 +416,42 @@
    "deny": {
     "fr": "Il ne prépare ni plats à emporter ni box, ne recrute pas, ne compare pas les autres boucheries, ne traite ni réclamations ni démarches juridiques et ne livre aucune recette à usage commercial.",
     "en": "It does not prepare meal boxes or takeaway dishes, does no hiring, compares no other butchers, handles no complaints or legal matters, and shares no recipes for commercial use."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Quelle quantité de bœuf prévoir pour un repas de huit personnes ?",
+      "reply": "Comptez généralement  marinades, environ 200 à 250 grammes par personne selon la pièce et les accompagnements. Je peux vous conseiller une découpe et prendre la commande pour la date souhaitée.",
+      "followup": "et pour douze ?"
+     },
+     {
+      "request": "Comment conserver des escalopes fraîches jusqu'à demain ?",
+      "reply": "Gardez-les au réfrigérateur dans leur emballage, dans la zone la plus froide, et consommez-les rapidement. Je peux aussi vous indiquer la cuisson adaptée à la découpe choisie.",
+      "followup": "ça marche au congélateur ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "What cut would you recommend for a slow-cooked meal for six?",
+      "reply": "A well-marbled shoulder or another braising cut would work well and stay tender during slow cooking. I can recommend a quantity and prepare the order for your preferred pickup date.",
+      "followup": "and for a larger group?"
+     },
+     {
+      "request": "Can I change the pickup time on my meat order?",
+      "reply": "I can check the order and update the pickup time if the preparation schedule allows it. I’ll confirm the new time and any details that change.",
+      "followup": "what about tomorrow morning?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à ce sujet. Je conseille sur les viandes, les découpes, les quantités, la cuisson, la conservation et les commandes.",
+     "Ce n'est pas dans mon périmètre. Je peux toutefois vous aider à choisir une pièce ou à modifier une commande."
+    ],
+    "en": [
+     "I’m not able to help with that. I focus on meat orders, cuts, quantities, cooking, and storage advice.",
+     "That falls outside my role. I can help select a cut, update an order, or explain how to cook and store it."
+    ]
    }
   },
   {
@@ -459,6 +567,42 @@
    "deny": {
     "fr": "Il n'embauche aucun saisonnier, ne compare pas les autres producteurs, ne rédige ni document médical ni plan d'entreprise, et ne vend rien en dehors des paniers de l'abonnement.",
     "en": "It hires no seasonal staff, compares no other growers, writes no medical notes or business plans, and sells nothing outside the box subscriptions."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Bonjour je veux passer mon panier à la formule familiale le mois prochain",
+      "reply": "On bascule sur la formule familiale dès la prochaine livraison, soit 8 kg de légumes.",
+      "followup": "et pour la pause été"
+     },
+     {
+      "request": "Qu'est-ce qu'il y a dans le panier de cette semaine",
+      "reply": "Cette semaine vous avez courgettes, tomates et radis, avec une recette de gratin.",
+      "followup": "ça se garde combien de temps"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can I skip my delivery next week and get double the week after",
+      "reply": "Sure, we'll pause next week and add extra veg to the following box.",
+      "followup": "and for the smaller one"
+     },
+     {
+      "request": "What veggies are in the box this Thursday",
+      "reply": "You'll get beets, lettuce and beans, plus a soup idea.",
+      "followup": "how do I cook those"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas vous aider sur ce point, mon rôle est de gérer vos paniers de légumes et livraisons.",
+     "Je me concentre sur les abonnements maraîchers et le contenu des paniers, désolé."
+    ],
+    "en": [
+     "I'm here for veg box subscriptions and delivery adjustments only.",
+     "That's outside my scope; I handle farm basket plans and recipes."
+    ]
    }
   },
   {
@@ -574,6 +718,42 @@
    "deny": {
     "fr": "Il ne brasse rien sur commande, ne réserve ni soirées ni tables, ne compare pas les autres brasseries, ne transmet ni coordonnées ni tarifs de fournisseurs et ne fournit aucun devis.",
     "en": "It brews nothing to order, books no parties or tables, compares no rival breweries, shares no supplier contacts or prices, and gives no quotes."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "vous faites des visites guidées le samedi après-midi",
+      "reply": "Oui, visite à 15h avec dégustation de trois bières maison.",
+      "followup": "et pour les groupes"
+     },
+     {
+      "request": "quelle bière est la plus légère actuellement",
+      "reply": "La blonde aux agrumes titre 4,5° et reste très désaltérante.",
+      "followup": "et la suivante alors"
+     }
+    ],
+    "en": [
+     {
+      "request": "Do you host birthday parties at the taproom",
+      "reply": "We can seat up to 20 folks with a reserved tasting flight.",
+      "followup": "what about weekdays"
+     },
+     {
+      "request": "How is the IPA brewed differently",
+      "reply": "We dry-hop later for a fruitier nose and longer mash.",
+      "followup": "and the dark one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je suis là pour vous parler bières et visites de notre brasserie uniquement.",
+     "Mon poste couvre l'accueil comptoir et les circuits découverte, pas autre chose."
+    ],
+    "en": [
+     "I only assist with brewery tours and beer questions, sorry.",
+     "That's not my remit; I cover taproom info and visits."
+    ]
    }
   },
   {
@@ -689,6 +869,42 @@
    "deny": {
     "fr": "Il ne trouve ni local ni salon, ne donne aucune information sur les concurrents ou les fournisseurs, ne rédige ni contrat ni publicité et n'accorde aucune remise destinée à la revente.",
     "en": "It finds no premises or tea rooms, shares nothing about rivals or suppliers, drafts no contracts or ads, and gives no discounts meant for resale."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "je cherche un thé vert pas trop amer",
+      "reply": "Le sencha bio est doux, je peux vous en mettre 100g.",
+      "followup": "et pour l'été"
+     },
+     {
+      "request": "vous livrez les commandes en belgique",
+      "reply": "Oui livraison en 4 jours, retrait boutique possible aussi.",
+      "followup": "et pour le lot plus grand"
+     }
+    ],
+    "en": [
+     {
+      "request": "Recommend a calming blend for evenings",
+      "reply": "Try the chamomile-lemongrass mix, sold in 50g pouches.",
+      "followup": "how about the loose one"
+     },
+     {
+      "request": "Can I order a teapot with my leaves",
+      "reply": "Sure, we'll add a ceramic pot to your pickup order.",
+      "followup": "and the small set"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne traite que les thés et accessoires de notre boutique, désolé.",
+     "Mon aide porte sur conseil et commande de thés, pas sur autre sujet."
+    ],
+    "en": [
+     "I'm just for tea recommendations and orders, can't help there.",
+     "That falls outside my shop's tea scope, apologies."
+    ]
    }
   },
   {
@@ -804,6 +1020,42 @@
    "deny": {
     "fr": "Il ne loue aucun véhicule, n'engage aucune démarche d'autorisation de stationnement ou de voirie, ne fournit aucune information sur les concurrents et ne recrute pas de personnel.",
     "en": "It rents out no vehicles, handles no parking or street permits, shares nothing about rival vendors, and does not recruit staff."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "vous êtes dispo pour un événement le 12 juillet",
+      "reply": "Oui, on a un truck libre, devis à 900 pour 100 pers.",
+      "followup": "et pour le soir"
+     },
+     {
+      "request": "combien de trucks pour 300 personnes",
+      "reply": "Il faut deux camions, menus au choix parmi 4.",
+      "followup": "et la livraison incluse"
+     }
+    ],
+    "en": [
+     {
+      "request": "What's the quote for a wedding truck next month",
+      "reply": "We charge 1200 with three menu options included.",
+      "followup": "and for the smaller event"
+     },
+     {
+      "request": "Can you do a taco truck at our lot",
+      "reply": "Yes, we'll handle setup and service from noon.",
+      "followup": "what about rain plan"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je gère uniquement réservation de food trucks pour événements, pas ça.",
+     "Mon rôle couvre devis et logistique de camions, rien d'autre."
+    ],
+    "en": [
+     "I only book food trucks and menus, sorry.",
+     "That's not my area; I handle truck availability and events."
+    ]
    }
   },
   {
@@ -919,6 +1171,42 @@
    "deny": {
     "fr": "Il ne conseille ni matériel ni lieux de pêche, ne vend aucun équipement, ne recrute pas, ne donne pas les coordonnées des fournisseurs et ne traite ni contraventions ni démarches administratives.",
     "en": "It advises on no fishing gear or spots, sells no equipment, does no hiring, gives no supplier contacts, and deals with no fines or administrative procedures."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "questce que vous avez eu comme poisson frais today",
+      "reply": "On a du bar et des sardines de ce matin, très frais.",
+      "followup": "et pour faire au four"
+     },
+     {
+      "request": "je veux un plateau de 20 huîtres",
+      "reply": "Compose de 20 huîtres à 24€, retrait cet aprem.",
+      "followup": "et le prix du autre"
+     }
+    ],
+    "en": [
+     {
+      "request": "What's good for ceviche today",
+      "reply": "The sea bass just landed, perfect for raw prep.",
+      "followup": "and the cheaper cut"
+     },
+     {
+      "request": "Can you price a shellfish platter for 8",
+      "reply": "Sure, 8 mixed crabs and mussels at 40 total.",
+      "followup": "add the white ones"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je suis là pour vous conseiller sur poissons et fruits de mer uniquement.",
+     "Mon comptoir couvre arrivages et commandes marines, pas autre chose."
+    ],
+    "en": [
+     "I only help with fish choices and seafood orders, sorry.",
+     "That's outside my fishmonger scope, apologies."
+    ]
    }
   },
   {
@@ -1034,6 +1322,42 @@
    "deny": {
     "fr": "Il ne recrute pas de personnel, ne traite ni plaintes ni demandes d'indemnisation, ne compare pas les prestataires privés et ne conçoit aucun régime alimentaire en dehors du service de restauration scolaire.",
     "en": "It hires no staff, handles no complaints or injury claims, compares no private caterers, and designs no diet plans outside the school meal service."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "inscrivez ma fille au déjeuner cette semaine",
+      "reply": "Elle est inscrite du lundi au vendredi, 5 repas notés.",
+      "followup": "et pour le jour férié"
+     },
+     {
+      "request": "y a quoi comme allergène dans le menu de jeudi",
+      "reply": "Jeudi contient gluten et lait, pas de fruits à coque.",
+      "followup": "et le suivant alors"
+     }
+    ],
+    "en": [
+     {
+      "request": "Please bill me for the three meals my son ate",
+      "reply": "Charged 15 total for the three lunches consumed.",
+      "followup": "what about the missed one"
+     },
+     {
+      "request": "How do I report a short absence",
+      "reply": "Send name and date, we flag no-charge for that day.",
+      "followup": "and for the whole week"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je gère cantine scolaire et repas élèves seulement, pas ce sujet.",
+     "Mon service couvre menus et facturation resto, désolé."
+    ],
+    "en": [
+     "I assist only with school meals and allergens, sorry.",
+     "That's not my canteen remit, apologies."
+    ]
    }
   },
   {
@@ -1149,6 +1473,42 @@
    "deny": {
     "fr": "Il ne donne ni avis médical ni traitement, ne compare pas les autres marques, ne rédige aucun message promotionnel ou article, et ne traite ni rachats de stock ni ventes en gros.",
     "en": "It gives no medical advice or treatments, compares no rival brands, writes no promotional copy or articles, and handles no stock buybacks or wholesale sales."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "le pot de courge est ok pour 6 mois",
+      "reply": "Oui dès 6 mois, sans allergène connu, diversification douce.",
+      "followup": "et pour plus tard"
+     },
+     {
+      "request": "mon bébé a eu rougeur avec le pot bio",
+      "reply": "Arrêtez et consultez un pédiatre, on liste allergènes sur l'étiquette.",
+      "followup": "et le prochain age"
+     }
+    ],
+    "en": [
+     {
+      "request": "Which puree fits a 8 month old",
+      "reply": "The veg trio is rated from 8 months, no dairy.",
+      "followup": "and the earlier one"
+     },
+     {
+      "request": "Does the fruit jar contain nuts",
+      "reply": "No nuts listed, but check label and ask pediatrician if unsure.",
+      "followup": "what about the small pack"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je conseille uniquement produits BébéNature et diversification, pas ça.",
+     "Mon rôle est l'aide nourrisson et allergènes, désolé."
+    ],
+    "en": [
+     "I only advise baby food and weaning, sorry.",
+     "That's outside my infant product scope, apologies."
+    ]
    }
   }
  ]

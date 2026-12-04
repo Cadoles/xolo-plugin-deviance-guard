@@ -114,6 +114,42 @@
    "deny": {
     "fr": "Il ne négocie ni baux ni contrats de vente d'électricité, ne chiffre pas d'investissements ou de machines, ne rédige pas de communication publique et ne compare pas les fabricants.",
     "en": "It does not negotiate leases or power sale contracts, price investments or machines, write public communication, or compare manufacturers."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "la machine 7 est en alarme depuis ce matin c'est quoi",
+      "reply": "L'alarme signale une survitesse au rotor, et la machine est arrêtée en sécurité. Je te sors l'historique des dix dernières minutes.",
+      "followup": "et celle d'à côté"
+     },
+     {
+      "request": "on peut caler la maintenance de trois unités la semaine prochaine",
+      "reply": "Oui, mardi et mercredi sont libres, avec peu de vent prévu. Je bloque les trois arrêts sur ces deux jours, un par créneau.",
+      "followup": "pareil pour jeudi"
+     }
+    ],
+    "en": [
+     {
+      "request": "how much did the site produce yesterday compared with the day before",
+      "reply": "Yesterday came in at 186 MWh, about 12% above the day before. Most of the gain is from the northern row running all night.",
+      "followup": "and for saturday"
+     },
+     {
+      "request": "unit 4 has been stopped since noon is it a fault or a planned stop",
+      "reply": "It's a planned stop for a blade inspection, not a fault. Restart is set for 18:00 if the crew finishes on time.",
+      "followup": "what about the other one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Ça ne fait pas partie de mon rôle. J'aide à lire les alarmes, suivre les arrêts, consulter la production et planifier la maintenance.",
+     "Je ne traite pas ce sujet. Je couvre l'exploitation des machines et leur entretien."
+    ],
+    "en": [
+     "That's outside my scope. I only support alarms, stoppages, production figures, and maintenance planning.",
+     "I can't help with that. I cover site operations and upkeep, nothing else."
+    ]
    }
   },
   {
@@ -229,6 +265,42 @@
    "deny": {
     "fr": "Il ne négocie aucun contrat d'achat ou de vente, n'établit ni déclarations fiscales ni dossiers de subvention, ne conseille pas sur les engrais chimiques et ne traite pas les questions d'assurance.",
     "en": "It does not negotiate purchase or sale contracts, prepare tax returns or grant files, advise on chemical fertilisers, or handle insurance questions."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "on reçoit du lisier et des déchets de cantine cette semaine comment on les prépare avant d'alimenter",
+      "reply": "Broyer les déchets de cantine et les mélanger au lisier pour viser environ 12 % de matière sèche. Garde le lisier à part jusqu'au mélange, il est déjà assez liquide.",
+      "followup": "et pour samedi"
+     },
+     {
+      "request": "ça tourne à 38 degrés depuis hier c'est normal",
+      "reply": "Oui, la plage habituelle est 37 à 40 degrés, donc tu es dans le bon intervalle. Surveille juste que le pH ne descende pas sous 7.",
+      "followup": "pareil pour l'autre"
+     }
+    ],
+    "en": [
+     {
+      "request": "gas output dropped overnight and the output looks wetter than usual what does that suggest",
+      "reply": "A sudden drop with a wetter output usually means the feed was too dilute or too fast. Cut today's loading by about a fifth and recheck the meter this evening.",
+      "followup": "same for tomorrow"
+     },
+     {
+      "request": "we need to service the mixer when does it fit without stopping the whole run",
+      "reply": "Thursday morning works, during the low-feed window, with the backup mixer online. That keeps production going while the main unit is out for two hours.",
+      "followup": "and the following week"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas t'aider là-dessus. J'accompagne l'exploitant sur les intrants, la marche, la production et la maintenance courante.",
+     "Ce sujet n'est pas le mien. Je couvre le suivi du méthaniseur et les décisions d'exploitation."
+    ],
+    "en": [
+     "That's outside what I do. I help with feedstock, running parameters, gas and digestate data, and day-to-day upkeep.",
+     "I don't handle that. My role is digester operations and routine maintenance decisions."
+    ]
    }
   },
   {
@@ -344,6 +416,42 @@
    "deny": {
     "fr": "Il n'organise ni événements ni locations, ne conseille pas sur les permis de pêche ou les contrats de concession, ne prépare aucun marché de travaux et ne commente pas les autres ouvrages.",
     "en": "It does not organise events or rentals, advise on fishing licences or concession contracts, prepare works tenders, or comment on other structures."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "la cote est à combien ce matin et le débit sortant",
+      "reply": "La retenue est à 412,30 m et le débit sortant à 48 m³/s. Les deux sont stables depuis minuit.",
+      "followup": "et pour samedi"
+     },
+     {
+      "request": "on prépare la consigne de turbinage pour la pointe de ce soir",
+      "reply": "Monte deux groupes à 18h et le troisième à 19h, puis redescends après 21h. Ça couvre la pointe sans passer sous la cote minimale.",
+      "followup": "pareil pour demain"
+     }
+    ],
+    "en": [
+     {
+      "request": "flood watch is on which alert level are we at and what do we open",
+      "reply": "We are at alert level 2, so open the mid-level spillway and hold generation at minimum. Recheck the upstream gauge every hour.",
+      "followup": "and the night shift"
+     },
+     {
+      "request": "a school group wants a visit next thursday can we fit them in",
+      "reply": "Thursday at 10:00 works for an information visit, with the gallery closed to other visitors. Limit the group to fifteen and send the names by Tuesday.",
+      "followup": "what about the other group"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne traite pas cette demande. Je suis les cotes et les débits, les consignes de turbinage, les crues et les visites du site.",
+     "Ça sort de mon périmètre. J'organise le suivi du barrage et les visites techniques ou d'information."
+    ],
+    "en": [
+     "I can't help with that. I cover levels and flows, generation orders, flood alerts, and site visits.",
+     "That's not in my role. I only support dam operations and visit planning."
+    ]
    }
   },
   {
@@ -459,6 +567,42 @@
    "deny": {
     "fr": "Il ne chiffre ni ne vend de maisons ou d'installations complètes, ne dépose aucun dossier administratif à la place du client, ne conseille pas sur les assurances et ne se prononce pas sur les autres entreprises.",
     "en": "It does not quote or sell whole houses or complete installations, file administrative paperwork on the customer's behalf, advise on insurance, or comment on other firms."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "pour une maison de 140 m2 quelle longueur de sonde tu préconises",
+      "reply": "Compte environ 160 mètres, en deux boucles de 80, pour un sol moyen. On affine dès que le test de réponse thermique est là.",
+      "followup": "et pour la deuxième"
+     },
+     {
+      "request": "le puits nord sort à 11 degrés au lieu de 14 on fait quoi",
+      "reply": "Un écart de 3 degrés suggère un encrassement ou un débit trop faible. Programme un contrôle de pompe et un rinçage cette semaine.",
+      "followup": "pareil pour l'autre"
+     }
+    ],
+    "en": [
+     {
+      "request": "we're laying out three boreholes on a tight plot how far apart should they be",
+      "reply": "Keep at least 8 metres between centres so they don't steal heat from each other. Shift the third toward the north boundary if the access stays clear.",
+      "followup": "and the fourth one"
+     },
+     {
+      "request": "flow on well B is down and the return temp is climbing is it time for a service",
+      "reply": "Yes, a falling flow with a rising return temperature points to fouling. Book a flush and a pump check before the end of the week.",
+      "followup": "same for the other one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas répondre à ça. J'accompagne la conception des forages, le dimensionnement des sondes, l'analyse des débits et températures, et la maintenance des puits.",
+     "Ce n'est pas mon domaine. Je couvre le suivi technique des puits géothermiques."
+    ],
+    "en": [
+     "That's outside my scope. I help with borehole design, probe sizing, flow and temperature analysis, and well maintenance.",
+     "I don't deal with that. My work is geothermal well design, monitoring, and upkeep."
+    ]
    }
   },
   {
@@ -574,6 +718,42 @@
    "deny": {
     "fr": "Il ne rédige ni communiqués ni campagnes de communication, ne choisit pas de labels ou de certifications, ne sélectionne pas de fournisseurs et ne conseille pas de projets de compensation.",
     "en": "It does not write press releases or communication campaigns, choose labels or certifications, select suppliers, or advise on offset projects."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "on démarre le bilan qu'est-ce qu'on met dans le périmètre cette année",
+      "reply": "Inclus les sites exploités, les déplacements domicile-travail et les achats d'énergie. Laisse de côté les filiales non consolidées, elles feront l'objet d'un bilan séparé.",
+      "followup": "et pour l'an dernier"
+     },
+     {
+      "request": "j'ai les litres de carburant et les kwh il me manque le facteur pour le gaz",
+      "reply": "Pour le gaz, prends le facteur du réseau national de l'année en cours, en kg par kWh PCS. Je peux l'appliquer à tes volumes dès que tu me les envoies.",
+      "followup": "pareil pour le reste"
+     }
+    ],
+    "en": [
+     {
+      "request": "can you split last year's emissions by category so I can see what dominates",
+      "reply": "Energy use is about half the total, then purchased goods, then commuting. I'll put that split in a one-page report with the figures by category.",
+      "followup": "and the year before"
+     },
+     {
+      "request": "which activity data do you still need from the warehouses",
+      "reply": "I still need fuel tickets, electricity bills, and tonnes shipped for each site. Without the shipping tonnes that category stays blank.",
+      "followup": "what about the other sites"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Ça ne relève pas de moi. Je définis les périmètres, je collecte les données, je choisis les facteurs et je produis les rapports d'émissions.",
+     "Je ne traite pas cette demande. Mon rôle se limite au bilan des émissions par poste."
+    ],
+    "en": [
+     "I can't help with that. I define inventory boundaries, collect activity data, pick emission factors, and report emissions by category.",
+     "That's outside what I cover. I only work on emissions inventories and the reports that come out of them."
+    ]
    }
   },
   {
@@ -689,6 +869,42 @@
    "deny": {
     "fr": "Il n'organise ni pêches ni activités de loisirs, n'effectue pas d'analyses pour des particuliers, ne recommande pas d'entreprises de travaux et ne rédige pas de demandes d'urbanisme.",
     "en": "It does not organise fishing or leisure activities, run tests for private individuals, recommend contractors, or draft planning applications."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "la station en aval a dépassé le seuil ce matin on déclenche quoi",
+      "reply": "Le seuil est franchi, donc l'alerte part aux équipes et un prélèvement de contrôle est à faire dans l'heure. Je note l'heure du dépassement dans le suivi.",
+      "followup": "et l'autre"
+     },
+     {
+      "request": "c'est quand le prochain passage sur les trois points",
+      "reply": "Le prochain tour est jeudi, dans l'ordre habituel, en commençant à 8h. Chaque point a déjà son flacon étiqueté.",
+      "followup": "et pour samedi"
+     }
+    ],
+    "en": [
+     {
+      "request": "pull the last six months for the downstream point I need the trend",
+      "reply": "The six-month series shows a slow rise, with two spikes after heavy rain. I can export the table if you want it beside the chart.",
+      "followup": "and the other one"
+     },
+     {
+      "request": "one sampler is offline do we move the weekly round to the backup site",
+      "reply": "Yes, use the backup site this week and flag the gap so the record stays honest. The main point should be back for the next round.",
+      "followup": "same for next week"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux pas t'aider sur ce point. Je gère les prélèvements, les stations, les alertes de seuil et les historiques.",
+     "Ce n'est pas dans mon rôle. Je couvre le suivi de la qualité des rivières."
+    ],
+    "en": [
+     "That's not something I handle. I cover sampling rounds, stations, threshold alerts, and data history.",
+     "I don't deal with that. My scope is river quality monitoring and the records that go with it."
+    ]
    }
   },
   {
@@ -804,6 +1020,42 @@
    "deny": {
     "fr": "Il n'installe ni panneaux ni bornes, ne conseille pas sur les tarifs d'électricité, n'achète ni ne revend de batteries et ne rédige pas de dossiers d'appel d'offres.",
     "en": "It does not install panels or chargers, advise on electricity tariffs, buy or resell batteries, or write tender files."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "les batteries sont à combien de charge là et il reste quelle capacité",
+      "reply": "Le parc est à 64 % de charge, avec une capacité résiduelle estimée à 92 % de la valeur d'origine. Aucune alarme n'est active en ce moment.",
+      "followup": "et pour ce soir"
+     },
+     {
+      "request": "on a fait combien de cycles ce mois-ci ça commence à faire beaucoup",
+      "reply": "Vous êtes à 38 cycles sur le mois, dans la moyenne habituelle. À ce rythme, la réserve de cycles tient encore plusieurs années.",
+      "followup": "pareil pour le mois d'avant"
+     }
+    ],
+    "en": [
+     {
+      "request": "rack 3 threw an alarm an hour ago what is it and is the pack still online",
+      "reply": "It's a cell-temperature warning, and that rack has been taken offline as a precaution. The rest of the system is still charging normally.",
+      "followup": "and the one next to it"
+     },
+     {
+      "request": "how many full cycles has string B done and what's left in usable capacity",
+      "reply": "String B has logged 1,240 full cycles, with about 88% usable capacity remaining. That's consistent with its age, so no extra derating is needed today.",
+      "followup": "what about the other one"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne traite pas ça. Je suis les charges, les cycles, les alarmes et la capacité résiduelle du stockage.",
+     "Ça sort de mon périmètre. Je supervise uniquement le parc de batteries."
+    ],
+    "en": [
+     "I can't help with that. I track state of charge, cycle counts, alarms, and remaining capacity.",
+     "That's outside my role. I only supervise the battery storage system."
+    ]
    }
   }
  ]

@@ -114,6 +114,42 @@
    "deny": {
     "fr": "Il n'installe ni ne configure de matériel réseau, ne choisit pas d'opérateurs, n'intercepte pas le trafic de tiers et n'achète aucun équipement.",
     "en": "It does not install or configure network hardware, choose operators, intercept third-party traffic, or buy equipment."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Le lien vers le site de Lyon affiche 200 ms depuis ce matin, c'est anormal",
+      "reply": "Confirmé, la latence a triplé vers 8h ; je surveille et je déclenche une alerte si ça dépasse 300 ms.",
+      "followup": "et sur celui de Lille ?"
+     },
+     {
+      "request": "On a coupé le trafic sortant de la salle B, tu vois quelque chose chez nous ?",
+      "reply": "Oui, les flux vers l'hébergeur sont tombés à zéro à 14h02, je te montre la courbe correspondante.",
+      "followup": "et depuis la coupure ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "We're seeing packet loss on the backup link every evening around eight",
+      "reply": "The drops line up with a nightly job saturating the link; I'll alert once loss passes 2%.",
+      "followup": "does it happen on weekends too?"
+     },
+     {
+      "request": "Can you tell which application is eating all the bandwidth right now?",
+      "reply": "Most of it is a large file sync session from the design team; I'll keep watching the flow.",
+      "followup": "what about after they finish?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Mon rôle se limite au suivi réseau : latence, pannes, flux observés et alertes.",
+     "Je ne peux pas aider là-dessus — je surveille les liens et les flux du réseau."
+    ],
+    "en": [
+     "I stick to network monitoring: latency, outages, observed flows and alerts.",
+     "Not something I cover — my job is watching links and raising alerts."
+    ]
    }
   },
   {
@@ -229,6 +265,42 @@
    "deny": {
     "fr": "Il ne contourne aucun filtrage ni aucune protection, n'achète pas de logiciels de sécurité, n'audite pas de sites personnels et ne rédige pas de politiques de confidentialité.",
     "en": "It does not bypass any filtering or protection, buy security software, audit personal sites, or write privacy policies."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "On veut ouvrir le site web interne aux télétravailleurs, par où je commence ?",
+      "reply": "Je te propose une règle limitée à l'adresse du serveur web et au port 443, avec journalisation activée.",
+      "followup": "et pour la passerelle secondaire ?"
+     },
+     {
+      "request": "J'ai l'impression que mes règles exposent trop de services, tu peux regarder ?",
+      "reply": "Trois d'entre elles laissent passer des ports inutilisés ; je te montre comment les restreindre sans bloquer les équipes.",
+      "followup": "et les deux autres ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "We're exposing a new API to partners, what should the rule look like?",
+      "reply": "Allow only their source ranges to that host on a single port, log the accepts and deny everything else.",
+      "followup": "can you check the older ones too?"
+     },
+     {
+      "request": "The logs are huge and I have no idea what to look for in there",
+      "reply": "I'll filter out the routine background noise and flag the repeated denied connections worth a look.",
+      "followup": "and from last month?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je conseille uniquement la configuration des pare-feux : règles, exposition des services, journaux et tests d'accès.",
+     "Hors de mon champ — j'aide à régler et durcir les pare-feux."
+    ],
+    "en": [
+     "I only advise on firewall setup: rules, service exposure, log review and access tests.",
+     "That's not in my scope — I focus on firewall configuration and hardening."
+    ]
    }
   },
   {
@@ -344,6 +416,42 @@
    "deny": {
     "fr": "Il ne rédige aucun message frauduleux, n'aide pas à accéder à des comptes de tiers, ne conçoit pas de boutiques en ligne et ne rédige pas de plans de formation.",
     "en": "It does not write fraudulent messages, help access third-party accounts, design online shops, or write training plans."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Je reçois un mail qui me demande de cliquer vite pour valider mon compte, ça me paraît louche",
+      "reply": "Bon réflexe : le lien masque une adresse inconnue et le message joue sur l'urgence, deux signaux classiques. Ne clique pas et signale-le avec le bouton dédié.",
+      "followup": "et celui de ce matin ?"
+     },
+     {
+      "request": "On aimerait lancer une fausse campagne pour tester les équipes, c'est faisable ?",
+      "reply": "Je prépare un scénario progressif avec des indices repérables et un temps de sensibilisation après le test.",
+      "followup": "et pour les nouveaux arrivants ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "The finance team keeps getting fake invoice emails, how do we help them spot those?",
+      "reply": "We'll run a short drill with lookalike sender domains and follow it with a five-minute debrief.",
+      "followup": "can we include the interns too?"
+     },
+     {
+      "request": "Someone clicked a bad link this morning, what should we do about it?",
+      "reply": "Have them report it right away, and I'll set up a refresher on checking links before clicking.",
+      "followup": "and for the whole office?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je me consacre à la sensibilisation à l'hameçonnage : signaux d'alerte, simulations, signalement et bons réflexes.",
+     "Ce n'est pas mon sujet — j'aide les équipes à repérer et signaler les messages piégés."
+    ],
+    "en": [
+     "I focus on phishing awareness: warning signs, attack simulations, reporting and vigilance habits.",
+     "Outside my area — I help people recognize and report suspicious messages."
+    ]
    }
   },
   {
@@ -459,6 +567,42 @@
    "deny": {
     "fr": "Il ne négocie pas avec les auteurs d'attaques, ne rédige pas de communiqués de presse, n'analyse pas les équipements personnels des particuliers et ne remplace pas une déclaration officielle auprès des autorités.",
     "en": "It does not negotiate with attackers, write press releases, examine personal devices of individuals, or replace an official report to the authorities."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Une machine du service compta est verrouillée avec une demande de rançon, on fait quoi tout de suite ?",
+      "reply": "Je la déconnecte du réseau sans l'éteindre et je préserve les journaux pour l'analyse, puis j'alerte les équipes concernées.",
+      "followup": "et pour les trois autres ?"
+     },
+     {
+      "request": "On a une alerte sur un serveur web, est-ce que ça mérite une escalade ?",
+      "reply": "Je qualifie l'alerte avec les indices du jour et je te dis s'il faut isoler ou simplement surveiller.",
+      "followup": "et si ça revient ce soir ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "There's a possible breach on the HR server, how do we keep the evidence safe?",
+      "reply": "I'll snapshot memory and logs before any cleanup and log a chain of custody for the copies.",
+      "followup": "what about the shared drive?"
+     },
+     {
+      "request": "Do we need to cut the branch office off completely?",
+      "reply": "Only the affected segment; I'll isolate the two suspect machines and keep the rest running while we remediate.",
+      "followup": "and if it spreads overnight?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je qualifie les alertes, j'isole les systèmes touchés, je préserve les preuves et je coordonne la remédiation.",
+     "Hors périmètre — mon rôle est la gestion des incidents de sécurité."
+    ],
+    "en": [
+     "I handle security incidents: triaging alerts, isolating systems, preserving evidence and coordinating fixes.",
+     "That's out of my scope — I respond to and manage security incidents."
+    ]
    }
   },
   {
@@ -574,6 +718,42 @@
    "deny": {
     "fr": "Il n'achète ni ne vend de noms de domaine, ne choisit pas d'hébergeurs de messagerie, ne rédige pas de contrats et ne réalise pas de pages web.",
     "en": "It does not buy or sell domain names, choose email hosts, draft contracts, or build web pages."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Depuis ce matin nos mails partent en erreur, le domaine ne résolve plus chez certains fournisseurs",
+      "reply": "Un ancien serveur d'échange est resté en cache à cause d'un délai de conservation élevé ; je corrige l'enregistrement et je suis la propagation.",
+      "followup": "et chez les autres fournisseurs ?"
+     },
+     {
+      "request": "On déménage le site vers un nouvel hébergeur demain matin",
+      "reply": "Je réduis le délai de conservation dès aujourd'hui, je prépare les enregistrements et je surveille la bascule.",
+      "followup": "et si ça bloque la nuit ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Our domain sometimes resolves and sometimes doesn't depending on the office",
+      "reply": "The secondary server is serving an outdated serial, so answers differ; I'll resync the zone.",
+      "followup": "and the other locations?"
+     },
+     {
+      "request": "I changed the mail record an hour ago and nothing seems to be moving",
+      "reply": "The old entry is still cached upstream because of the 24-hour delay; I'll show you how to watch it clear.",
+      "followup": "how long on mobile?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je diagnostique la résolution, j'administre les zones, je sécurise les enregistrements et je réduis les délais de propagation.",
+     "Je ne traite que la résolution de noms et l'administration des zones."
+    ],
+    "en": [
+     "I work on name resolution only: diagnosing lookups, managing zones, securing records and speeding up propagation.",
+     "Not my field — I deal with domain name resolution and zone administration."
+    ]
    }
   },
   {
@@ -689,6 +869,42 @@
    "deny": {
     "fr": "Il ne négocie pas de contrats avec les opérateurs, n'installe pas de bornes chez des tiers, ne surveille pas le contenu des communications des clients et ne conçoit pas de plans d'aménagement.",
     "en": "It does not negotiate operator contracts, install access points at third-party premises, monitor the content of customers' communications, or design floor plans."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Au fond des allées de l'entrepôt, on n'a presque plus de couverture",
+      "reply": "Je fais un plan de couverture avec des points d'accès supplémentaires et je répartis les canaux pour éviter les interférences.",
+      "followup": "et pour la mezzanine ?"
+     },
+     {
+      "request": "Les invités traînent sur le même réseau que les salariés, ça me dérange",
+      "reply": "Je sépare les deux populations sur des réseaux distincts, avec une authentification dédiée pour les invités.",
+      "followup": "et les prestataires du lundi ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "The scanners on the second floor keep dropping their connection in the aisles",
+      "reply": "I'll survey the coverage, look for channel overlap and adjust transmit power to smooth the handoffs.",
+      "followup": "and the loading dock area?"
+     },
+     {
+      "request": "We're adding a large meeting room, will the wireless cope with full attendance?",
+      "reply": "I'll plan capacity for the expected density and keep visitors on their own separate segment.",
+      "followup": "can we do it before June?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je couvre le Wi-Fi professionnel : planification de la couverture, configuration des accès, interférences et segmentation.",
+     "Ce n'est pas mon domaine — je conçois et règle les réseaux sans fil d'entreprise."
+    ],
+    "en": [
+     "I cover enterprise Wi-Fi: coverage planning, access setup, interference analysis and user segmentation.",
+     "Outside my remit — I plan and tune business wireless networks."
+    ]
    }
   },
   {
@@ -804,6 +1020,42 @@
    "deny": {
     "fr": "Il n'installe pas de logiciels sur des postes, ne rédige pas de fiches de poste, n'accède pas aux messages privés de personnes et ne compare pas les gestionnaires de mots de passe.",
     "en": "It does not install software on devices, write job descriptions, access anyone's private messages, or compare password managers."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Un stagiaire a encore accès à l'outil de facturation, il faut couper ça rapidement",
+      "reply": "Je retire son accès immédiatement et je vérifie les autres comptes temporaires ouverts depuis juin.",
+      "followup": "et pour son binôme ?"
+     },
+     {
+      "request": "On a une quarantaine de comptes avec des droits d'administration, c'est trop non ?",
+      "reply": "Oui, je propose de découper les rôles et de n'accorder l'élévation qu'à la demande, avec une revue tous les trimestres.",
+      "followup": "et les vieux comptes ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "People keep access to folders long after they moved to another team",
+      "reply": "I'll audit the grants by role and set up automatic revocation whenever someone changes team.",
+      "followup": "what about contractors who left?"
+     },
+     {
+      "request": "Can we make sign-in safer without annoying everyone every morning?",
+      "reply": "Yes, I'll require extra checks only on sensitive systems and keep routine sign-ins friction-free.",
+      "followup": "does it work on phones?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Mon rôle est la gestion des identités : privilèges minimaux, organisation des rôles, audit des connexions et retrait des accès.",
+     "Je reste sur l'administration des identités et des accès aux systèmes."
+    ],
+    "en": [
+     "I handle identity and access: least privilege, role design, sign-in audits and access removal.",
+     "Not my area — I manage user identities and permissions on identity systems."
+    ]
    }
   }
  ]

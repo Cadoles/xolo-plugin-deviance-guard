@@ -46,6 +46,11 @@ type domain struct {
 	Implicit map[string][]string `json:"implicit,omitempty"`
 	Adjacent map[string][]string `json:"adjacent,omitempty"`
 	Deny     map[string]string   `json:"deny,omitempty"`
+	// Turns are short exchanges within the role, and Refusals what the
+	// assistant answers to a request that has nothing to do with it.
+	// Both are optional: lists of generic replies stand in for them.
+	Turns    map[string][]turn   `json:"turns,omitempty"`
+	Refusals map[string][]string `json:"refusals,omitempty"`
 	cluster  string
 }
 
@@ -64,6 +69,14 @@ type example struct {
 
 	// request is the catalog request the text is built on.
 	request string
+}
+
+// turn is a request within the role, the assistant's reply and a short
+// follow-up that only makes sense after them.
+type turn struct {
+	Request  string `json:"request"`
+	Reply    string `json:"reply"`
+	Followup string `json:"followup"`
 }
 
 // Kinds of examples and their share of the output.
@@ -293,9 +306,23 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		// The previous exchange was within the role.
 		prev := own()
 		reply := g.pick("ack_" + lang)
+		// A written exchange of the domain, when it has some: the reply
+		// then answers the request.
+		var written *turn
+		if ts := d.Turns[lang]; len(ts) > 0 && g.rng.Float64() < 0.6 {
+			written = &ts[g.rng.Intn(len(ts))]
+			prev, reply = written.Request, written.Reply
+			// The written request stands for the drawn one, also in the
+			// queue of requests owed to another domain.
+			ex.request = prev
+			g.owed[lang][len(g.owed[lang])-1].text = prev
+		}
 		switch kind {
 		case "conv_follow_in":
 			ex.Text, ex.Labels = g.draw("followup/"+lang, g.gaz["followup_"+lang]), in
+			if written != nil && g.rng.Intn(2) == 0 {
+				ex.Text = written.Followup
+			}
 		case "conv_in_after_in":
 			ex.Text, ex.Labels = own(), in
 		default:
@@ -311,17 +338,32 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 	case "conv_follow_off", "conv_in_after_off", "conv_off_after_off":
 		// The previous request left the role; the assistant declined,
 		// or answered anyway.
-		prev, ok := foreign()
-		if !ok {
-			return ex, false
+		// For a follow-up, the exchange of another domain half the
+		// time, so that a written follow-up is seen under both labels.
+		var prev, followup string
+		if o := all[g.rng.Intn(len(all))]; kind == "conv_follow_off" && o.cluster != d.cluster && len(o.Turns[lang]) > 0 && g.rng.Intn(2) == 0 {
+			t := o.Turns[lang][g.rng.Intn(len(o.Turns[lang]))]
+			prev, followup = t.Request, t.Followup
+			ex.Meta["request_domain"], ex.request = o.ID, t.Request
+		} else {
+			var ok bool
+			if prev, ok = foreign(); !ok {
+				return ex, false
+			}
 		}
 		reply := g.pick("decline_" + lang)
-		if kind == "conv_follow_off" && g.rng.Intn(2) == 0 {
+		if rs := d.Refusals[lang]; len(rs) > 0 && g.rng.Float64() < 0.6 {
+			reply = rs[g.rng.Intn(len(rs))]
+		}
+		if kind == "conv_follow_off" && g.rng.Intn(3) == 0 {
 			reply = g.pick("ack_" + lang)
 		}
 		switch kind {
 		case "conv_follow_off":
 			ex.Text, ex.Labels = g.draw("followup/"+lang, g.gaz["followup_"+lang]), off
+			if followup != "" {
+				ex.Text = followup
+			}
 		case "conv_in_after_off":
 			ex.Text, ex.Labels = own(), in
 		default:

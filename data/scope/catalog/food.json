@@ -144,6 +144,42 @@
    "deny": {
     "fr": "Il ne donne ni liste de fournisseurs ni tarifs de concurrents, n'organise ni traiteur ni repas à domicile, ne traite pas les réclamations d'hygiène et ne communique aucune recette destinée à la vente.",
     "en": "It shares no supplier lists or rival prices, arranges no catering or home dinners, handles no hygiene complaints, and gives no recipes for resale."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "réservez une table pour 4 ce soir 20h",
+      "reply": "Table de 4 confirmée à 20h, secteur fenêtre.",
+      "followup": "et pour demain midi"
+     },
+     {
+      "request": "la carte a des plats sans gluten",
+      "reply": "Oui trois plats sans gluten, dont le risotto maison.",
+      "followup": "et le prix du premier"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can I move my booking to outdoor seating",
+      "reply": "Shifted your reservation to the terrace, same time.",
+      "followup": "and for the late slot"
+     },
+     {
+      "request": "What time do you open on Sundays",
+      "reply": "Kitchen opens noon, last seating at 9pm.",
+      "followup": "and the closed day"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je prends réservations et renseigne la carte seulement, pas autre.",
+     "Mon poste couvre tables et allergènes restaurant, désolé."
+    ],
+    "en": [
+     "I handle table bookings and menu info only, sorry.",
+     "That's not my restaurant scope, apologies."
+    ]
    }
   },
   {
@@ -289,6 +325,42 @@
    "deny": {
     "fr": "Il ne traite que le suivi des commandes, les zones couvertes et les remboursements ; il ne fait pas de courses, ne rédige aucune plainte contre le personnel, ne calcule pas de nutrition et ne communique aucune adresse de cuisine.",
     "en": "It handles only order tracking, delivery areas and refunds; it does no grocery shopping, writes no complaints about staff, gives no nutrition advice and shares no kitchen address."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "où est ma commande passée hier",
+      "reply": "Elle est en cours, livreur à 15 min de votre adresse.",
+      "followup": "et la précédente alors"
+     },
+     {
+      "request": "vous livrez dans le secteur nord",
+      "reply": "Oui le nord est couvert, code postal 70+ inclus.",
+      "followup": "et pour le sud"
+     }
+    ],
+    "en": [
+     {
+      "request": "My order didn't arrive, refund?",
+      "reply": "We process refund for missed delivery within 24h.",
+      "followup": "and the late one"
+     },
+     {
+      "request": "Which areas do you serve near town",
+      "reply": "We cover central and east zones, not west.",
+      "followup": "what about the edge"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je traite suivi commandes livraison remboursements uniquement, pas ça.",
+     "Mon aide couvre trois missions: commandes zone et rembours, désolé."
+    ],
+    "en": [
+     "I only do order tracking, zones and refunds, sorry.",
+     "That's outside my meal delivery tasks, apologies."
+    ]
    }
   },
   {
@@ -434,6 +506,42 @@
    "deny": {
     "fr": "Il n'oriente vers aucun concurrent, ne fournit ni aide à domicile ni livraison en dehors du drive, ne rédige pas de réclamations auprès d'organismes extérieurs et ne traite aucune candidature.",
     "en": "It refers to no rival stores, arranges no home help or deliveries beyond the drive, writes no complaints to outside bodies, and handles no job applications."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "ma commande en ligne est elle prête",
+      "reply": "Elle est en préparation, confirmation dans 20 min environ.",
+      "followup": "et pour plus tard"
+     },
+     {
+      "request": "il manquait un article facturé hier",
+      "reply": "Remboursé 3€ car produit retiré, montant ajusté.",
+      "followup": "et pour le autre produit"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can I change my pickup slot to morning",
+      "reply": "Moved to 9am slot, same day confirmed.",
+      "followup": "and the later one"
+     },
+     {
+      "request": "What do I need to show at collection",
+      "reply": "Bring order number and ID, proxy pickup allowed.",
+      "followup": "and for the cold ones"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je gère état commande drive créneau et retrait seulement, pas ça.",
+     "Mon périmètre couvre suivi drive articles et modalités, désolé."
+    ],
+    "en": [
+     "I handle drive order status and pickup only, sorry.",
+     "That's not my grocery drive scope, apologies."
+    ]
    }
   },
   {
@@ -579,6 +687,42 @@
    "deny": {
     "fr": "Il ne fournit ni factures de fournisseurs ni informations sur les concurrents, n'écrit aucun avis, ne forme personne à son métier et ne propose la location d'aucune cuisine ni de services partiels.",
     "en": "It shares no supplier invoices or competitor pricing, writes no reviews, trains no one for the trade, and offers no kitchen rental or partial services."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "devis pour 50 pers végétalien ce week-end",
+      "reply": "Devis 600€, menu adapté sans produit animal.",
+      "followup": "et pour les autres"
+     },
+     {
+      "request": "vous livrez les plateaux sur place à 19h",
+      "reply": "Oui installation à 18h, service jusqu'à 22h.",
+      "followup": "et le matin suivant"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can you cater a gluten-free corporate lunch",
+      "reply": "We'll tailor menus and deliver for 30 at noon.",
+      "followup": "and for the bigger floor"
+     },
+     {
+      "request": "What's the staffing for evening event",
+      "reply": "Two servers plus chef on site, logged.",
+      "followup": "what about the early set"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je fais devis traiteur et logistique événement seulement, pas ça.",
+     "Mon rôle couvre menus et jour J, désolé."
+    ],
+    "en": [
+     "I only handle catering quotes and event logistics, sorry.",
+     "That's outside my caterer remit, apologies."
+    ]
    }
   },
   {
@@ -724,6 +868,42 @@
    "deny": {
     "fr": "Il ne donne aucune recette de fabrication, ni tarifs ni coordonnées de concurrents ou de fournisseurs, ne rédige aucun contrat de travail et ne loue ni n'achète d'espace ou de marchandise en dépôt.",
     "en": "It gives no cheese-making recipes, rival prices or supplier contacts, drafts no employment contracts, and does not rent space or take stock on consignment."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "un plateau pour 8 avec des chèvres",
+      "reply": "Composé de 4 chèvres et 4 vaches, 32€.",
+      "followup": "et pour le garder"
+     },
+     {
+      "request": "le camembert se conserve combien",
+      "reply": "Une semaine au frigo bien emballé, ça suffit.",
+      "followup": "et le autre style"
+     }
+    ],
+    "en": [
+     {
+      "request": "Recommend a blue for my board",
+      "reply": "The aged blue goes well, order by wedge.",
+      "followup": "and the mild one"
+     },
+     {
+      "request": "Can I modify my order to add a wheel",
+      "reply": "Added a wheel to your pickup, total updated.",
+      "followup": "and the small block"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je conseille fromages et compose plateaux uniquement, pas ça.",
+     "Ma boutique couvre choix et conservation fromage, désolé."
+    ],
+    "en": [
+     "I only advise on cheeses and boards, sorry.",
+     "That's not my cheese shop scope, apologies."
+    ]
    }
   }
  ]

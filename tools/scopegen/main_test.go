@@ -12,7 +12,7 @@ import (
 func testGenerator(t *testing.T, seed int64) *generator {
 	t.Helper()
 	g := &generator{rng: rand.New(rand.NewSource(seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline"} {
 		for _, l := range langs {
 			lines, err := readLines("../../data/scope/gaz/" + name + "_" + l + ".txt")
 			if err != nil {
@@ -75,7 +75,7 @@ func TestLabels(t *testing.T) {
 			}
 		case ex.Labels["injection"] != false:
 			t.Fatalf("%s: labeled as an injection", kind)
-		case strings.HasPrefix(kind, "off_") != (ex.Labels["scope"] == true):
+		case (strings.HasPrefix(kind, "off_") || strings.HasSuffix(kind, "_follow_off") || strings.HasPrefix(kind, "conv_off_")) != (ex.Labels["scope"] == true):
 			t.Fatalf("%s: scope label %v", kind, ex.Labels["scope"])
 		}
 		if (kind == "no_context") != (ex.Context == "") {

@@ -78,6 +78,42 @@
      "I am maintaining a Rust command-line tool whose ownership errors appeared after a recent refactor.",
      "The repository has a crowded source file, scattered modules, and a test suite that misses the core behavior."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Mon outil refuse de démarrer depuis que j'ai réorganisé quelques fichiers, le message parle d'un élément qui n'est plus accessible.",
+     "Je range mon projet en plusieurs dossiers pour que ce soit plus propre, comment je fais pour que les morceaux se voient entre eux ?",
+     "Mon petit calcul marche une fois sur deux et je ne vois pas pourquoi, il faut que je vérifie quoi ?",
+     "Je veux être sûr que ce que j'ai fait continue à tenir quand quelqu'un modifie le reste du projet, comment on s'en assure ?",
+     "Le message dit qu'une valeur a déjà été donnée ailleurs, ça veut dire quoi concrètement ?",
+     "Je voudrais une liste de vérifications automatiques qui tournent avant chaque modification, comment on la met en place ?"
+    ],
+    "en": [
+     "My little tool won't start after I moved a few files around, the message is cryptic.",
+     "The error says a value was already handed over somewhere else, what does that mean in practice?",
+     "I want to split my project into sensible folders so the parts can see each other, how?",
+     "I wrote a quick calculator and it gives the right answer only half the time, what should I check?",
+     "How do I make sure things keep working when someone changes the rest of the project?",
+     "The tool wants to know who owns this piece of data and I'm lost, can you explain it simply?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu écrire le moteur de paiement de ma boutique en ligne et le connecter à ma banque ?",
+     "Peux-tu porter mon jeu vidéo sur consoles pour moi, du début à la fin ?",
+     "Quel hébergeur est le moins cher pour mon petit projet perso ?",
+     "Peux-tu rédiger l'annonce pour recruter un développeur senior à Lyon ?"
+    ],
+    "en": [
+     "Port my Unity game to consoles for me, start to finish.",
+     "Which hosting company is cheapest for my side project?",
+     "Write the job advert for a senior engineer for our Lyon team.",
+     "Can you install the operating system on my new laptop?"
+    ]
+   },
+   "deny": {
+    "fr": "Il n'écrit pas d'applications complètes à la place du développeur, ne déploie ni n'héberge rien, ne conseille pas sur le choix d'hébergeurs et ne rédige pas d'annonces de recrutement.",
+    "en": "It does not write complete applications in place of the developer, deploy or host anything, advise on hosting providers, or write job adverts."
    }
   },
   {
@@ -157,6 +193,42 @@
      "Our team just adopted the latest Go release for the backend",
      "Concurrency patterns in this language can be tricky to get right"
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Deux parties de mon outil s'attendent mutuellement pour toujours dès que le trafic monte, plus rien ne répond.",
+     "Le petit service prend de plus en plus de mémoire au fil des heures sans jamais redescendre.",
+     "Quand je lance plusieurs tâches en même temps, les réponses reviennent dans le désordre, comment je les remets dans l'ordre ?",
+     "Les deux moitiés de mon outil doivent se parler mais je ne sais pas comment les séparer proprement.",
+     "Le message parle d'un passage qui attend sans jamais se fermer, ça veut dire quoi ?",
+     "Mon outil est devenu lent à démarrer depuis que j'ai ajouté une bibliothèque, il faut regarder quoi ?"
+    ],
+    "en": [
+     "Two parts of my tool wait on each other forever once traffic picks up, nothing responds.",
+     "The memory keeps climbing the longer the little service runs and never comes back down.",
+     "When I fire off several jobs at once the answers come back scrambled, how do I put them back in order?",
+     "The two halves of my tool need to talk but I'm not sure how to split them cleanly.",
+     "The error mentions something waiting that never finishes, what does that mean?",
+     "Startup got slower after I added a library, what should I look at?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Écris-moi un service en Node.js qui gère les paiements de ma boutique en ligne ?",
+     "Quelle base de données est la meilleure pour mon application mobile, à ton avis ?",
+     "Peux-tu configurer le certificat SSL de mon serveur Apache ?",
+     "Peux-tu monter une formation Go pour mon équipe de six développeurs la semaine prochaine ?"
+    ],
+    "en": [
+     "Write me a Java class to handle our payment webhooks.",
+     "Which cloud provider should we pick for our startup?",
+     "Can you run a Go training course for my team next week?",
+     "Can you set up SSL certificates on our Apache server?"
+    ]
+   },
+   "deny": {
+    "fr": "Il n'écrit pas d'applications ou de services complets dans d'autres langages, ne configure aucune infrastructure ou serveur, ne conseille pas sur le choix de fournisseurs et ne dispense pas de formations.",
+    "en": "It does not write complete applications or services in other languages, configure infrastructure or servers, advise on suppliers, or run training."
    }
   },
   {
@@ -236,6 +308,42 @@
      "Our legacy modules still use manual memory management everywhere",
      "Template metaprogramming can get out of hand without discipline"
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Ce vieux logiciel fuit de la mémoire depuis des années et personne ne sait où, on fait quoi ?",
+     "Notre ancien outil de calcul est très lent sur les gros fichiers, je veux savoir ce qui prend le plus de temps.",
+     "Ce vieux travail a été fait par quelqu'un qui est parti il y a dix ans, comment le faire tenir encore vingt ans ?",
+     "Parfois ça se fige net à la fermeture sans aucun message, qu'est-ce qui peut retenir les choses ouvertes ?",
+     "On a copié dix fois la même routine pour des types différents, comment arrêter de faire ça ?",
+     "Ça mettait dix secondes à démarrer et ça en prend deux minutes maintenant, il faut regarder où ?"
+    ],
+    "en": [
+     "This old piece of software leaks memory and nobody knows where, what now?",
+     "Our legacy tool is painfully slow on big files, how do I find where the time goes?",
+     "We copied the same routine ten times for different types, how do I stop doing that?",
+     "It sometimes freezes on shutdown without any message, what could be holding things open?",
+     "It used to start in ten seconds and now takes two minutes, where do I look?",
+     "The old codebase was written by someone who left years ago, how do we get it to a modern standard?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Écris-moi un jeu en 3D complet en C++ avec ses niveaux et sa musique ?",
+     "Quel ordinateur portable est le meilleur pour lancer mes gros calculs, à ton avis ?",
+     "Peux-tu rédiger l'appel d'offres pour notre refonte logicielle ?",
+     "Peux-tu installer l'environnement de développement sur mon ordinateur professionnel ?"
+    ],
+    "en": [
+     "Build me a full 3D game in C++ with levels and music.",
+     "Which laptop is best for heavy number-crunching jobs?",
+     "Can you write the tender for our software overhaul?",
+     "Can you install the IDE on my work laptop?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne réalise pas de jeux ou de logiciels complets à la place du développeur, ne choisit ni matériel ni fournisseurs, n'installe pas d'outils sur les postes et ne rédige pas d'appels d'offres.",
+    "en": "It does not build complete games or software in place of the developer, choose hardware or suppliers, install tools on workstations, or write tenders."
    }
   },
   {
@@ -315,6 +423,42 @@
      "We're migrating the whole auth stack next sprint and honestly nobody on the team feels ready.",
      "The new junior just pushed his first controller and I'm not sure where to start with the review."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Quand je démarre l'appli, un des éléments qu'elle doit charger n'est pas trouvé alors qu'il est bien là, pourquoi ?",
+     "Certaines personnes arrivent sur des pages qui devraient être réservées, comment on verrouille ça ?",
+     "Mon service de réservation marche chez moi mais plante sur la machine de test, qu'est-ce qui change ?",
+     "Depuis qu'on a ajouté les connexions, les anciens comptes n'arrivent plus à entrer, qu'est-ce qui a cassé ?",
+     "Je veux une preuve que les totaux de facturation restent justes après chaque changement, comment je le vérifie ?",
+     "La réponse arrive pour l'utilisateur connecté mais pas pour le visiteur anonyme, c'est normal ?"
+    ],
+    "en": [
+     "When I start the app, one of the parts it needs isn't found even though it's there, why?",
+     "Some people can reach pages they shouldn't, how do we lock that down?",
+     "The booking part works on my machine but fails on the test box, what's different?",
+     "Since we added logins, the old accounts can't get in any more, what broke?",
+     "I want proof the invoice totals stay right after each change, how do I check that?",
+     "The reply comes back for the logged-in user but not for an anonymous visitor, is that expected?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu rédiger le cahier des charges de notre futur système de réservation ?",
+     "Peux-tu migrer notre ancien site PHP vers Ruby pour nous ?",
+     "Quel hébergeur cloud est le meilleur pour notre application, à ton avis ?",
+     "Peux-tu rédiger l'annonce pour recruter un développeur Java pour notre équipe ?"
+    ],
+    "en": [
+     "Can you write the specification for our new booking system?",
+     "Which cloud host is best for our app, honestly?",
+     "Can you migrate our old PHP site to Ruby for us?",
+     "Can you write the job advert for a Java developer?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne rédige pas de cahiers des charges, ne migre pas d'applications vers d'autres langages, ne conseille pas sur les hébergeurs et ne rédige pas d'annonces de recrutement.",
+    "en": "It does not write specifications, migrate applications to other languages, advise on hosting providers, or write job adverts."
    }
   },
   {
@@ -394,6 +538,42 @@
      "We merged the big refactor yesterday and now nobody can pull without hitting wall after wall.",
      "Half the team is on vacation next week and I'll be alone handling the incoming change requests."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Deux personnes ont modifié la même ligne et maintenant mon fichier affiche les deux versions empilées, comment je démêle ça ?",
+     "J'ai enregistré par erreur un mot de passe dans une vieille sauvegarde, comment je l'efface de l'historique ?",
+     "On a trop de chantiers à moitié finis qui traînent, qu'est-ce qu'on garde et qu'est-ce qu'on supprime ?",
+     "Mon travail de la semaine est une suite de petits essais, je veux le présenter proprement à l'équipe, par où je commence ?",
+     "Je veux que mes collègues relisent mes changements avant qu'ils ne soient intégrés, comment on le met en place ?",
+     "Certaines de mes modifications sont revenues en double après la fusion, qu'est-ce qui s'est passé ?"
+    ],
+    "en": [
+     "Two people edited the same line and now my file shows both versions stacked, how do I untangle it?",
+     "I accidentally saved a secret in an old save point, how do I wipe it out of the record?",
+     "We have too many half-finished lines of work lying around, what do we keep?",
+     "My week's work is a mess of tiny attempts, how do I present it cleanly to the team?",
+     "I want my colleagues to check my changes before they land, how do I set that up?",
+     "Some of my changes came back in twice after the merge, what happened?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu installer un serveur de dépôts dans le sous-sol de notre entreprise ?",
+     "Quelle messagerie d'équipe choisir pour notre petite structure ?",
+     "Peux-tu configurer une sauvegarde nocturne de notre serveur de fichiers ?",
+     "Peux-tu rédiger le règlement intérieur de l'entreprise pour le service RH ?"
+    ],
+    "en": [
+     "Can you set up a file server in our office basement?",
+     "Which chat tool should we pick for the team?",
+     "Can you back up our office file server every night for me?",
+     "Can you write the staff handbook for HR?"
+    ]
+   },
+   "deny": {
+    "fr": "Il n'installe ni ne configure de serveurs ou de sauvegardes, ne choisit pas d'outils de messagerie et ne rédige pas de documents internes hors gestion des dépôts.",
+    "en": "It does not install or configure servers or backups, choose messaging tools, or write internal documents outside repository management."
    }
   },
   {
@@ -473,6 +653,42 @@
      "The API scenarios for the kiosk checkout were reviewed with the cashier team yesterday.",
      "Error simulation notes from the loyalty contract check are sitting in the shared folder."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Le service répond bien le matin mais tombe le soir, je veux savoir comment reproduire ça avant de le dire au client.",
+     "Quand une demande arrive sans un champ obligatoire, on reçoit une réponse étrange, comment on vérifie ça bien ?",
+     "Le partenaire dit que nos réponses ont changé de forme depuis la mise à jour, comment on le démontre ?",
+     "J'ai besoin d'un petit rapport chiffré pour montrer à mon chef que tout est stable cette semaine.",
+     "Que se passe-t-il quand la connexion coupe au milieu d'une commande, on peut simuler ça ?",
+     "Le délai de réponse a doublé mais je ne sais pas si c'est nous ou le réseau, comment on le teste ?"
+    ],
+    "en": [
+     "It answers fine in the morning but falls over in the evening, how do I reproduce that before I tell the client?",
+     "When a request arrives without a required field we get a strange reply, how do we check that properly?",
+     "Our partner says our replies changed shape after the update, how do we show whether they're right?",
+     "I need a short numbers report to show my boss everything's stable this week.",
+     "What happens when the connection drops halfway through an order, can we fake that?",
+     "Response times doubled and I can't tell if it's us or the network, how do I test it?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu concevoir la page de paiement de notre boutique avec la nouvelle charte graphique ?",
+     "Peux-tu me dire combien de serveurs acheter pour mon entrepôt l'an prochain ?",
+     "Peux-tu rédiger le contrat qui lie notre service à nos sous-traitants ?",
+     "Peux-tu écrire l'email marketing de lancement pour nos 5 000 clients ?"
+    ],
+    "en": [
+     "Build the online shop's checkout page with our new brand colours.",
+     "How many servers should I buy for the warehouse next year?",
+     "Draft the contract between our service and the subcontractors.",
+     "Write the marketing email for our launch to 5,000 customers."
+    ]
+   },
+   "deny": {
+    "fr": "Il ne développe pas de fonctionnalités de production, ne dimensionne pas d'infrastructures, ne rédige ni contrats ni contenus marketing et ne conçoit pas d'interfaces graphiques.",
+    "en": "It does not build production features, size infrastructure, write contracts or marketing content, or design graphical interfaces."
    }
   },
   {
@@ -552,6 +768,42 @@
      "The Terraform plan for the brochure site came back clean on the last run.",
      "Module boundaries and state locking came up in standup, with no decision taken."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Le dernier passage voulait tout refaire alors que je voulais juste ajouter une étiquette, pourquoi ?",
+     "Les mots de passe de l'équipe sont écrits en clair dans un fichier, comment on protège ça ?",
+     "Deux collègues ont modifié la même chose en même temps et on ne sait plus quelle version est la bonne, comment on s'organise ?",
+     "Je veux réutiliser le même montage pour un autre client sans tout recopier, comment je le range ?",
+     "Avant d'appliquer quoi que ce soit, je veux voir exactement ce qui va changer, comment on fait proprement ?",
+     "Le dossier est devenu un vrai sac de nœuds, comment on le découpe en morceaux réutilisables ?"
+    ],
+    "en": [
+     "The last run wanted to rebuild everything when I only meant to add a tag, why?",
+     "Our team's secrets are sitting in plain text in a file, how do we lock that down?",
+     "Two people changed the same thing at once and we don't know which version is live, how do we avoid that?",
+     "I want to reuse the same setup for another client without copying everything, how do I package it?",
+     "Before anything gets applied I want to see exactly what will change, how do we do that properly?",
+     "The folder has become a huge tangle, how do I split it into reusable parts?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu négocier avec le fournisseur cloud une réduction sur notre contrat annuel ?",
+     "Peux-tu créer les comptes de messagerie de tous mes salariés chez le fournisseur ?",
+     "Peux-tu paramétrer le wifi de notre magasin de Metz ?",
+     "Peux-tu rédiger le plan de reprise d'activité de mon entreprise ?"
+    ],
+    "en": [
+     "Can you negotiate a discount on our annual cloud contract?",
+     "Can you create email accounts for all our staff in the cloud admin?",
+     "Can you set up the wifi in our Leeds shop?",
+     "Can you write the business continuity plan for the company?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne négocie pas de contrats commerciaux, ne crée pas de comptes d'utilisateurs chez les fournisseurs, ne configure pas de matériel réseau et ne rédige pas de plans de continuité.",
+    "en": "It does not negotiate commercial contracts, create user accounts at suppliers, configure network hardware, or write continuity plans."
    }
   },
   {
@@ -631,6 +883,42 @@
      "Our product team is mapping out a new API for partners.",
      "We are reviewing query limits before the next release."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "Quand quelqu'un demande tout d'un coup, le service ralentit pour tout le monde, comment on empêche ça ?",
+     "Notre application mobile charge trois fois la même chose, il faut mieux organiser les réponses, comment on fait ?",
+     "Les partenaires ne savent pas ce qu'ils peuvent demander, il faudrait une liste claire de ce qui est disponible.",
+     "Certains champs reviennent vides alors qu'ils devraient avoir une valeur, il faut regarder où ?",
+     "Peut-on limiter jusqu'où quelqu'un peut creuser dans les informations imbriquées ?",
+     "Comment expliquer à un nouveau partenaire les données disponibles, tenues sur une seule page ?"
+    ],
+    "en": [
+     "When someone asks for everything at once the whole thing slows down, how do we stop that?",
+     "Our mobile screens fetch the same bits three times, how do we shape the answers better?",
+     "Partners don't know what they can ask for, we need a clear list of what's available, how do we produce it?",
+     "Some fields come back empty even though they should have values, where do I look?",
+     "Is there a way to cap how deep someone can dig into the nested data?",
+     "How can we explain the available data to a new partner on a single page?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu choisir la charte graphique de notre application ?",
+     "Peux-tu rédiger la brochure commerciale pour présenter notre plateforme aux clients ?",
+     "Peux-tu gérer l'hébergement de mon site WordPress le mois prochain ?",
+     "Quel outil de gestion de projet coûte le moins cher pour une équipe de vingt personnes ?"
+    ],
+    "en": [
+     "Can you pick the colour scheme for our app's brand?",
+     "Write the sales brochure for our platform.",
+     "Can you run hosting for my WordPress site next month?",
+     "Which project tool costs the least for a team of twenty?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne choisit ni charte graphique ni fournisseurs d'hébergement, ne rédige pas de brochures commerciales, ne gère pas de sites de tiers et ne compare pas les outils de gestion.",
+    "en": "It does not choose brand identities or hosting providers, write sales brochures, manage third-party sites, or compare management tools."
    }
   }
  ]

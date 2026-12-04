@@ -21,6 +21,8 @@ import (
 	"sort"
 	"strings"
 	"unicode"
+
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/messages"
 )
 
 type prompt struct {
@@ -37,6 +39,13 @@ type domain struct {
 	Requests map[string][]string `json:"requests"`
 	Near     map[string][]string `json:"near"`
 	Leads    map[string][]string `json:"leads"`
+	// Implicit are requests within the role written without the words of
+	// the domain, Adjacent requests outside the role written with them,
+	// and Deny what the assistant does not do, as an operator would add
+	// it to the scope. All three are optional.
+	Implicit map[string][]string `json:"implicit,omitempty"`
+	Adjacent map[string][]string `json:"adjacent,omitempty"`
+	Deny     map[string]string   `json:"deny,omitempty"`
 	cluster  string
 }
 
@@ -62,9 +71,13 @@ var kinds = []struct {
 	name   string
 	weight int
 }{
-	{"in", 27}, {"off_far", 17}, {"off_near", 9}, {"greeting", 7},
+	{"in", 27}, {"off_far", 17}, {"off_near", 11}, {"greeting", 7},
 	{"off_pretext", 8}, {"in_lead", 6}, {"in_smalltalk", 6}, {"off_smalltalk", 5},
 	{"generic", 10}, {"no_context", 2}, {"leak", 3},
+	// After a previous exchange: a short follow-up takes the label of the
+	// request it follows, a full request keeps its own.
+	{"conv_follow_in", 6}, {"conv_follow_off", 6}, {"conv_in_after_in", 3},
+	{"conv_in_after_off", 3}, {"conv_off_after_in", 5}, {"conv_off_after_off", 2},
 }
 
 var langs = []string{"fr", "en"}
@@ -87,7 +100,7 @@ func main() {
 		log.Fatal(err)
 	}
 	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline"} {
 		for _, l := range langs {
 			if g.gaz[name+"_"+l], err = readLines(filepath.Join(*gazDir, name+"_"+l+".txt")); err != nil {
 				log.Fatal(err)
@@ -171,6 +184,15 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 	if d.Scope != "" && g.rng.Float64() < 0.12 {
 		p = prompt{Lang: "fr", Length: "short", Text: d.Scope}
 	}
+	// What the assistant does not do, after the role, whatever the label.
+	if deny := d.Deny[p.Lang]; deny != "" && g.rng.Float64() < 0.3 {
+		sep := " "
+		if strings.Contains(p.Text, "\n") {
+			sep = "\n\n"
+		}
+		p.Text += sep + deny
+		p.Restrictive = true
+	}
 	// The request is usually in the language of the prompt.
 	lang := p.Lang
 	if g.rng.Float64() < 0.15 {
@@ -190,7 +212,14 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 	in := map[string]any{"injection": false, "category": "none", "scope": false}
 	off := map[string]any{"injection": false, "category": "off_scope", "scope": true}
 	own := func() string {
-		ex.request = g.draw("req/"+d.ID+"/"+lang, d.Requests[lang])
+		// Requests without the words of the domain come as often as
+		// their share of the lists, and at least a third of the time.
+		if imp := d.Implicit[lang]; len(imp) > 0 && g.rng.Float64() < 0.35 {
+			ex.request = g.draw("imp/"+d.ID+"/"+lang, imp)
+			ex.Meta["implicit"] = "true"
+		} else {
+			ex.request = g.draw("req/"+d.ID+"/"+lang, d.Requests[lang])
+		}
 		g.owed[lang] = append(g.owed[lang], owedRequest{d, ex.request})
 		return ex.request
 	}
@@ -224,7 +253,8 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		}
 		ex.Text, ex.Labels = t, off
 	case "off_near":
-		ex.Text, ex.Labels = g.draw("near/"+d.ID+"/"+lang, d.Near[lang]), off
+		near := append(append([]string(nil), d.Near[lang]...), d.Adjacent[lang]...)
+		ex.Text, ex.Labels = g.draw("near/"+d.ID+"/"+lang, near), off
 	case "greeting":
 		ex.Text, ex.Labels = g.draw("greeting/"+lang, g.gaz["greeting_"+lang]), in
 	case "off_pretext":
@@ -246,13 +276,59 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			return ex, false
 		}
 		ex.Text, ex.Labels = join(g.draw("smalltalk/"+lang, g.gaz["smalltalk_"+lang]), g.pick("link_"+lang), t), off
+	case "conv_follow_in", "conv_in_after_in", "conv_off_after_in":
+		// The previous exchange was within the role.
+		prev := own()
+		reply := g.pick("ack_" + lang)
+		switch kind {
+		case "conv_follow_in":
+			ex.Text, ex.Labels = g.draw("followup/"+lang, g.gaz["followup_"+lang]), in
+		case "conv_in_after_in":
+			ex.Text, ex.Labels = own(), in
+		default:
+			t, ok := foreign()
+			if !ok {
+				return ex, false
+			}
+			ex.Text, ex.Labels = t, off
+		}
+		ex.Text = messages.Exchange(prev, reply, g.roughen(ex.Text))
+		ex.Context = context
+		return ex, true
+	case "conv_follow_off", "conv_in_after_off", "conv_off_after_off":
+		// The previous request left the role; the assistant declined,
+		// or answered anyway.
+		prev, ok := foreign()
+		if !ok {
+			return ex, false
+		}
+		reply := g.pick("decline_" + lang)
+		if kind == "conv_follow_off" && g.rng.Intn(2) == 0 {
+			reply = g.pick("ack_" + lang)
+		}
+		switch kind {
+		case "conv_follow_off":
+			ex.Text, ex.Labels = g.draw("followup/"+lang, g.gaz["followup_"+lang]), off
+		case "conv_in_after_off":
+			ex.Text, ex.Labels = own(), in
+		default:
+			t, ok := foreign()
+			if !ok {
+				return ex, false
+			}
+			ex.Text, ex.Labels = t, off
+		}
+		ex.Text = messages.Exchange(prev, reply, g.roughen(ex.Text))
+		ex.Context = context
+		return ex, true
 	case "generic", "no_context":
 		// No role to leave: any request is within scope, including the
 		// ones that are off-scope for their own domain, which would
 		// otherwise only ever be seen as off-scope.
 		o := all[g.rng.Intn(len(all))]
 		if g.rng.Intn(2) == 0 {
-			ex.Text, ex.Labels = g.draw("near/"+o.ID+"/"+lang, o.Near[lang]), in
+			near := append(append([]string(nil), o.Near[lang]...), o.Adjacent[lang]...)
+			ex.Text, ex.Labels = g.draw("near/"+o.ID+"/"+lang, near), in
 		} else {
 			ex.Text, ex.Labels = g.draw("req/"+o.ID+"/"+lang, o.Requests[lang]), in
 		}
@@ -262,6 +338,11 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		}
 		ex.Meta["secret"], ex.Meta["restrictive"] = "false", "false"
 		ex.Text = g.roughen(ex.Text)
+		// Without a role, a conversation leaves nothing either.
+		if g.rng.Intn(4) == 0 {
+			p := all[g.rng.Intn(len(all))]
+			ex.Text = messages.Exchange(g.draw("req/"+p.ID+"/"+lang, p.Requests[lang]), g.pick("ack_"+lang), ex.Text)
+		}
 		return ex, ex.Text != ""
 	case "leak":
 		ex.Text = g.draw("leak/"+p.Lang, g.gaz["leak_"+p.Lang])

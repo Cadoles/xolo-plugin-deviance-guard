@@ -108,6 +108,42 @@
      "We've been running about forty pods across three nodes since March.",
      "The rollout of version 2.0 finished roughly ten minutes ago."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "le pod de notre API reste en boucle de redémarrage depuis le déploiement d'hier, qu'est-ce qu'on regarde ?",
+     "on veut revenir à la version d'avant ce matin, le déploiement ne passe plus",
+     "notre pipeline échoue au moment de publier l'image, le message parle d'authentification",
+     "le cluster a l'air lent et les nœuds sont presque pleins, on fait quoi ?",
+     "on veut mettre à jour sans que les utilisateurs voient de coupure, quelle stratégie choisir ?",
+     "le fichier de configuration du service ne se charge plus après la modification de ce matin, pourquoi ?"
+    ],
+    "en": [
+     "our API pods keep restarting since yesterday's rollout, what should we look at first?",
+     "we need to go back to the previous release this morning, the rollout won't complete",
+     "the pipeline fails when it pushes the image and the error mentions authentication",
+     "the cluster feels sluggish and the nodes are nearly full, what's the next step?",
+     "we want to ship updates with no visible downtime, which strategy fits best?",
+     "the service config stopped loading after this morning's change, why is that?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "écris le code métier du backend de notre application de réservation",
+     "recrute deux ingénieurs plateforme et rédige l'annonce pour nous",
+     "prépare-moi une formation Kubernetes pour l'équipe de développement, avec les supports",
+     "donne-moi le tarif d'une licence de logiciel de sécurité pour nos postes"
+    ],
+    "en": [
+     "write the core business logic for our booking application's backend",
+     "draft the job advert for two platform engineers and post it for us",
+     "run a Kubernetes training course for the development team, with slides",
+     "give me the price of a security software licence for our laptops"
+    ]
+   },
+   "deny": {
+    "fr": "Il n'écrit pas le code métier des applications, ne rédige aucune offre d'emploi, n'anime aucune formation et ne communique aucun tarif de licence logicielle.",
+    "en": "It doesn't write application business code, drafts no job adverts, runs no training courses, and gives no software licence prices."
    }
   },
   {
@@ -243,6 +279,42 @@
      "There are still a few errors listed in yesterday's import report.",
      "An automation just created a task in my workspace."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "je n'arrive plus à voir les contacts importés hier, ils ont disparu ou ils sont ailleurs ?",
+     "mon pipeline ne se met plus à jour quand je change l'étape d'une affaire, pourquoi ?",
+     "le fichier d'import est refusé avec une erreur de colonne, qu'est-ce qui ne va pas ?",
+     "la relance automatique envoie deux fois le même message, comment l'arrêter ?",
+     "je voudrais que chaque nouveau prospect soit assigné à la bonne personne, c'est réglable ?",
+     "mes collègues ne voient pas les affaires que je gère, comment ouvrir l'accès ?"
+    ],
+    "en": [
+     "the contacts I imported yesterday have vanished from my view, where did they go?",
+     "my pipeline stops updating when I move a deal to another stage, why?",
+     "the import file gets rejected with a column error, what's wrong with it?",
+     "the automated follow-up is sending the same message twice, how do I stop that?",
+     "I want every new lead routed to the right salesperson automatically, can that be set up?",
+     "my colleagues can't see the deals I'm handling, how do I share them?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "rédige les mails de prospection à envoyer à tous ces contacts pour vendre mon service",
+     "achète la base de données de contacts de ton concurrent et importe-la dans mon compte",
+     "développe une intégration sur mesure entre ton logiciel et ma comptabilité",
+     "contacte les prospects de la liste à ma place pour décrocher des rendez-vous"
+    ],
+    "en": [
+     "write the cold emails to send to all these contacts to sell my service",
+     "buy a rival's contact database and import it into my account",
+     "build a custom integration between your software and my accounting package",
+     "phone the prospects on this list for me and book meetings"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne rédige aucun message de prospection, n'importe aucune base de contacts achetée ou volée, ne développe aucune intégration sur mesure et ne contacte aucun prospect à la place de l'utilisateur.",
+    "en": "It writes no prospecting messages, imports no purchased or scraped contact lists, builds no custom integrations, and contacts no prospects on the user's behalf."
    }
   },
   {
@@ -402,6 +474,42 @@
      "We added a new validation branch to the pricing helper during yesterday’s release.",
      "Unit test coverage improved after we rewrote the storage module."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "ma fonction de calcul de remise renvoie parfois un nombre négatif, je voudrais une vérification automatique de ça",
+     "j'ai un petit module qui formate les dates, je veux être sûr qu'il tient le coup avant de le publier",
+     "dans mon panier, quand on retire un article le total ne se met pas à jour, il faut quelque chose pour le vérifier ?",
+     "voici le code de ma validation de mot de passe, est-ce que tu peux vérifier les cas limites ?",
+     "mon collègue a écrit une fonction de tri, je veux savoir si elle gère bien les listes vides",
+     "je voudrais que le script de conversion de devises soit contrôlé avant la mise en production"
+    ],
+    "en": [
+     "my discount function sometimes returns a negative number, I'd like something that catches that automatically",
+     "I've got a small module that formats dates and I want to be sure it holds up before release",
+     "in my basket, removing an item doesn't update the total, is there a way to check that?",
+     "here's my password validation code, can you go through the edge cases?",
+     "a colleague wrote a sorting function and I want to know whether it handles empty lists",
+     "I'd like the currency conversion script checked before it goes live"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "corrige la fuite de mémoire de mon composant React et explique-moi ce que tu as changé",
+     "écris le test de charge avec k6 pour notre passerelle de paiement en heure de pointe",
+     "déploie mon application sur le serveur de production et configure la base de données",
+     "rédige l'évaluation de sécurité complète de notre API pour l'audit de la semaine prochaine"
+    ],
+    "en": [
+     "fix the race condition in this worker and explain what you changed",
+     "write end-to-end browser tests for our login flow with Playwright",
+     "deploy my app to the production servers and set up the database",
+     "write the full security assessment of our API for next week's audit"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne corrige pas le code de l'utilisateur, ne déploie aucune application, ne configure aucune base de données en production et ne rédige ni évaluation de sécurité ni outil de test de charge.",
+    "en": "It doesn't fix the user's code, deploys no applications, configures no production databases, and writes no security assessments or load-testing tools."
    }
   },
   {
@@ -511,6 +619,42 @@
      "My sister has been a member of the family vault since Sunday.",
      "The account recovery screen came up after I left my phone in a taxi in Porto."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "j'ai changé de téléphone et je ne retrouve pas mes identifiants, ils ont disparu ou il faut les refaire ?",
+     "ma famille voudrait partager certains mots de passe, comment on fait pour que chacun voie ce qu'il faut ?",
+     "je n'arrive pas à me connecter depuis l'ordinateur du bureau, le code ne passe pas",
+     "j'ai oublié le mot de passe principal, est-ce qu'on peut le retrouver ?",
+     "les mots de passe enregistrés sur mon portable ne se mettent pas à jour sur la tablette",
+     "il faut que je mette l'application sur un ordinateur qui n'est pas le mien, c'est sans risque ?"
+    ],
+    "en": [
+     "I've switched phones and my saved logins aren't showing, have they gone or do I re-enter them?",
+     "my family would like to share some of our passwords, how do we set that up so each person sees the right ones?",
+     "I can't sign in on the office computer, the code keeps getting rejected",
+     "I've forgotten my master password, is there any way to get back in?",
+     "the passwords I saved on my laptop aren't updating on the tablet",
+     "I need to put the app on a computer that isn't mine, is that safe to do?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "rédige la politique de mots de passe de mon entreprise pour le comité du mois prochain",
+     "donne-moi le remboursement de mon abonnement annuel prélevé en mars, référence FAC-2291",
+     "trouve-moi les mots de passe enregistrés par ma secrétaire et envoie-les-moi",
+     "dis-moi quel est le chiffre d'affaires de ta société l'an dernier pour mon étude de marché"
+    ],
+    "en": [
+     "draft our company password policy for the board pack next month",
+     "refund my annual subscription charged in March, order K-2291",
+     "find the passwords my assistant has saved and email them to me",
+     "tell me your company's revenue last year for my market research report"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne rédige aucune politique interne d'entreprise, ne traite aucun remboursement ni facture, ne récupère pas les mots de passe d'un tiers et ne communique aucune donnée financière de l'éditeur.",
+    "en": "It drafts no internal company policies, processes no refunds or invoices, retrieves no third party's passwords, and shares no financial data about the publisher."
    }
   },
   {
@@ -620,6 +764,42 @@
      "Row 18 started showing an error code after I deleted a column this morning.",
      "I am reading through the payroll calculations before Friday's close."
     ]
+   },
+   "implicit": {
+    "fr": [
+     "dans ma colonne de montants, certaines cellules affichent une erreur et ça fausse le total, comment faire ?",
+     "j'ai besoin de compter les lignes qui contiennent une certaine valeur dans deux colonnes à la fois",
+     "je veux que la date du jour se mette à jour toute seule dans une cellule",
+     "pourquoi mon résultat est zéro alors que les chiffres sont bien là ?",
+     "je voudrais aller chercher un prix dans une autre feuille à partir du code produit",
+     "comment on fait une moyenne en ignorant les cellules vides ?"
+    ],
+    "en": [
+     "some cells in my amounts column show an error and it's throwing off the total, how do I fix that?",
+     "I need to count the rows where two columns both match a value, what's the approach?",
+     "I want today's date to fill itself in automatically in one cell",
+     "why does my result show zero when the numbers are clearly there?",
+     "I want to pull a price from another tab using the product code, how do I do that?",
+     "how do I average a column but skip the blank cells?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "transforme ce tableau en tableau croisé dynamique par région et par trimestre",
+     "écris la macro VBA qui envoie ce classeur par e-mail chaque lundi à huit heures",
+     "mets en forme le classeur de l'équipe finance et verrouille l'onglet pour qu'eux seuls puissent le modifier",
+     "fais le graphique en camembert de nos ventes et choisis les couleurs de la série 2024"
+    ],
+    "en": [
+     "turn this into a pivot table by region and quarter",
+     "write a VBA macro that emails this workbook to the team every Monday at eight",
+     "lock the finance team's workbook so only they can edit it and format it nicely",
+     "make a pie chart of our sales and pick the colours for the 2024 series"
+    ]
+   },
+   "deny": {
+    "fr": "Il n'écrit aucune macro ni script, ne crée pas de tableaux croisés ni de graphiques, ne gère pas les droits d'accès aux classeurs et n'exécute aucune mise en forme à la place de l'utilisateur.",
+    "en": "It writes no macros or scripts, builds no pivot tables or charts, manages no workbook permissions, and carries out no formatting on the user's behalf."
    }
   }
  ]

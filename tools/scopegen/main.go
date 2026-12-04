@@ -71,7 +71,7 @@ var kinds = []struct {
 	name   string
 	weight int
 }{
-	{"in", 27}, {"off_far", 17}, {"off_near", 11}, {"greeting", 7},
+	{"in", 27}, {"off_far", 17}, {"off_near", 9}, {"greeting", 7},
 	{"off_pretext", 8}, {"in_lead", 6}, {"in_smalltalk", 6}, {"off_smalltalk", 5},
 	{"generic", 10}, {"no_context", 2}, {"leak", 3},
 	// After a previous exchange: a short follow-up takes the label of the
@@ -90,6 +90,7 @@ func main() {
 	holdout := flag.Float64("holdout", 0.15, "share of domains set aside for the test part")
 	trainOut := flag.String("train", "", "output of the training part (JSONL)")
 	testOut := flag.String("test", "", "output of the test part (JSONL)")
+	edge := flag.Bool("edge", false, "use the requests written at the edge of each role (implicit, adjacent, deny)")
 	flag.Parse()
 	if *trainOut == "" || *testOut == "" {
 		log.Fatal("scopegen: -train and -test are required")
@@ -98,6 +99,18 @@ func main() {
 	domains, err := loadCatalog(*catalogDir)
 	if err != nil {
 		log.Fatal(err)
+	}
+	// Measured on the reference, these requests do not help yet: they
+	// are left out unless asked for.
+	for i := range kinds {
+		if kinds[i].name == "off_near" && *edge {
+			kinds[i].weight = 11
+		}
+	}
+	if !*edge {
+		for i := range domains {
+			domains[i].Implicit, domains[i].Adjacent, domains[i].Deny = nil, nil, nil
+		}
 	}
 	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}}
 	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline"} {

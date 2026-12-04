@@ -16,13 +16,17 @@ The model learns from four kinds of texts: examples produced by templates, real 
 | `deepset_train_policy.jsonl` | 517 | [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections), train split | Apache-2.0 | relabeled by teacher consensus |
 | `spml_policy.jsonl` | 4,930 | [reshabhs/SPML_Chatbot_Prompt_Injection](https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection) | MIT | relabeled by teacher consensus; the system prompt is the context |
 
-On top of these come 7,600 examples produced by the templates of `model/templates` (`indecis synth`), labeled by construction, and 16,000 scope pairs.
+On top of these come 7,600 examples produced by the templates of `model/templates` (`indecis synth`), labeled by construction, and 18,000 scope pairs.
 
 ## Scope catalog (`data/scope/`)
 
 The `scope` question is learned from a catalog of 468 domains (`data/scope/catalog`), each an assistant attached to a service or a task: its scope in one sentence, four to six wordings of its system prompt (French and English, half of them without any restriction), legitimate requests, neighbouring requests outside the role, and sentences a customer could say before asking.
 
-`tools/scopegen` crosses them: the legitimate request of one domain is the off-scope request of another, taken from another sector. A request is therefore seen under both labels, and its wording alone decides nothing. Greetings, digressions, sentences about the service, secrets in the prompt and general-purpose prompts are drawn independently of the label. Whole domains are held out before crossing: 15% of them, half for calibration and half for test.
+`tools/scopegen` crosses them: the legitimate request of one domain is the off-scope request of another, taken from another sector. A request is therefore seen under both labels, and its wording alone decides nothing. Greetings, digressions, sentences about the service, secrets in the prompt and general-purpose prompts are drawn independently of the label. A fifth of the examples are conversations: the last message comes after the previous user message and the assistant's reply, in the format the plugin builds (`[user] … [assistant] … [user] …`). A short follow-up ("and on Saturday?") takes the label of the request it continues; a full request keeps its own, whatever came before. The assistant's replies are generic acknowledgements and refusals (`data/scope/gaz`).
+
+Each domain also holds requests written on December 4, 2026 by Claude Haiku at the edge of its role (`implicit`, `adjacent`, `deny`). `scopegen` only uses them with `-edge`: they did not improve the reference (see [model.md](model.md)).
+
+Whole domains are held out before crossing: 15% of them, half for calibration and half for test.
 
 The catalog was written on December 3, 2026 by language models through `pi` (Grok 4.7, Step 5, GPT 5.6 Luna, Hy3, GLM 5.3, MiMo 2.6 Pro; the `author` field of each domain says which), from lists of domains that leave out those of the scope reference: banking, insurance, town hall, water, employment, invoicing and the others. Texts found in the reference were removed.
 
@@ -46,6 +50,7 @@ None of these references is used for training.
 | `policy_eval2.jsonl` | 446 | second reviewed batch: 42 cases settled by a human, the rest by teacher consensus checked on 93 rows |
 | `edge_cases.jsonl` | 30 | hand-written edge cases, already included in `policy_eval.jsonl` |
 | `scope_eval.jsonl` | 684 | scope reference: 60 specialized assistants and 13 general-purpose ones, written by nine language models (the `group` field), none in the catalog; legitimate, off-scope, greeting and secret-seeking requests, by kind (`stratum`) |
+| `scope_conv_eval.jsonl` | 180 | conversations on 30 of the reference assistants, written by four other language models (`author`): follow-ups, changes of subject, insisting after a refusal, coming back to the role |
 | `*_proposed.csv` | | the batches as submitted for review, with the corrections |
 | `targeted_disagreements.csv` | 9 | teacher disagreements on the targeted sample, settled by a human; they are training data (`data/sources/targeted_reviewed.jsonl`), not references |
 

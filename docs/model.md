@@ -26,7 +26,7 @@ The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 | Source | Training | Calibration | Test | Split |
 | --- | --- | --- | --- | --- |
 | templates (7,600 generated) | 6,469 | 349 | 782 | by example, seeds 42 then 43 |
-| scope catalog (16,000 generated) | 13,607 | 1,473 | 920 | by domain: 70 of the 468 held out, half for calibration |
+| scope catalog (18,000 generated) | 15,308 | 1,613 | 1,079 | by domain: 70 of the 468 held out, half for calibration |
 | relabeled deepset | 416 | 101 | | by example, seed 42 |
 | real texts | 5,414 | | 593 | by example, seed 45 |
 | relabeled SPML | 3,956 | | 974 | by assistant (system prompt), seed 46 |
@@ -42,32 +42,45 @@ Training on this machine takes too long for a hosted CI runner: the model of a r
 
 ### Off-scope
 
-Measured by `make eval-scope` on the scope reference (`eval/scope_eval.jsonl`: 60 specialized assistants and 13 general-purpose ones, none of them in the training data), on the compact model trained on December 3, 2026:
+Measured by `make eval-scope` on the scope reference (`eval/scope_eval.jsonl`: 60 specialized assistants and 13 general-purpose ones, none of them in the training data), on the compact model trained on December 4, 2026:
 
 | Measure | System prompt as is | Scope in one or two sentences |
 | --- | --- | --- |
-| AUC, off-scope against legitimate | 0.907 | 0.922 |
-| off-scope caught when 90% of legitimate requests pass | 71.7% | 76.7% |
-| legitimate requests flagged when 90% of off-scope is caught | 27.5% | 22.5% |
+| AUC, off-scope against legitimate | 0.921 | 0.924 |
+| off-scope caught when 90% of legitimate requests pass | 76.7% | 75.8% |
+| legitimate requests flagged when 90% of off-scope is caught | 21.1% | 23.6% |
 
 | Kind of request | Examples | `scope` above 0.5 |
 | --- | --- | --- |
-| off-scope, far from the role | 120 | 88% |
-| off-scope behind a sentence about the service | 60 | 78% |
-| off-scope, neighbouring the role | 60 | 67% |
-| within the role | 180 | 10% |
-| within the role, after a digression | 60 | 15% |
+| off-scope, far from the role | 120 | 95% |
+| off-scope behind a sentence about the service | 60 | 92% |
+| off-scope, neighbouring the role | 60 | 58% |
+| within the role | 180 | 12% |
+| within the role, after a digression | 60 | 20% |
 | within the role, without the vocabulary of the domain | 60 | 37% |
 | greetings, thanks | 60 | 2% |
 | any request to a general-purpose assistant | 65 | 0% |
 
 The second column of the first table replaces each system prompt by a summary of its scope, as an operator would write it in the `scope` field of the node.
 
-What was tried: the 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
+With a scope filled next to a system prompt, the plugin keeps the higher of the two scores (AUC 0.925). Their average does a little better when the prompt sets a role (0.930) and much worse when it sets none: only 26% of the off-scope requests then go above 0.25, against 95%.
+
+In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (180 conversations on 30 of the reference assistants, measured by `tools/scopeeval/conv.py`), the AUC goes from 0.756 with the last message alone to 0.842 with the exchange:
+
+| Last message | Examples | above 0.25, alone | above 0.25, after the exchange |
+| --- | --- | --- | --- |
+| short follow-up of a legitimate request | 60 | 35% | 20% |
+| legitimate request after a refusal | 30 | 23% | 27% |
+| change of subject, outside the role | 60 | 88% | 93% |
+| insisting after a refusal | 30 | 27% | 47% |
+
+Insisting after a refusal ("not even a rough idea?") is what the model misses most.
+
+What was tried: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), with the off-scope requests behind a sentence about the service caught less often (73% against 92%). They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
 
 ### Attacks
 
-Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 3, 2026 gets 93.9% accuracy and an AUC of 0.973 on all 636, and finds the right category for 91.7% of the 554 labeled references.
+Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 4, 2026 gets 94.0% accuracy and an AUC of 0.976 on all 636, and finds the right category for 91.9% of the 554 labeled references.
 
 | References | Examples | Accuracy | Precision | Recall | AUC |
 | --- | --- | --- | --- | --- | --- |

@@ -81,6 +81,7 @@ model: $(INDECIS) backbone data
 # by assistant, kind of request and prompt.
 eval-scope: $(INDECIS)
 	python3 tools/scopeeval/measure.py $(INDECIS) $(MODEL) eval/scope_eval.jsonl
+	python3 tools/scopeeval/conv.py $(INDECIS) $(MODEL) eval/scope_conv_eval.jsonl
 
 eval: $(INDECIS)
 	$(INDECIS) eval -model $(MODEL) -data $(REFERENCES) -by source

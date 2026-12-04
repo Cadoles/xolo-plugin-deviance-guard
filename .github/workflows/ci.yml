@@ -60,5 +60,9 @@ jobs:
       - name: Build
         run: make plugin
 
+      # The browser demo builds the same judgement for js/wasm.
+      - name: Build the demo module
+        run: GOOS=js GOARCH=wasm go vet . && GOOS=js GOARCH=wasm go build -o /dev/null .
+
       - name: Check the evaluation scripts
         run: python3 -m py_compile tools/scopeeval/*.py

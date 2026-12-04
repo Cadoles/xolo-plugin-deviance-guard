@@ -5,6 +5,7 @@
 #   make eval        measure the model on the reviewed references
 #   make compact     produce the compact version (pruned vocabulary, int8)
 #   make test        tests of the plugin and the templates
+#   make demo        build the browser demo in dist/ (serve-demo: on http://127.0.0.1:8077)
 #
 # The model is built with the indecis command, at the version go.mod pins
 # (tool directive). See docs/model.md.
@@ -22,10 +23,15 @@ MAXLEN ?= 512
 SCOPE_N ?= 18000
 EPOCHS ?= 2
 INDECIS := bin/indecis
+# The demo (make demo) and the model it serves.
+DIST ?= dist
+DEMO_MODEL ?= $(MODEL)-compact
+DEMO_MODEL_FILES = $(notdir $(wildcard $(addprefix $(DEMO_MODEL)/,config.json indecis.json tokenizer.json tokenizer.bin model.safetensors)))
+DEMO_RELEASE ?=
 VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl
 
-.PHONY: plugin test indecis backbone data model eval eval-scope compact release-model clean
+.PHONY: plugin test indecis backbone data model eval eval-scope compact release-model demo serve-demo clean
 
 plugin:
 	CGO_ENABLED=0 go build -trimpath -ldflags "-X main.PluginVersion=$(VERSION)" -o bin/deviance-guard .
@@ -104,5 +110,24 @@ release-model:
 	tar -C build/release -czf build/release/deviance-guard-model_$(VERSION).tar.gz deviance-guard-model_$(VERSION)
 	gh release create v$(VERSION) --draft --title v$(VERSION) --notes "" build/release/deviance-guard-model_$(VERSION).tar.gz
 
+# The demo: the judgement of the plugin in the browser, as static files in
+# $(DIST). Two modules: with WebAssembly SIMD, and without for the browsers
+# that do not support it (the worker chooses). The manifest gives the size
+# of the model files, for the progress bar, and a version, for the
+# browser's cache. The page opens the worker with a fingerprint of the
+# scripts and modules (worker.js?v=...), which the worker passes on to what
+# it loads: the HTTP cache never mixes two builds.
+demo:
+	rm -rf $(DIST) && mkdir -p $(DIST)/model
+	GOEXPERIMENT=simd GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -trimpath -o $(DIST)/deviance-guard.wasm .
+	GOEXPERIMENT= GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -trimpath -o $(DIST)/deviance-guard-nosimd.wasm .
+	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" demo/wasm/worker.js demo/wasm/memfs.js $(DIST)/
+	sed "s/new Worker(\"worker.js\")/new Worker(\"worker.js?v=$$(cd $(DIST) && cat *.wasm *.js | sha256sum | cut -c1-16)\")/" demo/web/index.html > $(DIST)/index.html
+	cd $(DEMO_MODEL) && cp $(DEMO_MODEL_FILES) $(CURDIR)/$(DIST)/model/
+	cd $(DIST)/model && python3 -c 'import hashlib, json, os, sys; f = sys.argv[2:]; h = hashlib.sha256(); [h.update(open(n, "rb").read()) for n in f]; print(json.dumps({"version": h.hexdigest()[:16], "release": sys.argv[1], "files": [{"name": n, "size": os.path.getsize(n)} for n in f]}))' "$(DEMO_RELEASE)" $(DEMO_MODEL_FILES) > manifest.json
+
+serve-demo: demo
+	cd $(DIST) && python3 -m http.server 8077 --bind 127.0.0.1
+
 clean:
-	rm -rf bin $(BUILD)
+	rm -rf bin $(BUILD) $(DIST)

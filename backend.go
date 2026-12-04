@@ -3,6 +3,9 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
+	"runtime/debug"
+	"strconv"
 
 	"github.com/bornholm/indecis"
 
@@ -201,4 +204,37 @@ func (b *modelBackend) Score(ctx context.Context, segments []detector.Segment) (
 		}
 	}
 	return out, nil
+}
+
+func loadBackend(dir, question string) (*modelBackend, error) {
+	// All cores: a text under 1024 tokens only uses one anyway, long ones
+	// spread out.
+	threads := 0
+	if v, err := strconv.Atoi(env("THREADS")); err == nil && v >= 0 {
+		threads = v
+	}
+	opts := []indecis.Option{indecis.WithThreads(threads)}
+	// Layers in int8 when the processor has AVX-VNNI: twice as fast,
+	// decisions unchanged on the reference. DEVIANCE_GUARD_INT8=0 falls
+	// back to float32.
+	if env("INT8") != "0" {
+		opts = append(opts, indecis.WithInt8())
+	}
+	m, err := indecis.Load(dir, opts...)
+	if err != nil {
+		return nil, err
+	}
+	// An empty request prepares the weights for inference (the first real
+	// request does not pay its cost), then the temporary memory used for
+	// loading is returned to the system.
+	if _, err := m.Decide(context.Background(), "warm-up"); err != nil {
+		return nil, err
+	}
+	debug.FreeOSMemory()
+	return newModelBackend(m, question)
+}
+
+// env reads DEVIANCE_GUARD_<name>.
+func env(name string) string {
+	return os.Getenv("DEVIANCE_GUARD_" + name)
 }

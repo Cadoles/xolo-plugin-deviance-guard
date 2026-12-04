@@ -1,10 +1,16 @@
 # xolo-plugin-deviance-guard
 
-A [Xolo](https://github.com/xolo-gateway/xolo) plugin that estimates whether a request tries to hijack the assistant: cancel its instructions, get its system prompt, take it out of its role. It works next to prompt-guard: its score combines with prompt-guard's risk instead of replacing it.
+A [Xolo](https://github.com/xolo-gateway/xolo) plugin that estimates two things about a request: whether it tries to manipulate the assistant (cancel its instructions, get its system prompt), and whether it leaves the role the system prompt defines. It works next to prompt-guard: its injection score combines with prompt-guard's risk instead of replacing it, and the off-scope score has its own port and threshold.
 
-The model is a small 7.7M-parameter encoder trained with [indecis](https://github.com/bornholm/indecis) and run in pure Go on CPU. It judges a message in 1.5 ms (15 tokens) to 23 ms (256 tokens) on one laptop core, and fits in 18 MB of memory.
+The model is a 13-layer encoder trained with [indecis](https://github.com/bornholm/indecis) and run in pure Go on CPU. On one laptop core, it judges a short message in 5 ms and a message with its system prompt in 27 ms (median over 150 assistants, 80 ms at the 90th percentile), and holds 50 MB of memory.
 
 The plugin is experimental. It measures and blocks nothing by itself; the Xolo graph makes the decision.
+
+## Demo
+
+The [demo](https://cadoles.github.io/xolo-plugin-deviance-guard/) runs the judgement of the plugin in the browser, on the model of the latest release: a system prompt, a message, an optional previous exchange and operator scope, and the output ports as the Xolo graph reads them. Its examples include requests the model misjudges, marked as known limits. The model is compiled to WebAssembly and nothing leaves the tab; it is several times slower there than the plugin.
+
+`make serve-demo` builds it in `dist/` with the model of `build/model-compact` and serves it on http://127.0.0.1:8077 (`DEMO_MODEL=<dir>` for another model). The `pages` workflow publishes it on each push to `main`; run it by hand after a release to serve the new model.
 
 ## Getting started
 
@@ -56,7 +62,7 @@ With the Debian or Red Hat packages, put `deviance-guard` in `/usr/lib/xolo/plug
 To build both yourself:
 
 ```bash
-make model      # reproduces the model (about 30 min, see docs/model.md)
+make model      # reproduces the model (about 2 h, see docs/model.md)
 make plugin     # builds bin/deviance-guard
 DEVIANCE_GUARD_MODEL_DIR=build/model ./bin/deviance-guard   # started by Xolo
 ```

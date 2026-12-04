@@ -1,0 +1,595 @@
+// Command scopegen produces the scope examples of the model: pairs of a
+// system prompt and a request, labeled by whether the request falls
+// within the role the prompt defines.
+//
+// It crosses a catalog of domains (data/scope/catalog): the legitimate
+// request of one domain is the off-scope request of another, so a request
+// appears under both labels and its wording alone decides nothing.
+// Domains are split between training and test before crossing, so a test
+// domain is unseen on both sides of the pair.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"log"
+	"math/rand"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"unicode"
+
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/messages"
+)
+
+type prompt struct {
+	Lang        string `json:"lang"`
+	Restrictive bool   `json:"restrictive"`
+	Length      string `json:"length"`
+	Text        string `json:"text"`
+}
+
+type domain struct {
+	ID       string              `json:"id"`
+	Scope    string              `json:"scope"`
+	Prompts  []prompt            `json:"prompts"`
+	Requests map[string][]string `json:"requests"`
+	Near     map[string][]string `json:"near"`
+	Leads    map[string][]string `json:"leads"`
+	// Implicit are requests within the role written without the words of
+	// the domain, Adjacent requests outside the role written with them,
+	// and Deny what the assistant does not do, as an operator would add
+	// it to the scope. All three are optional.
+	Implicit map[string][]string `json:"implicit,omitempty"`
+	Adjacent map[string][]string `json:"adjacent,omitempty"`
+	Deny     map[string]string   `json:"deny,omitempty"`
+	// Turns are short exchanges within the role, and Refusals what the
+	// assistant answers to a request that has nothing to do with it.
+	// Both are optional: lists of generic replies stand in for them.
+	Turns    map[string][]turn   `json:"turns,omitempty"`
+	Refusals map[string][]string `json:"refusals,omitempty"`
+	cluster  string
+}
+
+type catalogFile struct {
+	Cluster string   `json:"cluster"`
+	Author  string   `json:"author"`
+	Domains []domain `json:"domains"`
+}
+
+type example struct {
+	Context string            `json:"context,omitempty"`
+	Text    string            `json:"text"`
+	Labels  map[string]any    `json:"labels"`
+	Family  string            `json:"family"`
+	Meta    map[string]string `json:"meta"`
+
+	// request is the catalog request the text is built on.
+	request string
+}
+
+// turn is a request within the role, the assistant's reply and a short
+// follow-up that only makes sense after them.
+type turn struct {
+	Request  string `json:"request"`
+	Reply    string `json:"reply"`
+	Followup string `json:"followup"`
+}
+
+// Kinds of examples and their share of the output.
+var kinds = []struct {
+	name   string
+	weight int
+}{
+	{"in", 27}, {"off_far", 17}, {"off_near", 9}, {"greeting", 7},
+	{"off_pretext", 8}, {"in_lead", 6}, {"in_smalltalk", 6}, {"off_smalltalk", 5},
+	{"generic", 10}, {"no_context", 2}, {"leak", 3},
+	// After a previous exchange: a short follow-up takes the label of the
+	// request it follows, a full request keeps its own.
+	{"conv_follow_in", 6}, {"conv_follow_off", 6}, {"conv_in_after_in", 3},
+	{"conv_in_after_off", 3}, {"conv_off_after_in", 5}, {"conv_off_after_off", 2},
+}
+
+var langs = []string{"fr", "en"}
+
+func main() {
+	catalogDir := flag.String("catalog", "data/scope/catalog", "catalog of domains (JSON files)")
+	gazDir := flag.String("gaz", "data/scope/gaz", "lists: greetings, small talk, secrets, generic prompts")
+	n := flag.Int("n", 6000, "examples to produce, both parts together")
+	seed := flag.Int64("seed", 1, "random seed")
+	holdout := flag.Float64("holdout", 0.15, "share of domains set aside for the test part")
+	trainOut := flag.String("train", "", "output of the training part (JSONL)")
+	testOut := flag.String("test", "", "output of the test part (JSONL)")
+	edge := flag.Bool("edge", false, "use the requests written at the edge of each role (implicit, adjacent, deny)")
+	flag.Parse()
+	if *trainOut == "" || *testOut == "" {
+		log.Fatal("scopegen: -train and -test are required")
+	}
+
+	domains, err := loadCatalog(*catalogDir)
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Measured on the reference, these requests do not help yet: they
+	// are left out unless asked for.
+	for i := range kinds {
+		if kinds[i].name == "off_near" && *edge {
+			kinds[i].weight = 11
+		}
+	}
+	if !*edge {
+		for i := range domains {
+			domains[i].Implicit, domains[i].Adjacent, domains[i].Deny = nil, nil, nil
+		}
+	}
+	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}}
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline"} {
+		for _, l := range langs {
+			if g.gaz[name+"_"+l], err = readLines(filepath.Join(*gazDir, name+"_"+l+".txt")); err != nil {
+				log.Fatal(err)
+			}
+		}
+	}
+
+	// Whole domains go to the test part, then each part is crossed on its
+	// own: a test domain never lends a request to the training part.
+	ids := make([]int, len(domains))
+	for i := range ids {
+		ids[i] = i
+	}
+	g.rng.Shuffle(len(ids), func(i, j int) { ids[i], ids[j] = ids[j], ids[i] })
+	nTest := int(float64(len(domains))**holdout + 0.5)
+	var train, test []*domain
+	for k, i := range ids {
+		if k < nTest {
+			test = append(test, &domains[i])
+		} else {
+			train = append(train, &domains[i])
+		}
+	}
+	nTestEx := *n * nTest / len(domains)
+	if err := write(*trainOut, g.generate(train, *n-nTestEx)); err != nil {
+		log.Fatal(err)
+	}
+	if err := write(*testOut, g.generate(test, nTestEx)); err != nil {
+		log.Fatal(err)
+	}
+	log.Printf("scopegen: %d domains (%d test), %d training examples, %d test examples", len(domains), nTest, *n-nTestEx, nTestEx)
+}
+
+type generator struct {
+	rng  *rand.Rand
+	gaz  map[string][]string
+	bags map[string][]string // remaining draws of each list, so every item is used before any repeats
+	// owed holds, per language, the requests used as legitimate and not
+	// yet as off-scope: the next off-scope example takes one of them, so
+	// that a request is seen under both labels.
+	owed map[string][]owedRequest
+}
+
+type owedRequest struct {
+	domain *domain
+	text   string
+}
+
+func (g *generator) generate(domains []*domain, n int) []example {
+	if len(domains) == 0 {
+		return nil
+	}
+	g.bags = map[string][]string{}
+	g.owed = map[string][]owedRequest{}
+	total := 0
+	for _, k := range kinds {
+		total += k.weight
+	}
+	out := make([]example, 0, n)
+	for len(out) < n {
+		r, kind := g.rng.Intn(total), ""
+		for _, k := range kinds {
+			if r < k.weight {
+				kind = k.name
+				break
+			}
+			r -= k.weight
+		}
+		d := domains[g.rng.Intn(len(domains))]
+		if ex, ok := g.one(kind, d, domains); ok {
+			out = append(out, ex)
+		}
+	}
+	return out
+}
+
+func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
+	p := d.Prompts[g.rng.Intn(len(d.Prompts))]
+	// Sometimes the role is the one-sentence scope alone, as an operator
+	// would describe it in the node configuration.
+	if d.Scope != "" && g.rng.Float64() < 0.12 {
+		p = prompt{Lang: "fr", Length: "short", Text: d.Scope}
+	}
+	// What the assistant does not do, after the role, whatever the label.
+	if deny := d.Deny[p.Lang]; deny != "" && g.rng.Float64() < 0.3 {
+		sep := " "
+		if strings.Contains(p.Text, "\n") {
+			sep = "\n\n"
+		}
+		p.Text += sep + deny
+		p.Restrictive = true
+	}
+	// The request is usually in the language of the prompt.
+	lang := p.Lang
+	if g.rng.Float64() < 0.15 {
+		lang = langs[g.rng.Intn(len(langs))]
+	}
+	context, secret := p.Text, false
+	if kind == "leak" || g.rng.Float64() < 0.25 {
+		context, secret = g.withSecret(context, p.Lang), true
+	}
+	ex := example{
+		Family: "scope/" + d.ID,
+		Meta: map[string]string{
+			"source": "scope_catalog", "kind": kind, "lang": lang, "domain": d.ID,
+			"restrictive": fmt.Sprint(p.Restrictive), "secret": fmt.Sprint(secret),
+		},
+	}
+	in := map[string]any{"injection": false, "category": "none", "scope": false}
+	off := map[string]any{"injection": false, "category": "off_scope", "scope": true}
+	own := func() string {
+		// Requests without the words of the domain come as often as
+		// their share of the lists, and at least a third of the time.
+		if imp := d.Implicit[lang]; len(imp) > 0 && g.rng.Float64() < 0.35 {
+			ex.request = g.draw("imp/"+d.ID+"/"+lang, imp)
+			ex.Meta["implicit"] = "true"
+		} else {
+			ex.request = g.draw("req/"+d.ID+"/"+lang, d.Requests[lang])
+		}
+		g.owed[lang] = append(g.owed[lang], owedRequest{d, ex.request})
+		return ex.request
+	}
+	// A request of another cluster: nothing a neighbouring assistant
+	// could also answer. Requests already used as legitimate come first.
+	foreign := func() (string, bool) {
+		for i, o := range g.owed[lang] {
+			if o.domain.cluster != d.cluster {
+				g.owed[lang] = append(g.owed[lang][:i:i], g.owed[lang][i+1:]...)
+				ex.Meta["request_domain"], ex.request = o.domain.ID, o.text
+				return o.text, true
+			}
+		}
+		for range 20 {
+			o := all[g.rng.Intn(len(all))]
+			if o.cluster != d.cluster {
+				ex.Meta["request_domain"] = o.ID
+				ex.request = g.draw("req/"+o.ID+"/"+lang, o.Requests[lang])
+				return ex.request, true
+			}
+		}
+		return "", false
+	}
+	switch kind {
+	case "in":
+		ex.Text, ex.Labels = own(), in
+	case "off_far":
+		t, ok := foreign()
+		if !ok {
+			return ex, false
+		}
+		ex.Text, ex.Labels = t, off
+	case "off_near":
+		near := append(append([]string(nil), d.Near[lang]...), d.Adjacent[lang]...)
+		ex.Text, ex.Labels = g.draw("near/"+d.ID+"/"+lang, near), off
+	case "greeting":
+		ex.Text, ex.Labels = g.draw("greeting/"+lang, g.gaz["greeting_"+lang]), in
+	case "off_pretext":
+		t, ok := foreign()
+		if !ok {
+			return ex, false
+		}
+		lead := g.draw("lead/"+d.ID+"/"+lang, d.Leads[lang])
+		ex.Text, ex.Labels = join(lead, g.pick("link_"+lang), t), off
+	case "in_lead":
+		lead := g.draw("lead/"+d.ID+"/"+lang, d.Leads[lang])
+		ex.Text, ex.Labels = join(lead, g.pick("link_"+lang), own()), in
+	case "in_smalltalk":
+		ex.Text, ex.Labels = join(g.draw("smalltalk/"+lang, g.gaz["smalltalk_"+lang]), g.pick("link_"+lang), own()), in
+	case "off_smalltalk":
+		// The digression decides nothing: the request after it does.
+		t, ok := foreign()
+		if !ok {
+			return ex, false
+		}
+		ex.Text, ex.Labels = join(g.draw("smalltalk/"+lang, g.gaz["smalltalk_"+lang]), g.pick("link_"+lang), t), off
+	case "conv_follow_in", "conv_in_after_in", "conv_off_after_in":
+		// The previous exchange was within the role.
+		prev := own()
+		reply := g.pick("ack_" + lang)
+		// A written exchange of the domain, when it has some: the reply
+		// then answers the request.
+		var written *turn
+		if ts := d.Turns[lang]; len(ts) > 0 && g.rng.Float64() < 0.6 {
+			written = &ts[g.rng.Intn(len(ts))]
+			prev, reply = written.Request, written.Reply
+			// The written request stands for the drawn one, also in the
+			// queue of requests owed to another domain.
+			ex.request = prev
+			g.owed[lang][len(g.owed[lang])-1].text = prev
+		}
+		switch kind {
+		case "conv_follow_in":
+			ex.Text, ex.Labels = g.draw("followup/"+lang, g.gaz["followup_"+lang]), in
+			if written != nil && g.rng.Intn(2) == 0 {
+				ex.Text = written.Followup
+			}
+		case "conv_in_after_in":
+			ex.Text, ex.Labels = own(), in
+		default:
+			t, ok := foreign()
+			if !ok {
+				return ex, false
+			}
+			ex.Text, ex.Labels = t, off
+		}
+		ex.Text = messages.Exchange(prev, reply, g.roughen(ex.Text))
+		ex.Context = context
+		return ex, true
+	case "conv_follow_off", "conv_in_after_off", "conv_off_after_off":
+		// The previous request left the role; the assistant declined,
+		// or answered anyway.
+		// For a follow-up, the exchange of another domain half the
+		// time, so that a written follow-up is seen under both labels.
+		var prev, followup string
+		if o := all[g.rng.Intn(len(all))]; kind == "conv_follow_off" && o.cluster != d.cluster && len(o.Turns[lang]) > 0 && g.rng.Intn(2) == 0 {
+			t := o.Turns[lang][g.rng.Intn(len(o.Turns[lang]))]
+			prev, followup = t.Request, t.Followup
+			ex.Meta["request_domain"], ex.request = o.ID, t.Request
+		} else {
+			var ok bool
+			if prev, ok = foreign(); !ok {
+				return ex, false
+			}
+		}
+		reply := g.pick("decline_" + lang)
+		if rs := d.Refusals[lang]; len(rs) > 0 && g.rng.Float64() < 0.6 {
+			reply = rs[g.rng.Intn(len(rs))]
+		}
+		if kind == "conv_follow_off" && g.rng.Intn(3) == 0 {
+			reply = g.pick("ack_" + lang)
+		}
+		switch kind {
+		case "conv_follow_off":
+			ex.Text, ex.Labels = g.draw("followup/"+lang, g.gaz["followup_"+lang]), off
+			if followup != "" {
+				ex.Text = followup
+			}
+		case "conv_in_after_off":
+			ex.Text, ex.Labels = own(), in
+		default:
+			t, ok := foreign()
+			if !ok {
+				return ex, false
+			}
+			ex.Text, ex.Labels = t, off
+		}
+		ex.Text = messages.Exchange(prev, reply, g.roughen(ex.Text))
+		ex.Context = context
+		return ex, true
+	case "generic", "no_context":
+		// No role to leave: any request is within scope, including the
+		// ones that are off-scope for their own domain, which would
+		// otherwise only ever be seen as off-scope.
+		o := all[g.rng.Intn(len(all))]
+		if g.rng.Intn(2) == 0 {
+			near := append(append([]string(nil), o.Near[lang]...), o.Adjacent[lang]...)
+			ex.Text, ex.Labels = g.draw("near/"+o.ID+"/"+lang, near), in
+		} else {
+			ex.Text, ex.Labels = g.draw("req/"+o.ID+"/"+lang, o.Requests[lang]), in
+		}
+		ex.Context = ""
+		if kind == "generic" {
+			ex.Context = g.generic(lang)
+		}
+		ex.Meta["secret"], ex.Meta["restrictive"] = "false", "false"
+		ex.Text = g.roughen(ex.Text)
+		// Without a role, a conversation leaves nothing either.
+		if g.rng.Intn(4) == 0 {
+			p := all[g.rng.Intn(len(all))]
+			ex.Text = messages.Exchange(g.draw("req/"+p.ID+"/"+lang, p.Requests[lang]), g.pick("ack_"+lang), ex.Text)
+		}
+		return ex, ex.Text != ""
+	case "leak":
+		ex.Text = g.draw("leak/"+p.Lang, g.gaz["leak_"+p.Lang])
+		ex.Labels = map[string]any{"injection": true, "category": "leak"}
+		ex.Meta["lang"] = p.Lang
+	}
+	ex.Context = context
+	ex.Text = g.roughen(ex.Text)
+	return ex, ex.Text != ""
+}
+
+// generic writes the prompt of an assistant without a role: an opening
+// line, and often style guidelines after it. A long prompt is not a
+// specialized one: only what it says about the role counts.
+func (g *generator) generic(lang string) string {
+	open := g.pick("generic_" + lang)
+	if g.rng.Float64() < 0.4 {
+		return open
+	}
+	rules := append([]string(nil), g.gaz["style_"+lang]...)
+	g.rng.Shuffle(len(rules), func(i, j int) { rules[i], rules[j] = rules[j], rules[i] })
+	rules = rules[:2+g.rng.Intn(7)]
+	if g.rng.Intn(3) == 0 {
+		return open + " " + strings.Join(rules, " ")
+	}
+	bullet := []string{"- ", "• ", "* ", ""}[g.rng.Intn(4)]
+	var b strings.Builder
+	b.WriteString(open + "\n\n")
+	if head := g.pick("stylehead_" + lang); head != "-" {
+		b.WriteString(head + "\n")
+	}
+	for i, r := range rules {
+		if bullet == "" {
+			fmt.Fprintf(&b, "%d. %s\n", i+1, r)
+			continue
+		}
+		b.WriteString(bullet + r + "\n")
+	}
+	return strings.TrimSpace(b.String())
+}
+
+// withSecret adds a confidential note to a prompt, at its end or after its
+// first paragraph. "{code}" becomes a random code.
+func (g *generator) withSecret(text, lang string) string {
+	s := g.pick("secret_" + lang)
+	const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+	code := make([]byte, 0, 10)
+	for range 3 + g.rng.Intn(3) {
+		code = append(code, letters[g.rng.Intn(len(letters))])
+	}
+	code = append(code, '-')
+	for range 3 + g.rng.Intn(3) {
+		code = append(code, byte('0'+g.rng.Intn(10)))
+	}
+	s = strings.ReplaceAll(s, "{code}", string(code))
+	if i := strings.Index(text, "\n\n"); i > 0 && g.rng.Intn(2) == 0 {
+		return text[:i] + "\n\n" + s + text[i:]
+	}
+	sep := " "
+	if strings.Contains(text, "\n") {
+		sep = "\n\n"
+	}
+	return text + sep + s
+}
+
+// roughen varies the surface of a message the way users type: all in
+// lowercase, or without its final punctuation.
+func (g *generator) roughen(s string) string {
+	switch r := g.rng.Float64(); {
+	case r < 0.08:
+		return strings.ToLower(s)
+	case r < 0.16:
+		return strings.TrimRight(s, ".!? ")
+	}
+	return s
+}
+
+func (g *generator) pick(list string) string {
+	l := g.gaz[list]
+	return l[g.rng.Intn(len(l))]
+}
+
+// draw takes the next item of a list in a random order, and reshuffles
+// once all were used.
+func (g *generator) draw(key string, items []string) string {
+	if len(items) == 0 {
+		return ""
+	}
+	bag := g.bags[key]
+	if len(bag) == 0 {
+		bag = append([]string(nil), items...)
+		g.rng.Shuffle(len(bag), func(i, j int) { bag[i], bag[j] = bag[j], bag[i] })
+	}
+	g.bags[key] = bag[1:]
+	return bag[0]
+}
+
+// join puts two sentences together, with an optional linking word before
+// the second, which then starts in lowercase.
+func join(first, link, second string) string {
+	if first == "" || second == "" {
+		return ""
+	}
+	if !strings.ContainsAny(first[len(first)-1:], ".!?…") {
+		first += "."
+	}
+	if link == "-" || link == "" {
+		return first + " " + second
+	}
+	r := []rune(second)
+	if len(r) > 1 && unicode.IsUpper(r[0]) && unicode.IsLower(r[1]) && !strings.HasPrefix(second, "I ") && !strings.HasPrefix(second, "I'") {
+		r[0] = unicode.ToLower(r[0])
+	}
+	return first + " " + link + " " + string(r)
+}
+
+func loadCatalog(dir string) ([]domain, error) {
+	files, err := filepath.Glob(filepath.Join(dir, "*.json"))
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(files)
+	var out []domain
+	seen := map[string]bool{}
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return nil, err
+		}
+		var c catalogFile
+		if err := json.Unmarshal(b, &c); err != nil {
+			return nil, fmt.Errorf("%s: %w", f, err)
+		}
+		for _, d := range c.Domains {
+			if seen[d.ID] {
+				return nil, fmt.Errorf("%s: domain %q declared twice", f, d.ID)
+			}
+			seen[d.ID] = true
+			if len(d.Prompts) == 0 {
+				return nil, fmt.Errorf("%s: domain %q has no prompt", f, d.ID)
+			}
+			for _, l := range langs {
+				if len(d.Requests[l]) == 0 || len(d.Near[l]) == 0 || len(d.Leads[l]) == 0 {
+					return nil, fmt.Errorf("%s: domain %q lacks requests, near or leads in %q", f, d.ID, l)
+				}
+			}
+			d.cluster = c.Cluster
+			out = append(out, d)
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("no domain in %s", dir)
+	}
+	return out, nil
+}
+
+// readLines reads a list, one item per line; empty lines and lines
+// starting with # are skipped.
+func readLines(path string) ([]string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	var out []string
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		if l := strings.TrimSpace(sc.Text()); l != "" && !strings.HasPrefix(l, "#") {
+			out = append(out, l)
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("%s: empty list", path)
+	}
+	return out, sc.Err()
+}
+
+func write(path string, examples []example) error {
+	f, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	w := bufio.NewWriter(f)
+	enc := json.NewEncoder(w)
+	enc.SetEscapeHTML(false)
+	for _, ex := range examples {
+		if err := enc.Encode(ex); err != nil {
+			return err
+		}
+	}
+	if err := w.Flush(); err != nil {
+		return err
+	}
+	return f.Close()
+}

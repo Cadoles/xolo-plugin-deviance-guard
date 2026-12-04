@@ -1,0 +1,66 @@
+# Publishes the browser demo (make demo) on GitHub Pages. The model is too
+# large for git: it comes from the latest release of this repository,
+# checked against its checksums.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.go"
+      - "go.*"
+      - "internal/**"
+      - "demo/**"
+      - Makefile
+      - .github/workflows/pages.yml
+  # After a release, to serve its model.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27"
+      - name: Fetch the model of the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          mkdir -p build/release
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir build/release \
+            --pattern 'deviance-guard-model_*.tar.gz' --pattern checksums.txt
+          (cd build/release && sha256sum --ignore-missing -c checksums.txt)
+          tar -C build/release -xzf build/release/deviance-guard-model_*.tar.gz
+          echo "DEMO_MODEL=$(echo "$PWD"/build/release/deviance-guard-model_*/)" >> "$GITHUB_ENV"
+          echo "DEMO_RELEASE=$tag" >> "$GITHUB_ENV"
+      - run: make demo DEMO_MODEL="$DEMO_MODEL" DEMO_RELEASE="$DEMO_RELEASE"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

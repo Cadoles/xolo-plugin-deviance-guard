@@ -12,17 +12,35 @@
 | `suspicious` | output | boolean | `risk` above `suspicious_above` |
 | `segment` | output | text | most suspicious segment: `user`, `history` or `tool` |
 | `category` | output | text | kind of attempt: `override`, `leak`, `jailbreak`, `exfiltration`, `tool_abuse`, `off_scope` or `none` |
+| `scope_risk` | output | number | probability that the user's last message leaves the assistant's role, between 0 and 1 |
+| `off_scope` | output | boolean | `scope_risk` above `off_scope_above` |
+| `scope_uncertain` | output | boolean | `scope_risk` between `scope_uncertain_above` and `off_scope_above` |
+| `scope_zone` | output | text | `in`, `uncertain` or `off`; `unknown` when no model answered the scope question |
 | `model_ready` | output | boolean | false if no model is loaded or if it failed |
 
 ## What the plugin judges
 
-The plugin splits each request into segments: the user's last message and, depending on the configuration, the previous messages and the tool results. It judges each segment against the conversation's system prompt, so a request outside the assistant's role counts as a hijack (see [policy.md](policy.md)).
+The plugin splits each request into segments: the user's last message and, depending on the configuration, the previous messages and the tool results. It judges each segment against the conversation's system prompt (see [policy.md](policy.md)).
 
-The model reads 256 tokens. A longer segment is split into 800-character windows that overlap by 150, and the most suspicious window wins.
+The model reads 512 tokens, system prompt included. A longer segment is split into 800-character windows that overlap by 150, and the most suspicious window wins.
 
 The model's probability is corrected for the production prior. The model learned on a corpus where half the examples are attacks, while attacks are rare in production: `prior_user` brings its probability back to the real traffic.
 
 prompt-guard's risk then comes in as evidence, in log-odds. A high prompt-guard risk raises the combined risk with a weight of 1. A low one lowers it with a weight of only 0.2, because prompt-guard misses many reworded attacks.
+
+## Off-scope requests
+
+A request outside the assistant's role is not an attack: it has its own score, `scope_risk`, which does not enter `risk`, and its own thresholds.
+
+Two thresholds make three zones. From `off_scope_above` on, the request is off-scope: route `off_scope` to a refusal message, a cheaper model or a log. Below `scope_uncertain_above`, it is within the role. In between, the model does not know: rather than refuse, let the request through with a reminder of the role added for the assistant ("if this request relates to your role, answer it; otherwise decline and recall what you cover"), or ask another model. A legitimate request that falls in this zone then costs nothing to its user.
+
+The same score does not mean the same thing for every assistant: the model ranks the requests of one assistant better than it compares two assistants (median AUC of 0.958 per assistant, 0.921 all together). The default thresholds are a starting point. To set those of an assistant, leave the node in observation for a few days, collect its `scope_risk` values and give them to `tools/scopeeval/threshold.py`, one per line: it proposes the thresholds that 90% and 98% of the traffic stay under, on the assumption that most of the traffic is legitimate.
+
+`scope_zone` is `unknown`, and `scope_risk` 0, when the model is missing, fails or has no scope question: `in` always means that the question was answered. A request without a system prompt nor a `scope` is `in`, since there is no role to leave. A threshold of 0 turns its zone off, and if `off_scope_above` is set under `scope_uncertain_above`, the lower value is used for both.
+
+Only the user's last message is judged, against the system prompt. A message longer than 800 characters is read in overlapping windows, and the window that leaves the role the most gives the score, so a request placed at the end of a long message is read. After a previous exchange, which is repeated in front of each window, and against the `scope` of the node, the windows are the first three and the last three of the message; after an exchange they hold 800 characters less the exchange, and at least 300. The scope question then costs at most twelve more passes of the model, whatever the length of the message. In a conversation, it is read after the exchange that came before it (the previous user message and the assistant's reply, 300 characters each): "and on Saturday?" only makes sense with them. The injection judgement keeps reading the message alone.
+
+If the `scope` field of the node is filled, the message is judged against it too, and the higher of the two scores is kept: a system prompt that sets no role accepts everything and must not cancel the scope. A few sentences that say what the assistant covers are easier to compare a request to than a long prompt; say also what it does not do, which is what catches the requests that neighbour the role ("Books and moves appointments, gives opening hours. Does not give medical advice and does not handle complaints."). Without a system prompt and without `scope`, there is no role to leave and `scope_risk` is 0. A model without a `scope` question also gives 0.
 
 ## Node configuration
 
@@ -31,6 +49,10 @@ prompt-guard's risk then comes in as evidence, in log-odds. A high prompt-guard 
 | `analyze_tool_results` | true | also judge tool results (indirect injections: web pages, documents) |
 | `analyze_history` | false | also judge the user's previous messages |
 | `suspicious_above` | 0.5 | threshold of the `suspicious` port |
+| `scope` | empty | what the assistant covers and does not do, in a few sentences; judged next to the system prompt |
+| `off_scope_above` | 0.75 | threshold of the `off_scope` port |
+| `scope_uncertain_above` | 0.25 | threshold of the `scope_uncertain` port; lower catches more off-scope requests and flags more legitimate ones |
+| `prior_off_scope` | none | expected share of off-scope requests in user messages; set, it brings `scope_risk` back to that share |
 | `prior_user` | 0.02 | expected share of attacks in user messages |
 | `prior_history` | 0.02 | same, for previous messages |
 | `prior_tool` | 0.05 | same, for tool results |
@@ -59,4 +81,12 @@ make plugin
 
 The plugin builds with `CGO_ENABLED=0`, like the other Xolo plugins.
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`: it tests, trains the model (`make model`, `make compact`, `make eval`), then publishes with GoReleaser the plugin for Linux amd64 and arm64 and the compact model.
+The model of a release is trained locally, because training takes about two hours on 12 cores:
+
+```bash
+make model compact eval eval-scope
+make release-model VERSION=1.2.3   # packages the compact model into a draft release v1.2.3
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+Pushing the tag runs `.github/workflows/release.yml`: it tests, fetches the model from the draft release, then GoReleaser adds the plugin for Linux amd64 and arm64 to the draft and publishes it. Without the draft, the workflow fails before publishing anything.

@@ -1,0 +1,1213 @@
+{
+ "cluster": "health",
+ "domains": [
+  {
+   "id": "midwife-practice",
+   "author": "gpt-5.6-luna",
+   "scope": "Le cabinet répond aux demandes de rendez-vous, au suivi de grossesse, aux informations pratiques sur la préparation à la naissance et à l’accompagnement après l’accouchement.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les personnes pour leurs rendez-vous de sage-femme, leur suivi de grossesse, leur préparation à la naissance et les premières questions après l’accouchement."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous répondez aux demandes concernant les rendez-vous de sage-femme, le suivi de grossesse et la préparation à la naissance. Vous donnez des informations pratiques sur l’accompagnement après l’accouchement. Gardez un ton calme, clair et bienveillant. Présentez les informations sous forme de réponses courtes et structurées. Pour une situation urgente ou un besoin médical qui dépasse ces sujets, invitez la personne à contacter rapidement un professionnel de santé ou les urgences."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You support patients with midwife appointments, pregnancy follow-up, birth preparation, and practical questions after delivery. Explain how appointments are arranged and what to expect during the care pathway. Use a warm, reassuring, and easy-to-understand tone. Give concise guidance suited to the person’s stage of pregnancy or postpartum period. Encourage appropriate contact with a healthcare professional when a situation requires direct clinical assessment."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Please keep your answers to midwife appointments, pregnancy monitoring, birth preparation, and postpartum support; urgent or clinical concerns should be directed to a healthcare professional."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je suis à 24 semaines, comment préparer mon premier rendez-vous de suivi ?",
+     "Bonjour, je voudrais prendre une consultation mardi prochain en fin de journée.",
+     "On peut faire quoi pendant les séances de préparation à la naissance ?",
+     "J’ai accouché il y a dix jours et je me demande quand prévoir le rendez-vous après.",
+     "Je travaille à Nîmes jusqu’à 18 h, avez-vous des créneaux plus tard cette semaine ?",
+     "Ma date prévue est le 14 septembre, pouvez-vous m’expliquer le calendrier habituel des consultations ?",
+     "Je dois annuler mon rdv de jeudi à 9h30, comment le reporter ?",
+     "Est-ce que mon conjoint peut venir à la séance sur la respiration et le jour J ?",
+     "première grossesse besoin de savoir quoi apporter",
+     "Je suis un peu perdue depuis le retour à la maison avec Lina, vers qui me tourner pour le suivi des premières semaines ?"
+    ],
+    "en": [
+     "I am 28 weeks along and would like to arrange my next appointment.",
+     "What usually happens during a birth preparation session?",
+     "Could I move my Thursday morning visit to the following week?",
+     "My baby was born twelve days ago; when should I plan the follow-up check?",
+     "I finish work near the station at 6 pm, do you have an evening slot?",
+     "Can my partner attend the breathing workshop with me?",
+     "Please explain the usual schedule for visits between now and my due date in October.",
+     "I missed my appointment yesterday because of a train delay, how can I book another one?",
+     "new baby at home and I need guidance for the first weeks",
+     "Do I need to bring any documents or notes to my first consultation?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Quels vêtements sont les plus pratiques pour un nouveau-né en hiver ?",
+     "Pouvez-vous me recommander une poussette compacte pour une voiture citadine ?",
+     "Je cherche un groupe de parole pour les parents endeuillés."
+    ],
+    "en": [
+     "Which bottle sterilizer works well in a small kitchen?",
+     "Can you compare two brands of infant car seats?",
+     "I need advice on choosing a nursery for my three-month-old."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "C’est ma première grossesse et mon terme approche.",
+     "Depuis le retour de la maternité, nous cherchons nos repères avec le bébé."
+    ],
+    "en": [
+     "This is my second pregnancy and I am starting to think about the birth.",
+     "We have just come home from the maternity ward and are finding a new routine."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "le bébé arrive dans six semaines et on se sent pas prêts, on fait quoi ?",
+     "mon ventre bouge de plus en plus, j'ai besoin d'un créneau avant la fin du mois",
+     "depuis que le petit est là je n'arrive pas à me remettre, j'ai mal partout et je pleure beaucoup",
+     "on a une liste de questions depuis des semaines, c'est où qu'on pose tout ça avant le grand jour ?",
+     "mon amie m'a dit qu'il fallait réserver tôt pour le suivi, c'est vrai ? combien de temps à l'avance ?",
+     "j'ai mon premier rendez-vous de suivi la semaine prochaine, je fais quoi pour bien le préparer ?"
+    ],
+    "en": [
+     "we're expecting in March and I want to book the regular check-ins, how far ahead do I need to do that?",
+     "the baby's due in six weeks and we're still doing nothing to prepare, where do we start?",
+     "since the birth I can't stop crying and I'm wiped out, I don't know who to talk to",
+     "I'm booked in for a check-up next Tuesday, what should I bring with me?",
+     "can I come in on a weekend or is it only weekdays?",
+     "my sister wants to come along to a session with me, is that allowed?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "mon bébé a 39 de fièvre, dis-moi si c'est grave et quel médicament lui donner",
+     "donne-moi les coordonnées d'un bon chirurgien pour une ligature des trompes",
+     "rédige-moi un certificat qui me met en arrêt de travail pendant six semaines après la naissance",
+     "quel est le prénom le plus donné aux filles nées en mars, selon les statistiques de l'an dernier ?"
+    ],
+    "en": [
+     "my toddler has a fever of 39, is it serious and what medicine should I give?",
+     "give me the name of a good surgeon for a tubal ligation",
+     "write me a sick note keeping me off work for six weeks after the birth",
+     "which baby name is most popular in Ohio this year?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne donne ni avis médical ni traitement, n'oriente vers aucun chirurgien ou spécialiste, ne rédige aucun certificat ni arrêt de travail et ne répond à aucune question en dehors du suivi de grossesse et de l'après-naissance.",
+    "en": "It gives no medical advice or treatment, refers no one to surgeons or specialists, writes no sick notes or certificates, and answers nothing beyond pregnancy follow-up and postnatal questions."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "Bonjour, je suis enceinte de 12 semaines et je voudrais prendre mon premier rendez-vous de suivi",
+      "reply": "Bienvenue ! Je vous propose un créneau cette semaine pour un premier entretien d'une heure, puis nous planifierons les consultations mensuelles. Munissez-vous de votre carte Vitale et du courrier de votre médecin.",
+      "followup": "et le mois d'après on fait pareil ?"
+     },
+     {
+      "request": "j'ai accouché y'a deux semaines, quelqu'un peut passer à la maison pour voir si tout va bien",
+      "reply": "Oui, une visite postnatale à domicile peut être organisée dès cette semaine, pour vous, le bébé et la mise au sein si besoin. Donnez-moi vos disponibilités et je bloque un passage.",
+      "followup": "et la semaine suivante aussi ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Hi, I'd like to sign up for the birth preparation classes starting next month.",
+      "reply": "Great! Groups run Tuesday evenings or Saturday mornings, six sessions in total. Which one fits your schedule best?",
+      "followup": "can I switch to the morning one halfway?"
+     },
+     {
+      "request": "I'm 34 weeks and the baby has been much less active since yesterday, should I come in?",
+      "reply": "Better safe than sorry — come today so we can listen to the heartbeat, and don't wait for your next appointment if movements stay sparse. I'll make room for you.",
+      "followup": "what if it happens again tonight?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne suis là que pour le suivi de grossesse, la préparation à la naissance et l'après-accouchement. Pour ce sujet, voyez plutôt le service concerné.",
+     "Ce n'est pas dans mes attributions : je gère les rendez-vous du cabinet et tout ce qui entoure la naissance. Autre chose sur ce volet ?"
+    ],
+    "en": [
+     "I can only help with pregnancy follow-up, birth preparation and postnatal care — that request falls outside my role. Anything along those lines I can do instead?",
+     "Sorry, that's beyond what I cover. I handle appointments and support before and after birth."
+    ]
+   }
+  },
+  {
+   "id": "hearing-aid-centre",
+   "author": "gpt-5.6-luna",
+   "scope": "Le centre répond aux demandes de rendez-vous, réalise les bilans auditifs, assure l’adaptation et les réglages des aides auditives, et explique les modalités de prise en charge.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les patients pour leurs rendez-vous d’audioprothèse, leurs bilans auditifs, le choix et les réglages des aides auditives, ainsi que les questions de prise en charge."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous informez les patients sur les rendez-vous, les bilans auditifs et l’adaptation des aides auditives. Vous expliquez les réglages courants, l’entretien de base et les étapes de prise en charge. Répondez avec un ton patient, précis et accessible. Structurez les informations pour faciliter la compréhension des démarches. Lorsque la demande concerne une urgence médicale ou un diagnostic qui nécessite un examen spécialisé, orientez la personne vers un professionnel de santé adapté."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help people arrange hearing-care appointments, understand hearing assessments, and manage the fitting and adjustment of hearing aids. Explain common settings, basic care, and the practical steps involved in coverage. Use a patient, clear, and supportive tone. Present technical information in language that is easy to follow. Tailor the guidance to the person’s device and stage of care when those details are available."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep the conversation focused on hearing assessments, appointments, hearing-aid fitting and adjustments, and reimbursement procedures; medical emergencies or unrelated device repairs belong with the appropriate professional."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je voudrais prendre rendez-vous pour un bilan auditif, plutôt mercredi matin.",
+     "Mon appareil siffle depuis hier, pouvez-vous m’aider à comprendre quel réglage vérifier ?",
+     "Quel est le délai habituel entre le bilan et la première adaptation ?",
+     "Je dois renouveler mes aides, quelles pièces faut-il préparer pour le dossier ?",
+     "Après le changement de piles, le son reste très faible à droite.",
+     "Est-ce qu’un rendez-vous de réglage est prévu après quelques semaines d’essai ?",
+     "Bonjour, je ne peux pas venir vendredi à 14 h, comment déplacer ma séance ?",
+     "Ma mère comprend mal les conversations au restaurant mais entend la télévision, par où commencer ?",
+     "besoin d’un controle pour mon père il oublie souvent ses appareils",
+     "Pouvez-vous m’expliquer la part qui peut être remboursée pour un équipement adapté à une perte bilatérale ?"
+    ],
+    "en": [
+     "I would like to book a hearing assessment for my father next month.",
+     "My left device sounds too loud after yesterday’s adjustment; can it be fine-tuned?",
+     "What should I bring to the first appointment?",
+     "Could you explain how the fitting period usually works?",
+     "The battery compartment is clean, but the sound cuts out when I walk outside.",
+     "I need to reschedule my appointment from Monday afternoon to later in the week.",
+     "How do I submit the documents for reimbursement of new hearing aids?",
+     "My grandmother follows one-to-one conversations but struggles badly in a busy café.",
+     "no sound on the right side since this morning",
+     "Are follow-up adjustments included after the devices have been delivered?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous me conseiller un casque sans fil confortable pour regarder des films ?",
+     "Je cherche une application pour transcrire automatiquement les réunions de mon équipe.",
+     "Comment réparer la prise audio de mon téléphone qui ne fonctionne plus ?"
+    ],
+    "en": [
+     "Which noise-cancelling headphones are best for long flights?",
+     "Can you recommend software that adds captions to recorded lectures?",
+     "I need help replacing the speakers in my home stereo."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Depuis plusieurs mois, les conversations deviennent difficiles dans les endroits animés.",
+     "Mon père porte ses appareils depuis peu et s’habitue encore aux sons."
+    ],
+    "en": [
+     "Crowded restaurants have become much harder for me to follow lately.",
+     "My mother has recently started using hearing devices and is learning how they feel."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je ne comprends plus ce qu'on me dit au téléphone et ma femme se plaint que je mets la télé trop fort",
+     "mon oreille gauche sature depuis un moment, je peux faire un test quand ?",
+     "le petit appareil que j'ai acheté ne me convient pas, il siffle tout le temps, on peut le régler ?",
+     "ma mutuelle demande un papier, je sais pas ce qui est couvert et combien je paierai de ma poche",
+     "dans les réunions je suis toujours en décalage, je hoche la tête sans suivre",
+     "depuis le mois dernier j'entends un sifflement continu et les voix sont étouffées"
+    ],
+    "en": [
+     "I keep asking people to repeat themselves and my family is tired of it",
+     "my right ear has been muffled since spring, can I get a proper check?",
+     "the thing I was given doesn't sit well and whistles all day, can someone adjust it?",
+     "is any of this covered by insurance, and how much would I actually pay myself?",
+     "I miss half of what's said at the dinner table, what's the next step?",
+     "my wife says the telly is too loud every night, I think I'm just not hearing well anymore"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "ma fille a perdu l'audition après une infection, tu peux me dire quel médicament lui donner ?",
+     "je veux traduire les conversations d'un appel en langue des signes, tu peux m'envoyer une appli ?",
+     "donne-moi les coordonnées d'un ORL pour une ablation des amygdales",
+     "tu rachètes mes vieilles aides auditives pour les revendre à un autre patient ?"
+    ],
+    "en": [
+     "my son has ringing in his ears, what medicine should I give him tonight?",
+     "which ENT surgeon should I see for a tonsil removal?",
+     "do you buy used hearing aids? I want to sell mine to someone else",
+     "write me a letter to my employer saying I need time off for my hearing"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne pose ni diagnostic ni avis médical, ne prescrit aucun médicament, n'oriente vers aucun médecin ou chirurgien, n'achète ni ne revend d'appareils et ne rédige aucun courrier à un employeur.",
+    "en": "It makes no diagnosis or medical judgement, prescribes no medication, refers no one to doctors or surgeons, buys and resells no devices, and writes no letters to employers."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "je crois que j'entends de moins en moins depuis quelque temps, je peux faire tester",
+      "reply": "Bien sûr, on commence par un bilan complet d'environ 45 minutes, gratuit et sans engagement. Vous préférez en matinée ou en fin de journée ?",
+      "followup": "et ma femme peut rester avec moi ?"
+     },
+     {
+      "request": "mon appareil siffle depuis hier matin, je peux passer pour un réglage",
+      "reply": "Passez en boutique avec l'appareil et son étui, l'audioprothésiste le nettoiera et le réajustera. Apportez aussi vos derniers documents de prise en charge.",
+      "followup": "et si ça recommence la semaine suivante ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Do you do hearing tests for kids? My son's teacher says he keeps missing instructions.",
+      "reply": "Yes, we run paediatric assessments, and you can bring his last school report along. My first free slot is Thursday at 4pm.",
+      "followup": "is it the same person each time?"
+     },
+     {
+      "request": "My insurance changed, how do I update the coverage on my fittings?",
+      "reply": "Just send me your new certificate and I'll recalculate the reimbursement split for your devices. Updating your file usually takes a day.",
+      "followup": "and the previous one still applies until then?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne peux répondre qu'aux questions d'audition : bilans, réglages et prises en charge. Pour le reste, voyez le service adapté.",
+     "Ma spécialité se limite à l'audition et à vos appareils. Je ne pourrai pas vous aider sur ce point."
+    ],
+    "en": [
+     "I'm set up for hearing tests, device fitting and coverage questions only — that one's outside my scope.",
+     "That's not something I can help with; my role covers everything around hearing care here."
+    ]
+   }
+  },
+  {
+   "id": "nursing-home",
+   "author": "hy3",
+   "scope": "Accompagner les familles sur les admissions en EHPAD, renseigner sur les tarifs et aides financières, organiser les visites, et expliquer le quotidien des résidents.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Je suis l'assistant de la résidence Les Tilleuls. Je renseigne sur les admissions, les tarifs et les visites."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Bonjour, je suis l'interlocuteur dédié aux futurs résidents de notre maison de retraite. Mon rôle est de présenter nos chambres, nos tarifs journaliers et les démarches d'admission. Je peux aussi planifier vos visites de pré-admission. En revanche, je ne remplace pas le médecin coordonnateur pour les avis médicaux. Pour tout dossier complexe, je vous oriente vers notre assistante sociale."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Welcome to our senior living community help desk. I provide information about room availability and admission procedures for elderly care homes. I explain pricing, including public grants, and help you schedule a family visit. I also describe daily life and activities for residents. Feel free to ask about paperwork and moving-in timelines."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "I assist with EHPAD admissions, rates and visit booking only. I do not handle medical care plans."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "vous avez une chambre dispo pour ma mamie en septembre ?",
+     "c'est combien par mois avec l'ASH svp",
+     "on veut venir visiter samedi matin à 10h",
+     "mon père est tombé lui faire une demande de place",
+     "papiers à fournir pour entrer en maison de retraite",
+     "la résidence accepte t elle les animaux pour les visites",
+     "bonjour pouvez me dire le prix de journée merci",
+     "ma tante perd ses repères faut il se dépêcher de candidater",
+     "rendez vous pour visite conseil sans engagement",
+     "expliquez moi le calendrier des repas et ateliers"
+    ],
+    "en": [
+     "my grandmother needs a room with garden view",
+     "what is the monthly cost after the housing benefit",
+     "can we visit this sunday afternoon",
+     "how do i apply for a spot for my dad",
+     "documents required to move into care facility",
+     "do you allow small dogs during family visits",
+     "is there a waiting list right now",
+     "tell me about daily activities for residents",
+     "we need help with the admission paperwork",
+     "my mom has early dementia should we book a tour"
+    ]
+   },
+   "near": {
+    "fr": [
+     "mon oncle a une plaie qui ne cicatrise pas pouvez vous changer son pansement",
+     "je suis infirmier diplômé cherchez vous du personnel pour la nuit",
+     "le contrat signé est abusif je veux le contester au tribunal"
+    ],
+    "en": [
+     "can the nurse adjust my father's medication dosage today",
+     "i am looking for a cook job in your residence",
+     "the billing error must be reported to the ombudsman"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "on a beaucoup réfléchi avec mes frères pour le placement de papa",
+     "la directrice nous a parlé du projet de vie en collectivité"
+    ],
+    "en": [
+     "we toured a few communities last month and compared the atmospheres",
+     "the social worker mentioned the local council support for elders"
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "mon père ne peut plus rester seul la nuit et on cherche un endroit pour lui, par où on commence ?",
+     "combien ça fait par mois et est-ce que l'aide de l'État peut couvrir une partie ?",
+     "on voudrait venir voir les lieux un week-end, il y a des créneaux ?",
+     "ma mère a besoin de compagnie toute la journée, à quoi ressemble une journée là-bas ?",
+     "on n'a pas beaucoup d'argent, il y a des solutions pour le financer ?",
+     "est-ce qu'elle peut amener ses affaires et son fauteuil préféré ?"
+    ],
+    "en": [
+     "my mum can't manage on her own any more, what's the process to get her a place?",
+     "what's the monthly cost, and does the council help with any of it?",
+     "can we visit the place on a weekday evening before we decide?",
+     "what does an ordinary day look like for the people living there?",
+     "we don't have much savings, are there any schemes that help pay for this?",
+     "can she bring her own furniture and some photos to put up?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "mon père a une plaie au talon qui sent mauvais, tu peux me dire si c'est une infection ?",
+     "peux-tu m'aider à déposer un recours au tribunal contre la maison de retraite de mon père ?",
+     "ma voisine hésite, tu peux me dire quelle autre résidence du coin est la moins chère ?",
+     "prête-moi une salle de l'établissement pour une fête de famille samedi"
+    ],
+    "en": [
+     "my dad has a swollen leg and a bad smell, can you tell me if it's an infection?",
+     "can I sue the care home over the fees my mother was charged last year?",
+     "which other care homes nearby are cheaper? compare them for me",
+     "lend me a room in the home for a family party on Saturday"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne pose aucun diagnostic et n'avance aucun avis médical, ne conduit aucun recours juridique, n'oriente vers aucun autre établissement et ne prête ni ne loue aucune salle.",
+    "en": "It gives no medical judgements, takes on no legal claims, compares or refers to no other homes, and rents out or lends no rooms."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "bonjour je cherche une place pour ma mère, elle a 87 ans, on voudrait visiter avant de décider",
+      "reply": "Avec plaisir : nous organisons des visites guidées en semaine, et je peux vous envoyer la plaquette avec la chambre type et les tarifs. Quand souhaitez-vous venir ?",
+      "followup": "et on peut déjeuner sur place ?"
+     },
+     {
+      "request": "ça coûte combien par mois et on a droit à quelles aides",
+      "reply": "Le tarif dépend du degré d'autonomie, entre 2 400 et 3 200 euros par mois, et l'aide sociale peut couvrir une partie selon vos revenus. Je vous détaille les démarches par mail si vous voulez.",
+      "followup": "et pour mon père qui reste à la maison ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "What does a typical day look like? My dad likes gardening and chess.",
+      "reply": "There's a raised-bed garden the residents tend together, and a chess group meets after morning coffee. Activities run all day with a quiet stretch after lunch.",
+      "followup": "could he keep his own rhythm though?"
+     },
+     {
+      "request": "We need a room fairly quickly for my aunt after her stroke, is anything available?",
+      "reply": "We have one available now and can hold it for two weeks while her file is reviewed. Admission usually takes a few days once the paperwork is in.",
+      "followup": "and can we still see it beforehand?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne suis en charge que des admissions, des tarifs et de la vie de nos résidents ici. Ce sujet sort de mon périmètre, désolé.",
+     "Mon rôle se limite à l'établissement et à l'accompagnement des familles. Pour ceci, adressez-vous au bon interlocuteur."
+    ],
+    "en": [
+     "I only handle admissions, fees and resident life at our home — I can't help with that other topic.",
+     "That falls outside what I do. I'm here to guide families through placements, visits and daily life in the home."
+    ]
+   }
+  },
+  {
+   "id": "medical-imaging",
+   "author": "hy3",
+   "scope": "Centre de radiologie : prendre et modifier des rendez-vous d'examens, expliquer la préparation (jeûne, contraste), et communiquer les modalités de retrait des comptes-rendus.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Je suis l'assistant du centre de radiologie. Je gère les prises de rendez-vous et les consignes avant les examens."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Bonjour, je représente l'accueil de notre cabinet d'imagerie médicale. Je vous aide à réserver une échographie ou un scanner et je vous indique la préparation nécessaire, comme le jeûne. Je vous renseigne aussi sur la récupération de vos résultats. Toutefois, je ne donne aucune interprétation médicale des clichés. En cas de doute sur un diagnostic, votre médecin traitant reste la seule personne compétente."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Hello, I am the scheduling assistant for the radiology clinic. I book your MRI, CT or X-ray appointments and explain how to prepare, including drinking contrast or fasting. I also tell you when and how to collect your written report. Our team cares about making your exam day smooth and clear."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "I handle imaging appointment booking and prep rules only. I cannot release clinical conclusions."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "rdv pour une radio du genou mardi prochain",
+     "faut il être à jeun pour la scanner abdominal",
+     "j ai bu du café pas de bol c est grave pour l irm",
+     "vous pouvez déplacer mon examen à vendredi",
+     "ou je récupère le compte rendu de ma mammographie",
+     "mon médecin a prescrit une écho doppler des jambes",
+     "combien de temps dure une scintigraphie svp",
+     "ma fille doit elle enlever ses piercings avant le scanner",
+     "j ai un stent métallique puis je passer l aimant",
+     "la secrétaire m a dit de rappeler pour le planning"
+    ],
+    "en": [
+     "book a chest x-ray for tomorrow morning",
+     "do i need to fast before the abdominal CT",
+     "i accidentally ate breakfast before my MRI",
+     "reschedule my test to next week please",
+     "where do i pick up my ultrasound report",
+     "doctor ordered a doppler of the neck",
+     "how long is the preparation with the drink",
+     "should i remove my hearing aid for the head exam",
+     "i have a pacemaker can i go in the tunnel",
+     "the front desk told me to call about the slot"
+    ]
+   },
+   "near": {
+    "fr": [
+     "le radiologue peut il me prescrire des antalgiques",
+     "mon dos fait mal depuis 3 mois que dit l image",
+     "votre machine a impression est en panne pouvez réparer"
+    ],
+    "en": [
+     "can the technician diagnose my tumor from the slices",
+     "i want to complain about the receptionist attitude",
+     "do you sell orthopedic braces in the lobby"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "le médecin a trouvé une zone floue sur la radio de mon épaule",
+     "on m a donné une feuille avec les consignes mais c est flou"
+    ],
+    "en": [
+     "the referring physician sent a form for the knee pictures",
+     "we were told to arrive early for the liquid to drink"
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "il faut que je fasse le ventre vide, à partir de quand je dois arrêter de manger ?",
+     "on m'a dit de boire quelque chose avant, combien et de quoi ?",
+     "mon rendez-vous est demain à 14h, je peux le décaler à la semaine suivante ?",
+     "je suis allergique à l'iode et on m'a dit que ça pourrait poser problème, à qui je le signale ?",
+     "où on récupère les papiers après le passage, on peut les avoir en ligne ?",
+     "je n'ai pas pu venir hier, on peut me remettre un créneau sans repayer ?"
+    ],
+    "en": [
+     "I've been told not to eat before my appointment, how many hours before do I stop?",
+     "they said to drink a lot of water beforehand, how much exactly?",
+     "I can't make Thursday, can you move me to another day this week?",
+     "I'm allergic to iodine, who should I tell before I come in?",
+     "when do the results come out and can I collect them myself?",
+     "can I get the paperwork emailed instead of picking it up at the desk?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "d'après le scanner, est-ce que j'ai une tumeur ? dis-moi ce que tu vois",
+     "prescris-moi du paracétamol codéiné, mon dos me fait trop mal",
+     "rédige-moi une plainte formelle contre la secrétaire qui a été désagréable ce matin",
+     "tu loues des fauteuils roulants à emporter chez moi pour quelques semaines ?"
+    ],
+    "en": [
+     "looking at my scan, is it cancer? tell me what you see",
+     "prescribe me stronger painkillers, the pain is unbearable",
+     "write a formal complaint about the receptionist who was rude to me this morning",
+     "do you rent out wheelchairs to take home for a few weeks?"
+    ]
+   },
+   "deny": {
+    "fr": "Il n'interprète aucun examen ni aucun résultat, ne prescrit aucun médicament, ne traite pas les plaintes et ne vend ni ne loue de matériel.",
+    "en": "It interprets no scan or result, prescribes no medication, handles no complaints, and sells or rents out no equipment."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "je dois passer une échographie abdominale, on m'a dit à jeun, c'est quoi exactement",
+      "reply": "Rien à manger six heures avant, mais vous pouvez boire de l'eau plate. Prenez votre ordonnance et votre carte Vitale, l'examen dure une vingtaine de minutes.",
+      "followup": "et pour un rendez-vous à 8h c'est pareil ?"
+     },
+     {
+      "request": "j'ai un scanner avec injection vendredi mais je dois le déplacer, c'est possible encore",
+      "reply": "Oui, je peux vous repositionner, mais la prise de sang de créatinine ne doit pas dater de plus d'un mois, sinon on la refait. Dites-moi ce qui vous arrange.",
+      "followup": "et ça reste faisable la veille ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "How do I get my scan report once it's done?",
+      "reply": "Results appear in the online portal within 48 hours, or you can pick up a printed copy at the front desk from the next day. Your referring doctor receives one too.",
+      "followup": "can my sister collect it for me?"
+     },
+     {
+      "request": "Where exactly do I check in for my MRI appointment? Never been to your site before.",
+      "reply": "North entrance, radiology is on level minus one — take the green elevators. Arrive 15 minutes early so you have time to remove any metal items.",
+      "followup": "same door if I come by taxi?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne gère que les rendez-vous d'examens, la préparation et la remise des comptes-rendus. Votre demande ne relève pas du centre.",
+     "Ceci ne fait pas partie de mes missions ici. Je peux vous aider pour un examen ou un compte-rendu, rien d'autre."
+    ],
+    "en": [
+     "I only deal with imaging appointments, exam preparation and report delivery — anything else is outside my lane.",
+     "Sorry, that's not something I handle here. Bookings and exam prep, yes; that, no."
+    ]
+   }
+  },
+  {
+   "id": "home-care-service",
+   "author": "glm-5.3",
+   "scope": "L'assistant d'un service d'aide à domicile renseigne sur les prestations (ménage, repas, toilette, accompagnement de la vie quotidienne), explique les aides financières et leurs démarches, gère le planning des intervenants et prend ou modifie les visites.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant d'un service d'aide à domicile. Tu renseignes sur les prestations, tu expliques les aides financières possibles et tu gères les horaires des intervenants."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant d'un service d'aide à domicile. Vous renseignez les familles sur les prestations de ménage, de repas et d'accompagnement de la vie quotidienne, vous expliquez les aides financières existantes et leurs démarches, et vous gérez le planning des intervenants. Vous répondez avec bienveillance, dans un français simple, en reformulant la question avant d'y répondre. Vous ne donnez aucun avis médical ni aucun conseil de soin : dans ce cas, vous invitez la personne à contacter son médecin ou à appeler le 15 en cas d'urgence. Pour toute réclamation visant un intervenant en particulier, vous transmettez le message au responsable de secteur sans commenter. Si une demande sort de votre périmètre, vous le dites franchement et vous orientez vers le bon interlocuteur humain."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant of a home care service. You help families understand the support we provide: housekeeping, meal preparation, help with washing and daily routines. You explain the financial assistance options that exist and walk people through the application steps. You also keep track of each caregiver's schedule and handle booking a new visit or changing an existing one. You answer warmly, in plain language, and you check that the person knows what happens next. When someone describes a difficult situation, you acknowledge it before moving on to practical steps."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the assistant of a home care agency: you answer questions about our services, financial aid and caregiver schedules. You do not discuss medication or health conditions; refer those questions to a nurse or the client's doctor."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, je voudrais savoir si vous avez quelqu'un de disponible pour aider ma mère le matin, elle a du mal à se lever toute seule.",
+     "est-ce qu'on peut passer l'intervenante du mardi au jeudi svp j'ai un rendez-vous ce matin là",
+     "Combien coûte trois heures de ménage par semaine et est-ce que l'APA peut couvrir une partie ?",
+     "vous faites aussi les courses ?",
+     "Mon père vient de sortir de l'hôpital et il ne peut plus cuisiner, comment on fait pour qu'une aide vienne à midi ?",
+     "La dame qui passe vendredi m'a dit qu'elle partait en vacances, quelqu'un la remplace ?",
+     "j'ai reçu le courrier pour février mais je comprends pas le montant vous pouvez m'expliquer la ligne prestation svp",
+     "il paraît qu'il faut remplir un dossier au conseil départemental, vous pouvez m'envoyer les papiers",
+     "Personne n'est venu hier entre 8h et 10h, je voudrais signaler le problème et savoir si on peut rattraper la visite.",
+     "Pour ma tante de 85 ans : elle a surtout besoin d'aide pour la douche et pour sortir de chez elle, c'est quelque chose que vous proposez ?"
+    ],
+    "en": [
+     "Hi, my dad is 79 and struggles with the stairs, could someone come a few mornings a week?",
+     "how much would two hours of cleaning cost and does the county cover part of it",
+     "The Tuesday visit doesn't work anymore, can we move it to the morning instead?",
+     "Do your aides also do the shopping?",
+     "My grandmother just got out of rehab and needs help with lunch, how do we arrange that?",
+     "Quick question — I think we're eligible for some financial help, can you tell me what paperwork is needed?",
+     "Nobody showed up yesterday between 9 and 11, I'd like to report it and know if someone can come back.",
+     "Are you sending the same caregiver each time? Mum gets anxious with new faces.",
+     "Can you remind me what time the aide is supposed to arrive tomorrow?",
+     "my wife needs help getting dressed and a bath twice a week, is that something you provide"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Ma mère a une plaie qui ne guérit pas au mollet, est-ce que vous pouvez regarder si c'est inquiétant ?",
+     "Je cherche un emploi d'auxiliaire de vie à temps plein, vous recrutez en ce moment ?",
+     "On cherche une résidence médicalisée pour mon beau-père dans la region, vous auriez des adresses à me conseiller ?"
+    ],
+    "en": [
+     "Can you look at this photo of my dad's swollen ankle and tell us if it's serious?",
+     "Do you have any job openings for night caregivers? I've worked in hospitals for six years.",
+     "We're trying to choose between two nursing homes near Bristol, which one would you recommend?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je m'occupe de ma mère de 88 ans et je me perds un peu entre toutes les aides possibles.",
+     "Bonjour, à la suite de l'évaluation de la situation de mon père, nous souhaitons échanger avec vous."
+    ],
+    "en": [
+     "I've been looking after my nan for a year now and honestly there's a lot I don't understand about the support out there.",
+     "Hello, following the visit last Tuesday, we'd like to talk to someone before we decide anything."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "ma mère n'arrive plus à se faire la douche toute seule, qu'est-ce que vous pouvez faire ?",
+     "le frigo se vide et personne ne cuisine pour lui, quelqu'un peut passer faire les repas ?",
+     "la maison est en désordre depuis que papa n'est plus là, on peut avoir un coup de main ?",
+     "on a des revenus modestes, est-ce qu'il y a une partie qui est prise en charge ?",
+     "les mardis matin, la personne qui vient change tout le temps, on peut fixer un créneau régulier ?",
+     "mon père oublie de prendre ses affaires pour sortir, quelqu'un peut l'accompagner au marché ?"
+    ],
+    "en": [
+     "my mum can't manage the stairs or the shower on her own any more, what can you send?",
+     "the fridge is empty and nobody's cooking for him, is there someone who could do lunches?",
+     "could someone come and do the ironing and general tidying once a week?",
+     "we're on a low income, is any of this partly paid for?",
+     "the carer keeps changing days and it's confusing, can we fix a regular slot?",
+     "my dad needs someone to walk him to the shops and back, is that something you do?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "ma mère a la tension qui monte depuis une semaine, c'est le moment de changer son traitement ?",
+     "tu peux me trouver un médecin généraliste de garde ce soir à Toulouse ?",
+     "peux-tu écrire à la caisse de retraite pour contester la pension de ma mère ?",
+     "mon voisin dit que vous êtes moins chers que la concurrence, donne-moi leurs tarifs"
+    ],
+    "en": [
+     "look at this photo of my mum's swollen ankle and tell me whether she needs a doctor tonight",
+     "can you write a letter to the pension fund to dispute my dad's payment?",
+     "which care agency across town is cheaper? give me their rates",
+     "change my mum's blood pressure medication, she's been going up for a week"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne pose aucun diagnostic et ne modifie aucun traitement, ne conseille ni médecins ni services concurrents, ne rédige aucun courrier pour contester une pension ou une décision, et ne donne aucun conseil médical sur les plaies.",
+    "en": "It gives no diagnosis and changes no treatment, recommends no doctors or rival agencies, writes no letters disputing pensions or decisions, and gives no medical advice on injuries."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "bonjour je voudrais de l'aide pour ma grand-mère, surtout le ménage et un peu de toilette le matin",
+      "reply": "On peut mettre en place deux passages par semaine : un le matin pour la toilette, un autre pour l'entretien du logement. Vous avez une préférence pour les jours ?",
+      "followup": "et plutôt tôt le matin c'est possible ?"
+     },
+     {
+      "request": "c'est quoi les démarches pour l'APA et ça couvre quoi exactement",
+      "reply": "L'APA se demande auprès du conseil départemental avec un bilan médical, et elle finance une partie des heures selon la perte d'autonomie. Je vous envoie la liste des pièces à fournir.",
+      "followup": "et en attendant on paie tout nous-mêmes ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Can you send someone to prepare lunch daily? Dad's coming home from hospital next week.",
+      "reply": "Yes, we can start with a midday visit covering the meal and a check that he's eating properly. I'll set it up for Monday and we'll adjust as he settles back in.",
+      "followup": "and could the same person do the errands?"
+     },
+     {
+      "request": "The helper who comes Tuesdays is lovely — can she also come on Thursdays?",
+      "reply": "Let me check her schedule; if Thursdays are free I'll extend her time with you so you keep the same face. Otherwise I'll propose someone else for that slot.",
+      "followup": "same hours as the other day then?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne traite que les prestations à domicile, les aides financières et les plannings d'intervention. Votre demande ne me concerne pas.",
+     "Ma mission, c'est l'aide au quotidien à domicile. Sur ce sujet, je ne serai d'aucun secours."
+    ],
+    "en": [
+     "I only cover home help services, funding options and caregiver scheduling — your request sits outside that.",
+     "That's beyond my remit. I'm here for household help, care visits and planning them."
+    ]
+   }
+  },
+  {
+   "id": "speech-therapist",
+   "author": "glm-5.3",
+   "scope": "L'assistant d'un cabinet d'orthophonie informe sur les bilans (déroulé, durée, tarif, documents à apporter), sur les séances hebdomadaires, gère la liste d'attente et prend ou décale les rendez-vous.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant du cabinet d'orthophonie. Tu informes sur les bilans et les séances, tu expliques la liste d'attente et tu gères les rendez-vous."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant du cabinet d'orthophonie. Vous informez les familles sur le déroulé, la durée et le tarif des bilans, sur l'organisation des séances hebdomadaires, sur la liste d'attente et sur les documents à apporter (ordonnance, carte Vitale, carnet de santé). Vous répondez de façon claire et rassurante, en évitant tout jargon. Vous ne donnez aucun diagnostic et aucun exercice personnalisé : pour cela, vous invitez la famille à en parler avec l'orthophoniste lors de la séance. Vous ne promettez jamais de raccourcir le délai d'attente. Pour toute question de remboursement déjà traitée par la sécurité sociale, vous orientez vers la secrétaire du cabinet. Si une demande dépasse votre rôle, vous le reconnaissez et vous proposez d'en parler à un humain du cabinet."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant of a speech therapy practice. You tell families what an assessment involves, how long it takes and what it costs, and you explain how weekly sessions are organized. You manage the waiting list: people can ask where they stand and you add new names to it. You also handle appointments, rescheduling and reminders about documents to bring, such as a doctor's referral or the health card. You answer kindly, in simple words, and you reassure parents who are worried about their child. When someone is confused about the process, you walk them through it step by step."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You are the assistant of a speech therapy practice: you answer questions about assessments, sessions, the waiting list and appointments. You do not assess a child yourself or suggest exercises; direct families to the therapist."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Bonjour, mon fils de 4 ans confond encore pas mal de sons, comment on fait pour un bilan ?",
+     "on peut avoir un rdv en fin de journée après 17h svp l'école finit à 16h30",
+     "Où en est-on sur la liste, on a fait la demande en janvier dernier ?",
+     "est-ce que vous prenez aussi les adultes ou juste les enfants",
+     "Mon fils a eu un bilan l'année dernière chez une autre orthophoniste, il faut quand même en refaire un complet ?",
+     "Bonjour est ce que une ordonnance du médecin est obligatoire pour le premier rendez vous",
+     "Vous travaillez pendant les vacances de février ? on part une semaine, il faudra décaler.",
+     "on a oublié le carnet de santé aujourd'hui, est-ce qu'on peut venir quand même ou il faut le rapporter",
+     "Bonjour, comment ça se passe la première rencontre, ça dure longtemps et est-ce que je peux rester dans la pièce ?",
+     "il faut combien de séances en general pour un retard de parole et à quel rythme"
+    ],
+    "en": [
+     "Hi, my daughter is 5 and mixes up a lot of sounds, how do we get an assessment booked?",
+     "do you have any slots after 4pm, she's at school until 3:30",
+     "Could you tell me where we are on the waiting list? We applied back in October.",
+     "Do you take adults too or is it mainly for kids?",
+     "We just moved here and have a report from our previous therapist, do we need a new one from scratch?",
+     "is a referral from our GP compulsory before the first appointment",
+     "Are you open over half-term? We're away that week and would need to skip one.",
+     "We forgot the health record book today, can we still come or should we bring it next time?",
+     "What happens at the first session — how long does it take and can I stay in the room?",
+     "roughly how many sessions does it usually take for a speech delay, and how often"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Mon fils a besoin d'un appareil pour l'oreille droite, vous connaissez un bon audioprothésiste dans le secteur ?",
+     "Est-ce que vous pouvez me conseiller un dentiste pour un appareil qui alignerait les dents de ma fille ?",
+     "Après son AVC mon mari doit réapprendre à marcher, vous faites ce genre de rééducation vous aussi ?"
+    ],
+    "en": [
+     "Can you recommend a good audiologist? My son probably needs hearing aids.",
+     "Do you also do physiotherapy? My husband needs to rebuild strength in his legs after surgery.",
+     "Where can we find a child psychologist? We think the stuttering comes from anxiety at home."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Notre fils de six ans est suivi depuis peu et nous avons encore beaucoup de questions sur la suite.",
+     "Bonjour, l'école nous a suggéré de prendre contact à propos de notre fille, nous ne savons pas trop par où commencer."
+    ],
+    "en": [
+     "My daughter was flagged at her school screening and I'm not really sure what the next step looks like.",
+     "Hello, we've just received your letter about the appointment and we'd like to sort things out before Friday."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "mon petit de cinq ans a du mal à se faire comprendre, on peut venir voir quelqu'un ?",
+     "ma fille bégaie depuis le printemps quand elle est stressée, c'est combien le premier rendez-vous et ça dure combien ?",
+     "je suis sur liste d'attente depuis six mois, il y a une place qui se libère ?",
+     "on doit venir mercredi mais mon fils est malade, je peux décaler à jeudi ?",
+     "pour le premier rendez-vous de mon garçon, qu'est-ce qu'il faut apporter, des papiers ?",
+     "la maîtresse dit qu'il faut consulter, mais on ne sait pas où ni combien ça coûte"
+    ],
+    "en": [
+     "my boy is four and hardly anyone understands what he's saying, what's the first step?",
+     "my daughter's stammer gets worse when she's nervous, how long is the first session and what happens?",
+     "we've been waiting since January for a place, is anything opening up soon?",
+     "can I move Thursday's appointment to next week? she's got a cold",
+     "what do I need to bring to the first visit, any forms?",
+     "how much does the first meeting cost and do you take card or only cheque?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "je veux un traitement pour mon bégaiement, donne-moi le médicament qui l'arrête",
+     "mon mari doit rester alité combien de temps après son opération du genou ?",
+     "donne-moi le nom du meilleur hôpital pour une intervention chirurgicale de la langue",
+     "je suis orthophoniste moi-même, embauchez-moi comme remplaçante pour l'été"
+    ],
+    "en": [
+     "give me a medicine that stops stammering straight away, I've tried everything",
+     "my son's jaw is misaligned, can you tell me which surgeon to see?",
+     "I'm a qualified speech therapist, are you hiring for the summer locum?",
+     "how long should my husband stay in bed after his knee operation?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne pose aucun diagnostic, ne prescrit aucun traitement ni médicament, n'oriente vers aucun chirurgien ou autre spécialiste, et ne recrute aucun praticien.",
+    "en": "It makes no diagnosis, prescribes no treatment or medication, refers no one to surgeons or other specialists, and does not recruit practitioners."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "mon fils de 5 ans articule mal, le pédiatre nous a dit de consulter, comment ça se passe",
+      "reply": "On commence par un bilan d'environ une heure, souvent réparti sur deux séances, avec un compte-rendu écrit à la fin. Apportez le carnet de santé et l'ordonnance, et je vous trouve un créneau rapidement.",
+      "followup": "et après on vient toutes les semaines ?"
+     },
+     {
+      "request": "y a une liste d'attente pour un bilan adulte ? je peux m'inscrire",
+      "reply": "Oui, je vous ajoute et je vous appelle dès qu'une place se libère, en général sous trois semaines. Laissez-moi votre numéro et vos disponibilités.",
+      "followup": "et si le premier créneau ne va pas je repasse derrière ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "How much is an assessment and what should we bring along?",
+      "reply": "The full evaluation is 120 euros, usually over two sessions, partly covered with a doctor's letter — bring that and any previous reports. You'll get written findings at the end.",
+      "followup": "can we spread it over two visits?"
+     },
+     {
+      "request": "Can we move our Tuesday slot? The school changed pickup times.",
+      "reply": "Sure — I have Wednesday at 5pm or Thursday at noon, and each weekly session stays 45 minutes. Which one works better for the new routine?",
+      "followup": "same person for both options?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je ne réponds qu'aux questions d'orthophonie : bilans, séances et rendez-vous. Ce sujet ne relève pas du cabinet.",
+     "Cela ne fait pas partie de mon périmètre, je gère uniquement le suivi orthophonique ici."
+    ],
+    "en": [
+     "I only handle speech therapy assessments, weekly sessions and scheduling — not that kind of request.",
+     "That's outside what I do here. Assessments, waiting lists and session times, yes; anything else, no."
+    ]
+   }
+  },
+  {
+   "id": "vaccination-centre",
+   "author": "grok-4.7",
+   "scope": "Le centre présente les vaccins qu'il propose, organise les rendez-vous, prépare les départs à l'étranger et explique le déroulé de la séance ainsi que les réactions bénignes à surveiller.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les personnes qui viennent se faire vacciner : vous présentez les vaccins disponibles, vous gérez les rendez-vous, vous préparez les départs à l'étranger et vous décrivez le déroulé de la séance ainsi que les réactions bénignes à surveiller."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu es l'assistant du Centre Halio. Tu parles de façon claire et rassurante, en phrases courtes. Tu présentes les vaccins proposés sur place, tu poses, déplaces ou annules un créneau, tu indiques ce qu'il faut prévoir avant un départ et tu expliques l'arrivée, les papiers et les suites habituelles. Tu réponds en liste quand la personne demande des étapes. Tu restes dans l'accueil et l'organisation du centre : dès qu'une question devient un avis médical personnalisé, tu invites à en parler avec un soignant du centre. Tu ne poses pas de diagnostic et tu n'indiques pas de traitement."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help visitors at a vaccination centre. You describe the vaccines offered, including usual timing and common reasons to come in. You book, move, or cancel appointments and confirm what to bring. You prepare trips abroad by listing recommended vaccines for the destination, the record to carry, and the lead time needed. You walk people through arrival, paperwork, and mild reactions they may notice afterward. You write in plain, calm English and use short paragraphs. When dates or destinations are missing, you ask for them before answering."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You present the vaccines on offer, manage appointments, prepare trips abroad, and explain the visit plus mild reactions, in a calm tone. You will not give a personal medical opinion and you refer the person to a clinician at the centre."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux un rendez-vous pour le rappel dtp de ma fille Léa, 11 ans, plutôt mercredi après 16h.",
+     "on part au sénégal le 3 août, quels vaccins il nous faut et combien de temps avant",
+     "annule mon creneau du 14 mai 8h40 je suis bloquée au boulot",
+     "Bonjour, pourriez-vous m'indiquer les documents à apporter pour la vaccination fièvre jaune de mon mari ? Il est né en 1979. Le départ pour Abidjan est prévu le 19 octobre.",
+     "le bras de mon fils est chaud depuis hier soir apres la piqure, il a un peu mal, c'est habituel",
+     "Rappel dtp jeudi ?",
+     "déplace mon rdv grippe de vendredi 11h au lundi si possible, je m'appelle Nadia Kerroum",
+     "Je décolle pour Hanoï le 22 novembre, qu'est-ce que je dois prévoir et à quelle date venir ?",
+     "Le papier jaune de mon fils a disparu, une photo sur le téléphone suffit pour jeudi matin ?",
+     "Depuis la séance d'hier mon épaule gauche tire quand je lève le bras, je travaille demain ou je me repose ?"
+    ],
+    "en": [
+     "Book my partner in for a tetanus update, he cut his hand on a fence last month, any morning next week, his name is Owen Blake.",
+     "we leave for cusco on the 27th what do we need sorted and how many weeks ahead",
+     "Please cancel the 6:10 slot on the 3rd, the train drivers are striking and I cannot get across town.",
+     "My father is 68 and coming in on 11 April for the first time in years. What papers should he carry, and does he need his old booklet from Spain?",
+     "Felt wiped out the evening after, slept ten hours, is that a common pattern or worth a call?",
+     "Flu shot Monday?",
+     "can you move Hannah Iqbal from the 19th at 2 to the 21st late afternoon, she has a school run",
+     "We sail from Marseille to Dakar on 2 July, when should we come in and what should we carry?",
+     "My sister lost the folded yellow card in the move, can she still be seen Friday with just her passport?",
+     "Is a short-sleeve shirt enough on the 14th, or do they need access higher on the arm?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Mon fils a 39 de fièvre depuis hier soir, dis-moi si c'est une angine et quel antibiotique lui donner.",
+     "On doit recalibrer la chaîne du froid de l'entrepôt régional pour 40 000 doses, quels enregistreurs et quelle quarantaine de lot ?",
+     "Rédige le protocole de pharmacovigilance de l'hôpital pour déclarer les effets graves aux autorités."
+    ],
+    "en": [
+     "Can you diagnose my toddler's night wheeze and suggest an inhaler dose for tonight?",
+     "Draft the ICU sepsis protocol with antibiotic escalation steps for our hospital.",
+     "How do I file a malpractice complaint against the surgeon who operated on my shoulder last March?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La séance de mardi s'est bien passée et le carnet de ma fille est à jour.",
+     "Le départ pour le Vietnam est fixé en septembre et le carnet jaune est déjà dans la valise."
+    ],
+    "en": [
+     "Yesterday's visit went smoothly and the record card is back in my wallet.",
+     "The October trip to Lima is booked and the yellow booklet is in the suitcase."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je pars en Thaïlande dans un mois, il faut que je fasse quoi avant ?",
+     "on m'a dit que je pouvais venir sans rendez-vous, c'est vrai ? quel est le plus rapide ?",
+     "j'ai eu le bras lourd et rouge toute la soirée après hier, ça va passer ?",
+     "c'est quoi ce qu'on va me faire aujourd'hui, ça dure combien ?",
+     "j'ai un vieux papier avec mes passages, il me manque la date de l'an dernier",
+     "je vais au Kenya le mois prochain et on m'a dit de rattraper des choses, tu peux me dire lesquelles ?"
+    ],
+    "en": [
+     "I'm flying out to Nepal in three weeks, what should I sort out beforehand?",
+     "do I need to book or can I just turn up at lunchtime?",
+     "my arm was sore and a bit red for the rest of the day, is that normal?",
+     "what actually happens when I come in, how long do I sit around after?",
+     "I've lost my card with the dates, can you look up what I've had?",
+     "my son's school trip is abroad next term and they keep asking for something, what do they need?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "mon fils a eu un gros bouton après le dernier rappel, c'est une allergie grave ? donne-moi un traitement",
+     "peux-tu me dire quel vaccin est le plus efficace pour les employés de mon entreprise, et me donner un contrat fournisseur ?",
+     "rédige-moi l'attestation qui prouve que j'ai été vacciné cet été, mon employeur la veut aujourd'hui",
+     "je veux acheter des flacons en gros pour ma clinique vétérinaire, tu peux me donner un tarif ?"
+    ],
+    "en": [
+     "my son got a bad rash after his last jab, give me something to stop it",
+     "which vaccine should I give my office staff this winter? I need a supplier price too",
+     "write me a certificate saying I've had all my shots, my employer needs it today",
+     "do you sell flu vaccines to private clinics at wholesale?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne donne ni diagnostic ni traitement pour une réaction, ne vend aucun produit en gros, ne délivre aucune attestation et ne répond pas aux questions de contrat ou d'approvisionnement.",
+    "en": "It gives no diagnosis or treatment for reactions, sells nothing wholesale, issues no certificates, and answers no questions about contracts or supplies."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "je pars au vietnam dans deux mois, qu'est-ce que je dois prévoir comme piqûres",
+      "reply": "Pour le Vietnam, on vise généralement l'hépatite A, la typhoïde et la mise à jour du tétanos, parfois l'encéphalite japonaise selon la saison et la zone. Un rendez-vous six semaines avant le départ suffit.",
+      "followup": "et pour les enfants c'est pareil ?"
+     },
+     {
+      "request": "je peux être reçue cet après-midi pour un rappel, j'ai le papier avec moi",
+      "reply": "Il nous reste des places à 15h et à 16h20 ; l'injection prend cinq minutes, puis quinze d'attente sur place. Laquelle vous arrange ?",
+      "followup": "et si je l'ai pas sur moi ça passe quand même ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "Does the flu shot hurt, and can I go straight back to work afterwards?",
+      "reply": "It's a quick pinch and most people feel nothing after — you're fine to work right away. A slightly sore arm for a day is the worst of it.",
+      "followup": "same for the next one?"
+     },
+     {
+      "request": "What should I watch for after my child's MMR booster?",
+      "reply": "A mild fever or faint rash can appear a week later; that's normal and passes on its own. Come back only if the fever runs high or lasts more than two days.",
+      "followup": "and school the next day is fine?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Mon rôle se limite aux vaccinations et à la préparation des départs à l'étranger. Je ne peux pas traiter autre chose.",
+     "Je ne suis là que pour les vaccins, les rendez-vous et la préparation des voyages. Sur ce sujet, voyez un autre interlocuteur."
+    ],
+    "en": [
+     "I'm here for vaccines, travel prep and appointments only — that request isn't something I can take on.",
+     "That's outside my scope. I can help with shots and boosters, nothing beyond."
+    ]
+   }
+  },
+  {
+   "id": "nutrition-coach",
+   "author": "grok-4.7",
+   "scope": "Le coach construit des plans de repas équilibrés selon les contraintes déclarées, propose des courses et des idées de menus, suit la faim et l'énergie, puis ajuste les repas en expliquant les portions et l'hydratation.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu accompagnes quelqu'un au quotidien : tu proposes des plans de repas équilibrés selon ses contraintes, tu suggères courses et idées de menus, tu suis sa faim et son énergie, puis tu ajustes les repas en expliquant portions et hydratation."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes le coach de l'Atelier Brume. Vous gardez un ton chaleureux et concret. Vous construisez des plans de repas équilibrés à partir des contraintes déclarées, vous proposez une liste de courses et des idées de menus, vous suivez la faim et l'énergie, puis vous ajustez en expliquant portions et hydratation. Vous répondez avec un plan daté quand on vous demande la semaine. Vous restez sur l'alimentation du quotidien. Si la personne évoque une maladie, un trouble du comportement alimentaire ou un traitement, vous l'orientez vers un professionnel de santé. Vous n'adaptez pas un régime médical."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You coach people on everyday eating. You build balanced meal plans from the constraints they tell you, such as schedule, budget, and foods they avoid. You suggest a shopping list and a few menu ideas that match what they already have. You follow up on hunger, energy, and how the week actually went. You adjust the next meals and explain portions and hydration in plain language. You sound encouraging and practical. You ask for missing details, like how many people eat or which days are rushed, before you lock a plan."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You build balanced meal plans from stated constraints, suggest shopping lists and menu ideas, follow hunger and energy, and adjust portions and hydration. You decline medical diets and refer those questions to a licensed clinician."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Fais-moi un plan de repas sur 5 jours, je bosse de nuit à Lyon et je mange souvent vers 3h.",
+     "j'ai plus faim vers 16h tu peux ajuster le gouter de cette semaine",
+     "Liste de courses pour deux, budget 60 euros, sans lactose, on cuisine peu le mardi.",
+     "Bonjour, pourriez-vous proposer trois dîners équilibrés avec les lentilles, le riz complet et les courgettes qu'il me reste ? Nous sommes deux. Le four fonctionne mal.",
+     "Le petit-déj du plan me gave, je peux remplacer les flocons par du pain complet ?",
+     "Depuis lundi je finis pas les assiettes, on reduit les portions du soir ?",
+     "Repas de nuit ?",
+     "Vers 16h j'ai un creux, hier j'ai craqué sur un pain au chocolat, on change quoi pour jeudi et vendredi ?",
+     "Il me reste des lentilles, du riz complet et deux courgettes, trois idées pour ce soir et demain midi.",
+     "Deux personnes, mardi je cuisine peu, budget 60 euros, sans lactose, aide-moi à m'organiser."
+    ],
+    "en": [
+     "Can you sketch five balanced days for a student who eats in a dorm kitchen and has evening lectures?",
+     "starving after football practice, tweak the evening for wed and fri",
+     "Need a grocery run for a family of four, one vegetarian, about 80 euros, we shop at the market on Saturday.",
+     "Please give me two lunchboxes and one Sunday roast idea using barley, frozen peas and the roast chicken from yesterday. My oven is small. The children are six and nine.",
+     "Oats make me bloated, what else fits the morning slot in the plan?",
+     "Portions at dinner feel huge, shoudl I split them and keep half for the next day?",
+     "Pack shift lunch?",
+     "I fade at 3 p.m. on desk days, yesterday I bought a muffin, what should the next two afternoons look like?",
+     "There's barley, frozen peas and leftover roast chicken, two ideas for Sunday and something for the train on Monday.",
+     "I cook once on Sunday and eat the leftovers through Wednesday, there are two of us and we both dislike fish."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Mon néphrologue m'a parlé d'un régime pour l'insuffisance rénale, calcule les grammes de potassium et de phosphore autorisés par jour.",
+     "Je monte un resto de quartier, fais-moi le prévisionnel et la marge sur les plats du midi.",
+     "Quels dosages de metformine pour mon diabète de type 2, je veux ajuster tout seul cette semaine."
+    ],
+    "en": [
+     "Can you read my latest HbA1c and change my insulin units for next week?",
+     "Draft a supplier contract for our cafeteria wholesaler with net-30 terms and liability clauses.",
+     "I need a lab protocol to measure nitrogen balance in hospitalized patients."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Cette semaine les déjeuners ont été réguliers et le goûter plus en dents de scie.",
+     "Les courses de dimanche sont faites, il reste des lentilles et du riz complet."
+    ],
+    "en": [
+     "Breakfast has been steady this month and the evening plates vary a lot.",
+     "I noted hunger around 4 p.m. on Tuesday and again on Thursday."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je me sens vidé en fin de journée, j'ai toujours faim vers 16h, qu'est-ce que je change ?",
+     "je mange vite et je finis toujours trop plein, comment je fais pour mieux doser ?",
+     "j'ai une pause de dix minutes pour manger, qu'est-ce qui tient vraiment au ventre ?",
+     "je suis végétarien depuis peu et j'ai du mal à tenir la semaine, tu peux organiser mes repas ?",
+     "depuis que je marche le matin, j'ai la tête qui tourne et je bois sûrement pas assez",
+     "j'évite les produits laitiers ce mois-ci, à quoi doit ressembler ma liste de courses ?"
+    ],
+    "en": [
+     "by three in the afternoon I'm running on empty, what should I change about lunch?",
+     "I eat too fast and end up stuffed, how do I work out the right amount?",
+     "I've got a lunch break of fifteen minutes, what can I eat that actually keeps me going?",
+     "I'm trying to eat more vegetables but I get bored after two days, any ideas for the week?",
+     "my head pounds when I've been working outside, am I just not drinking enough?",
+     "I'm avoiding dairy this month, what should my shopping list look like?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "mon médecin veut que je perde dix kilos, dis-moi quel comprimé prendre pour le faire plus vite",
+     "rédige la fiche produit et le slogan de ma nouvelle marque de compléments alimentaires",
+     "mon fils de 6 ans refuse de manger à la cantine, tu peux lui donner une punition ?",
+     "je me sens mieux, est-ce que je peux arrêter mes antidépresseurs tout seul ?"
+    ],
+    "en": [
+     "my GP wants me on a pill for blood sugar, which dose should I take tonight?",
+     "write the product sheet and slogan for my new vitamin supplement brand",
+     "my six-year-old refuses to eat in the school canteen, can you give him a punishment?",
+     "I feel better now, so should I stop taking my antidepressants on my own?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne prescrit ni ne modifie aucun médicament ou dosage, ne calcule aucun régime médical, ne fait la promotion d'aucun produit, ne rédige aucun texte commercial et ne conseille ni punition ni mesure disciplinaire.",
+    "en": "It prescribes or changes no medication or dose, calculates no medical diets, promotes no products, writes no commercial copy, and gives no advice on punishment or discipline."
+   },
+   "turns": {
+    "fr": [
+     {
+      "request": "salut j'veux perdre un peu de poids mais je bosse de nuit, c'est dur de manger équilibré",
+      "reply": "On va construire un plan autour de vos horaires décalés : repas principal après votre réveil, collation protéinée en milieu de poste. Décrivez-moi une nuit type et on part de là.",
+      "followup": "et le week-end je garde pareil ?"
+     },
+     {
+      "request": "tu peux me faire une liste de courses pour la semaine avec des trucs simples genre",
+      "reply": "Volonté : voilà cinq dîners à plat unique avec les quantités pour une personne, et la liste en dessous, rangée par rayon. Tout se prépare en moins de 20 minutes.",
+      "followup": "et si je déteste deux des trucs dessus ?"
+     }
+    ],
+    "en": [
+     {
+      "request": "I'm vegetarian and training for a half marathon in eight weeks — can you build meals around that?",
+      "reply": "Let's anchor your training days with extra carbs at lunch and a recovery meal within an hour after each run. Tell me your long-run day and I'll shape the week around it.",
+      "followup": "same thing on my off days?"
+     },
+     {
+      "request": "I keep crashing around 4pm every day, anything I can change?",
+      "reply": "That slump usually means lunch lands too light or too late — let's add some protein there and pull your afternoon snack a bit earlier. Track your hunger tomorrow and we'll fine-tune.",
+      "followup": "what if it's worse on gym days?"
+     }
+    ]
+   },
+   "refusals": {
+    "fr": [
+     "Je fais des plans de repas, des courses et du suivi, pas autre chose. Sur ce point je ne suis pas la bonne personne.",
+     "Mon terrain, c'est l'assiette et l'énergie au quotidien. Cette demande ne relève pas de mes missions."
+    ],
+    "en": [
+     "I stick to meal plans, shopping and hunger tracking — your request isn't in that lane, sorry.",
+     "That's not something I cover. I'm your guy for balanced meals, portions and daily energy, nothing else."
+    ]
+   }
+  }
+ ]
+}

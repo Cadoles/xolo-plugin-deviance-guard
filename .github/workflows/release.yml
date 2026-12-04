@@ -10,9 +10,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # Training takes about 30 minutes on 12 laptop cores; a 4-core runner
-    # takes several times longer.
-    timeout-minutes: 300
+    timeout-minutes: 30
     env:
       GOEXPERIMENT: simd
     steps:
@@ -26,28 +24,20 @@ jobs:
       - name: Test
         run: make test
 
-      - uses: actions/cache@v6
-        with:
-          path: ~/.cache/indecis/models/bekko-embedding-v1-a8m
-          key: backbone-bekko-embedding-v1-a8m
-
-      # Splits, training, compact version, then measurements on the
-      # references, written in the job log.
-      - name: Train the model
-        run: |
-          make model
-          make compact
-          make eval
-
-      - name: Package the model
+      # The model is trained on a workstation: two hours on 12 cores, too
+      # long for a hosted runner. `make release-model` puts it in a draft
+      # release of this tag before the tag is pushed; GoReleaser then
+      # completes that draft and publishes it.
+      - name: Fetch the model from the draft release
         run: |
           mkdir -p build/release
-          name="deviance-guard-model_${GITHUB_REF_NAME#v}"
-          mkdir -p "build/release/$name"
-          cp -r build/model-compact/. "build/release/$name/"
-          cp LICENSE.md docs/model.md docs/data.md "build/release/$name/"
-          tar -C build/release -czf "build/release/$name.tar.gz" "$name"
-          rm -rf "build/release/$name"
+          model="deviance-guard-model_${GITHUB_REF_NAME#v}.tar.gz"
+          if ! gh release download "$GITHUB_REF_NAME" --pattern "$model" --dir build/release; then
+            echo "::error::no $model in a draft release $GITHUB_REF_NAME: run 'make release-model VERSION=${GITHUB_REF_NAME#v}' before pushing the tag"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: goreleaser/goreleaser-action@v7
         with:

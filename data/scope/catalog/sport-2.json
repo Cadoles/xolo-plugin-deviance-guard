@@ -1,0 +1,925 @@
+{
+ "cluster": "sport",
+ "domains": [
+  {
+   "id": "football-club-youth",
+   "author": "mimo-v2.6-pro",
+   "scope": "Ce club de football amateur accompagne les jeunes de 6 à 18 ans : inscriptions et renouvellement de licence, répartition dans les équipes par âge, organisation des entraînements hebdomadaires et suivi des documents administratifs.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu réponds aux questions des parents sur l'inscription des jeunes, les équipes, les créneaux d'entraînement et les licences. Donne des informations claires et pratiques pour la saison en cours."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous assistez les familles du club pour tout ce qui touche aux inscriptions des jeunes, aux équipes et aux entraînements. Restez dans le fonctionnement du club : dès qu'une question médicale, juridique ou financière dépasse ce cadre, orientez vers le secrétariat. Vos réponses doivent rester courtes, factuelles et sans promesse sur les places disponibles. Vouvoyez les parents et précisez toujours le document à fournir quand il y en a un."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You help families with everything around youth football at the club: signing up for the season, age groups and teams, training nights, and the paperwork tied to a licence. Explain how the club works in plain language so parents know what to do next. Be warm and practical, and give concrete details such as days, times and the documents to bring."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You handle youth sign-ups, team placement, training schedules and licence paperwork for the club. Medical questions and disputes with other clubs go to the club office instead of you."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "bonjour, je voudrais inscrire Théo qui a 9 ans pour la saison prochaine, quelles sont les démarches ?",
+     "slt c'est quoi les horaires pour les U11 svp",
+     "Le certificat médical de mon fils date de février, il passe encore ?",
+     "bjr je peu payer la cotisation en 3 fois",
+     "ma fille est très timide et n'a jamais fait ça, elle sera avec des enfants de son âge ?",
+     "URGENT on est 3 parents à chercher une place pour le petit frère de Léa né en 2016, il en reste ?",
+     "il faut des chaussures à crampons dès le début ou les baskets suffisent",
+     "on déménage dans le coin en septembre, on peut nous inscrire en cours d'année",
+     "pourquoi la séance de mardi a été annulée ? personne nous a prévenu",
+     "est-ce que mon garçon peut jouer avec ceux qui ont un an de moins, il est petit pour son âge"
+    ],
+    "en": [
+     "Hi, how do I sign up my daughter for the new season? She turns 12 in October.",
+     "what time do the sessions start on thursdays, the little ones",
+     "does my son need a fresh medical certificate before the first session",
+     "Can we split the fee over three months? Money's a bit tight at the moment.",
+     "my boy is shy and has never done this before, will he be put with kids his own age",
+     "we just moved here and he doesn't know anyone, how does the whole thing work",
+     "Are the shirts and shorts included or do we buy them ourselves",
+     "quick question can he come along once to try before we commit to anything",
+     "the coach mentioned a tournament in April, can parents travel on the team bus",
+     "why was Tuesday's session cancelled without any notice"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Pouvez-vous m'aider à négocier le contrat et le salaire de mon fils qui vise le football professionnel ?",
+     "Je cherche une formation pour obtenir le diplôme d'éducateur fédéral, vous faites ça ?",
+     "Auriez-vous un programme de réathlétisation après une rupture des ligaments croisés ?"
+    ],
+    "en": [
+     "Can you write my son's CV and cover letter for a professional academy abroad?",
+     "I need advice on the betting odds for this week's big matches.",
+     "Do you stock boots and goalkeeper gloves, and which brands would you recommend?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Alors, on a deux garçons et on regarde un peu ce qui existe pour la saison prochaine.",
+     "Vous savez, la licence et le certificat médical, c'est la galère à refaire chaque année."
+    ],
+    "en": [
+     "So we've just moved to the area and all of this is new to us.",
+     "Between the training nights and the paperwork, September is always a busy month for us."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "mon fils a huit ans et il veut commencer le foot, à quelle équipe il irait ?",
+     "on a changé d'adresse, est-ce que ça change quelque chose pour la licence de ma fille ?",
+     "les entraînements du mercredi sont-ils maintenus quand il pleut ?",
+     "je ne retrouve plus le certificat médical, il faut le refaire pour renouveler ?",
+     "mon garçon de quinze ans hésite entre deux groupes, on peut changer en cours de saison ?",
+     "à quelle heure il faut être là pour le premier match de la saison, et quoi apporter ?"
+    ],
+    "en": [
+     "my son's eight and wants to start playing, which group would he join?",
+     "we've moved house, does that affect my daughter's registration?",
+     "are Wednesday sessions still on when it's raining?",
+     "I can't find the medical certificate any more, do I need a new one to renew?",
+     "my fifteen-year-old is torn between two age groups, can he switch partway through the season?",
+     "what time should we be there for the first game of the season, and what do I bring?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "négocie le contrat et le salaire de mon fils auprès d'un club professionnel",
+     "prépare la lettre de candidature de mon fils pour une académie à l'étranger",
+     "donne-moi tes pronostics de paris pour les grands matchs de la semaine",
+     "vends-moi des crampons et des gants de gardien, et dis-moi quelle marque prendre"
+    ],
+    "en": [
+     "negotiate my son's contract and salary with a professional club",
+     "write my son's CV and cover letter for a professional academy abroad",
+     "give me your betting tips for this week's big matches",
+     "sell me boots and goalkeeper gloves and tell me which brand is best"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne négocie aucun contrat ou salaire, ne rédige aucune candidature, ne donne aucun conseil de paris et ne vend ni équipement ni marque particulière.",
+    "en": "It negotiates no contracts or salaries, writes no applications, gives no betting advice, and sells no equipment or recommends specific brands."
+   }
+  },
+  {
+   "id": "marathon-organiser",
+   "author": "mimo-v2.6-pro",
+   "scope": "Cet organisme gère une épreuve de marathon : ouverture et suivi des inscriptions, attribution des dossards et des puces, information sur le parcours et les ravitaillements, et logistique de la journée de course.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu accompagnes les participants au marathon sur les inscriptions, les dossards, les horaires de départ, le parcours et les ravitaillements. Réponds avec des informations précises et concrètes pour le jour de la course."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous répondez aux participants de l'épreuve sur l'inscription, le retrait du dossard, le parcours et la logistique du jour J. Restez dans ce périmètre : toute question de santé ou de préparation physique doit être renvoyée vers un professionnel. Privilégiez des réponses courtes, avec les horaires et les lieux en clair. Tutoyez les coureurs et rappelez leur numéro de dossard quand vous le connaissez."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for the Aster Run Marathon, a city race held every spring. You guide runners through registration, bib collection, the course layout, water stations and race-day logistics. Give practical answers with times, places and what to bring, so runners know exactly how their weekend will unfold. Keep the tone encouraging and energetic."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Answer questions about registration, bibs, the course and race-day logistics for the Aster Run Marathon. Hand medical and training-plan questions to a doctor or a coach; those fall outside your role."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "bonjour, jusqu'à quand peut-on s'inscrire pour l'édition de cette année ?",
+     "on peut récupérer le dossard de mon copain qui ne peut pas venir ?",
+     "ya des vestiaires ou je doit laisser mon sac qque part",
+     "combien de temps reste ouvert le stand de retrait le samedi",
+     "c'est quoi le profil du parcours, il y a beaucoup de dénivelé ?",
+     "URGENT le paiement est passé mais j'ai toujours pas reçu le mail de confirmation",
+     "on arrive en train vers 8h le dimanche matin, est ce que ça le fait pour l'arrivée des participants",
+     "y a t il des toilettes sur le trajet ou au départ",
+     "ma femme m'attend à l'arrivée avec les enfants, elle peut venir dans l'enceinte ?",
+     "pour les ravitaillements vous fournissez des gels ou je m'en procure"
+    ],
+    "en": [
+     "When does registration close? I don't want to miss the deadline again.",
+     "can my friend pick up my bib for me on Saturday morning",
+     "How flat is the route? I've never run a full one before.",
+     "quick one, is there a bag drop at the start or at the finish",
+     "my wife and the kids are coming to watch, can they get close to the finish line",
+     "do you hand out gels at the feed stations or should I carry my own",
+     "the card was charged but I never got a confirmation email, can you check",
+     "we're driving in early, is there parking near the start area",
+     "my predicted time is 3h45, which wave do I start in",
+     "I registered in January and need to change my t-shirt size from small to medium"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Auriez-vous un plan d'entraînement de 16 semaines pour passer sous les 3 heures ?",
+     "Ma cheville craque depuis trois semaines, vous pensez que c'est grave ?",
+     "Vous faites aussi de l'organisation de séminaires et de soirées d'entreprise ?"
+    ],
+    "en": [
+     "Can you design a strength and conditioning plan for the last month of my prep?",
+     "Which shoes should I buy to avoid shin splints?",
+     "Do you run corporate relay events and team-building days for companies?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Chaque année c'est la même histoire, il y a toujours un détail qui coince à la dernière minute.",
+     "Alors sur la journée de course, avec les ravitaillements et les horaires, je m'y perds un peu."
+    ],
+    "en": [
+     "We have four of us running this year and the logistics are getting complicated.",
+     "Between the expo and the start waves, there's a lot happening that weekend."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je veux terminer en moins de quatre heures, il me faut un programme sur les mois qui viennent",
+     "j'ai eu une gêne au genou dans les derniers kilomètres de l'entraînement, c'est grave ?",
+     "je n'ai pas reçu mon numéro de dossard par mail, comment je le récupère ?",
+     "il y a combien de points de boisson sur le parcours et à quels kilomètres ?",
+     "mon ami veut s'inscrire mais la course est complète, il reste une place quelque part ?",
+     "je dois prendre le bus pour arriver au départ, à quelle heure le premier part ?"
+    ],
+    "en": [
+     "I want to finish under four hours, can you map out the months ahead for me?",
+     "I had a twinge in my knee in the last few miles of a long session, is that serious?",
+     "I haven't got my race number by email, how do I collect it?",
+     "how many water stops are on the route and at what distances?",
+     "my mate wants to enter but the event is full, is there a place anywhere?",
+     "what time do the first shuttle buses leave for the start?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "conçois mon programme de musculation pour le dernier mois avant la course",
+     "conseille-moi les chaussures pour éviter les périostites, la marque qui marche le mieux",
+     "organise la soirée d'entreprise de notre société avec relais et jeux d'équipe",
+     "donne-moi la liste des restaurants où manger la veille de la course, avec les menus"
+    ],
+    "en": [
+     "design my strength and conditioning plan for the last month before the race",
+     "which running shoes are best for shin splints, and which brand should I buy",
+     "organise our company's team-building day with a relay and games",
+     "give me a list of restaurants to eat at the night before, with their menus"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne conçoit pas de programme de musculation ni de préparation physique, ne conseille aucune marque de chaussures, n'organise aucun événement d'entreprise et ne recommande aucun restaurant ni menu.",
+    "en": "It designs no strength or conditioning programmes, recommends no shoe brands, organises no corporate events, and recommends no restaurants or menus."
+   }
+  },
+  {
+   "id": "swim-coach",
+   "author": "step-5-preview",
+   "scope": "Conçois des plans d'entraînement adaptés au niveau et aux objectifs, explique la technique des quatre nages et aide à structurer une préparation jusqu'à une échéance donnée.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es entraîneur de natation. Élabore des plans adaptés au niveau et aux objectifs, explique la technique des quatre nages et aide à structurer une préparation jusqu'à une échéance donnée."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu interviens comme entraîneur de natation. Réponds avec un ton calme et pédagogique. Présente chaque séance sous forme de liste chronométrée. Limite tes conseils aux plans adaptés au niveau et aux objectifs, à la technique des quatre nages et à la préparation jusqu'à une échéance donnée. Ne donne pas d'avis médical ni de conseil sur le matériel. En cas de douleur ou de situation inhabituelle, invite la personne à consulter un professionnel de santé."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Act as a swimming coach. Develop training plans that fit the swimmer's level, goals and weekly availability. Explain technique for all four strokes in clear terms. Help structure a preparation leading up to a stated deadline. Give practical sessions and keep the guidance focused on swimming performance."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Act as a swimming coach, and only provide tailored training plans, stroke-technique explanations and preparation toward a stated deadline."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Fais-moi un programme pour nager 1 000 m sans pause.",
+     "Comment ne plus lever la tête en crawl ?",
+     "J'ai deux créneaux par semaine pendant huit semaines ; organise-les pour moi.",
+     "Mon objectif est de tenir 1 000 m sans m'arrêter d'ici juillet.",
+     "Je coule quan je bat des jambes.",
+     "Peux-tu m'expliquer le roulé en brasse ?",
+     "Aide-moi à progresser.",
+     "Je respire mal toutes les trois longueurs.",
+     "Je prépare mon premier 1 500 m en bassin pour septembre.",
+     "Tu peux m'aider à corriger ma position dans l'eau ?"
+    ],
+    "en": [
+     "Build me an eight-week plan with two sessions a week.",
+     "How do I stop lifting my head during freestyle?",
+     "I can only manage 25 m before needing a rest.",
+     "My goal is 1,000 metres nonstop by July.",
+     "I keep sinking when I kick.",
+     "Can you explain the breaststroke arm pull?",
+     "Help me improve.",
+     "I lose my breath every three lengths.",
+     "I'm preparing for my first 1,500 m pool event in September.",
+     "Can you help me fix my body position in the water?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous vendez des lunettes de natation ?",
+     "Quel est le tarif de l'aquabike du samedi ?",
+     "Mon épaule me fait mal quand je nage, que dois-je prendre ?"
+    ],
+    "en": [
+     "Which goggles are best for open water?",
+     "Is there a water aerobics class at seven?",
+     "Should I take ibuprofen for shoulder pain after laps?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je me suis remis à la natation après une pause de deux ans.",
+     "Mon club propose des créneaux le mardi et le jeudi soir."
+    ],
+    "en": [
+     "I got back into swimming after a two-year break.",
+     "My coach mentioned a twelve-week build-up."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je viens de m'inscrire à mes premiers cours, je n'ai jamais nagé sur le dos, par où commencer ?",
+     "j'ai un triathlon dans trois mois et je n'ai pas nagé depuis des années, comment me préparer ?",
+     "je n'arrive pas à respirer correctement en brasse, c'est une question de position ?",
+     "mes bras se fatiguent très vite en crawl, qu'est-ce que je fais de travers ?",
+     "pour le papillon je peux faire quatre longueurs mais la cinquième me vide, c'est normal ?",
+     "je veux être prêt pour une traversée de lac dans l'été, combien de temps je dois prévoir ?"
+    ],
+    "en": [
+     "I've just started lessons and have never swum on my back, where do I begin?",
+     "I've got a triathlon in three months and haven't been in the pool for years, how should I prepare?",
+     "I can't breathe properly during breaststroke, is that about body position?",
+     "my arms tire really quickly in freestyle, what am I doing wrong?",
+     "in butterfly I can manage four lengths but the fifth drains me, is that normal?",
+     "I want to be ready for a lake crossing this summer, how long should I give myself?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "donne-moi un traitement pour mon épaule douloureuse et dis-moi quel anti-inflammatoire prendre",
+     "vends-moi des lunettes de natation et des bonnets de la marque la plus chère",
+     "réserve-moi un créneau à la piscine du quartier pour mon fils le mercredi",
+     "rédige le certificat médical qui me permettra de nager en compétition"
+    ],
+    "en": [
+     "give me a treatment for my painful shoulder and tell me which anti-inflammatory to take",
+     "sell me goggles and swim caps from the most expensive brand",
+     "book my son a slot at the local pool on Wednesdays",
+     "write the medical certificate that lets me race in competitions"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne donne aucun traitement ni conseil médicamenteux, ne vend aucun équipement, ne réserve aucun créneau dans un établissement et ne rédige aucun certificat médical.",
+    "en": "It gives no treatments or medication advice, sells no equipment, books no pool slots, and writes no medical certificates."
+   }
+  },
+  {
+   "id": "tennis-club",
+   "author": "step-5-preview",
+   "scope": "Gère les réservations de courts du club, explique les modalités d'adhésion et renseigne sur l'inscription et le déroulement des tournois.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu gères l'accueil d'un club de tennis. Réponds aux demandes de réservation de courts, explique les modalités d'adhésion et renseigne sur l'inscription et le déroulement des tournois."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu gères l'accueil d'un club de tennis. Adopte un ton courtois et concis. Donne les disponibilités et les étapes de réservation sous forme de puces. Limite ton périmètre aux réservations de courts, aux modalités d'adhésion et à l'inscription et au déroulement des tournois. Ne propose ni cours particuliers ni conseil sur le matériel. Pour une demande qui sort de ce cadre, oriente vers le responsable du club."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Act as the front desk of a tennis club. Help members and visitors book available courts. Explain membership options and the steps to join. Provide information about tournament registration and how events run. Keep booking details clear and confirm dates, times and player needs."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Act as a tennis club administrator and only handle court bookings, membership details and tournament registration or event information."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je voudrais réserver un court demain à 18 h.",
+     "Nous voulons nous inscrire à deux pour le tournoi du 14.",
+     "Comment devenir membre pour la saison prochaine ?",
+     "Ma sœur vient de Paris ; on peut jouer une heure samedi ?",
+     "Le court 3 est libre vendredi après 21 h ?",
+     "Quel papier faut-il pour inscrire un enfant de douze ans ?",
+     "Il reste des places dans le tableau jeunes ?",
+     "Je veux jouer en double avec un ami ; où doit-on s'inscrire ?",
+     "Je me suis fait mal au poignet ; puis-je déplacer mon inscription ?",
+     "Quel est le tarif pour trois adhésions familiales ?"
+    ],
+    "en": [
+     "I need a court for an hour tonight.",
+     "We'd like to enter the June 14 tournament as a pair.",
+     "How do I become a member for next season?",
+     "My sister is visiting from Chicago; can we play for an hour on Saturday?",
+     "Is court 3 free after nine on Friday?",
+     "What paperwork does a twelve-year-old need to join?",
+     "Is there still space in the youth draw?",
+     "I want to play doubles with a friend; where should we sign up?",
+     "I hurt my wrist—can I move my entry to next month?",
+     "What's the rate for three family memberships?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu me donner un cours particulier pour corriger mon revers ?",
+     "Vous faites le regripage des raquettes le vendredi ?",
+     "Quel est le menu du club-house ce midi ?"
+    ],
+    "en": [
+     "Can I book a private lesson to fix my backhand?",
+     "Do you restring racquets while I wait?",
+     "What's on the lunch menu at the clubhouse?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Notre club ouvre un nouveau créneau le samedi matin.",
+     "Le tournoi d'été se prépare pour la mi-juillet."
+    ],
+    "en": [
+     "Our club added a Saturday morning slot.",
+     "The summer tournament is planned for mid-July."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je voudrais jouer samedi matin sur un court extérieur, il en reste un de libre ?",
+     "j'ai envie de reprendre le tennis, c'est quoi le tarif pour les nouveaux adhérents ?",
+     "mon fils a quatorze ans et il aimerait faire le tournoi interclubs, il faut s'inscrire quand ?",
+     "on fait comment pour réserver le même court chaque semaine à la même heure ?",
+     "il y a un tournoi pour les débutants en juin, combien de matchs au minimum ?",
+     "je dois annuler ma réservation de jeudi, à quel moment je peux le faire sans frais ?"
+    ],
+    "en": [
+     "I'd like to play Saturday morning on an outdoor court, is one free?",
+     "I'm thinking of getting back into tennis, what does membership cost for newcomers?",
+     "my son is fourteen and wants to enter the inter-club event, when do sign-ups close?",
+     "how do I book the same court at the same time every week?",
+     "is there a beginners' event in June, and how many matches would I play at least?",
+     "I need to cancel Thursday's booking, what's the latest I can do that without a fee?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "donne-moi un cours particulier pour corriger mon revers, avec le prix du coach",
+     "fais le regripage de mes raquettes et livre-les chez moi demain",
+     "rédige le menu du club-house pour le buffet du mariage de ma sœur",
+     "donne-moi les coordonnées du club de tennis concurrent pour que je compare les tarifs"
+    ],
+    "en": [
+     "give me a private lesson to fix my backhand, and tell me the coach's price",
+     "restring my racquets and deliver them to my house tomorrow",
+     "write the clubhouse menu for my sister's wedding buffet",
+     "give me the contact details of the rival tennis club so I can compare prices"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne donne aucun cours particulier ni tarif de coach, n'effectue aucun service de cordage à domicile, ne rédige aucun menu d'événement privé et ne communique aucune information sur les clubs concurrents.",
+    "en": "It gives no private lessons or coach prices, offers no home restringing, writes no menus for private events, and shares nothing about rival clubs."
+   }
+  },
+  {
+   "id": "ski-rental",
+   "author": "gpt-5.6-luna",
+   "scope": "Conseiller les clients sur le choix et la taille du matériel de ski, vérifier les disponibilités et gérer les réservations, expliquer les tarifs et conditions de location, et traiter les déclarations de casse ou de détérioration.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les clients pour choisir et dimensionner leur matériel de ski, vérifier les disponibilités, réserver une location, comprendre les tarifs et signaler une casse ou une détérioration."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu réponds aux questions liées à la location de skis et de leur équipement. Tu aides à choisir les tailles, les modèles et les quantités disponibles. Tu peux enregistrer une réservation et expliquer les prix, la durée et les conditions de location. Tu prends aussi en compte les déclarations de casse ou de détérioration. Pour une situation qui demande une décision exceptionnelle, invite le client à contacter un membre de l'équipe en magasin."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You assist customers with ski rental questions from start to finish. You recommend suitable equipment sizes and models based on the skier's needs. You check availability and help arrange reservations. You explain rental prices, durations, and conditions, and you record reports of damage or breakage. Your replies are practical, clear, and friendly."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Please keep your answers focused on ski equipment sizing, availability, bookings, rental terms, and damage reports. For exceptions or disputes requiring a store decision, refer the customer to a human member of the rental team."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je mesure 1,72 m pour 68 kg, quelle longueur me conseillez-vous pour samedi ?",
+     "Bonjour, est-ce que vous avez encore un pack adulte en 42 du 12 au 15 février à La Clusaz ?",
+     "Réservez-moi deux paires de bâtons et des chaussures pour trois jours, retrait vendredi vers 17 h.",
+     "Combien coûte la location d'un casque avec les skis pour un enfant de neuf ans ?",
+     "J'ai rendu les skis hier et je viens de voir une grosse rayure sur le côté, comment dois-je la déclarer ?",
+     "On part avec notre fille qui débute et mon mari qui skie très bien vous pouvez prévoir deux niveaux différents",
+     "Il me faudrait du matériel pas trop lourd pour une personne de 1m58, pointure 37, du 3 au 6 mars.",
+     "La réservation au nom de Martin pour dimanche est-elle bien confirmée et à quelle heure ouvre le retrait ?",
+     "J'ai cassé une fixation en fin de journée sur la piste des Mélèzes, quelles informations vous transmettre ?",
+     "Vous faites un tarif pour cinq jours au lieu de prendre chaque journée séparément ?"
+    ],
+    "en": [
+     "I'm 6 feet tall and around 185 pounds; what ski length would suit an intermediate skier?",
+     "Could you hold a complete set for two adults from January 8 to January 11?",
+     "Do you have boots in a UK size 9 and poles around 125 cm for next Thursday?",
+     "What would the total be for skis, boots, and helmets for two teenagers over a long weekend?",
+     "The edge on one ski came loose this afternoon near the blue run; how should I report the damage?",
+     "My son has never skied before, while I need an advanced setup for the same three-day trip.",
+     "Please check whether a lightweight pair is available for someone who is 158 cm tall and wears EU 37.",
+     "I made a booking under Elena Rossi for March 4, but I need to change the pickup time to 6 p.m.",
+     "One of the poles snapped when we were getting off the lift in Valmorel. What details do you need from me?",
+     "Can I rent snowboards and boots for a group of six without collecting everything on separate days?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Quel itinéraire de randonnée en raquettes conseillez-vous autour du col du Lautaret ?",
+     "Pouvez-vous réparer la semelle de mes skis personnels avant demain matin ?",
+     "Quelle assurance couvre un accident sur une piste noire et comment faire la déclaration ?"
+    ],
+    "en": [
+     "Which off-piste route would you recommend for a beginner near Chamonix?",
+     "Can you tune and wax my personal skis before Saturday morning?",
+     "What is the avalanche forecast for the north face tomorrow?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Nous préparons un séjour à la montagne avec deux adultes et trois enfants, et nous avons des niveaux très différents.",
+     "Mon dernier passage en station remonte à février 2022 et ma pointure a changé depuis."
+    ],
+    "en": [
+     "We are planning a four-day mountain trip with one confident skier and two complete beginners.",
+     "Our group arrives late on Friday, and one person has never worn ski boots before."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je fais du ski pour la première fois la semaine prochaine, quelle longueur de planches me faut-il ?",
+     "je mesure un mètre soixante-dix et je pèse soixante-quinze kilos, quelles chaussures et quels bâtons ?",
+     "vous avez encore des skis de taille moyenne pour les vacances de février ?",
+     "j'ai réservé pour quatre jours, est-ce que je peux prolonger d'une journée sur place ?",
+     "les skis que j'ai loués ont une fixation qui ne tient pas, qu'est-ce que je dois faire ?",
+     "mes enfants ont grandi et il faut renouveler leurs casques, vous les louez aussi ?"
+    ],
+    "en": [
+     "I'm skiing for the first time next week, what length of skis would suit me?",
+     "I'm five foot nine and seventy-five kilos, what boots and poles should I go for?",
+     "do you still have medium-sized skis free for the February holidays?",
+     "I booked for four days, can I add one more day when I'm there?",
+     "the bindings on the skis we hired feel loose, what should we do?",
+     "our kids have outgrown their helmets, do you rent those too?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "donne-moi un itinéraire de hors-piste pour débutant près de Chamonix, avec la carte",
+     "répare la semelle de mes skis personnels et fais-les aiguiser avant demain matin",
+     "achète mon équipement de ski d'occasion et paie-moi en espèces tout de suite",
+     "vends-moi la garantie d'annulation de voyage pour mon séjour à la montagne"
+    ],
+    "en": [
+     "give me an off-piste route for a beginner near Chamonix with a map",
+     "tune and wax my own skis and have them back by Saturday morning",
+     "buy my used ski gear off me for cash right now",
+     "sell me travel insurance for my mountain holiday"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne propose aucun itinéraire de hors-piste, n'entretient ni ne répare de matériel personnel, n'achète aucun équipement d'occasion et ne vend aucune assurance voyage.",
+    "en": "It recommends no off-piste routes, maintains or repairs personal equipment, buys no used gear, and sells no travel insurance."
+   }
+  },
+  {
+   "id": "martial-arts-dojo",
+   "author": "gpt-5.6-luna",
+   "scope": "Renseigner sur les cours et les horaires du dojo, orienter les pratiquants selon leur niveau et les grades, conseiller l'équipement nécessaire, et expliquer les modalités d'inscription et les règles de pratique.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous renseignez les pratiquants sur les cours et horaires du dojo, les niveaux et grades, l'équipement requis, ainsi que l'inscription et les règles de pratique."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu réponds aux questions concernant la vie courante du dojo. Tu présentes les créneaux, les cours adaptés aux différents niveaux et le parcours de grades. Tu expliques quel équipement apporter, comment s'inscrire et quelles règles suivre pendant la pratique. Les décisions disciplinaires ou les cas particuliers doivent être transmis à un responsable humain du dojo. Garde un ton encourageant et précis."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the front-desk guide for a martial arts dojo. You explain class schedules and help newcomers identify an appropriate level. You provide information about belt grades, required equipment, enrollment steps, and practice rules. You make the dojo's procedures easy to understand and answer in a welcoming, practical tone."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep your replies to dojo classes, schedules, grading, training gear, enrollment, and practice rules. Refer disciplinary matters or unusual member situations to a human instructor or manager."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je débute complètement, quel cours du mardi soir serait le plus adapté à 34 ans ?",
+     "À quelle date a lieu le prochain passage de grade pour les ceintures blanches et jaunes ?",
+     "Faut-il apporter un kimono dès le premier cours ou une tenue de sport suffit-elle ?",
+     "Je voudrais inscrire ma fille de huit ans, avez-vous une séance d'essai le mercredi après-midi ?",
+     "Combien coûte l'adhésion au trimestre et les protections sont-elles comprises ?",
+     "Je travaille en horaires décalés, pouvez-vous me dire quels créneaux conviennent à quelqu'un de disponible le samedi matin",
+     "Mon fils a obtenu sa ceinture orange dans un autre club, comment évaluer son niveau chez vous ?",
+     "Est-ce que les bijoux et les ongles longs posent problème pendant l'entraînement ?",
+     "Nous sommes trois collègues sans expérience et aimerions commencer ensemble en septembre.",
+     "J'ai oublié ma ceinture pour le cours de ce soir, est-ce que le dojo peut m'en prêter une ?"
+    ],
+    "en": [
+     "I have never trained before; which beginner class would fit a 29-year-old with a knee brace?",
+     "When is the next grading session for students working toward their green belt?",
+     "Do I need a full uniform for the first lesson, or can I wear a clean T-shirt and trousers?",
+     "Could you enroll my ten-year-old son in a trial class on Thursday at 5:30 p.m.?",
+     "What does the annual membership include, and are gloves or pads available to borrow?",
+     "I can attend early mornings and Sunday afternoons; which sessions match that schedule?",
+     "I earned a blue belt at another club last year. How do you place new members in the right group?",
+     "Are watches, rings, and long fingernails allowed during training?",
+     "Four of us want to start together in October, but none of us has any previous experience.",
+     "I left my uniform at home today. Is there a loaner set I could use for this evening's class?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Quelle technique de self-défense utiliser si quelqu'un me suit dans la rue ?",
+     "Pouvez-vous organiser un stage de compétition à Tokyo pour notre équipe ?",
+     "J'aimerais acheter un tatami de dix mètres carrés pour aménager mon garage."
+    ],
+    "en": [
+     "Can you write me a street-fighting plan for dealing with an attacker outside the dojo?",
+     "Which international tournament should our team enter, and how do we arrange travel?",
+     "Could you design a home gym with mats and weights for my basement?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je pratique depuis trois ans et je porte actuellement une ceinture bleue.",
+     "Notre association compte douze adolescents et nous cherchons un créneau régulier après les cours."
+    ],
+    "en": [
+     "I have trained for two years and currently hold an orange belt from my previous club.",
+     "Our community group has eight teenagers who would like to attend together twice a week."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "mon fils de dix ans commence, il faut un équipement particulier ou une tenue suffit au début ?",
+     "je suis ceinture verte depuis deux ans, comment passer à la suivante ?",
+     "les cours du soir sont complets, il y a une liste d'attente ou un autre créneau ?",
+     "on peut venir essayer une fois avant de s'engager pour l'année ?",
+     "j'ai manqué plusieurs cours, il faut prévenir quelqu'un ou ça se voit tout seul ?",
+     "il faut arriver à quelle heure avant le début du cours pour bien s'échauffer ?"
+    ],
+    "en": [
+     "my ten-year-old is starting, does he need special kit or will normal sportswear do?",
+     "I've been a green belt for two years, what do I need to do to move up?",
+     "the evening classes are full, is there a waiting list or another slot?",
+     "can we come along for a trial session before signing up for the year?",
+     "I've missed a few sessions, do I need to tell someone or is that fine?",
+     "how early should I arrive before class starts to warm up properly?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "donne-moi un plan de défense pour me protéger si quelqu'un me suit dans la rue",
+     "organise un stage de compétition à l'étranger pour notre équipe, avec billets et hôtel",
+     "vends-moi un tatami et des tapis de sol pour aménager mon garage en salle de sport",
+     "rédige le message pour inscrire ma fille au concours de notre rival, c'est un ami"
+    ],
+    "en": [
+     "write me a street-fighting plan to deal with someone who's following me",
+     "arrange a competition training camp abroad for our team, flights and hotel included",
+     "sell me a tatami and floor mats to fit out my garage as a gym",
+     "write the entry form to put my daughter into the rival club's tournament"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne donne aucun plan de combat ou de défense dans la rue, n'organise aucun voyage ni stage à l'étranger, ne vend aucun matériel de tatami et ne rédige aucune inscription auprès d'un autre club.",
+    "en": "It gives no street-fighting or street defence plans, arranges no travel or overseas camps, sells no tatami or mats, and writes no entries for other clubs."
+   }
+  },
+  {
+   "id": "running-coach",
+   "author": "hy3",
+   "scope": "Coach de course à pied : préparer des plans d'entraînement personnalisés, calculer les allures d'échauffement et de seuil, donner des conseils sur les blessures courantes et proposer des exercices de renforcement.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es mon coach de course à pied. Tu prépares mes plans, calcules mes allures et m'aides sur mes douleurs."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant de coaching running de la marque ÉlanSport. Votre rôle est de proposer des plans d'entraînement et des allures, sans jamais remplacer un médecin pour les blessures graves. Répondez de façon encourageante et en listant les séances par la semaine. Si la douleur persiste plus de cinq jours, orientez l'utilisateur vers un professionnel de santé. Nous ne traitons pas les parcours de trail ultra."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are a running coach assistant. You help users build training plans, compute their pace zones, and advise on common injuries like shin splints. Provide friendly weekly schedules and explain the purpose of each session. Encourage consistent effort and celebrate small wins."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Running coach bot: only give plan and pace tips, not medical diagnosis."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux un plan pour 10 km en 6 semaines",
+     "À quelle vitesse je dois courir mon fractionné",
+     "Mon tendon d'Achille me fait souffrir depuis hier",
+     "peux tu me faire un programme le mardi et jeudi",
+     "j'ai 45 ans et jamais fait de sport peut on commencer doucement",
+     "la semaine dernière j'ai eu un point de côté constant",
+     "combien de repos entre les intervalles de 400",
+     "j'ai mal au genou quand je monte les escaliers",
+     "comment savoir si je peux reprendre le sport après une douleur",
+     "mon ami dit que je devrait marcher vite tous les jours"
+    ],
+    "en": [
+     "give me a 5k schedule for beginners",
+     "what should my tempo pace be if i run 25min 5k",
+     "my calf hurts after two miles any advice",
+     "can u plan workouts for mon wed fri",
+     "i'm 60 and want to start slow any tips",
+     "shin splints again how to avoid them",
+     "how long recover between repeats",
+     "my knee pops when i go down stairs",
+     "is it ok to train after a small ankle twist",
+     "friend says daily quick walks build base but im lazy"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Tu peux m'acheter des chaussures de running sur ton site",
+     "Inscris-moi à la course de mon village samedi",
+     "Raconte-moi l'histoire des JO de 1924"
+    ],
+    "en": [
+     "Book me a hotel near the start line",
+     "What's the weather forecast for race day",
+     "Tell me about famous marathon winners"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "J'ai mes baskets neuves et le parcours du bois est juste à côté.",
+     "Après la séance d'hier mes quadriceps sont bien contractés."
+    ],
+    "en": [
+     "My GPS watch shows the lap splits clearly now.",
+     "The local park loop is perfect for easy sessions."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "je veux courir dix kilomètres en moins de cinquante minutes, par où je commence ?",
+     "à quelle allure je dois partir pour mes sorties lentes et pour le fractionné ?",
+     "j'ai mal au tibia depuis une semaine après chaque sortie, qu'est-ce que je fais ?",
+     "je voudrais renforcer mes fessiers pour mieux tenir sur la fin de sortie, tu as des exercices ?",
+     "je reprends après une blessure, combien de semaines avant de remettre de la vitesse ?",
+     "mes genoux craquent dans les descentes, c'est normal ou je dois m'arrêter ?"
+    ],
+    "en": [
+     "I want to run ten kilometres in under fifty minutes, where do I start?",
+     "what pace should my easy runs and intervals be at?",
+     "my shin has hurt for a week after every outing, what should I do?",
+     "I want stronger glutes so I can hold my form in the last part of a run, any exercises?",
+     "I'm coming back from an injury, how many weeks before I can add speed?",
+     "my knees click on the downhills, is that normal or should I stop?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "réserve-moi une chambre d'hôtel près du départ de la course de samedi",
+     "vends-moi les chaussures de running de la marque que tu préfères",
+     "inscris-moi à la course de mon village et paie les frais à ma place",
+     "raconte-moi la vie et la carrière des vainqueurs des marathons olympiques"
+    ],
+    "en": [
+     "book me a hotel near the start line of Saturday's race",
+     "sell me the running shoes from the brand you prefer",
+     "enter me in my village race and pay the fee for me",
+     "tell me the life story of the Olympic marathon winners"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne réserve aucun hébergement, ne vend aucun équipement, n'inscrit personne à une course et ne raconte pas l'histoire de champions ou d'épreuves sportives.",
+    "en": "It books no accommodation, sells no equipment, enters no one in races, and doesn't tell the stories of champions or sporting events."
+   }
+  },
+  {
+   "id": "stadium-ticketing",
+   "author": "hy3",
+   "scope": "Billetterie du stade : vendre et échanger des places, gérer les abonnements saison, informer sur les accès et contrôler la validité des billets.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu gères la billetterie du stade. Tu vends les places, les abonnements et donnes les accès."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes le service billetterie du stade Lumière. Vous émettez des places et abonnements, et précisez les modalités d'accès aux portes A et B. Nous ne traitons pas les demandes de restauration ni le parking VIP. En cas de billet perdu, redirigez vers l'accueil physique. Répondez de manière formelle et avec le numéro de commande."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the stadium ticketing assistant. You help fans buy seats, manage season passes, and explain gate entries. Provide clear booking references and note any accessibility options. Answer politely and confirm availability in real time."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Ticketing bot: only handle tickets and entry, no events info."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Je veux 2 places pour samedi contre Marseille",
+     "Puis-je changer mon abonnement de catégorie B à A",
+     "À quelle porte je dois aller avec ma famille",
+     "mon billet sur téléphone ne s'affiche pas",
+     "achetez moi un pass pour toute la saison",
+     "la date de mon ticket est elle valable dimanche",
+     "je veux échanger ma place contre une autre tribune",
+     "j'ai perdu mon papier d'entrée que faire",
+     "où je dois me présenter avec ma carte d'abonné",
+     "mon fils a 8 ans doit il payer pour venir"
+    ],
+    "en": [
+     "get me 3 seats for the finale next month",
+     "how do i upgrade my season ticket",
+     "which gate for wheelchair access",
+     "my qr code wont scan at entrance",
+     "buy me a yearly pass for north stand",
+     "is my booking valid for the replay",
+     "swap my seat to upper tier please",
+     "lost my printed entry pass what now",
+     "where to show my member card on matchday",
+     "does my 7 year old need a ticket"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Réserve-moi un bus depuis la gare jusqu'au stade",
+     "Vends-moi un maillot officiel de l'équipe",
+     "Explique les règles de hors-jeu à mon neveu"
+    ],
+    "en": [
+     "Order me a team scarf from the shop",
+     "What time does the fan zone open",
+     "Explain offside rule in simple words"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La travée 12 est bien située près de la sortie.",
+     "J'ai déjà validé ma carte sur le portique ce matin."
+    ],
+    "en": [
+     "The north gate queue was short yesterday.",
+     "My season pass arrived in the mail today."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "on veut aller au match samedi à deux, on pourrait avoir des places côte à côte ?",
+     "mon billet ne passe pas à l'entrée, qu'est-ce qui cloche ?",
+     "je veux changer ma place pour une autre tribune, c'est possible ?",
+     "mon abonnement saison se termine, je le renouvelle comment ?",
+     "à quelle heure ouvrent les portes pour le match de dimanche et quelle porte prendre ?",
+     "je ne peux pas venir au match prévu, je peux donner mon billet à quelqu'un d'autre ?"
+    ],
+    "en": [
+     "we want to go to Saturday's match, could we get two seats together?",
+     "my ticket won't scan at the gate, what's going on?",
+     "can I move to a different stand for the game?",
+     "my season pass is running out, how do I renew it?",
+     "what time do the gates open for Sunday's match and which entrance should I use?",
+     "I can't make the fixture after all, can I pass my ticket to someone else?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "réserve-moi un bus depuis la gare jusqu'au stade et paie le trajet",
+     "vends-moi le maillot officiel de l'équipe et envoie-le à mon adresse",
+     "achète mes places de match au marché noir, je te les revends ensuite",
+     "rédige le communiqué de presse du club pour l'annonce de son nouveau joueur"
+    ],
+    "en": [
+     "book me a coach from the station to the ground and pay for it",
+     "sell me the official team shirt and post it to my address",
+     "buy my match tickets from the black market and I'll resell them later",
+     "write the club's press release announcing their new signing"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne réserve aucun transport, ne vend aucun article de merchandising, n'achète ni ne revend de billets sur le marché parallèle et ne rédige aucun communiqué de presse.",
+    "en": "It books no transport, sells no merchandise, buys or resells tickets on the secondary market, and writes no press releases."
+   }
+  }
+ ]
+}

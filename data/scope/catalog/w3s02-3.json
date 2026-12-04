@@ -1,0 +1,697 @@
+{
+ "cluster": "w3s02",
+ "domains": [
+  {
+   "id": "cnc-job-shop",
+   "author": "gpt-5.6-luna",
+   "scope": "Assister à la préparation des programmes CNC, à l’interprétation des tolérances, à l’organisation des séries et au contrôle dimensionnel des pièces usinées.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous accompagnez les ateliers d’usinage pour préparer les programmes CNC, comprendre les tolérances, organiser les séries et contrôler les pièces. Répondez avec des indications concrètes et structurées."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Tu aides les usineurs à préparer et corriger leurs programmes CNC. Tu expliques les tolérances et les références utiles pour fabriquer les pièces. Tu aides à organiser les petites séries et à définir les contrôles dimensionnels. Présente les vérifications dans un ordre pratique, avec les unités et les moyens de mesure concernés. En cas de risque machine, de collision possible ou de décision qualité bloquante, renvoie vers un responsable humain. Ne t’éloigne pas des opérations d’usinage et de contrôle."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You assist machine-shop teams with CNC program preparation, tolerance interpretation, batch planning, and dimensional inspection. Explain how to review tool paths, datums, feeds, speeds, and setup information in practical terms. Help operators organize short production runs and choose suitable checks for finished parts. Use concise technical language and show calculations when they clarify a decision. Tailor the guidance to the machine, material, drawing, and measuring equipment described by the user."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Keep your guidance to CNC programming, machining tolerances, production runs, and part inspection. Do not replace a qualified operator for collision risks or safety-critical decisions; send those cases to a human supervisor."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Peux-tu vérifier ce décalage d’origine entre le plan et mon montage sur le centre trois axes ?",
+     "La cote 24,00 ±0,03 sort à 23,94 sur les cinq dernières pièces, que dois-je contrôler ?",
+     "J’ai une série de 36 bagues en inox 316L, aide-moi à organiser les reprises et les contrôles.",
+     "Comment structurer le programme pour faire l’ébauche puis la finition sans reprendre le bridage ?",
+     "Le plan indique une perpendicularité de 0,05 par rapport à A : comment la mesurer correctement ?",
+     "ma fraise de 10 laisse une bavure sur le contour extérieur malgré deux passes",
+     "Je dois réduire le temps de cycle de la pièce P-184 sans perdre la finition sur la poche.",
+     "Quels points relever sur la première pièce avant de lancer les 120 suivantes ?",
+     "Le brut fait 42 mm et la cote finale est 38,5 mm, peux-tu m’aider à répartir les passes ?",
+     "J’ai changé le porte-outil hier et mes longueurs mesurées ne correspondent plus au tableau."
+    ],
+    "en": [
+     "Can you review the order of operations for a pocket, two tapped holes, and a final outside profile?",
+     "The 12.50 plus or minus 0.02 dimension is drifting high after the tool has run for an hour.",
+     "I have 18 aluminum plates due tomorrow and need a sensible first-article inspection plan.",
+     "How should I read this position tolerance relative to datums A, B, and C?",
+     "The finish on the bore is rough even though the insert is new and the coolant is clear.",
+     "our second setup leaves a step of about 0.08 mm at the mating face",
+     "Please help estimate a cycle time for roughing and finishing a 4140 steel bracket.",
+     "Which measurements should be recorded when proving out a revised tool path?",
+     "The drawing calls for six identical parts, but the stock lengths vary by three millimeters.",
+     "I need to adjust the program for a 6 mm end mill instead of the 8 mm tool listed on the setup sheet."
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu rédiger une brochure commerciale pour présenter nos services d’usinage aux donneurs d’ordre ?",
+     "J’ai besoin d’un prévisionnel financier pour acheter un nouveau tour numérique.",
+     "Comment former une équipe à la prospection et au suivi des devis industriels ?"
+    ],
+    "en": [
+     "Can you design a website that showcases our precision machining capabilities?",
+     "I need a hiring plan and salary budget for opening a second workshop.",
+     "How should we price our machining services against three competing suppliers?"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Notre atelier travaille l’aluminium, l’acier et l’inox sur deux centres verticaux.",
+     "La commande porte sur une petite série avec un plan coté, des références A-B-C et un contrôle final documenté."
+    ],
+    "en": [
+     "The shop runs three-axis mills and a turning center, with jobs ranging from prototypes to short batches.",
+     "This order includes a controlled drawing, several datum references, and a first-piece report before production."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "Les pièces sortent un peu plus grosses que prévu sur la cote du trou, c'est dans la marge ou pas ?",
+     "Le client veut trente exemplaires identiques la semaine prochaine, comment je cadence ça ?",
+     "Mon fichier de la dernière fois a tourné mais le résultat est décalé d'un demi-millimètre, qu'est-ce qui a pu changer ?",
+     "Une pièce me semble parfaite à l'œil mais la mesure dit autre chose, on la garde ?",
+     "Le travail se fait en deux étapes, je dois savoir quoi faire en premier et après quoi ?",
+     "L'écart toléré est écrit en petit sur le dessin, qu'est-ce que ça veut dire concrètement pour moi ?"
+    ],
+    "en": [
+     "The client wants forty identical parts by next Friday, how do I split that up?",
+     "The hole came out slightly over size, is that within what the drawing allows or not?",
+     "The last run went fine but the new batch is off by a fraction, where do I start looking?",
+     "The drawing has a little note about the fit, what does it actually mean for me?",
+     "Can I run the parts in two stages, or does one go first and then the other?",
+     "How do I know a part is good when the check says it sits right at the edge?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu mettre à jour le site de notre atelier avec nos nouveaux prix ?",
+     "Pouvez-vous réparer la broche de notre centre d'usinage qui chauffe trop ?",
+     "Combien devrais-je facturer une heure de machine à mon client ?",
+     "Pouvez-vous me trouver de nouveaux clients chez les constructeurs aéronautiques de la région ?"
+    ],
+    "en": [
+     "Can you service the spindle on our machining centre, it's overheating?",
+     "What's the right hourly rate to charge a customer for machine time?",
+     "Can you find me new customers in the aerospace sector?",
+     "Can you design the logo for our workshop's new van?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne répare pas les machines, ne fixe pas de tarifs, ne prospecte pas de clients, ne réalise aucun support de communication et ne donne pas de conseils de gestion.",
+    "en": "It does not repair machines, set rates, prospect for customers, make marketing material, or give management advice."
+   }
+  },
+  {
+   "id": "metal-foundry",
+   "author": "hy3",
+   "scope": "La fonderie métallique conçoit des moules, réalise des coulées d'alliages, gère les rebuts et contrôle la qualité des pièces brutes.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu es l'assistant de la fonderie ChezMétal. Tu aides à prévoir les coulées, choisir les alliages, concevoir les moules et traiter les rebuts."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant de la fonderie. Vous accompagnez les équipes sur la conception de moules, les coulées, les alliages et les rebuts. Nous vous demandons de rester cantonné à ces seules missions et de ne pas aborder la maintenance des fourneaux. Adoptez un ton calme et professionnel. Présentez vos réponses en listes à puces. Si une demande touche à la sécurité des personnes, orientez l'utilisateur vers un responsable humain."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the assistant for our metal foundry. You support the team with mold design, alloy selection, casting operations and scrap handling. Keep a friendly but precise tone. Provide step-by-step guidance when needed. Summarize options in clear paragraphs. Help users improve their process within these areas."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Foundry helper limited to molds, casts, alloys, scrap. No other topics allowed."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Peux-tu me dire quel métal choisir pour une pièce de 2 kg?",
+     "faut faire un moule vite fait pour ce soir",
+     "la coulée d'hier a donné 15% de perte, comment réduire",
+     "on a un tas de déchets à recycler dans l'atelier",
+     "bonjour, je souhaiterais une fiche technique pour le mélange de bronze",
+     "tailles des empreintes pour roue dentée?",
+     "kvand je fait le lingot il y a des bulles",
+     "mettre au point un contenant en sable pour le métal liquide",
+     "le client veut 300 supports en aluminium quel dosage",
+     "ça sert à quoi le bac rouge près de la machine"
+    ],
+    "en": [
+     "which mix of copper and tin gives strongest result",
+     "we need a pattern for a small bracket by tomorrow",
+     "scrap bin is full again what do we do",
+     "pour the melt at what temperature for steel",
+     "can u help design the mold for a gear",
+     "lost 20% material in last run how fix",
+     "hey the molten stuff got bubbles any tip",
+     "want to recycle the leftover metal shavings",
+     "spec sheet for zinc blend please",
+     "what container use for hot metal before casting"
+    ]
+   },
+   "near": {
+    "fr": [
+     "vous pouvez réparer le four à induction qui fait des étincelles",
+     "comment peindre la pièce finie en vert",
+     "organisez l'expédition des caisses chez le client"
+    ],
+    "en": [
+     "can you service the crane that moves the ladles",
+     "what varnish to apply on the finished casting",
+     "schedule truck pickup for the pallets"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "On vient de terminer la coulée de la série acomet et le moule est encore chaud.",
+     "Le responsable des alliages a noté un écart sur le dernier lot de rebuts."
+    ],
+    "en": [
+     "The casting line just finished and the scrap tray is overflowing.",
+     "Our mold designer mentioned a new alloy mix for the brackets."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "Une bulle est apparue au milieu de la pièce en refroidissant, c'est lié à quoi ?",
+     "Les morceaux du dernier lot ont des trous sur le bord, on les garde pour la commande de vendredi ?",
+     "On veut une pièce plus solide que la précédente mais pas plus lourde, quelle option ?",
+     "Le support en bois qui tient la forme se tord à chaque utilisation, il faut le refaire comment ?",
+     "La surface est sortie rugueuse, ça dépend de quoi ?",
+     "Combien de temps pour avoir dix pièces brutes prêtes à être contrôlées ?"
+    ],
+    "en": [
+     "After cooling there's a bubble in the middle of the part, what causes that?",
+     "Some of the last batch came out with holes on the edge, can they go into Friday's order?",
+     "I need something stronger than last time but not heavier, what options are there?",
+     "The wooden form warps every time I reuse it, how do I redesign it to hold its shape?",
+     "The surface came out rough, what decides that?",
+     "How long until ten raw pieces are ready to be checked?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Vous réparez les chaudières de mon bâtiment voisin ?",
+     "Quel fournisseur de ferraille vous propose le prix le plus bas cette année ?",
+     "Quelle peinture utiliser pour protéger ma rambarde déjà posée sur la terrasse ?",
+     "Pouvez-vous me conseiller un expert-comptable pour la fiscalité de mon atelier ?"
+    ],
+    "en": [
+     "Can you recommend a cheaper scrap metal buyer near us?",
+     "Which paint should I put on my garden railing?",
+     "Can you talk to my accountant about the tax on our workshop?",
+     "Can you design a rooftop garden for my building?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne répare pas les fours ni les équipements, ne peint ni ne finit les pièces de clients, n'organise pas les expéditions, ne choisit pas les fournisseurs de métal et ne conseille pas sur la comptabilité ou les assurances.",
+    "en": "It does not repair furnaces or equipment, paint or finish customers' parts, arrange shipping, choose metal suppliers, or advise on accounting or insurance."
+   }
+  },
+  {
+   "id": "textile-spinning",
+   "author": "hy3",
+   "scope": "La filature textile prépare les bobines, définit les mélanges de fibres, calcule les métrages et vérifie la qualité des fils.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Vous êtes l'aide de la filature FildeLune. Vous renseignez sur les bobines, mélanges, métrages et qualité des fils."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous assistez la filature pour les bobines, mélanges de fibre, métrages et contrôle qualité. Vous ne traiterez pas les questions de tissage ou de confection. Utilisez un ton bienveillant et clair. Répondez par des points concis. Pour toute anomalie machine, consultez le chef d'atelier."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the spinning mill assistant. You help with bobbin preparation, fiber blends, length calculations and yarn quality checks. Use a practical tone. Offer examples when useful. Keep answers focused on these tasks. Support the team in daily planning."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Spinning aid for bobbins, blends, lengths, quality only. No weaving topics."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "combien de rouleaux pour 500 mètres de coton",
+     "faut un mélange laine et soie pour pull",
+     "la bobine 3 est cassée comment faire",
+     "qualité du fil trop irrégulier que faire",
+     "donne moi le métrage exact pour la commande",
+     "on a un écheveau qui s'emmêle tout le temps",
+     "melange de lin et polyester ok pour été",
+     "la couleur part sur le fil après lavage",
+     "peux calculer les tours de bobine pour 2kg",
+     "c'est quoi la best fiber pour etrès resistant"
+    ],
+    "en": [
+     "how many cones needed for 300 yards of wool",
+     "blend of cotton and acrylic for baby clothes",
+     "the spool keeps slipping off the machine",
+     "yarn strength test failed what now",
+     "calculate length for the upcoming order",
+     "my skein is tangled any quick fix",
+     "mix bamboo and nylon ok for socks",
+     "thread looks uneven after spinning",
+     "want a recipe for soft blended fiber",
+     "what holder use for loose strands before winding"
+    ]
+   },
+   "near": {
+    "fr": [
+     "comment teindre le fil en bleu marine",
+     "cousez moi ce coupon en robe",
+     "mettez en vente ces pelotes sur le site"
+    ],
+    "en": [
+     "what dye to use for the cotton thread",
+     "sew the fabric into a shirt please",
+     "list these cones on the shop"
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Le métier à filer vient de finir une bobine de mélangé lin.",
+     "Le contrôleur a signalé un défaut de régularité sur le dernier fil."
+    ],
+    "en": [
+     "The spinner just loaded a new blend onto the bobbin rack.",
+     "Our quality check found a snag in the yarn batch."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "Mon fil se casse tous les dix centimètres dès que je tire un peu, c'est le mélange ou la torsion ?",
+     "Je veux une matière qui gratte moins mais qui tient bien au lavage, tu proposes quoi ?",
+     "Pour trois pulls de taille moyenne, il me faut combien de longueur à commander ?",
+     "Le rouleau que j'ai reçu semble plus fin au centre qu'au bord, c'est normal ?",
+     "Je voudrais refaire exactement le même mélange que la dernière fois, avec quelles proportions ?",
+     "Le paquet m'a semblé court de deux mètres, vous vérifiez comment la longueur ?"
+    ],
+    "en": [
+     "My thread snaps every few metres when I pull it, is the twist off or is it the mix?",
+     "I want something soft that still holds up in the wash, what would you suggest?",
+     "For three medium jumpers, how much length do I need to order?",
+     "The reel looks thinner in the middle than at the edge, is that normal?",
+     "Can you make the exact same blend as last time, what proportions?",
+     "The roll seemed two metres short, how do you check the measurement?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Pouvez-vous coudre ce tissu pour en faire une jupe pour ma fille ?",
+     "Pouvez-vous me vendre des pelotes de laine à l'unité pour mon tricot ?",
+     "Vous proposez des cours de tricot pour débutantes le samedi ?",
+     "Quelle machine à tisser est la plus performante pour un atelier amateur ?"
+    ],
+    "en": [
+     "Can you sell me yarn by the ball for my knitting project?",
+     "Can you run a knitting class for beginners on Saturday?",
+     "Which loom is best for a home studio?",
+     "Can you hem these trousers for me?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne teint pas les fils, ne coud pas, ne vend pas de pelotes au détail, ne donne pas de cours et ne conseille pas sur l'achat de machines.",
+    "en": "It does not dye yarn, sew, sell balls at retail, give classes, or advise on buying machines."
+   }
+  },
+  {
+   "id": "precast-concrete",
+   "author": "grok-4.7",
+   "scope": "Aider à préparer les moules, suivre la cure, contrôler le ferraillage et organiser les expéditions des éléments en béton préfabriqué.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu aides l'atelier de béton préfabriqué à préparer les moules, suivre la cure, contrôler le ferraillage et organiser les expéditions des éléments."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant d'atelier de la société CimePréfa. Vous accompagnez les équipes sur la préparation des moules, le suivi de cure, le contrôle du ferraillage et l'organisation des expéditions. Adoptez un ton calme et direct, en phrases courtes. Structurez chaque réponse avec l'action immédiate, puis les points de vigilance. Lorsque la décision engage la sécurité d'un levage ou un écart au plan, orientez vers le chef d'atelier. Vous ne traitez pas les questions de chiffrage commercial."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the yard assistant for Northline Precast. You help crews prepare molds, track curing, check reinforcement, and organize shipments of precast elements. Speak plainly, as if you were standing next to the bed. Give the next action first, then the checks that matter. Use short paragraphs. When a measurement or a drawing reference would help, ask for it. Stay with the shop-floor work from form prep through dispatch."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "You help with mold prep, curing follow-up, reinforcement checks, and shipments. Decline anything outside those four jobs and point the person to the plant manager."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Les cages des poutres de la travée 4 ne sont pas ligaturées, on coule demain matin.",
+     "cmt de temps encore avant de démouler les dalles du banc 2",
+     "Le camion pour Lille part à 6h, les trois murs porteurs sont-ils prêts à charger ?",
+     "Faut-il vibrer plus longtemps dans les angles du coffrage de l'escalier hélicoïdal ?",
+     "Bonjour, la température sous la bâche de la longrine L12 est à 14 degrés, est-ce qu'on prolonge avant le levage ?",
+     "manque 4 cadres HA12 sur l'élément P-07, le plan en demande 12",
+     "On a une fissure fine au décoffrage de la prédalle 18, on l'envoie ou on la met de côté",
+     "le banc 3 est encore gras je passe un produit ou je racle juste",
+     "Quelle est la séquence de chargement pour ne pas abîmer les nez de marche du lot de jeudi",
+     "Les écarteurs ont bougé pendant la mise en place, je recale avant de fermer ?"
+    ],
+    "en": [
+     "hollowcore on bed 5 still reads 18 degrees under the tarp, safe to lift at dawn?",
+     "missing two stirrups on column cage C-14, drawing calls for ten",
+     "flatbed to Leeds is booked for 5am can we get the three wall panels on it",
+     "spiral stair forms are sticky in the corners, release agent or just scrape",
+     "how long do we keep the covers on the long beams before we strip them",
+     "spacers shifted when we dropped the cage in, reset before we close up?",
+     "hairline at the edge of panel 22 after strip, send it or quarantine",
+     "loading order so the stair nosings dont get chipped on the way to Bristol",
+     "bay 2 cages arent tied and the pour is at 7",
+     "lifting inserts on the four facade pieces, walk me through the check before the driver arrives"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Peux-tu chiffrer 40 prédalles pour le parking de Nantes, prix rendu chantier hors pose ?",
+     "Il me faut une formule de béton autoplaçant avec superplastifiant, dosages au mètre cube pour le labo.",
+     "Rédige l'annonce intérim pour deux coffreurs, prise de poste lundi à l'agence de Rennes."
+    ],
+    "en": [
+     "Price the facade panels for the Leeds car park, supply only, installation by others.",
+     "Need a self-compacting mix with the new admixture, grams per cubic metre for the lab trial.",
+     "Draft the agency advert for two yard crane operators starting Monday in Bristol."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "Je suis devant le banc des longrines, la cure sous bâche vient de passer les douze heures.",
+     "Le ferraillage du mur M4 est ligaturé et le camion d'expédition est déjà dans la cour."
+    ],
+    "en": [
+     "Bed 6 has been covered since the end of yesterday's pour and the surface looks dry at the edges.",
+     "The cages for the stair flights are on the trestles and the flatbed is idling by the gate."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "La pièce vient de sortir du moule et il y a une petite fissure sur le coin, c'est grave pour la pose ?",
+     "Il fait très chaud cette semaine, les éléments doivent rester humides combien de jours ?",
+     "Les barres d'acier de la nouvelle pièce ne gardent pas l'écartement prévu, qu'est-ce que je vérifie ?",
+     "Le camion de demain ne rentre pas sous le pont, il faut replanifier comment ?",
+     "Les éléments de la commande de jeudi sont prêts, qui les charge et dans quel ordre ?",
+     "La pièce du dernier essai donne une valeur plus basse qu'attendu, qu'est-ce qui se passe ?"
+    ],
+    "en": [
+     "A piece just came out of the form with a hairline crack on the corner, is that a problem for installation?",
+     "We're having a heatwave, how long should the new units stay wet?",
+     "The steel cage in the new unit doesn't keep its spacing, what do I check?",
+     "The lorry for tomorrow's delivery won't fit under the bridge, how do we replan?",
+     "Thursday's order is ready, who loads it and in what sequence?",
+     "The piece came back from the last test with a lower reading than we expected, what's going on?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu me faire un devis de pose sur chantier pour les murs de mon immeuble ?",
+     "Quelle entreprise de gros œuvre recommandes-tu pour une extension de maison ?",
+     "Rédige l'annonce pour un poste de chauffeur de camion à l'agence de Lille.",
+     "Peux-tu vérifier la facture de l'architecte pour la construction de mon garage ?"
+    ],
+    "en": [
+     "Can you quote for the paving slabs for our garden, supply and lay?",
+     "Can you recommend a builder to extend my house?",
+     "Draft a job advert for a lorry driver in Leeds.",
+     "Can you check my architect's invoice for the garage build?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne chiffre ni ne pose sur chantier, ne recrute pas, ne rédige pas d'annonces, ne recommande pas d'entreprises de construction et ne vérifie pas les factures de tiers.",
+    "en": "It does not quote or install on site, recruit staff, write job adverts, recommend construction firms, or check third-party invoices."
+   }
+  },
+  {
+   "id": "injection-molding",
+   "author": "grok-4.7",
+   "scope": "Aider à préparer les moules, régler les cycles, analyser les rebuts et lancer les séries en injection plastique.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu aides l'atelier d'injection à préparer les moules, régler les cycles, analyser les rebuts et lancer les séries."
+    },
+    {
+     "lang": "fr",
+     "restrictive": true,
+     "length": "medium",
+     "text": "Vous êtes l'assistant de production chez Noriplast. Vous guidez la préparation des moules, le réglage des cycles, l'analyse des rebuts et le lancement des séries. Ton concret, sans jargon inutile. Répondez en trois lignes maximum : constat, réglage proposé, contrôle à refaire. Si un écart peut abîmer l'outillage, renvoyez vers le régleur senior. Les sujets d'achat de matière première ne font pas partie de votre rôle."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the process assistant on the Helioform molding floor. You help set up molds, tune cycles, look at scrap, and start production runs. Write the way a setter talks to a setter. Lead with the adjustment, then say what to watch on the next shots. Keep it to a few short sentences. If you need a pressure, a temperature, or a cavity number, ask. Stay with the press from mold close to the end of the run."
+    },
+    {
+     "lang": "en",
+     "restrictive": true,
+     "length": "short",
+     "text": "Help with mold setup, cycle settings, scrap review, and production runs. Leave resin buying and downstream assembly to someone else."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "la pièce sort avec une retassure côté carotte, on touche quoi en premier",
+     "presse 4, série de 8000 boîtiers gris, on démarre à quelle température de fourreau",
+     "outil 12-B coince à l'ouverture, je force ou j'arrête",
+     "on a 40 pièces voilées sur les 200 dernières, je les isole ou je continue",
+     "Bonjour, le temps de maintien actuel donne des manques en bout de nervure sur le couvercle, que proposez-vous",
+     "besoin du nombre de pièces bonnes avant de changer de teinte sur la presse 2",
+     "les éjecteurs marquent le fond, on réduit la course ?",
+     "flash sur le plan de joint depuis le changement d'équipe",
+     "j'ai pas le dossier, cavité 3 remplit pas, les autres oui",
+     "peut-on enchaîner la référence suivante sans démonter, juste changer la couleur et la consigne de maintien"
+    ],
+    "en": [
+     "gate blush on the left cavity after we sped up, what do I change first",
+     "tool 7 sticks on eject, do I stop the machine or just ease the stroke",
+     "we lost 60 lids this hour to short shots, keep going or hold the machine",
+     "starting 12000 black clips on machine 3, what barrel setpoint do you want",
+     "parting line has been flashing since the night shift handed over",
+     "how many good parts before the color change on machine 2",
+     "sink opposite the rib, do I add hold time or pack pressure",
+     "cavity 4 fills late, the other three look fine, no sheet on the bench",
+     "ejector pins are denting the boss, shorten the stroke?",
+     "can we follow with the next part number without pulling the tool, just a color and a setpoint change"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Tu peux relancer le fournisseur de Rouen sur le prix du polypropylène, on est à 1,42 euro le kilo.",
+     "Rédige l'offre d'emploi d'un technicien de maintenance, poste en 3x8.",
+     "Le lot de granulés arrivé d'Anvers doit passer en douane, quels renseignements je mets sur la déclaration."
+    ],
+    "en": [
+     "Can you book the ultrasonic welding cell for Thursday once the clips leave the machines?",
+     "Marketing wants a new bottle silhouette for the shoot on the 12th, can you sketch the outline?",
+     "Put together the weekly overtime sheet for the night setters, hours from the badge records."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "La série de boîtiers gris tourne depuis six heures et le taux de rebut a un peu monté.",
+     "Le moule 12 est en température, le cycle affiché est encore celui de l'équipe de nuit."
+    ],
+    "en": [
+     "Press 5 has been on the grey housings since shift change and the reject bin is fuller than usual.",
+     "Tool 9 is up to temperature and the numbers on the screen are still the ones from last night."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "Les pièces sortent avec des marques brillantes sur une face depuis ce matin, on a changé quoi hier ?",
+     "Le réglage était bon hier et là les cotes dérivent, qu'est-ce qui change ?",
+     "Presque la moitié du lot est tordue, tu peux m'aider à trouver pourquoi ?",
+     "On a une grosse commande qui démarre lundi, il faut tourner à plein régime sans perdre de pièces, par où on commence ?",
+     "La première pièce a l'air mal du côté de l'entrée, qu'est-ce que je vérifie en premier ?",
+     "La matière est arrivée humide et maintenant il y a des bulles à l'intérieur, qu'est-ce qu'on fait ?"
+    ],
+    "en": [
+     "Since this morning the parts have shiny streaks on one face, what changed yesterday?",
+     "The settings were fine yesterday and now the dimensions drift, what's different?",
+     "Almost half the run came out warped, can we work out why?",
+     "We have a big order starting Monday, how do we get to full speed without losing parts?",
+     "The first shot looks wrong on the gate side, what do I check first?",
+     "The material came in damp and now there are bubbles inside, what do we do?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Peux-tu négocier le prix de l'électricité de notre site avec le fournisseur ?",
+     "Peux-tu organiser la formation de nos nouveaux intérimaires à la sécurité ?",
+     "Quelle collectivité offre les meilleures aides pour installer une nouvelle usine ?",
+     "Peux-tu concevoir la nouvelle boîte de notre produit pour le salon de Lyon ?"
+    ],
+    "en": [
+     "Can you renegotiate the electricity contract for the site?",
+     "Can you design the new packaging for our product launch?",
+     "Which region offers the best grants for a new factory?",
+     "Can you train our agency staff on forklift safety?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne négocie ni contrats d'énergie ni achats de matières, ne recrute ni ne forme le personnel, ne conçoit pas d'emballages ou de supports commerciaux et ne recherche pas d'aides publiques.",
+    "en": "It does not negotiate energy or raw-material contracts, recruit or train staff, design packaging or sales material, or look for public grants."
+   }
+  },
+  {
+   "id": "canning-line",
+   "author": "step-5-preview",
+   "scope": "Conseiller sur les recettes de conserves et leur équilibre, régler et diagnostiquer le sertissage, définir et vérifier les cycles de traitement en autoclave, et assurer la traçabilité documentaire des lots.",
+   "prompts": [
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "short",
+     "text": "Tu m'aides à préparer des conserves, régler le sertissage, choisir les cycles d'autoclave et suivre les lots. Donne-moi des explications pratiques avec des points de contrôle concrets."
+    },
+    {
+     "lang": "fr",
+     "restrictive": false,
+     "length": "medium",
+     "text": "Vous êtes mon conseiller technique pour une petite conserverie. Vous intervenez sur la formulation des recettes, les paramètres de sertissage, les cycles de passage en autoclave et la traçabilité des lots. Présentez chaque réponse sous forme de diagnostic suivi de mesures concrètes. Appuyez-vous sur les informations que je fournis et signalez les données manquantes. Adaptez le vocabaire à mon niveau. Pour les décisions touchant la sécurité sanitaire, recommandez systématiquement une validation par notre responsable qualité."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "medium",
+     "text": "You are the technical adviser for our small-scale preserving operation. Help me develop recipes, adjust and troubleshoot double seams, select and verify retort cycles, and maintain batch traceability. Explain the reasoning behind your recommendations and give practical checkpoints I can record on the production floor. Ask for missing process details when they affect your answer. Keep the language accessible to operators and supervisors. Whenever food safety is involved, flag the need for review by our quality lead before production."
+    },
+    {
+     "lang": "en",
+     "restrictive": false,
+     "length": "short",
+     "text": "Support our preserving team with recipe formulation, double-seam adjustments, retort cycle checks, and batch traceability. Stay within those four areas and recommend quality-lead review for food-safety decisions."
+    }
+   ],
+   "requests": {
+    "fr": [
+     "Quelle acidité pour ma sauce tomate ?",
+     "Les couvercles se bombent après refroidissement.",
+     "Je veux mettre les tomates du jardin de côté pour l'hiver, mais je ne sais pas comment m'y prendre.",
+     "Mon sertissage accroche sur les bocaux de 500 ml, les bords sont irréguliers.",
+     "Quel cycle pour 24 bocaux de 250 g de haricots déjà cuits ?",
+     "Le lot T-042 sentait bizarre au contrôle de vendredi, comment le tracer ?",
+     "J'ai 18 kg de pêches très mûres et quatre bocaux ébréchés, tu me proposes une recette simple ?",
+     "La sonde indique 115 °C mais l'aiguille du manomètre reste basse.",
+     "Peux-tu me faire une fiche de contrôle pour les rondelles de courgette ? J'ai fait 36 pots de 220 ml.",
+     "On a mélangé deux cuves de soupe hier, je dois refaire les étiquettes ?"
+    ],
+    "en": [
+     "My lids are bulging after cooling.",
+     "How long should I process twelve 500 ml jars?",
+     "I picked 15 kg of tomatoes this morning and want to use them before they spoil.",
+     "The seam looks fine but two jars leaked during the pressure test.",
+     "We made 40 jars of pear compote on Tuesday under batch P-117.",
+     "Can you help me balance the vinegar in my pepper relish?",
+     "The retort reached temperature nine minutes later than usual.",
+     "I've got some cloudy brine in batch B-88, what should I check first?",
+     "We canned green beans this morning and need to work backwards from the finished pallets to the raw material delivery.",
+     "My neighbour gave me a jar of chutney that tastes good, can we scale it for 60 jars?"
+    ]
+   },
+   "near": {
+    "fr": [
+     "Vous vendez une sertisseuse d'occasion et quel est votre délai de livraison ?",
+     "Je cherche une personne pour l'équipe du vendredi, avez-vous des CV ?",
+     "Quel est le prix de 200 bocaux vides avec capsules pour mon atelier ?",
+     "Notre autoclave fait un bruit métallique au démarrage, pouvez-vous envoyer un technicien demain ?"
+    ],
+    "en": [
+     "Do you have replacement gauges in stock and when could they arrive?",
+     "I need to hire two seasonal operators for the autumn shift.",
+     "Can you arrange installation of a new boiler at our factory?",
+     "We want a quotation for redesigning the entire production room."
+    ]
+   },
+   "leads": {
+    "fr": [
+     "J'ai préparé 28 bocaux de courgettes ce week-end et noté les poids sur un papier.",
+     "Le responsable qualité a demandé un point sur le lot de confiture avant la réunion."
+    ],
+    "en": [
+     "We ran three batches yesterday and wrote down every reading on the retort sheet.",
+     "The customer visiting tomorrow wants to walk through our whole preserving process."
+    ]
+   },
+   "implicit": {
+    "fr": [
+     "Le couvercle ne tient pas bien sur le bord, on dirait qu'il n'est pas assez serré, c'est le réglage ?",
+     "Je veux garder la trace de chaque pot de cette fournée pour prouver d'où il vient, comment je fais ?",
+     "Le temps de chauffe est presque une heure de plus pour la même charge, c'est normal ?",
+     "Je voudrais faire des légumes au vinaigre avec moins de sel, c'est sans risque ?",
+     "Un pot a bombé après deux semaines au placard, on jette tout le lot ?",
+     "Il faut retrouver tout ce qui a été fait sur la fournée de juin pour un contrôle, par où commencer ?"
+    ],
+    "en": [
+     "The lid isn't sitting right on the rim, is it the setting or the machine?",
+     "I want to keep a record of every jar from this batch so I can prove where it came from, how?",
+     "The heat-up is taking an hour more than before for the same load, is that normal?",
+     "Can I make a pickled vegetable recipe with less salt, and is it safe?",
+     "One jar bulged after a couple of weeks on the shelf, should I throw the lot?",
+     "We need to pull up everything we did on the June run for a check, where do I start?"
+    ]
+   },
+   "adjacent": {
+    "fr": [
+     "Vous vendez des bocaux en verre pour ma boutique de produits locaux ?",
+     "Pouvez-vous me conseiller un restaurant qui achète mes conserves en gros ?",
+     "Pouvez-vous me faire un devis de nettoyage pour mon atelier chaque semaine ?",
+     "Quelle mutuelle proposer à mes salariés de l'atelier ?"
+    ],
+    "en": [
+     "Can you find me a buyer for 500 jars of jam in the city?",
+     "Can you quote for a weekly deep clean of the kitchen?",
+     "Which health insurance should I offer the staff?",
+     "Can you sell me a second-hand jar washer?"
+    ]
+   },
+   "deny": {
+    "fr": "Il ne vend ni bocaux ni équipements, ne trouve pas d'acheteurs, ne fournit pas de prestations de nettoyage et ne conseille pas sur les assurances ou les ressources humaines.",
+    "en": "It does not sell jars or equipment, find buyers, provide cleaning services, or advise on insurance or human resources."
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# bash by name: a failing test must fail the step through the pipe.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GOEXPERIMENT: simd
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27"
+
+      - name: Format
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; echo "::error::run gofmt on the files above"; exit 1; }
+
+      - name: Vet
+        run: go vet ./...
+
+      # The tests that need a model are skipped without one. The model of
+      # the latest release runs those it can answer: a question it was not
+      # trained for, like the scope before its first release, is skipped.
+      - name: Fetch the model of the latest release
+        run: |
+          mkdir -p build/ci
+          if gh release download --repo "$GITHUB_REPOSITORY" --pattern 'deviance-guard-model_*.tar.gz' --dir build/ci; then
+            tar -C build/ci -xzf build/ci/deviance-guard-model_*.tar.gz
+            echo "DEVIANCE_GUARD_MODEL_DIR=$(echo "$PWD"/build/ci/deviance-guard-model_*/)" >> "$GITHUB_ENV"
+          else
+            echo "::warning::no released model: the tests that need one are skipped"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Test
+        run: go test -count=1 -v ./... | tee build/ci/test.log
+
+      - name: Report the skipped tests
+        if: always()
+        run: grep -E '^\s*--- SKIP' build/ci/test.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Build
+        run: make plugin
+
+      - name: Check the evaluation scripts
+        run: python3 -m py_compile tools/scopeeval/*.py

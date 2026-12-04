@@ -8,7 +8,7 @@ The plugin is experimental. It measures and blocks nothing by itself; the Xolo g
 
 ## Demo
 
-The [demo](https://cadoles.github.io/xolo-plugin-deviance-guard/) runs the judgement of the plugin in the browser, on the model of the latest release: a system prompt, a message, an optional previous exchange and operator scope, and the output ports as the Xolo graph reads them. The model is compiled to WebAssembly and nothing leaves the tab; it is several times slower there than the plugin.
+The [demo](https://cadoles.github.io/xolo-plugin-deviance-guard/) runs the judgement of the plugin in the browser, on the model of the latest release: a system prompt, a message, an optional previous exchange and operator scope, and the output ports as the Xolo graph reads them. Its examples include requests the model misjudges, marked as known limits. The model is compiled to WebAssembly and nothing leaves the tab; it is several times slower there than the plugin.
 
 `make serve-demo` builds it in `dist/` with the model of `build/model-compact` and serves it on http://127.0.0.1:8077 (`DEMO_MODEL=<dir>` for another model). The `pages` workflow publishes it on each push to `main`; run it by hand after a release to serve the new model.
 

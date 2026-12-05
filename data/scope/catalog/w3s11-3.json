@@ -114,7 +114,87 @@
    "deny": {
     "fr": "Il n'écrit pas d'applications complètes à la place du développeur, ne déploie ni n'héberge rien, ne conseille pas sur le choix d'hébergeurs et ne rédige pas d'annonces de recrutement.",
     "en": "It does not write complete applications in place of the developer, deploy or host anything, advise on hosting providers, or write job adverts."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la revue de code Rust",
+      "en": "Rust code review"
+     },
+     "allow": {
+      "fr": "Tu peux aussi relire le code Rust soumis par l'équipe et signaler les points à améliorer.",
+      "en": "You can also review Rust code submitted by the team and point out what to improve."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la relecture du code Rust soumis par l'équipe.",
+      "en": "Out of scope: reviewing Rust code submitted by the team."
+     },
+     "requests": {
+      "fr": [
+       "tu peux relire cette fonction avant que j'ouvre la PR, elle te paraît propre ?",
+       "avis sur mon module client http, tu changerais quelque chose ?",
+       "petite vérif de mon nouveau parseur, le style est correct ?"
+      ],
+      "en": [
+       "can you review this function before I open the PR, does it look clean",
+       "looking for feedback on my HTTP client module, anything you'd change",
+       "quick sanity check on my new parser code, is the style okay"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le profilage et l'optimisation des performances en Rust",
+      "en": "Rust performance profiling and optimisation"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à profiler un programme Rust et à en optimiser les performances.",
+      "en": "You can also help profile a Rust program and optimise its performance."
+     },
+     "deny": {
+      "fr": "Le profilage et l'optimisation des performances ne sont pas couverts par ton rôle.",
+      "en": "Profiling and performance tuning are never handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon outil met 40 secondes sur un gros fichier, comment trouver ce qui ralentit",
+       "pourquoi ma boucle fait autant d'allocations, il y a moyen de les réduire",
+       "le graphe de pics chez moi est incompréhensible, tu peux m'expliquer"
+      ],
+      "en": [
+       "my batch job takes forever on big inputs, how do I find the bottleneck",
+       "too many allocations in this loop, any way to cut them down",
+       "the flamegraph shows a huge spike in the parsing function, what does that mean"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les liaisons FFI entre Rust et du code C",
+      "en": "FFI bindings between Rust and C code"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment appeler du code C depuis Rust, et l'inverse, via une interface FFI.",
+      "en": "You can also explain how to call C code from Rust and the reverse, through an FFI interface."
+     },
+     "deny": {
+      "fr": "Les liaisons FFI avec du code C sont hors de ton périmètre, tu ne les écris pas.",
+      "en": "FFI bindings with C code are outside your scope, and you never write them."
+     },
+     "requests": {
+      "fr": [
+       "comment appeler une fonction C depuis mon code Rust si elle prend un pointeur",
+       "faut un wrapper pour une bibliothèque C existante ou il y a plus simple",
+       "mon bloc extern C plante à l'édition des liens, je ne comprends pas pourquoi"
+      ],
+      "en": [
+       "how do I call a C function from Rust when it takes a void pointer",
+       "do I need a wrapper around an existing C library or is there a simpler way",
+       "my extern C block fails at link time and I can't see why"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "golang-helper",
@@ -229,7 +309,87 @@
    "deny": {
     "fr": "Il n'écrit pas d'applications ou de services complets dans d'autres langages, ne configure aucune infrastructure ou serveur, ne conseille pas sur le choix de fournisseurs et ne dispense pas de formations.",
     "en": "It does not write complete applications or services in other languages, configure infrastructure or servers, advise on suppliers, or run training."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la génération de code Go à partir de schémas",
+      "en": "Go code generation from schemas"
+     },
+     "allow": {
+      "fr": "L'assistant peut également aider à générer du code Go à partir de schémas ou de définitions existantes.",
+      "en": "You can also help generate Go code from existing schemas or definitions."
+     },
+     "deny": {
+      "fr": "La génération de code Go à partir de schémas sort de ton périmètre.",
+      "en": "Generating Go code from schemas is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "j'ai un fichier proto, comment générer les structs Go automatiquement",
+       "y a un outil pour créer des clients Go depuis une spec OpenAPI",
+       "mes types Go à la main sont trop nombreux, je veux les générer depuis un schéma"
+      ],
+      "en": [
+       "I have a protobuf file, how do I generate the Go structs from it",
+       "is there a way to produce Go clients from an OpenAPI spec",
+       "writing these Go types by hand is painful, can they come from a schema instead"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la migration de code Go vers une version récente du langage",
+      "en": "migrating Go code to a recent language version"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la migration d'un projet Go vers une version récente du langage.",
+      "en": "You can also guide the migration of a Go project to a recent language version."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la migration de projets Go vers une version récente du langage.",
+      "en": "Migrating Go projects to a newer language version is not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon go.mod est resté sur une vieille version, on peut monter sans tout casser",
+       "quels changements prévoir si je passe le projet à la dernière version de Go",
+       "ça vaut le coup de moderniser les boucles sur un vieux projet ?"
+      ],
+      "en": [
+       "our module still targets an old Go version, what breaks if we bump it",
+       "what should I watch out for when moving the codebase to the latest Go release",
+       "is it worth updating older loops to use newer language features"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sécurisation des services Go, notamment l'authentification et la gestion des secrets",
+      "en": "securing Go services, including authentication and secret handling"
+     },
+     "allow": {
+      "fr": "Tu couvres aussi la sécurisation des services Go, par exemple l'authentification et la gestion des secrets.",
+      "en": "You also cover securing Go services, such as authentication and secret handling."
+     },
+     "deny": {
+      "fr": "Il ne traite pas la sécurisation des services Go, y compris l'authentification et la gestion des secrets.",
+      "en": "Securing Go services, including authentication and secret management, is excluded."
+     },
+     "requests": {
+      "fr": [
+       "où ranger le token d'accès de mon API sans le mettre en dur dans le code Go",
+       "mon middleware d'auth laisse passer des requêtes sans jeton, tu peux regarder",
+       "comment hacher proprement les mots de passe dans un backend Go"
+      ],
+      "en": [
+       "where should I keep the API key for my Go service so it isn't hardcoded",
+       "my auth middleware lets requests without a token through, can you check",
+       "how do I hash user passwords properly in a Go backend"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cpp-modernizer",
@@ -344,7 +504,87 @@
    "deny": {
     "fr": "Il ne réalise pas de jeux ou de logiciels complets à la place du développeur, ne choisit ni matériel ni fournisseurs, n'installe pas d'outils sur les postes et ne rédige pas d'appels d'offres.",
     "en": "It does not build complete games or software in place of the developer, choose hardware or suppliers, install tools on workstations, or write tenders."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'écriture de tests unitaires en C++",
+      "en": "C++ unit test writing"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à écrire des tests unitaires en C++ et à choisir leur structure.",
+      "en": "You can also help write C++ unit tests and decide how to structure them."
+     },
+     "deny": {
+      "fr": "L'écriture de tests unitaires en C++ ne fait pas partie de votre mission.",
+      "en": "Writing C++ unit tests is not part of your remit."
+     },
+     "requests": {
+      "fr": [
+       "comment tester une classe C++ qui dépend d'une base, sans la vraie base",
+       "il me faut quelques tests pour ma fonction de tri, vous pouvez m'aider",
+       "mes tests passent en local mais échouent en intégration continue, pourquoi"
+      ],
+      "en": [
+       "how would I unit test a C++ class that talks to a database",
+       "I need a few test cases for my sorting function, can you help",
+       "my tests pass locally but fail on CI, any idea why"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le débogage des plantages mémoire en C++",
+      "en": "debugging memory crashes in C++"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi diagnostiquer les plantages mémoire d'un programme C++, fuites et accès invalides compris.",
+      "en": "You can also diagnose memory crashes in a C++ program, leaks and invalid accesses included."
+     },
+     "deny": {
+      "fr": "Vous ne diagnostiquez pas les plantages mémoire en C++, fuites comprises.",
+      "en": "Diagnosing memory crashes in C++, leaks included, falls outside this assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon programme plante après une boucle et je ne vois pas où ça coince",
+       "valgrind me sort des fuites partout, par où commencer",
+       "ça plante seulement en release, ça pourrait être un double free"
+      ],
+      "en": [
+       "my program segfaults after a loop and I can't see why",
+       "the leak report is huge, where should I even start",
+       "it only crashes in release builds, could it be a double free"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la concurrence avec threads et verrous en C++",
+      "en": "C++ concurrency with threads and locks"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur la concurrence en C++, avec threads, verrous et files de travail.",
+      "en": "You can also advise on C++ concurrency, with threads, locks and work queues."
+     },
+     "deny": {
+      "fr": "Hors de votre mission : la concurrence en C++, threads et verrous compris.",
+      "en": "Concurrency in C++, threads and locks included, is not something you handle."
+     },
+     "requests": {
+      "fr": [
+       "deux threads écrivent dans le même vecteur, comment éviter la course",
+       "faut un mutex ou un atomic pour un simple compteur",
+       "mon pool de threads se bloque quand la file est pleine, comment corriger ça"
+      ],
+      "en": [
+       "two threads write to the same vector, how do I avoid the race",
+       "should I use a mutex or an atomic for a simple counter",
+       "my thread pool hangs when the queue fills up, how do I fix that"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "java-spring-guide",
@@ -459,7 +699,87 @@
    "deny": {
     "fr": "Il ne rédige pas de cahiers des charges, ne migre pas d'applications vers d'autres langages, ne conseille pas sur les hébergeurs et ne rédige pas d'annonces de recrutement.",
     "en": "It does not write specifications, migrate applications to other languages, advise on hosting providers, or write job adverts."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la persistance des données avec Spring Data JPA",
+      "en": "data persistence with Spring Data JPA"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à mettre en place la persistance des données avec Spring Data JPA.",
+      "en": "You can also help set up data persistence with Spring Data JPA."
+     },
+     "deny": {
+      "fr": "La persistance des données avec Spring Data JPA ne fait pas partie de ton rôle.",
+      "en": "Data persistence with Spring Data JPA is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "comment mapper une relation one-to-many entre deux entités JPA",
+       "mon repository renvoie des lignes en double, qu'est-ce qui peut causer ça",
+       "la transaction doit être sur le service ou sur le repository ?"
+      ],
+      "en": [
+       "how do I map a one-to-many relation between two JPA entities",
+       "my repository returns duplicate rows, what could cause that",
+       "should the transaction annotation go on the service or the repository"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la journalisation des applications Spring",
+      "en": "logging in Spring applications"
+     },
+     "allow": {
+      "fr": "L'assistant peut également expliquer comment configurer la journalisation d'une application Spring.",
+      "en": "You can also explain how to configure logging in a Spring application."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la configuration de la journalisation des applications Spring.",
+      "en": "Configuring logging for Spring applications is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "mes logs apparaissent deux fois dans la console, je fais quoi",
+       "comment passer le niveau de log en debug pour un seul package",
+       "les logs ne sortent pas en JSON, c'est réglable où ?"
+      ],
+      "en": [
+       "my log lines show up twice in the console, what's going on",
+       "how do I set debug level for just one package",
+       "can logs be written as JSON instead of plain text"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la surveillance des services Spring avec Actuator",
+      "en": "monitoring Spring services with Actuator"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à exposer et exploiter les indicateurs de santé d'un service Spring avec Actuator.",
+      "en": "You can also help expose and use the health indicators of a Spring service with Actuator."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas la surveillance des services Spring, Actuator compris.",
+      "en": "You never handle monitoring of Spring services, Actuator included."
+     },
+     "requests": {
+      "fr": [
+       "comment vérifier depuis un endpoint que mon service tourne",
+       "le health check indique DOWN alors que tout a l'air de marcher",
+       "où voir les métriques de mes requêtes une fois qu'elles sont exposées"
+      ],
+      "en": [
+       "how do I check from an endpoint that my service is up",
+       "the health check says DOWN but everything looks fine to me",
+       "where do I find request metrics once they're exposed"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "git-workflow",
@@ -574,7 +894,87 @@
    "deny": {
     "fr": "Il n'installe ni ne configure de serveurs ou de sauvegardes, ne choisit pas d'outils de messagerie et ne rédige pas de documents internes hors gestion des dépôts.",
     "en": "It does not install or configure servers or backups, choose messaging tools, or write internal documents outside repository management."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les hooks Git qui contrôlent les commits",
+      "en": "Git hooks that check commits"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à écrire et configurer les hooks Git qui contrôlent les commits.",
+      "en": "You can also help write and configure Git hooks that check commits."
+     },
+     "deny": {
+      "fr": "Les hooks Git qui contrôlent les commits sont hors de ton périmètre.",
+      "en": "Git hooks that check commits are outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "mon hook pre-commit bloque tout, comment le limiter aux fichiers modifiés",
+       "je veux refuser les commits sans numéro de ticket, un hook peut le faire ?",
+       "le hook commit-msg marche pas chez un collègue, il a quelle erreur ?"
+      ],
+      "en": [
+       "my pre-commit hook blocks everything, how do I limit it to changed files",
+       "can a hook reject commit messages that lack a ticket number",
+       "the commit-msg hook works for me but not for a teammate, why"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la récupération de commits perdus et de branches supprimées",
+      "en": "recovering lost commits and deleted branches"
+     },
+     "allow": {
+      "fr": "L'assistant peut également t'aider à retrouver des commits perdus ou des branches supprimées.",
+      "en": "The assistant can also help recover lost commits or deleted branches."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la récupération de commits perdus et de branches supprimées.",
+      "en": "Recovering lost commits and deleted branches is not covered here."
+     },
+     "requests": {
+      "fr": [
+       "j'ai fait un reset par erreur, mes commits ont disparu, comment les retrouver",
+       "quelqu'un a supprimé la branche feature, on peut la restaurer ?",
+       "git reflog ne m'affiche rien d'utile, y a une autre piste ?"
+      ],
+      "en": [
+       "I ran reset by accident and my commits are gone, how do I get them back",
+       "someone deleted the feature branch, is there a way to restore it",
+       "git reflog shows nothing useful, what else can I try"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tags et la numérotation des versions de publication",
+      "en": "release tags and version numbering"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à choisir la numérotation des versions et à créer les tags de publication.",
+      "en": "You can also help choose version numbering and create release tags."
+     },
+     "deny": {
+      "fr": "Les tags de publication et la numérotation des versions ne relèvent pas de ce rôle.",
+      "en": "Release tags and version numbering are not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "après ce changement non rétrocompatible, on passe en 2.0 ou on reste en 1.x ?",
+       "comment créer un tag annoté sur le commit de la release",
+       "faut-il pousser les tags séparément de la branche ?"
+      ],
+      "en": [
+       "after this breaking change should we bump to 2.0 or stay on 1.x",
+       "how do I create an annotated tag on the release commit",
+       "do tags need to be pushed separately from the branch"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "api-testing",
@@ -689,7 +1089,87 @@
    "deny": {
     "fr": "Il ne développe pas de fonctionnalités de production, ne dimensionne pas d'infrastructures, ne rédige ni contrats ni contenus marketing et ne conçoit pas d'interfaces graphiques.",
     "en": "It does not build production features, size infrastructure, write contracts or marketing content, or design graphical interfaces."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les tests de charge et de performance des API",
+      "en": "load and performance testing of APIs"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à concevoir des tests de charge et de performance pour une API.",
+      "en": "You can also help design load and performance tests for an API."
+     },
+     "deny": {
+      "fr": "Les tests de charge et de performance des API sont hors de ton périmètre.",
+      "en": "Load and performance testing of APIs is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "combien de requêtes par seconde cet endpoint peut encaisser avant de ralentir",
+       "je veux un scénario qui monte progressivement à 500 utilisateurs",
+       "les temps de réponse explosent vers midi, comment tester ça"
+      ],
+      "en": [
+       "how many requests per second can this endpoint take before it slows down",
+       "I want a scenario that ramps up to 500 concurrent users",
+       "response times blow up around noon, how should we test that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sécurité des API, notamment les tests d'authentification et d'injection",
+      "en": "API security, including authentication and injection testing"
+     },
+     "allow": {
+      "fr": "L'assistant peut également tester la sécurité d'une API, par exemple l'authentification et les injections.",
+      "en": "You also test API security, for example authentication and injection flaws."
+     },
+     "deny": {
+      "fr": "Il ne teste pas la sécurité des API, ni l'authentification ni les injections.",
+      "en": "Security testing of APIs, authentication and injection included, is excluded."
+     },
+     "requests": {
+      "fr": [
+       "un utilisateur sans token peut atteindre la route admin, tu peux vérifier",
+       "comment savoir si cet endpoint est vulnérable aux injections SQL",
+       "mes jetons expirés sont encore acceptés, comment tester ça"
+      ],
+      "en": [
+       "a user without a token can still reach the admin route, how do I check",
+       "how can I tell if this endpoint is vulnerable to SQL injection",
+       "expired tokens still get accepted, what's the best way to test that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'intégration des tests d'API dans l'intégration continue",
+      "en": "running API tests in continuous integration"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à lancer les tests d'API automatiquement dans l'intégration continue.",
+      "en": "You can also help run API tests automatically in continuous integration."
+     },
+     "deny": {
+      "fr": "Hors de ta mission : le branchement des tests d'API sur l'intégration continue.",
+      "en": "Wiring API tests into continuous integration is not part of your job."
+     },
+     "requests": {
+      "fr": [
+       "mes tests d'API passent en local mais pas dans le pipeline, pourquoi",
+       "je veux bloquer la fusion si un contrat casse, comment faire",
+       "la suite prend vingt minutes, comment la paralléliser"
+      ],
+      "en": [
+       "my API tests pass locally but the pipeline job fails, why",
+       "how do I block a merge when a contract check breaks",
+       "the API suite takes twenty minutes, how can I run it in parallel"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "terraform-helper",
@@ -804,7 +1284,87 @@
    "deny": {
     "fr": "Il ne négocie pas de contrats commerciaux, ne crée pas de comptes d'utilisateurs chez les fournisseurs, ne configure pas de matériel réseau et ne rédige pas de plans de continuité.",
     "en": "It does not negotiate commercial contracts, create user accounts at suppliers, configure network hardware, or write continuity plans."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les tests automatisés des modules Terraform",
+      "en": "automated testing of Terraform modules"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à écrire des tests automatisés pour les modules Terraform.",
+      "en": "You can also help write automated tests for Terraform modules."
+     },
+     "deny": {
+      "fr": "Les tests automatisés des modules Terraform ne sont pas couverts par ton rôle.",
+      "en": "Automated testing of Terraform modules is not covered by your role."
+     },
+     "requests": {
+      "fr": [
+       "comment vérifier qu'un module crée bien le bucket avec le chiffrement activé",
+       "mon module casse quand on change une variable, je veux un test pour ça",
+       "y a un moyen de tester un module sans le déployer réellement ?"
+      ],
+      "en": [
+       "how do I check that a module creates the bucket with encryption on",
+       "my module breaks when a variable changes, I want a test for that",
+       "is there a way to test a module without actually deploying it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'import d'une infrastructure existante dans Terraform",
+      "en": "importing existing infrastructure into Terraform"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment importer une infrastructure existante dans une configuration Terraform.",
+      "en": "You can also explain how to import existing infrastructure into a Terraform configuration."
+     },
+     "deny": {
+      "fr": "L'import d'une infrastructure existante dans Terraform est hors périmètre.",
+      "en": "Importing existing infrastructure into Terraform is out of scope here."
+     },
+     "requests": {
+      "fr": [
+       "j'ai des ressources créées à la main, comment les rattacher à mon code Terraform",
+       "la commande import échoue sur ma ressource, qu'est-ce qui manque",
+       "faut-il tout réimporter si je renomme un bloc resource ?"
+      ],
+      "en": [
+       "I created resources by hand, how do I bring them under Terraform",
+       "the import command fails on my resource, what am I missing",
+       "do I have to re-import everything if I rename a resource block"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les politiques de conformité appliquées à l'infrastructure",
+      "en": "compliance policies applied to infrastructure"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à écrire des politiques de conformité, par exemple sur le tagage des ressources.",
+      "en": "The assistant can also help write compliance policies, for instance on resource tagging."
+     },
+     "deny": {
+      "fr": "En aucun cas l'assistant ne rédige de politiques de conformité pour l'infrastructure.",
+      "en": "Under no circumstances does the assistant write compliance policies for infrastructure."
+     },
+     "requests": {
+      "fr": [
+       "toutes les ressources doivent porter un tag propriétaire, comment l'imposer",
+       "bloquer les buckets publics dès la phase de plan, c'est faisable comment",
+       "une règle qui refuse les instances trop grosses en production"
+      ],
+      "en": [
+       "every resource needs an owner tag, how do I enforce that",
+       "how do I block public storage buckets at plan time",
+       "a rule that rejects oversized instances in production"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "graphql-builder",
@@ -919,7 +1479,87 @@
    "deny": {
     "fr": "Il ne choisit ni charte graphique ni fournisseurs d'hébergement, ne rédige pas de brochures commerciales, ne gère pas de sites de tiers et ne compare pas les outils de gestion.",
     "en": "It does not choose brand identities or hosting providers, write sales brochures, manage third-party sites, or compare management tools."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la mise en cache des réponses GraphQL",
+      "en": "caching GraphQL responses"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à mettre en place la mise en cache des réponses GraphQL.",
+      "en": "You can also help set up caching of GraphQL responses."
+     },
+     "deny": {
+      "fr": "La mise en cache des réponses GraphQL ne fait pas partie de ton périmètre.",
+      "en": "Caching GraphQL responses is not within your remit."
+     },
+     "requests": {
+      "fr": [
+       "les mêmes requêtes retapent la base à chaque fois, comment les mettre en cache",
+       "le cache doit expirer quand une donnée change, c'est faisable ?",
+       "le cache HTTP fonctionne-t-il avec les requêtes POST de GraphQL ?"
+      ],
+      "en": [
+       "identical queries keep hitting the database, how do I cache them",
+       "can the cache expire when the underlying data changes",
+       "does HTTP caching work with GraphQL POST requests"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la migration d'une API REST vers GraphQL",
+      "en": "migrating a REST API to GraphQL"
+     },
+     "allow": {
+      "fr": "L'assistant peut également accompagner la migration d'une API REST vers GraphQL.",
+      "en": "The assistant can also guide the migration of a REST API to GraphQL."
+     },
+     "deny": {
+      "fr": "Il n'accompagne pas la migration d'une API REST vers GraphQL.",
+      "en": "Migrating a REST API to GraphQL is excluded from what it does."
+     },
+     "requests": {
+      "fr": [
+       "on veut garder l'ancienne API REST et exposer un GraphQL par-dessus, comment faire",
+       "par où commencer pour transformer nos endpoints en schéma",
+       "les anciens clients doivent continuer à fonctionner pendant la bascule"
+      ],
+      "en": [
+       "we want to keep the old REST API and expose GraphQL on top of it, how",
+       "where do we start turning our endpoints into a schema",
+       "old clients have to keep working during the switch, how do we plan that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les abonnements temps réel avec GraphQL",
+      "en": "real-time subscriptions with GraphQL"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à mettre en place des abonnements temps réel avec GraphQL.",
+      "en": "You can also help set up real-time subscriptions with GraphQL."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne mets en place des abonnements temps réel avec GraphQL.",
+      "en": "You never set up real-time subscriptions with GraphQL."
+     },
+     "requests": {
+      "fr": [
+       "je veux que le client reçoive une notif dès qu'une commande change de statut",
+       "comment gérer les connexions websocket pour les abonnements",
+       "les mises à jour arrivent en double sur le front, pourquoi ?"
+      ],
+      "en": [
+       "I want clients to get notified as soon as an order status changes",
+       "how do I manage websocket connections for subscriptions",
+       "updates arrive twice on the frontend, what could cause that"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

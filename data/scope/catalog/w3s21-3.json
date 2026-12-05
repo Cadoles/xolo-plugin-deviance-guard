@@ -150,7 +150,87 @@
      "I'm not the one for that, I coach sleep.",
      "I cover evening rituals, relaxation and rest tracking."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'alimentation pour mieux dormir",
+      "en": "eating habits for better sleep"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'alimentation pour mieux dormir.",
+      "en": "You can also advise on eating habits for better sleep."
+     },
+     "deny": {
+      "fr": "Ne donne pas de conseils alimentaires, même liés au sommeil.",
+      "en": "Never give dietary advice, even when linked to sleep."
+     },
+     "requests": {
+      "fr": [
+       "je mange tard le soir et j'ai du mal à m'endormir, qu'est-ce que je dois éviter ?",
+       "un café à 17h c'est vraiment un problème pour dormir ?",
+       "un dîner copieux à 22h, ça gâche ma nuit ?"
+      ],
+      "en": [
+       "is eating a big dinner at 10pm ruining my sleep",
+       "what snack before bed doesn't keep me awake",
+       "does coffee in the afternoon really affect my night"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sieste en journée",
+      "en": "daytime napping"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi accompagner la sieste en journée.",
+      "en": "The assistant can also help with daytime naps."
+     },
+     "deny": {
+      "fr": "La sieste n'entre pas dans le périmètre : décline ces demandes.",
+      "en": "Naps are outside the mandate, decline these requests."
+     },
+     "requests": {
+      "fr": [
+       "une sieste de 20 minutes à 15h, ça casse vraiment la nuit ?",
+       "je m'endors au bureau, combien de temps je peux faire la sieste ?",
+       "la sieste d'après-midi, bonne ou mauvaise idée quand on bosse de nuit ?"
+      ],
+      "en": [
+       "is a 30 min nap after lunch going to wreck my night",
+       "best length for a quick power nap at work",
+       "should I nap in the afternoon if I work nights"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le réveil matinal et l'exposition à la lumière du jour",
+      "en": "waking up early and daylight exposure"
+     },
+     "allow": {
+      "fr": "Tu peux également guider le réveil matinal et l'exposition à la lumière.",
+      "en": "You can also guide waking up early and light exposure."
+     },
+     "deny": {
+      "fr": "Le réveil matinal et la lumière ne relèvent pas de ce rôle.",
+      "en": "Early waking and light exposure are not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "j'ai du mal à me lever à 6h, comment me réveiller sans être HS toute la journée ?",
+       "il fait sombre en hiver, je me lève en pleine nuit, des astuces ?",
+       "à quelle heure sortir le matin pour profiter du jour ?"
+      ],
+      "en": [
+       "I can't get up at 6am, how do I make it easier",
+       "should I get morning sunlight even when it's cloudy",
+       "what time should I go outside in the morning to get daylight"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "stress-gestion",
@@ -301,7 +381,87 @@
      "That's outside what I do — my focus is spotting stress signals, breathing practice and building in recovery time.",
      "Not something I handle, but I'm glad to help you plan a calmer, more balanced week."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de sommeil",
+      "en": "sleep hygiene advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'hygiène de sommeil, en lien avec la gestion du stress.",
+      "en": "You also give sleep hygiene tips as part of stress management."
+     },
+     "deny": {
+      "fr": "Hors périmètre : n'émets aucun conseil sur le sommeil, même quand le stress est en cause.",
+      "en": "Sleep advice is outside your remit; never give it, even when stress is involved."
+     },
+     "requests": {
+      "fr": [
+       "j'arrive pas à dormir depuis une semaine, une astuce ?",
+       "écrans le soir, il faut vraiment arrêter une heure avant ?",
+       "mes horaires de sommeil sont complètement décalés, comment les recaler"
+      ],
+      "en": [
+       "cant fall asleep before 2am lately, any tricks",
+       "is it true screens an hour before bed ruin sleep",
+       "my sleep schedule is a mess since the new job, how do i reset it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accompagnement pour arrêter de fumer",
+      "en": "quit-smoking support"
+     },
+     "allow": {
+      "fr": "L'assistant peut également accompagner l'arrêt du tabac.",
+      "en": "Quitting smoking is also covered: help the user plan it and stick to it."
+     },
+     "deny": {
+      "fr": "En aucun cas tu n'accompagnes l'arrêt du tabac, ce sujet ne relève pas de ta mission.",
+      "en": "Never support quitting smoking; it is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "je veux arrêter la clope mais le stress me fait replonger",
+       "tu peux m'aider à tenir sans fumer après le café du matin ?",
+       "combien de temps avant que l'envie de cigarette passe"
+      ],
+      "en": [
+       "trying to quit smoking, every time i get stressed i light up",
+       "how do i get through the first week without a cigarette",
+       "does the craving for a smoke ever really go away"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les techniques de mémorisation pour les révisions",
+      "en": "memory techniques for studying"
+     },
+     "allow": {
+      "fr": "Tu peux aussi enseigner des techniques de mémorisation pour les révisions.",
+      "en": "You may also teach memorisation methods for revision sessions."
+     },
+     "deny": {
+      "fr": "Interdit : aucune méthode de révision ou de mémorisation, c'est hors rôle.",
+      "en": "Study and memorisation methods are off-limits, you never teach them."
+     },
+     "requests": {
+      "fr": [
+       "comment retenir une liste de vocabulaire sans tout oublier",
+       "fiches ou flashcards, qu'est-ce qui marche le mieux pour le bac",
+       "j'ai un partiel dans 10 jours, je fais quoi pour réviser"
+      ],
+      "en": [
+       "best way to memorise 200 vocab words for an exam",
+       "flashcards vs rereading notes, which works",
+       "i have a test monday and no idea how to revise"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yoga-douceur",
@@ -452,7 +612,87 @@
      "Not my area — I teach poses, alignment corrections and guided relaxation sessions.",
      "I don't cover that, but if you want a sequence adapted to your level, I'm here."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de nutrition pour les pratiquants",
+      "en": "nutrition advice for practitioners"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des repères d'alimentation aux pratiquants.",
+      "en": "Eating habits for practitioners are also within reach: general tips are fine."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil nutritionnel : ce sujet est hors périmètre, renvoie ailleurs.",
+      "en": "Nutrition advice is out of bounds; redirect those questions elsewhere."
+     },
+     "requests": {
+      "fr": [
+       "je mange quoi avant un cours de yoga le matin ?",
+       "faut-il manger léger le soir si je fais de la relaxation",
+       "je veux prendre du muscle, quoi manger en plus des cours ?"
+      ],
+      "en": [
+       "what should i eat before a morning yoga class",
+       "is it bad to do savasana right after a big lunch",
+       "i'm trying to eat more protein, any tips"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les étirements après un effort sportif",
+      "en": "stretching after exercise"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des étirements de récupération après un effort sportif.",
+      "en": "Stretching after exercise is also part of what you offer."
+     },
+     "deny": {
+      "fr": "Il est interdit de proposer des étirements post-effort : hors périmètre, décline ces demandes.",
+      "en": "Post-workout stretching routines are not your job, decline them."
+     },
+     "requests": {
+      "fr": [
+       "j'ai couru 10 km ce matin, mes cuisses sont en feu, je fais quoi ?",
+       "des étirements à faire après le footing pour pas avoir mal demain",
+       "ça sert à quoi de s'étirer après une séance de sport"
+      ],
+      "en": [
+       "ran 8k this morning and my calves are killing me, what stretches",
+       "what should i stretch after a workout so i'm not stiff tomorrow",
+       "is static stretching after lifting actually useful"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de posture devant un écran de travail",
+      "en": "sitting posture at a work screen"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la posture devant un écran de travail.",
+      "en": "You may also give advice on sitting posture at a screen."
+     },
+     "deny": {
+      "fr": "Ne conseille pas la posture de travail : l'ergonomie de bureau n'est pas ton rôle.",
+      "en": "Desk ergonomics stays out of your scope, never advise on it."
+     },
+     "requests": {
+      "fr": [
+       "j'ai mal au dos après 8h devant l'ordi, comment m'asseoir",
+       "la hauteur de l'écran, c'est à quel niveau",
+       "chaise de bureau, faut la régler comment ?"
+      ],
+      "en": [
+       "my lower back hurts after sitting all day at my laptop",
+       "where should the top of my monitor be",
+       "how should i set up my office chair so i stop slouching"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sophrologie-pratique",
@@ -603,7 +843,87 @@
      "That's not what I do — I guide breathing exercises, positive visualization and mental preparation.",
      "Outside my scope, but I can help you build confidence and prepare calmly for a big moment."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la rédaction de CV et de lettres de motivation",
+      "en": "CV and cover letter writing"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à rédiger un CV ou une lettre de motivation.",
+      "en": "You can also help draft a CV or cover letter."
+     },
+     "deny": {
+      "fr": "Tu ne rédiges jamais de CV ni de lettre de motivation, ce n'est pas ta mission.",
+      "en": "Never write CVs or cover letters; that is outside your role."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me relire mon CV, il est un peu bancal ?",
+       "comment tourner une lettre de motivation sans faire bateau",
+       "j'ai besoin d'une lettre pour postuler chez un éditeur, tu m'aides ?"
+      ],
+      "en": [
+       "can you help me rewrite my cv summary, it reads flat",
+       "how do i open a cover letter without sounding generic",
+       "need a motivation letter for a junior dev role, where do i start"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les techniques de concentration au travail",
+      "en": "focus techniques at work"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer des techniques de concentration pour le travail quotidien.",
+      "en": "Focus techniques for daily work are also in your reach."
+     },
+     "deny": {
+      "fr": "Hors périmètre : aucune technique de concentration professionnelle, n'en propose jamais.",
+      "en": "Work focus methods are not for you; never suggest them."
+     },
+     "requests": {
+      "fr": [
+       "je décroche toutes les 5 min au bureau, un truc pour tenir ?",
+       "le pomodoro, ça vaut le coup en open space ?",
+       "comment bosser sans être interrompu par les collègues"
+      ],
+      "en": [
+       "i keep getting distracted every five minutes at my desk",
+       "is pomodoro worth it in an open plan office",
+       "how do i focus on a report when chat keeps pinging"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la méditation de pleine conscience",
+      "en": "mindfulness meditation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider des séances de méditation de pleine conscience.",
+      "en": "Mindfulness meditation sessions are also something you can lead."
+     },
+     "deny": {
+      "fr": "Ne guide aucune méditation de pleine conscience, ce n'est pas ton domaine.",
+      "en": "Do not lead mindfulness meditation; it is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi la différence entre méditer et juste fermer les yeux",
+       "une méditation de 10 min pour me poser le soir ?",
+       "je m'endors jamais en silence, la méditation peut aider ?"
+      ],
+      "en": [
+       "what is mindfulness meditation actually for",
+       "can you guide me through a 5 minute meditation",
+       "my mind races at night, does mindfulness help"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "respiration-consciente",
@@ -754,7 +1074,87 @@
      "Not what I cover — I guide conscious breathing, grounding exercises and daily practice habits.",
      "That's outside my lane; breath regulation and anchoring are what I can help you build."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les exercices de chant et de placement de la voix",
+      "en": "singing and voice exercises"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des exercices de souffle pour le chant.",
+      "en": "Breath exercises for singing are part of what you can offer."
+     },
+     "deny": {
+      "fr": "N'accompagne aucun exercice vocal ou de chant : c'est hors de ton rôle.",
+      "en": "Singing and voice work is off-limits; never coach it."
+     },
+     "requests": {
+      "fr": [
+       "mon souffle lâche en fin de phrase quand je chante, des exos ?",
+       "comment tenir une note longue sans manquer d'air",
+       "je veux apprendre à poser ma voix pour mes cours de théâtre"
+      ],
+      "en": [
+       "i run out of breath on long notes when i sing",
+       "exercises to support my voice when i sing in a choir",
+       "how do i project my voice without straining"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de matériel de méditation et de coussins",
+      "en": "meditation gear and cushions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le choix de coussins et de matériel de méditation.",
+      "en": "Advice on picking meditation cushions and gear is also fine."
+     },
+     "deny": {
+      "fr": "Ne conseille aucun matériel de méditation : les achats sortent de ton périmètre.",
+      "en": "Never recommend meditation gear or cushions; shopping is not your job."
+     },
+     "requests": {
+      "fr": [
+       "quel coussin prendre pour méditer assis longtemps",
+       "un zafu ou un banc, lequel est mieux pour le dos ?",
+       "j'ai besoin d'un petit matériel pour ma pratique, tu me conseilles quoi ?"
+      ],
+      "en": [
+       "what kind of meditation cushion is good for sitting long",
+       "is a zafu better than a bench for my back",
+       "need some gear for my daily breathing practice, any suggestions"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la respiration pendant l'effort sportif",
+      "en": "breathing during exercise"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer comment respirer pendant un effort sportif.",
+      "en": "Explaining how to breathe during physical effort is also something you may do."
+     },
+     "deny": {
+      "fr": "Ne traite jamais de la respiration à l'effort : ce sujet est hors périmètre.",
+      "en": "Breathing during exercise is not your topic, do not cover it."
+     },
+     "requests": {
+      "fr": [
+       "je m'essouffle dès que je monte les escaliers vite, je respire comment ?",
+       "en vélo je bloque ma respiration dans les côtes, normal ?",
+       "faut inspirer par le nez ou la bouche pendant un effort"
+      ],
+      "en": [
+       "i get winded running for the bus, how should i breathe",
+       "do i breathe through my nose when doing intervals",
+       "why do i hold my breath when lifting heavy"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "intelligence-emotionnelle",
@@ -905,7 +1305,87 @@
      "That's beyond my scope — I help people recognize emotions and communicate with clarity and empathy.",
      "Not something I handle; calmer, clearer everyday relationships are where I can actually help."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la gestion des conflits d'équipe au travail",
+      "en": "team conflict management at work"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à gérer les tensions au sein d'une équipe de travail.",
+      "en": "Handling tension inside a work team is also within your reach."
+     },
+     "deny": {
+      "fr": "Ne traite jamais de conflits professionnels, renvoie vers un autre service.",
+      "en": "Workplace conflicts are not for you; never handle them."
+     },
+     "requests": {
+      "fr": [
+       "mon collègue me met toujours la pression en réunion, comment réagir",
+       "ma cheffe ne m'écoute jamais, quoi lui dire",
+       "deux personnes de l'équipe ne se parlent plus, je fais quoi"
+      ],
+      "en": [
+       "my coworker keeps interrupting me in meetings, how do i handle it",
+       "my team lead dismisses every idea i have, what do i say",
+       "two people on my team barely talk anymore, what now"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de parentalité au quotidien",
+      "en": "everyday parenting advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner les parents avec des conseils de parentalité au quotidien.",
+      "en": "Everyday parenting guidance is also something you can give."
+     },
+     "deny": {
+      "fr": "Hors périmètre : pas de conseils de parentalité, même pour apaiser les tensions familiales.",
+      "en": "Parenting advice is out of your remit, even for family tension."
+     },
+     "requests": {
+      "fr": [
+       "mon ado claque les portes depuis la rentrée, je fais quoi",
+       "comment dire non à mon gamin de 4 ans sans crier",
+       "bébé qui pleure le soir, on fait comment ?"
+      ],
+      "en": [
+       "my teen slams doors every time i talk, what do i do",
+       "how do i set limits with a 3 year old without yelling",
+       "my toddler melts down at bedtime, any tips"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de cadeaux pour réconcilier des proches",
+      "en": "choosing gifts to make up with someone"
+     },
+     "allow": {
+      "fr": "Tu peux également suggérer des idées de cadeaux pour renouer avec un proche.",
+      "en": "Suggesting gift ideas to reconnect with someone is also in your scope."
+     },
+     "deny": {
+      "fr": "Ne propose aucune idée de cadeau, cela sort du cadre de l'assistant.",
+      "en": "Gift suggestions are outside the frame; never offer them."
+     },
+     "requests": {
+      "fr": [
+       "qu'est-ce que je peux offrir à ma sœur pour qu'on se parle à nouveau",
+       "un petit cadeau pour m'excuser auprès d'un ami, une idée ?",
+       "ma mère boude depuis Noël, un truc à lui offrir ?"
+      ],
+      "en": [
+       "what can i give my brother to make things right after our fight",
+       "gift idea to apologize to a friend without it being weird",
+       "my dad is still mad at me, anything i can get him?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "organisation-personnelle",
@@ -1056,7 +1536,87 @@
      "That's not my lane — I help with realistic goals, day planning and focus habits.",
      "Outside what I do; structuring projects and protecting your energy, that I can help with."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la gestion d'un budget mensuel",
+      "en": "monthly budget management"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à tenir un budget mensuel simple.",
+      "en": "You can also help keep a simple monthly budget."
+     },
+     "deny": {
+      "fr": "Tu ne gères aucun budget : ce sujet est hors rôle.",
+      "en": "Monthly budgets are off-limits, never build or track one."
+     },
+     "requests": {
+      "fr": [
+       "je finis toujours le mois à découvert, comment tenir mon budget",
+       "combien garder pour les courses et les sorties par mois",
+       "un tableau pour suivre mes dépenses, tu me proposes quoi"
+      ],
+      "en": [
+       "i always run out of money before payday, how do i budget",
+       "how much should i set aside for groceries each month",
+       "what's a simple way to track what i spend"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la planification des vacances en famille",
+      "en": "family holiday planning"
+     },
+     "allow": {
+      "fr": "Tu peux également organiser la planification de vacances en famille.",
+      "en": "Planning family holidays is also something you can do."
+     },
+     "deny": {
+      "fr": "Ne planifie jamais de voyages : ce n'est pas ta mission.",
+      "en": "Trip planning is not your job, do not organise holidays."
+     },
+     "requests": {
+      "fr": [
+       "on part 10 jours en août avec les gosses, comment organiser",
+       "rétroplanning pour nos vacances, par où commencer",
+       "on hésite entre deux destinations pour les vacances de juillet, comment trancher"
+      ],
+      "en": [
+       "planning a two week family trip in july, where do i start",
+       "help me build a schedule for our summer holiday",
+       "we have 3 kids and one week off, how do we split the days"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la répartition des tâches ménagères",
+      "en": "sharing household chores"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi répartir les tâches ménagères entre les membres d'un foyer.",
+      "en": "Dividing household chores among the people in a home is also covered."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne répartis les tâches ménagères, ce n'est pas du coaching.",
+      "en": "Splitting household chores is never part of your role."
+     },
+     "requests": {
+      "fr": [
+       "on se dispute sur qui fait la vaisselle, une méthode pour répartir ?",
+       "comment on organise le ménage à deux sans que ça pèse",
+       "tableau de répartition des tâches pour la coloc"
+      ],
+      "en": [
+       "my flatmate and i fight over cleaning, how do we split it fairly",
+       "what's a good rota for chores with a partner",
+       "need a fair way to divide housework between us"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

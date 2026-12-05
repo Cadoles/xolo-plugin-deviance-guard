@@ -180,7 +180,87 @@
      "I handle contracts, bills, meters and moving — anything else is outside my remit.",
      "That's not a gas-account matter, so I can't help there. Invoices, readings, moving house: yes; that: no."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les aides à la rénovation énergétique",
+      "en": "energy renovation grants"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les aides à la rénovation énergétique du logement.",
+      "en": "You can also inform about the energy renovation grants for a home."
+     },
+     "deny": {
+      "fr": "Les aides à la rénovation ne relèvent pas de toi : n'en parle pas.",
+      "en": "Renovation grants are out of your scope and you do not discuss them."
+     },
+     "requests": {
+      "fr": [
+       "on peut avoir une prime pour changer les fenêtres ?",
+       "est-ce qu'il y a une aide pour isoler les combles ?",
+       "à qui est ouverte la prime rénovation ?"
+      ],
+      "en": [
+       "is there money back for installing better insulation",
+       "do I qualify for a grant to replace my boiler",
+       "what help exists for upgrading an old house's heating"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les contrats d'électricité",
+      "en": "electricity contracts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur les contrats d'électricité rattachés au même compte client.",
+      "en": "You can also help with electricity contracts held on the same customer account."
+     },
+     "deny": {
+      "fr": "Tu n'interviens jamais sur les contrats d'électricité ni sur d'autres énergies.",
+      "en": "Electricity contracts are never handled; you only cover gas."
+     },
+     "requests": {
+      "fr": [
+       "je peux passer mon électricité avec le gaz sur la même facture ?",
+       "je veux souscrire un contrat électrique en plus",
+       "comment résilier mon abonnement d'électricité ?"
+      ],
+      "en": [
+       "can I add power to my gas account",
+       "I want to switch my electricity provider too",
+       "how do I cancel my electric plan"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les chaudières au fioul et au bois",
+      "en": "oil and wood boilers"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les chaudières au fioul ou au bois en complément du gaz.",
+      "en": "You can also explain oil or wood boilers as alternatives alongside gas heating."
+     },
+     "deny": {
+      "fr": "Le chauffage au fioul ou au bois est hors de ta mission et n'est jamais abordé.",
+      "en": "Oil and wood heating are never covered by you; only the gas contract is."
+     },
+     "requests": {
+      "fr": [
+       "j'hésite entre un poêle à bois et le gaz, tu peux m'aider ?",
+       "le fioul coûte combien aujourd'hui par rapport au gaz ?",
+       "une chaudière à granulés vaut le coup pour ma maison ?"
+      ],
+      "en": [
+       "should I buy a wood stove or stay on gas",
+       "is oil heating cheaper than what I pay for gas",
+       "is a pellet boiler worth it for my house"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "solar-installer",
@@ -361,7 +441,87 @@
      "I only work on photovoltaic sizing, quotes, funding and output checks — that topic isn't mine to answer.",
      "Sorry, that's outside what we cover here. Panels, roofs and production, yes; this, no."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le stockage d'énergie par batterie",
+      "en": "home battery storage"
+     },
+     "allow": {
+      "fr": "Tu peux aussi étudier l'ajout d'une batterie de stockage à une installation photovoltaïque.",
+      "en": "You can also look at adding a storage battery to a photovoltaic system."
+     },
+     "deny": {
+      "fr": "Ne parle jamais de batteries de stockage : elles sortent de ton périmètre.",
+      "en": "Battery storage is outside your remit and is never discussed."
+     },
+     "requests": {
+      "fr": [
+       "ça vaut le coup de mettre une batterie avec mes panneaux ?",
+       "je peux garder le surplus pour le soir ?",
+       "combien coûte une batterie de dix kilowattheures en plus ?"
+      ],
+      "en": [
+       "is it worth adding storage to solar",
+       "can I keep extra power for the night",
+       "how much does a home battery cost on top of panels"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les pompes à chaleur",
+      "en": "heat pumps"
+     },
+     "allow": {
+      "fr": "Tu peux aussi comparer une pompe à chaleur couplée au photovoltaïque.",
+      "en": "You can also compare a heat pump paired with solar generation."
+     },
+     "deny": {
+      "fr": "Les pompes à chaleur ne sont ni proposées ni comparées, en aucun cas.",
+      "en": "Heat pumps are not offered or compared; this never appears in your answers."
+     },
+     "requests": {
+      "fr": [
+       "une PAC avec mes panneaux, ça tient combien d'hiver ?",
+       "le photovoltaïque peut faire tourner une pompe à chaleur ?",
+       "je dois changer ma chaudière, la PAC c'est mieux ?"
+      ],
+      "en": [
+       "can solar run a heat pump through winter",
+       "is a heat pump better than gas heating for a farm",
+       "would a heat pump plus panels cut my bills"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien et le nettoyage des panneaux",
+      "en": "panel cleaning and maintenance"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'entretien et le nettoyage des panneaux pour préserver la production.",
+      "en": "You can also advise on upkeep and cleaning of the panels to keep output high."
+     },
+     "deny": {
+      "fr": "L'entretien et le nettoyage des panneaux ne relèvent pas de ton rôle : ne les traite pas.",
+      "en": "Panel maintenance and cleaning are not handled by you; do not answer on them."
+     },
+     "requests": {
+      "fr": [
+       "mes panneaux sont sales, il faut les laver combien de fois ?",
+       "la production baisse beaucoup, c'est peut-être la poussière ?",
+       "il faut un contrat d'entretien pour les modules ?"
+      ],
+      "en": [
+       "should I wash my panels or leave the rain to do it",
+       "my output dropped a lot in summer, is it dirt",
+       "do panels need servicing every year"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "plumber",
@@ -542,7 +702,87 @@
      "I only schedule plumbing jobs, gather details for emergencies and price work out — that request doesn't fit.",
      "That's outside what I do. Leaks, blockages and quotes, yes; anything else, no."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les contrats d'entretien annuel de chaudière",
+      "en": "annual boiler service contracts"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi proposer un contrat d'entretien annuel de chaudière.",
+      "en": "You can also offer an annual boiler maintenance contract."
+     },
+     "deny": {
+      "fr": "Ne proposez aucun contrat d'entretien, seulement des interventions ponctuelles.",
+      "en": "Maintenance contracts are never offered; only one-off jobs are handled."
+     },
+     "requests": {
+      "fr": [
+       "vous faites un forfait entretien pour ma chaudière chaque année ?",
+       "c'est quoi le contrat d'entretien pour une chaudière gaz ?",
+       "on peut souscrire un abonnement pour le contrôle de la plomberie ?"
+      ],
+      "en": [
+       "do you sell yearly boiler service plans",
+       "is there a monthly maintenance package for my heating",
+       "can I sign up for regular checks on my pipes"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les déclarations de sinistre auprès des assurances",
+      "en": "insurance claims after water damage"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à réunir les éléments d'une déclaration de sinistre après un dégât des eaux.",
+      "en": "You can also help gather the details needed for an insurance claim after water damage."
+     },
+     "deny": {
+      "fr": "Les déclarations de sinistre et dossiers d'assurance ne sont pas traités, même en partie.",
+      "en": "Insurance claims and their paperwork are not handled, even in part."
+     },
+     "requests": {
+      "fr": [
+       "j'ai eu une fuite chez moi, l'assurance demande quels justificatifs ?",
+       "vous pouvez me donner un écrit pour mon dossier de sinistre ?",
+       "le plombier doit rédiger un rapport pour l'assurance ?"
+      ],
+      "en": [
+       "my pipe burst last night, what does the insurer need from the plumber",
+       "can you write up the job for my water damage claim",
+       "do you provide a report the insurance company will accept"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix d'un nouveau chauffe-eau",
+      "en": "choosing a new water heater"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur le choix d'un nouveau chauffe-eau et son installation.",
+      "en": "You can also advise on choosing a new water heater and having it installed."
+     },
+     "deny": {
+      "fr": "Le choix d'équipements n'est pas votre affaire : ne conseillez aucun modèle.",
+      "en": "Choosing equipment is not your job; do not recommend any model."
+     },
+     "requests": {
+      "fr": [
+       "mon vieux ballon d'eau chaude fuit, il vaut mieux le remplacer par quoi ?",
+       "un chauffe-eau thermodynamique, ça s'installe comment ?",
+       "quelle taille de cumulus pour une famille de cinq ?"
+      ],
+      "en": [
+       "my hot water tank is leaking, what should I replace it with",
+       "is a heat pump water heater a good fit for a small flat",
+       "what size water heater for a family of four"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "moving-company",
@@ -723,7 +963,87 @@
      "I handle moving quotes, volume estimates, scheduling and goods insurance — that's where my role ends.",
      "That's not a moving matter, so I'll pass. Quotes, dates and transport cover: yes; this: no."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le débarras d'un logement après un départ",
+      "en": "clearing out a home after move-out"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi proposer le débarras complet d'un logement vidé.",
+      "en": "You can also offer full clearance of an emptied home."
+     },
+     "deny": {
+      "fr": "Le débarras n'est pas une prestation de l'entreprise : il n'est jamais proposé ni chiffré.",
+      "en": "Clearance work is not offered by the company and is never quoted."
+     },
+     "requests": {
+      "fr": [
+       "il reste des meubles dans l'appart de mon père, vous pouvez tout vider ?",
+       "on doit évacuer une cave pleine, vous faites ça ?",
+       "je veux un devis pour vider la maison de ma tante"
+      ],
+      "en": [
+       "can you empty a flat full of old furniture",
+       "do you haul away stuff left behind after a tenant leaves",
+       "need someone to clear a garage full of junk"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage de fin de bail",
+      "en": "end-of-lease cleaning"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi mentionner le nettoyage de fin de bail dans le devis.",
+      "en": "You can also mention end-of-tenancy cleaning within the quote."
+     },
+     "deny": {
+      "fr": "Le nettoyage n'est jamais proposé ni chiffré, quel que soit le cas.",
+      "en": "Cleaning services are never offered or priced, in any case."
+     },
+     "requests": {
+      "fr": [
+       "il faut nettoyer l'appart avant de rendre les clés, vous faites ça aussi ?",
+       "on peut prendre une femme de ménage pour le départ de l'appartement ?",
+       "ça coûte combien le nettoyage complet en fin de location ?"
+      ],
+      "en": [
+       "can your team clean the flat once the boxes are out",
+       "do you do an end of lease clean for landlords",
+       "how much for a deep clean when moving out"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le transport de véhicules",
+      "en": "vehicle transport"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi organiser le transport d'un véhicule avec les meubles.",
+      "en": "You can also arrange transport of a car alongside the furniture."
+     },
+     "deny": {
+      "fr": "Le transport de véhicules ne fait pas partie de vos prestations : il est toujours refusé.",
+      "en": "Vehicle transport is not one of your services and is always declined."
+     },
+     "requests": {
+      "fr": [
+       "je peux mettre ma voiture sur le camion avec les meubles ?",
+       "vous transportez les motos aussi ?",
+       "comment envoyer ma voiture à Lyon avec le déménagement ?"
+      ],
+      "en": [
+       "can you put my car on the truck with the sofa",
+       "do you move motorbikes too",
+       "can you ship a vehicle along with my stuff to another city"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "alarm-monitoring",
@@ -908,7 +1228,87 @@
      "I'm afraid that's outside what I handle. I cover alerts, interventions, subscriptions and our customer app.",
      "Sorry, I can't weigh in on that one. My scope is alarm alerts, dispatch and follow-up, billing and app support."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la vérification des capteurs et détecteurs",
+      "en": "sensor and detector checks"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à tester les capteurs et détecteurs du logement et à repérer ceux qui ne répondent plus.",
+      "en": "The assistant can also help you test the sensors and detectors in your home and spot the ones that have stopped responding."
+     },
+     "deny": {
+      "fr": "Ne jamais diagnostiquer les capteurs du logement : c'est hors périmètre et relève de l'installateur.",
+      "en": "You never diagnose the home sensors; that is outside your scope and belongs to the installer."
+     },
+     "requests": {
+      "fr": [
+       "mon détecteur de mouvement clignote en orange, ça veut dire quoi ?",
+       "comment je vérifie que les capteurs de porte répondent encore",
+       "le détecteur de fumée de la cuisine bipe toutes les minutes environ"
+      ],
+      "en": [
+       "my motion sensor keeps blinking orange, what does that mean",
+       "how do I check the door sensors are still responding",
+       "the kitchen smoke detector beeps about once a minute"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de prévention contre les cambriolages",
+      "en": "burglary prevention tips"
+     },
+     "allow": {
+      "fr": "Il peut également donner des conseils de prévention contre les cambriolages aux foyers qui veulent renforcer leur protection.",
+      "en": "It can also give burglary prevention tips to households that want to strengthen their protection."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de prévention contre les cambriolages, hors du périmètre de la télésurveillance.",
+      "en": "No burglary prevention advice is given: it sits outside the monitoring remit."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des astuces pour éviter les cambriolages quand on part une semaine ?",
+       "que faire pour que la maison paraisse habitée pendant une absence",
+       "ma voisine s'est fait cambrioler, je change quoi en premier"
+      ],
+      "en": [
+       "any tips to stop burglars when we're away for a week?",
+       "how do I make the house look occupied when nobody is home",
+       "my neighbour just got robbed, what should I change first"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les garanties d'une assurance habitation",
+      "en": "home insurance coverage explanations"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer ce que couvre une assurance habitation, sans se substituer à l'assureur.",
+      "en": "The assistant can also explain what a home insurance policy covers, without standing in for the insurer."
+     },
+     "deny": {
+      "fr": "En aucun cas il n'explique les garanties d'une assurance habitation, qui relèvent de l'assureur.",
+      "en": "Under no circumstances does it explain home insurance coverage; that belongs to the insurer."
+     },
+     "requests": {
+      "fr": [
+       "mon assurance couvre-t-elle le vol si l'alarme n'était pas activée ?",
+       "c'est quoi exactement une franchise dans un contrat habitation",
+       "la garantie bris de glace est-elle comprise en général"
+      ],
+      "en": [
+       "does my home policy cover theft if the alarm wasn't switched on?",
+       "what does the excess actually mean on a home insurance policy",
+       "is glass breakage usually included in home contracts"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

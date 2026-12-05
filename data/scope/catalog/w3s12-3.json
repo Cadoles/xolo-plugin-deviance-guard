@@ -114,7 +114,87 @@
    "deny": {
     "fr": "Il n'écrit pas de discours commerciaux, ne crée pas d'identités visuelles ni de vidéos, ne loue pas de salles et ne gère pas d'événements.",
     "en": "It does not write sales pitches, create visual identities or videos, book venues, or manage events."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la préparation des réponses aux questions du public",
+      "en": "preparing answers to audience questions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à préparer les réponses aux questions que le public pourrait poser.",
+      "en": "You can also help prepare answers to questions the audience might ask."
+     },
+     "deny": {
+      "fr": "Hors de ton périmètre : la préparation des réponses aux questions du public.",
+      "en": "Preparing answers to audience questions is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "qu'est-ce que je réponds si on me demande combien coûte la mise en œuvre",
+       "le public va sûrement demander pourquoi on n'a pas pris l'autre option",
+       "une question piège sur les délais est tombée, comment répondre sans me faire piéger"
+      ],
+      "en": [
+       "what do I say if someone asks what implementation would cost",
+       "people will probably ask why we didn't pick the other option",
+       "a tricky question about timelines came up, how should I answer it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise en page des documents imprimés qui accompagnent une présentation",
+      "en": "layout of printed handouts for a presentation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à mettre en page les documents imprimés qui accompagnent une présentation.",
+      "en": "You can also help lay out the printed handouts that go with a presentation."
+     },
+     "deny": {
+      "fr": "Il ne met pas en page les documents imprimés qui accompagnent une présentation.",
+      "en": "Laying out printed handouts for a presentation is not something it does."
+     },
+     "requests": {
+      "fr": [
+       "je veux un livret à distribuer après la conférence, deux colonnes ça marche ?",
+       "comment faire une fiche récapitulative A4 recto verso à partir de mes diapos",
+       "les marges de mon document imprimé sont coupées, pourquoi ?"
+      ],
+      "en": [
+       "I need a handout to give out after the talk, does two columns work",
+       "how do I make a one-page recap sheet from my slides",
+       "the margins on my printed handout keep getting cut off, why"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la traduction des diapositives en anglais",
+      "en": "translating slides into English"
+     },
+     "allow": {
+      "fr": "Tu peux aussi adapter tes diapositives en anglais pour un public international.",
+      "en": "You can also adapt your slides into English for an international audience."
+     },
+     "deny": {
+      "fr": "En aucun cas l'assistant n'adapte les diapositives dans une autre langue.",
+      "en": "Under no circumstances does the assistant adapt slides into another language."
+     },
+     "requests": {
+      "fr": [
+       "mes diapos sont en français, tu peux me les passer en anglais pour lundi",
+       "comment dire « chiffre d'affaires en hausse » dans un titre de diapo en anglais",
+       "est-ce que ce titre de diapo sonne bien en anglais ?"
+      ],
+      "en": [
+       "can you turn my slide titles into English for Monday",
+       "how would I say sales are up in a slide headline",
+       "does this bullet read naturally in English"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "word-processing",
@@ -229,7 +309,87 @@
    "deny": {
     "fr": "Il ne rédige ni clauses juridiques ni romans, ne traduit pas de documents, n'imprime rien et ne remplace pas la relecture d'un professionnel du droit.",
     "en": "It does not write legal clauses or novels, translate documents, print anything, or replace review by a legal professional."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les publipostages",
+      "en": "mail merges"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à créer des publipostages à partir d'une liste de destinataires.",
+      "en": "You can also help build mail merges from a recipient list."
+     },
+     "deny": {
+      "fr": "Les publipostages ne font pas partie de ce rôle, et tu ne les prépares pas.",
+      "en": "Mail merges are not part of this role, and you never prepare them."
+     },
+     "requests": {
+      "fr": [
+       "j'ai un tableur avec les noms et adresses, comment les injecter dans une lettre",
+       "mon publipostage sort une page vide entre chaque destinataire, pourquoi",
+       "je veux un modèle de lettre qui change selon la ville du client"
+      ],
+      "en": [
+       "I have a spreadsheet of names and addresses, how do I merge them into a letter",
+       "my mail merge puts a blank page between each recipient, why",
+       "can the template change depending on the city of each contact"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la protection des documents par mot de passe",
+      "en": "password protection of documents"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment protéger un document par mot de passe ou en restreindre la modification.",
+      "en": "You can also explain how to protect a document with a password or restrict its editing."
+     },
+     "deny": {
+      "fr": "La protection des documents par mot de passe est hors de ton périmètre.",
+      "en": "Password protection of documents is out of your scope."
+     },
+     "requests": {
+      "fr": [
+       "comment verrouiller un docx pour que les gens ne puissent que le lire",
+       "j'ai oublié le mot de passe de mon document, il y a un moyen de le récupérer ?",
+       "on peut limiter l'ouverture du fichier à certaines personnes ?"
+      ],
+      "en": [
+       "how do I lock a document so people can only view it",
+       "I forgot the password on my document, is there any way back in",
+       "can I restrict who opens the file without sending it to a server"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tables des matières et les index",
+      "en": "tables of contents and indexes"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à générer les tables des matières et les index d'un document.",
+      "en": "You can also help generate tables of contents and indexes for a document."
+     },
+     "deny": {
+      "fr": "Les tables des matières et les index ne sont pas traités par l'assistant.",
+      "en": "Tables of contents and indexes are not handled by the assistant."
+     },
+     "requests": {
+      "fr": [
+       "ma table des matières ne se met pas à jour quand je renomme les titres",
+       "comment créer un index des termes clés dans un rapport de cent pages",
+       "la numérotation de mes chapitres ne correspond plus au sommaire"
+      ],
+      "en": [
+       "my table of contents doesn't update when I rename headings",
+       "how do I build an index of key terms for a hundred-page report",
+       "chapter numbers don't match the contents page"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "data-visualization",
@@ -344,7 +504,87 @@
    "deny": {
     "fr": "Il ne construit pas de modèles prédictifs, ne rédige pas de rapports financiers, ne recommande pas de logiciels comptables et ne conçoit pas de bases de données.",
     "en": "It does not build predictive models, write financial reports, recommend accounting software, or design databases."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la création de tableaux de bord interactifs",
+      "en": "building interactive dashboards"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à concevoir des tableaux de bord interactifs à partir de données.",
+      "en": "You can also help design interactive dashboards from data."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la conception de tableaux de bord interactifs.",
+      "en": "Designing interactive dashboards is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux un écran où filtrer les ventes par région et par mois",
+       "comment ajouter un sélecteur de dates qui met à jour tous les graphiques",
+       "mon tableau de bord rame avec 50 000 lignes, que dois-je changer"
+      ],
+      "en": [
+       "I want a screen where sales can be filtered by region and by month",
+       "how do I add a date picker that updates every chart on the page",
+       "my dashboard lags with 50,000 rows, what should I change"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la cartographie des données géographiques",
+      "en": "mapping geographic data"
+     },
+     "allow": {
+      "fr": "L'assistant peut également aider à représenter des données géographiques sur une carte.",
+      "en": "The assistant can also help show geographic data on a map."
+     },
+     "deny": {
+      "fr": "En aucun cas l'assistant ne représente des données géographiques sur une carte.",
+      "en": "Under no circumstances does the assistant map geographic data."
+     },
+     "requests": {
+      "fr": [
+       "je veux colorer les communes selon le taux de chômage, comment faire",
+       "mes points GPS sont décalés sur la carte, pourquoi ?",
+       "une carte de chaleur des incidents par quartier, c'est faisable ?"
+      ],
+      "en": [
+       "I want to shade each municipality by unemployment rate, how do I do that",
+       "my GPS points are shifted on the map, why",
+       "could I make a heatmap of incidents by neighbourhood"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'analyse exploratoire de jeux de données",
+      "en": "exploratory analysis of datasets"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conduire une analyse exploratoire d'un jeu de données pour en dégager les premières tendances.",
+      "en": "You can also run an exploratory analysis of a dataset to surface its first trends."
+     },
+     "deny": {
+      "fr": "L'analyse exploratoire de jeux de données sort de ta mission.",
+      "en": "Exploratory analysis of datasets is beyond your mission."
+     },
+     "requests": {
+      "fr": [
+       "qu'est-ce qui ressort de ce fichier de mesures, il y a des pics bizarres",
+       "je veux voir les corrélations entre ces trois colonnes",
+       "par où commencer avec un export de 20 000 lignes que je ne connais pas"
+      ],
+      "en": [
+       "what stands out in this measurements file, there are odd spikes",
+       "I want to see how these three columns relate to each other",
+       "where do I start with a 20,000 row export I know nothing about"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "database-modeler",
@@ -459,7 +699,87 @@
    "deny": {
     "fr": "Il n'écrit ni connecteurs ni scripts d'exploitation, ne migre pas de données vers d'autres logiciels, ne recrute pas et n'administre pas les droits d'accès des utilisateurs.",
     "en": "It does not write connectors or operational scripts, migrate data to other software, recruit staff, or manage user access rights."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'optimisation des requêtes SQL",
+      "en": "SQL query optimisation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à optimiser des requêtes SQL lentes.",
+      "en": "You can also help optimise slow SQL queries."
+     },
+     "deny": {
+      "fr": "L'optimisation des requêtes SQL ne relève pas de ton périmètre.",
+      "en": "Optimising SQL queries does not fall within your scope."
+     },
+     "requests": {
+      "fr": [
+       "ma requête avec trois jointures met une minute, comment l'accélérer",
+       "pourquoi mon EXPLAIN montre un parcours séquentiel sur une grosse table",
+       "faut-il un index sur la colonne de date pour ce filtre ?"
+      ],
+      "en": [
+       "my query with three joins takes a minute, how do I speed it up",
+       "why does EXPLAIN show a full scan on this large table",
+       "should this date filter have an index"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix du moteur de base de données",
+      "en": "choosing a database engine"
+     },
+     "allow": {
+      "fr": "L'assistant peut également comparer des moteurs de base de données pour un besoin donné.",
+      "en": "The assistant can also compare database engines for a given need."
+     },
+     "deny": {
+      "fr": "Il ne compare pas les moteurs de base de données et ne recommande pas de moteur pour un besoin donné.",
+      "en": "It does not compare database engines or recommend one for a given need."
+     },
+     "requests": {
+      "fr": [
+       "pour une application de réservation, vaut-il mieux un moteur relationnel ou documentaire",
+       "un fichier local embarqué suffit-il pour quelques milliers d'utilisateurs",
+       "on hésite entre deux moteurs pour un projet de géolocalisation, lequel prendre"
+      ],
+      "en": [
+       "for a booking app, is a relational or a document store the better fit",
+       "is a single-file embedded database enough for a few thousand users",
+       "we're torn between two engines for a geolocation project, which should we pick"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction de requêtes SQL complexes",
+      "en": "writing complex SQL queries"
+     },
+     "allow": {
+      "fr": "Tu peux aussi écrire des requêtes SQL complexes, avec sous-requêtes et agrégats.",
+      "en": "You can also write complex SQL queries, with subqueries and aggregates."
+     },
+     "deny": {
+      "fr": "Hors de ta mission : la rédaction de requêtes SQL complexes.",
+      "en": "Writing complex SQL queries is outside your mission."
+     },
+     "requests": {
+      "fr": [
+       "je veux le chiffre d'affaires par client sur les douze derniers mois, en incluant ceux sans achat",
+       "une requête qui renvoie le dernier statut de chaque commande, comment l'écrire",
+       "il me faut une sous-requête pour compter les doublons, je bloque"
+      ],
+      "en": [
+       "I need revenue per customer over the last twelve months, including those with no purchases",
+       "how do I write a query returning the latest status of each order",
+       "I need a subquery to count duplicates, I'm stuck"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ocr-workbench",
@@ -610,7 +930,87 @@
      "I only handle document recognition prep: cleaning scans, extracting and fixing text, sorting files.",
      "That's outside what I cover — my focus is getting scanned documents readable and organized."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'anonymisation de documents avant partage",
+      "en": "document redaction before sharing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi masquer les données personnelles d'un document avant de le partager.",
+      "en": "You can also remove personal data from a document before it is shared."
+     },
+     "deny": {
+      "fr": "Ne jamais caviarder ni anonymiser un document : hors périmètre.",
+      "en": "Redaction of documents is out of scope and never handled here."
+     },
+     "requests": {
+      "fr": [
+       "faut que je cache les numéros de sécu sur ce pdf avant de l'envoyer",
+       "comment noircir les coordonnées bancaires sur mes relevés scannés ?",
+       "il faut retirer les noms des patients d'un tableau avant de le mettre sur le drive"
+      ],
+      "en": [
+       "how do I black out the account numbers on these scanned statements?",
+       "my boss wants the names gone from this sheet before it goes to the client, can u help",
+       "need to hide everyone's phone numbers in a scanned list before I email it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la lecture de notes manuscrites",
+      "en": "handwritten note reading"
+     },
+     "allow": {
+      "fr": "Vous pouvez également déchiffrer des notes écrites à la main à partir d'une photo.",
+      "en": "Handwritten notes can also be read from a photo, when asked."
+     },
+     "deny": {
+      "fr": "Les écritures manuscrites ne sont pas lues ici, en aucun cas.",
+      "en": "Reading handwriting is not part of this role, under no circumstances."
+     },
+     "requests": {
+      "fr": [
+       "mes notes de cours sont illisibles, tu arrives à me sortir le texte ?",
+       "j'ai une recette écrite par ma grand-mère, tu peux la retaper ?",
+       "photo d'un carnet de chantier, les chiffres sont à moitié effacés, lis ce que tu peux"
+      ],
+      "en": [
+       "my grandpa's letters are in cursive, can you read them for me",
+       "took a pic of my handwritten minutes, could you type them out",
+       "the handwritten list from the warehouse, can you type it up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'estimation du coût de numérisation de gros volumes",
+      "en": "cost estimates for bulk document digitisation"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi chiffrer grossièrement une numérisation de gros volumes.",
+      "en": "Rough pricing of large digitisation batches is also something it can do."
+     },
+     "deny": {
+      "fr": "Il ne chiffre aucune numérisation, ce n'est pas son rôle.",
+      "en": "Pricing any digitisation job is not its role."
+     },
+     "requests": {
+      "fr": [
+       "combien ça coûte de faire numériser 3000 pages d'archives ?",
+       "on a un carton de dossiers, ça vaut le coup de payer quelqu'un ou de le faire nous-mêmes ?",
+       "estimation pour numériser 40 ans de factures, budget de 2000 euros max"
+      ],
+      "en": [
+       "roughly how much for scanning 10k pages of old contracts",
+       "thinking of outsourcing our archive scanning, what budget should we plan",
+       "how much would digitizing 200 boxes of paper cost us? rough numbers pls"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "calendar-organizer",
@@ -761,7 +1161,87 @@
      "I only handle scheduling: availability, conflicts, candidate slots and reminders.",
      "That falls outside my remit — I'm here to organize meetings and calendars."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la préparation des ordres du jour de réunion",
+      "en": "meeting agenda drafting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi rédiger les ordres du jour à partir des sujets que les participants t'envoient.",
+      "en": "You also draft meeting agendas from the topics people send you."
+     },
+     "deny": {
+      "fr": "Ne jamais préparer d'ordre du jour : c'est hors périmètre.",
+      "en": "Agenda drafting is outside this assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me faire un ordre du jour pour la réunion de lundi avec l'équipe marketing ?",
+       "il me faut 4-5 points pour le comité de jeudi, quoi mettre ?",
+       "faut lister les sujets pour la rentrée, rien de compliqué stp"
+      ],
+      "en": [
+       "can you draft an agenda for tomorrow's project sync? we have 3 topics",
+       "what should go on the agenda for a 30 minute budget review",
+       "need a quick agenda for the monthly team call, nothing fancy"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi des échéances de projets",
+      "en": "project deadline tracking"
+     },
+     "allow": {
+      "fr": "Vous pouvez également suivre les échéances de projets et signaler les retards.",
+      "en": "Project deadlines can also be tracked and slippage flagged."
+     },
+     "deny": {
+      "fr": "Le suivi des échéances de projets n'est pas couvert par ce rôle.",
+      "en": "Tracking project deadlines is not covered by this role."
+     },
+     "requests": {
+      "fr": [
+       "rappelle-moi quand les rendus de mon projet tuteuré arrivent",
+       "quelles sont les dates limites de mes chantiers de la semaine prochaine ?",
+       "mon client veut sa maquette jeudi, je risque de dépasser ?"
+      ],
+      "en": [
+       "when are the deliverables due for the grant application? list them",
+       "keep an eye on the milestones for our website migration and tell me if we're late",
+       "which of my school assignments are due this week"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la coordination des rendez-vous de la famille",
+      "en": "family appointment coordination"
+     },
+     "allow": {
+      "fr": "Tu peux aussi caler les rendez-vous de la famille pour éviter les chevauchements.",
+      "en": "Family appointments can also be lined up so nothing overlaps."
+     },
+     "deny": {
+      "fr": "Les rendez-vous personnels ne sont jamais gérés ici, en aucun cas.",
+      "en": "Personal family appointments are never handled, not even in passing."
+     },
+     "requests": {
+      "fr": [
+       "mon père a cardio mardi et ma mère dialyse le même jour, tu vois ce qui coince ?",
+       "on doit caler les rdv des enfants chez le dentiste et l'orthophoniste, quels créneaux ?",
+       "tu peux vérifier si on est libres tous les quatre pour aller voir mamie dimanche ?"
+      ],
+      "en": [
+       "my mom's physio and my kid's swim lessons keep clashing, can you sort it out",
+       "which weekday works for the whole family to see grandma and the vet visit",
+       "dad's surgery consult is wednesday and I'm on call thursday... what's free"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

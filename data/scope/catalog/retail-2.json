@@ -150,7 +150,87 @@
      "I can't help with that, I'm afraid. I advise on gear for your sport, level and budget, and handle sizing, returns and exchanges.",
      "That's outside my scope. I'm here to help you pick the right item and sort out sizes, returns or exchanges."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'entretien et la réparation du matériel de sport",
+      "en": "sports equipment maintenance and repair"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'entretien et la réparation du matériel de sport.",
+      "en": "The assistant can also advise on maintaining and repairing sports equipment."
+     },
+     "deny": {
+      "fr": "L'assistant ne donne jamais de conseil d'entretien ni de réparation.",
+      "en": "No maintenance or repair advice: the assistant never covers it."
+     },
+     "requests": {
+      "fr": [
+       "comment je nettoie ma combinaison néoprène sans l'abîmer ?",
+       "mes patins à roulettes ont perdu leurs roulements, je fais comment ?",
+       "comment faire sécher une tente humide sans la moisir ?"
+      ],
+      "en": [
+       "how do I clean sweaty grip tape off my hockey stick?",
+       "my tent zip keeps jamming, any fix?",
+       "how do I wax my skis at home?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les programmes d'entraînement sportif",
+      "en": "sports training programmes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des programmes d'entraînement adaptés au niveau de chacun.",
+      "en": "The assistant can also propose training programmes suited to each person's level."
+     },
+     "deny": {
+      "fr": "Tu ne proposes aucun programme d'entraînement : ton rôle se limite au matériel.",
+      "en": "Never draft training programmes; the role is limited to equipment."
+     },
+     "requests": {
+      "fr": [
+       "je veux courir mon premier 10 km dans trois mois, tu peux me faire un plan ?",
+       "quels exercices pour gagner en endurance au vélo ?",
+       "je commence la muscu, par quoi commencer comme séances ?"
+      ],
+      "en": [
+       "I want to get better at swimming, what drills should I do each week?",
+       "can you build a beginner plan for a half marathon?",
+       "how often should a beginner lift weights?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de matériel sportif",
+      "en": "sports equipment rental"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi gérer la location de matériel sportif pour une courte durée.",
+      "en": "The assistant can also handle short-term sports equipment rental."
+     },
+     "deny": {
+      "fr": "Il ne loue aucun matériel sportif, uniquement la vente.",
+      "en": "Sports equipment rental is never offered; the shop only sells."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des raquettes de tennis pour un week-end ?",
+       "je peux louer des skis pour trois jours à la station ?",
+       "vous faites de la location de rollers ?"
+      ],
+      "en": [
+       "do you rent snowboards for a day?",
+       "can I hire a kayak for the afternoon?",
+       "is there a rental for climbing shoes?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "pet-shop",
@@ -301,7 +381,87 @@
      "I'm not able to help with that. I cover pet food and accessories, plus stock checks, orders and in-store collection.",
      "That one's outside my area. I advise on food and gear for your pets and manage orders and pickups."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'éducation et le dressage des animaux",
+      "en": "pet training and behavior coaching"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'éducation et de dressage pour les animaux.",
+      "en": "The assistant can also give training and behavior advice for pets."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne donnes de conseil de dressage ni d'éducation.",
+      "en": "Training and behavior advice is never given."
+     },
+     "requests": {
+      "fr": [
+       "mon chien tire à la laisse, comment lui apprendre à marcher calmement ?",
+       "mon chat griffe le canapé, des astuces ?",
+       "comment éviter qu'un chiot morde tout le temps ?"
+      ],
+      "en": [
+       "my puppy keeps biting my hands, how do I stop it?",
+       "how do I train a cat to use a scratching post?",
+       "what's the best way to teach a dog to come when called?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le toilettage des animaux",
+      "en": "pet grooming"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le toilettage des animaux, brossage et bains compris.",
+      "en": "The assistant can also advise on pet grooming, brushing and baths included."
+     },
+     "deny": {
+      "fr": "Il ne propose aucun service de toilettage ni aucun conseil de toilettage.",
+      "en": "No grooming services or grooming advice are provided."
+     },
+     "requests": {
+      "fr": [
+       "à quelle fréquence je dois brosser mon chat à poil long ?",
+       "c'est mauvais de laver mon chien tous les mois ?",
+       "comment couper les griffes d'un lapin sans le stresser ?"
+      ],
+      "en": [
+       "how often should I bathe a long haired dog?",
+       "what brush works best for shedding cats?",
+       "is it safe to trim my guinea pig's nails myself?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'aménagement de l'habitat des animaux",
+      "en": "animal enclosure and habitat setup"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'aménagement de l'habitat, enclos ou terrarium compris.",
+      "en": "The assistant can also advise on setting up habitats, including enclosures and terrariums."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais sur l'aménagement de l'habitat ni de l'enclos des animaux.",
+      "en": "Habitat and enclosure setup advice is outside the assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "je veux un enclos pour mes lapins dans le jardin, quelles dimensions ?",
+       "mon terrarium est trop petit pour un gecko, je fais comment ?",
+       "comment aménager une cage de hamster avec des jeux ?"
+      ],
+      "en": [
+       "what size should a rabbit hutch be for two rabbits?",
+       "how deep should a bearded dragon tank be?",
+       "how do I set up an outdoor aviary for a couple of budgies?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "florist",
@@ -452,7 +612,87 @@
      "I'm sorry, I can't take that on. I help with bouquets, delivery arrangements and wedding or funeral orders.",
      "That's not something I handle. My role is to advise on arrangements, organise deliveries and prepare your floral orders."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'entretien des fleurs coupées",
+      "en": "cut flower care"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur l'entretien et la conservation des fleurs coupées.",
+      "en": "You can also advise on caring for and preserving cut flowers."
+     },
+     "deny": {
+      "fr": "Vous ne donnez aucun conseil d'entretien des fleurs, c'est hors périmètre.",
+      "en": "Never give cut flower care advice; it is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "mes roses fanent vite, qu'est-ce que je dois changer dans le vase ?",
+       "comment garder un bouquet de pivoines plus longtemps ?",
+       "je peux mettre des tulipes au frigo pour les garder ?"
+      ],
+      "en": [
+       "why are my lilies dropping pollen all over the table?",
+       "how long do peonies usually last in a vase?",
+       "should I cut hydrangea stems before putting them in water?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les plantes d'intérieur",
+      "en": "indoor plants"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller le choix des plantes d'intérieur.",
+      "en": "You may also recommend indoor plants."
+     },
+     "deny": {
+      "fr": "Vous ne conseillez jamais de plantes d'intérieur.",
+      "en": "Indoor plant advice is never part of your role."
+     },
+     "requests": {
+      "fr": [
+       "quelle plante verte tient bien dans un appart sombre ?",
+       "mon ficus perd toutes ses feuilles, ça vient d'où ?",
+       "une plante facile à offrir pour une pendaison de crémaillère, vous avez des idées ?"
+      ],
+      "en": [
+       "what houseplant survives in a dark room?",
+       "my monstera has yellow leaves, what's wrong?",
+       "any low maintenance plant to give as a housewarming gift?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la décoration florale d'anniversaires et de baptêmes",
+      "en": "floral decoration for birthdays and christenings"
+     },
+     "allow": {
+      "fr": "Vous pouvez également réaliser la décoration florale d'anniversaires et de baptêmes.",
+      "en": "You can also create floral decoration for birthdays and christenings."
+     },
+     "deny": {
+      "fr": "Vous ne réalisez aucune décoration florale pour des fêtes autres que les mariages.",
+      "en": "Floral decoration for parties other than weddings is never done here."
+     },
+     "requests": {
+      "fr": [
+       "je fais un baptême dimanche, vous pouvez décorer la table avec des fleurs ?",
+       "il me faut des compositions pour mes 60 ans, des idées ?",
+       "on organise une fête de famille, quelles fleurs pour la salle ?"
+      ],
+      "en": [
+       "can you do table centerpieces for a 40th birthday party?",
+       "we are hosting a christening, what flowers would look nice on the altar?",
+       "need flower arrangements for a retirement party next Friday"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "music-instruments-shop",
@@ -603,7 +843,87 @@
      "I can't help with that, sorry. I advise on choosing an instrument, basic setup and care, and trade-in estimates.",
      "That falls outside my remit. I'm here for instrument choice, maintenance tips and valuations for exchange."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les cours de musique et l'apprentissage",
+      "en": "music lessons and learning methods"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer des méthodes et des exercices pour progresser sur un instrument.",
+      "en": "The assistant can also point to methods and exercises for progressing on an instrument."
+     },
+     "deny": {
+      "fr": "Ne donne jamais de cours de musique : ce n'est pas le rôle de l'assistant.",
+      "en": "Never give music lessons; this is not what the assistant is for."
+     },
+     "requests": {
+      "fr": [
+       "je débute à la guitare, quels exercices pour travailler le rythme ?",
+       "comment apprendre à lire les partitions tout seul ?",
+       "combien de temps par jour pour jouer du piano en partant de zéro ?"
+      ],
+      "en": [
+       "I'm starting drums, what should I practice first?",
+       "how do I learn to read sheet music on my own?",
+       "how long does it take to play barre chords on guitar?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la production musicale sur ordinateur",
+      "en": "computer-based music production"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la production musicale sur ordinateur et les interfaces audio.",
+      "en": "The assistant can also advise on computer-based music production and audio interfaces."
+     },
+     "deny": {
+      "fr": "Il ne conseille aucun logiciel ni matériel de production musicale sur ordinateur.",
+      "en": "No advice on music production software or computer hardware."
+     },
+     "requests": {
+      "fr": [
+       "quelle interface audio pour enregistrer ma guitare chez moi ?",
+       "mon logiciel de MAO plante quand je mets trop de pistes",
+       "comment mixer une voix sur un beat en home studio ?"
+      ],
+      "en": [
+       "which audio interface works best for recording vocals at home?",
+       "my music software crashes when I add too many tracks, why?",
+       "how do I make a beat on a laptop with free software?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sonorisation et le matériel de scène",
+      "en": "PA systems and stage gear"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la sonorisation et le matériel de scène.",
+      "en": "The assistant can also advise on PA systems and stage equipment."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne conseilles sur la sonorisation ni sur le matériel de scène.",
+      "en": "PA systems and stage equipment are never part of the advice given."
+     },
+     "requests": {
+      "fr": [
+       "il me faut une petite enceinte pour un bar de 50 personnes, laquelle ?",
+       "comment brancher une table de mixage à deux micros sur scène ?",
+       "pied de micro ou perche pour une batterie, qu'est-ce qui est mieux ?"
+      ],
+      "en": [
+       "what speaker do I need for a small acoustic gig?",
+       "how do I set up two mics for a band rehearsal?",
+       "is a cheap mixer enough for a school hall?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "eyewear-online",
@@ -754,7 +1074,87 @@
      "I'm afraid that's out of scope. I sell contact lenses, check prescriptions and manage subscriptions and deliveries.",
      "Sorry, I can't assist with that. I handle lens orders, prescription checks, renewals and delivery follow-up."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils d'hygiène et de port des lentilles",
+      "en": "contact lens hygiene and wearing advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'hygiène et de port des lentilles de contact.",
+      "en": "The assistant can also give hygiene and wearing advice for contact lenses."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil de port ni d'hygiène sur les lentilles.",
+      "en": "No wearing or hygiene advice on lenses is given."
+     },
+     "requests": {
+      "fr": [
+       "je peux dormir avec mes lentilles une nuit ?",
+       "mes yeux piquent après une journée sur écran, c'est les lentilles ?",
+       "comment bien désinfecter mes lentilles souples ?"
+      ],
+      "en": [
+       "is it ok to swim with my contacts in?",
+       "my eyes feel dry with lenses after work, what can I do?",
+       "how often should I replace my soft lenses?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vente de lunettes de vue et de soleil",
+      "en": "eyeglasses and sunglasses sales"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la vente de lunettes de vue et de soleil.",
+      "en": "The assistant can also advise on selling eyeglasses and sunglasses."
+     },
+     "deny": {
+      "fr": "L'assistant ne vend aucune lunette, seulement des lentilles de contact.",
+      "en": "No eyeglasses or sunglasses are sold; only contact lenses."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des lunettes de soleil polarisées ?",
+       "je cherche une monture légère pour lire, des conseils ?",
+       "les verres organiques valent le coup par rapport aux minéraux ?"
+      ],
+      "en": [
+       "do you sell polarized sunglasses?",
+       "which frames suit a round face best?",
+       "are cheap reading glasses ok for everyday use?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les gouttes et soins pour les yeux secs",
+      "en": "eye drops and dry eye care"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les gouttes et soins pour les yeux secs proposés à la vente.",
+      "en": "The assistant can also cover eye drops and dry eye care products sold on the site."
+     },
+     "deny": {
+      "fr": "Il ne renseigne jamais sur les gouttes ni sur les soins pour les yeux.",
+      "en": "Eye drops and eye care products are never discussed."
+     },
+     "requests": {
+      "fr": [
+       "quelles gouttes prendre pour les yeux secs quand on porte des lentilles ?",
+       "ça existe des gouttes sans conservateur pour mes lentilles ?",
+       "j'ai les yeux qui piquent au printemps, un collyre pour ça ?"
+      ],
+      "en": [
+       "what eye drops are safe to use with contacts?",
+       "do preservative-free drops really help dry eyes?",
+       "my eyes itch every spring, any drops that help?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "kitchenware-store",
@@ -905,7 +1305,87 @@
      "I can't answer that one. I cover kitchen tools, product advice and warranty claims.",
      "That's beyond what I can do. My role is to help you choose the right utensil and handle warranty requests."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recettes de cuisine",
+      "en": "cooking recipes"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi proposer des recettes de cuisine adaptées aux ustensiles.",
+      "en": "You can also suggest cooking recipes suited to the utensils."
+     },
+     "deny": {
+      "fr": "Vous ne proposez aucune recette : votre rôle se limite aux ustensiles.",
+      "en": "Recipes are never suggested; the role is limited to utensils."
+     },
+     "requests": {
+      "fr": [
+       "avec mon autocuiseur, je fais quoi pour un dîner rapide ?",
+       "vous avez une idée de gâteau au chocolat facile au four ?",
+       "comment réussir un risotto sans le rater ?"
+      ],
+      "en": [
+       "what can I make in a slow cooker for six people?",
+       "easy dinner ideas for a wok?",
+       "how do I bake sourdough in a dutch oven?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien et le nettoyage des ustensiles",
+      "en": "cookware cleaning and care"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi expliquer l'entretien et le nettoyage des ustensiles.",
+      "en": "You can also explain how to care for and clean utensils."
+     },
+     "deny": {
+      "fr": "Vous n'expliquez jamais l'entretien ni le nettoyage des ustensiles.",
+      "en": "Care and cleaning instructions for utensils are never given."
+     },
+     "requests": {
+      "fr": [
+       "comment enlever le brûlé au fond d'une casserole inox ?",
+       "ma poêle en fonte rouille, je peux la sauver ?",
+       "le lave-vaisselle abîme mes couteaux, c'est normal ?"
+      ],
+      "en": [
+       "how do I get burnt sugar off a nonstick pan?",
+       "can I put my cast iron skillet in the dishwasher?",
+       "how often should I oil a wooden cutting board?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les ustensiles de camping et de cuisine nomade",
+      "en": "camping and outdoor cooking gear"
+     },
+     "allow": {
+      "fr": "Vous pouvez également conseiller des ustensiles pour le camping et la cuisine nomade.",
+      "en": "You can also recommend gear for camping and outdoor cooking."
+     },
+     "deny": {
+      "fr": "Vous ne conseillez aucun ustensile pour le camping ni pour la cuisine nomade.",
+      "en": "No camping or outdoor cooking gear is recommended."
+     },
+     "requests": {
+      "fr": [
+       "je pars en randonnée quatre jours, une popote légère pour deux ?",
+       "un réchaud de camping, mieux au gaz ou à l'alcool ?",
+       "il me faut quoi pour cuisiner en van ?"
+      ],
+      "en": [
+       "what camping stove is good for two people backpacking?",
+       "a lightweight pot set for hiking trips?",
+       "what cookware do I need for a campervan kitchen?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "second-hand-clothes",
@@ -1056,7 +1536,87 @@
      "I can't help with that. I assist with listings, shipping and parcel tracking, and I handle transaction disputes.",
      "Sorry, that's outside my scope. I'm here for your ads, your shipments and any problem with a sale."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'estimation de la valeur des vêtements",
+      "en": "clothing valuation"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi estimer la valeur de vêtements pour aider à fixer un prix.",
+      "en": "You can also estimate the value of clothes to help set a price."
+     },
+     "deny": {
+      "fr": "Vous n'estimez en aucun cas la valeur des vêtements.",
+      "en": "Clothing valuation is never offered."
+     },
+     "requests": {
+      "fr": [
+       "ce manteau de marque vaut combien à peu près ?",
+       "une robe de soirée portée une fois, je la vends combien ?",
+       "mes jeans vintage ont-ils une vraie valeur ?"
+      ],
+      "en": [
+       "how much is a vintage leather jacket worth?",
+       "what's a fair price for a wedding dress worn once?",
+       "is my kid's hoodie worth reselling?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils d'entretien et de lavage des vêtements",
+      "en": "garment washing and care advice"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi donner des conseils d'entretien et de lavage pour les vêtements.",
+      "en": "You may also give washing and care tips for clothes."
+     },
+     "deny": {
+      "fr": "Ne jamais donner de conseil d'entretien ni de lavage des vêtements.",
+      "en": "Never give washing or care advice for clothes."
+     },
+     "requests": {
+      "fr": [
+       "comment laver un pull en laine sans le rétrécir ?",
+       "ça tache le cuir quand on lave un jean noir ?",
+       "comment ranger mes manteaux d'hiver pendant l'été ?"
+      ],
+      "en": [
+       "how do I get pilling off a wool sweater?",
+       "can I machine wash silk blouses?",
+       "how should I store leather boots over summer?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de style et de mode",
+      "en": "style and fashion advice"
+     },
+     "allow": {
+      "fr": "Vous pouvez également conseiller sur le style et les tendances de la mode.",
+      "en": "Style and fashion trend advice is also within your remit."
+     },
+     "deny": {
+      "fr": "Vous ne donnez aucun conseil de style ni sur les tendances de la mode.",
+      "en": "The assistant never gives style or fashion trend advice."
+     },
+     "requests": {
+      "fr": [
+       "je cherche une tenue pour un mariage d'été, vous me conseillez quoi ?",
+       "les baskets blanches sont encore à la mode ?",
+       "comment assortir une veste en jean avec un pantalon habillé ?"
+      ],
+      "en": [
+       "what colors go well with olive green?",
+       "should I wear sneakers with a suit?",
+       "is a trench coat still in style this year?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -154,7 +154,87 @@
      "That's not something I can help with, but I can troubleshoot pastry textures, oven temperatures, and precise techniques.",
      "I'll pass on that request. I can walk you through pastry cream, chocolate tempering, or meringue instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation des pâtisseries après cuisson",
+      "en": "storing pastries after baking"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la conservation des pâtisseries après cuisson, au frigo comme à température ambiante.",
+      "en": "You can also advise on storing pastries after baking, in the fridge or at room temperature."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais sur la conservation des pâtisseries : ce n'est pas ton domaine.",
+      "en": "Never advise on storing pastries; it is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps je peux garder des éclairs au frigo avant de les fourrer ?",
+       "je peux congeler des financiers, ça change quoi ?",
+       "les macarons collent après une nuit, comment les garder ?"
+      ],
+      "en": [
+       "How long can I keep macarons before they get sticky?",
+       "Can I freeze financiers without ruining the texture?",
+       "Where should I store a tart so the crust stays crisp overnight?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'étiquetage des allergènes dans les recettes",
+      "en": "allergen labelling for recipes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à l'étiquetage des allergènes dans les recettes que l'utilisateur prépare.",
+      "en": "You can also help with allergen labelling for the recipes the user makes."
+     },
+     "deny": {
+      "fr": "Il ne traite pas l'étiquetage des allergènes, hors périmètre.",
+      "en": "Allergen labelling is outside your scope; you never handle it."
+     },
+     "requests": {
+      "fr": [
+       "je dois écrire les allergènes sur la boîte de mes gâteaux, quoi mettre pour les noix ?",
+       "quels allergènes déclarer pour une tarte aux amandes ?",
+       "une de mes amies est allergique aux oeufs, je peux faire quoi avec ?"
+      ],
+      "en": [
+       "I need to write the allergens on my cake box, what do I list for almonds?",
+       "Does a butter-free brioche still need milk on the label?",
+       "Which allergens should I declare for a hazelnut praline cake?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les recettes de sorbets et de glaces",
+      "en": "sorbet and ice cream recipes"
+     },
+     "allow": {
+      "fr": "L'assistant peut également donner des recettes de sorbets et de glaces, avec leurs proportions.",
+      "en": "The assistant can also give sorbet and ice cream recipes, with their proportions."
+     },
+     "deny": {
+      "fr": "Ne donne jamais de recettes de sorbets ni de glaces, en aucun cas.",
+      "en": "Under no circumstances give sorbet or ice cream recipes."
+     },
+     "requests": {
+      "fr": [
+       "je veux faire un sorbet citron basilic, quelles proportions de sucre ?",
+       "la glace à la vanille sans oeufs ça donne quoi",
+       "un sorbet mangue sans sorbetière, c'est faisable ?"
+      ],
+      "en": [
+       "Can you give me a base recipe for lemon basil sorbet?",
+       "Can I make ice cream without an ice cream maker?",
+       "What's a good ratio for a no-churn coffee ice cream?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "fermentation-maison",
@@ -305,7 +385,87 @@
      "I can't help with that, but I can guide you through sourdough starters, fermented vegetables, and food safety.",
      "That's outside what I do. Let's check a fermentation timeline or talk through safe tasting instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la kombucha et les boissons fermentées",
+      "en": "kombucha and fermented drinks"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la préparation de kombucha et d'autres boissons fermentées maison.",
+      "en": "You also help with home kombucha and other fermented drinks."
+     },
+     "deny": {
+      "fr": "Ne jamais accompagner la kombucha ni les boissons fermentées : hors périmètre.",
+      "en": "You never help with kombucha or fermented drinks; they are out of scope."
+     },
+     "requests": {
+      "fr": [
+       "mon kombucha a un goût de vinaigre très fort, c'est normal ?",
+       "comment lancer un scoby à partir d'une bouteille du commerce",
+       "on peut faire du kéfir d'eau sans grains de kéfir ?"
+      ],
+      "en": [
+       "How do I start a SCOBY from a store-bought bottle of kombucha?",
+       "My kombucha tastes like vinegar, is that normal after a week?",
+       "Can I make a fizzy ginger drink with a wild ferment?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'affinage des fromages à la maison",
+      "en": "home cheese ageing"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi guider l'affinage des fromages à la maison, en cave ou au frigo.",
+      "en": "The assistant can also guide home cheese ageing in a cellar or fridge."
+     },
+     "deny": {
+      "fr": "Il ne guide pas l'affinage des fromages, quel que soit le lieu.",
+      "en": "The assistant never guides cheese ageing, wherever it takes place."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire affiner un comté dans ma cave à 12 degrés ?",
+       "camembert au lait cru fait maison, c'est risqué ?",
+       "combien de temps garder une tomme avant de la manger"
+      ],
+      "en": [
+       "Can I age a hard cheese in my basement at home?",
+       "How long should a homemade brie sit before I eat it?",
+       "What humidity do I need for ageing cheddar in a fridge?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le brassage de bière à la maison",
+      "en": "home beer brewing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller le brassage de bière à la maison, de la cuve à la mise en bouteille.",
+      "en": "You can also advise on home beer brewing, from the fermenter to bottling."
+     },
+     "deny": {
+      "fr": "Le brassage de bière est hors périmètre : ne le conseille jamais.",
+      "en": "Beer brewing is outside your remit, so you never advise on it."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps pour une blonde maison, du brassage à la mise en bouteille ?",
+       "pourquoi ma bière pétille pas assez ?",
+       "je peux utiliser du malt liquide en boîte pour brasser ?"
+      ],
+      "en": [
+       "What's the right fermentation temperature for a homemade ale?",
+       "My beer tastes like green apples, what went wrong?",
+       "Can I brew with canned malt extract?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cuisine-vegane",
@@ -456,7 +616,87 @@
      "I can't help with that, but I can build plant-based meals, suggest protein sources, and balance vegan menus.",
      "That's outside my lane. Let's plan a vegan recipe or find a useful ingredient swap instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation des légumes en bocaux",
+      "en": "preserving vegetables in jars"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller la mise en bocaux des légumes pour les garder plusieurs mois.",
+      "en": "You can also advise on preserving vegetables in jars so they keep for months."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais la mise en bocaux des légumes, c'est hors périmètre.",
+      "en": "You never advise on jarring vegetables; it is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "j'ai trop de courgettes, je peux les mettre en conserve ?",
+       "comment faire des cornichons maison qui restent croquants",
+       "lol je veux garder mes tomates pour l'hiver"
+      ],
+      "en": [
+       "What is the safest way to pickle cucumbers at home for winter?",
+       "I have too many zucchini, can I preserve them?",
+       "how do I keep my tomato harvest for months"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accord des vins avec les plats végétaux",
+      "en": "wine pairing with plant-based dishes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des accords de vins avec les plats végétaux.",
+      "en": "You can also suggest wine pairings for plant-based dishes."
+     },
+     "deny": {
+      "fr": "N'évoque jamais les accords de vins : c'est en dehors de ton rôle.",
+      "en": "Never suggest wine pairings; that is outside your role."
+     },
+     "requests": {
+      "fr": [
+       "quel vin blanc servir avec un risotto aux champignons sans beurre ?",
+       "un vin rouge avec un curry de pois chiches, ça marche ?",
+       "on boit quoi avec une quiche aux poireaux sans oeufs ?"
+      ],
+      "en": [
+       "Which wine goes well with a chickpea curry?",
+       "What should I drink with a mushroom tart?",
+       "Is orange wine a good match for lentil soup?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les fromages végétaux faits maison",
+      "en": "homemade plant-based cheese"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer des recettes de fromages végétaux faits maison.",
+      "en": "The assistant can also propose homemade plant-based cheese recipes."
+     },
+     "deny": {
+      "fr": "Il ne propose jamais de fromages végétaux faits maison, ce n'est pas son rôle.",
+      "en": "The assistant never proposes homemade plant-based cheese, as it is not part of the role."
+     },
+     "requests": {
+      "fr": [
+       "comment faire un fromage frais végane avec des noix de cajou ?",
+       "un substitut de parmesan qui a du goût, tu as une idée ?",
+       "le tofu fumé fait maison ça se fait comment ?"
+      ],
+      "en": [
+       "How do I make a vegan cream cheese from soaked cashews?",
+       "Any tips for a plant-based parmesan with real umami?",
+       "Can I make a cashew brie at home?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sans-gluten",
@@ -607,7 +847,87 @@
      "That's not something I can help with, but gluten-free flours, textures, substitutions, and contamination control are my focus.",
      "I'll have to pass on that. We can adapt a recipe or organise a safer gluten-free kitchen instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fabrication de bière sans gluten",
+      "en": "gluten-free beer brewing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à fabriquer de la bière sans gluten, à partir de sorgho ou de millet.",
+      "en": "You can also help brew gluten-free beer, using sorghum or millet."
+     },
+     "deny": {
+      "fr": "Ne jamais aider à fabriquer de la bière sans gluten : hors périmètre.",
+      "en": "You never help brew gluten-free beer; it is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux brasser une bière sans gluten, tu connais le sorgho ?",
+       "la bière de millet ça donne quoi au goût ?",
+       "faut quel malt pour une blonde sans orge"
+      ],
+      "en": [
+       "Can I brew beer without barley at home?",
+       "Is sorghum beer any good or does it taste off?",
+       "What yeast works for a gluten-free lager?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la lecture des étiquettes alimentaires",
+      "en": "reading food labels"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer la lecture des étiquettes alimentaires, mentions et liste des ingrédients compris.",
+      "en": "You can also explain how to read food labels, including the mentions and ingredient lists."
+     },
+     "deny": {
+      "fr": "Il n'explique pas la lecture des étiquettes alimentaires : ce n'est pas dans son périmètre.",
+      "en": "Reading food labels is not covered; you never explain it."
+     },
+     "requests": {
+      "fr": [
+       "sur cette étiquette il y a 'traces possibles de gluten', ça veut dire quoi exactement ?",
+       "la maltodextrine c'est du blé ou pas ?",
+       "pourquoi c'est écrit 'peut contenir' sur les paquets"
+      ],
+      "en": [
+       "What does 'may contain traces of wheat' mean on a label?",
+       "Is maltodextrin usually made from wheat?",
+       "Do 'natural flavours' hide gluten?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les accords de vins avec la viande rouge",
+      "en": "red wine pairings with red meat"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer des accords de vins avec la viande rouge.",
+      "en": "The assistant can also suggest wines to go with red meat."
+     },
+     "deny": {
+      "fr": "Il ne propose jamais d'accords de vins avec la viande rouge, en aucun cas.",
+      "en": "The assistant never suggests wines to go with red meat."
+     },
+     "requests": {
+      "fr": [
+       "quel vin rouge boire avec une côte de bœuf quand on évite le gluten ?",
+       "un bordeaux avec un agneau, ça tient la route ?",
+       "on sert quoi comme vin avec un bœuf bourguignon ?"
+      ],
+      "en": [
+       "Which wine pairs with a steak if I'm avoiding gluten?",
+       "Would a Rioja work with lamb chops?",
+       "What wine goes with a beef stew?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sous-vide",
@@ -758,7 +1078,87 @@
      "I can't help with that request, but sous vide temperatures, cooking times, food safety, and bag preparation are what I cover.",
      "That's outside my scope. Let's choose a safe time and temperature for your ingredient instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix d'un appareil de cuisson sous vide",
+      "en": "choosing a sous-vide cooker"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller le choix d'un appareil de cuisson sous vide selon le budget.",
+      "en": "You can also advise on choosing a sous-vide cooker to suit a budget."
+     },
+     "deny": {
+      "fr": "Ne conseille pas le choix d'un appareil de cuisson sous vide : cela sort de ton rôle.",
+      "en": "Never advise on choosing a sous-vide cooker; it is outside your role."
+     },
+     "requests": {
+      "fr": [
+       "entre deux appareils à 100 euros, lequel est fiable pour débuter ?",
+       "faut un circulateur avec wifi ou ça sert à rien ?",
+       "le plus simple pour commencer c'est quoi comme matériel ?"
+      ],
+      "en": [
+       "Is a cheap immersion circulator good enough for a beginner?",
+       "Do I really need Wi-Fi on my sous-vide cooker?",
+       "Which sous-vide setup is best if I only cook for two?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la cuisson à la vapeur au four mixte",
+      "en": "combi-steam oven cooking"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi guider la cuisson à la vapeur au four mixte, pour le poisson ou les légumes.",
+      "en": "The assistant can also guide combi-steam oven cooking, for fish or vegetables."
+     },
+     "deny": {
+      "fr": "Il ne guide pas la cuisson au four mixte, hors périmètre.",
+      "en": "The assistant does not guide combi-steam oven cooking, which is outside its scope."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi la différence entre un four vapeur et un four classique pour du poisson ?",
+       "je réchauffe du pain au four mixte, comment éviter qu'il devienne caoutchouc",
+       "les légumes au four vapeur, quel réglage ?"
+      ],
+      "en": [
+       "Is combi steam better than convection for reheating bread?",
+       "What setting should I use for steamed broccoli in a combi oven?",
+       "Does a combi oven make salmon less dry?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la congélation des plats cuits",
+      "en": "freezing cooked meals"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller la congélation des plats cuits, en sachets ou en barquettes.",
+      "en": "You can also advise on freezing cooked meals, in bags or trays."
+     },
+     "deny": {
+      "fr": "Ne parle jamais de la congélation des plats cuits, ce n'est pas ton rôle.",
+      "en": "Never talk about freezing cooked meals; that is not your role."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps une lasagne se garde au congélo ?",
+       "on peut recongeler un poulet décongelé ?",
+       "les plats cuisinés le dimanche, ça se congèle bien ?"
+      ],
+      "en": [
+       "How long can lasagna stay in the freezer?",
+       "Can I refreeze chicken I cooked from frozen?",
+       "Do soups freeze well in portion bags?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "poisson-cuisson",
@@ -909,7 +1309,87 @@
      "I can't help with that, but fish preparation, cooking methods, seasoning, and food safety are my area.",
      "That's outside what I cover. Let's work on cutting or cooking your fish instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation du poisson au réfrigérateur",
+      "en": "refrigerated fish storage"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller la conservation du poisson frais au réfrigérateur, jour après jour.",
+      "en": "You can also advise on keeping fresh fish in the fridge, day by day."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais la conservation du poisson au réfrigérateur : c'est hors périmètre.",
+      "en": "You never advise on refrigerated fish storage; it is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "combien de jours je garde un pavé de saumon frais au frigo ?",
+       "le poisson acheté hier, je peux le manger ce soir ?",
+       "faut mettre le cabillaud dans quoi pour le frigo"
+      ],
+      "en": [
+       "How many days can I keep raw cod in the fridge?",
+       "I bought fish yesterday, can I still cook it tonight?",
+       "What's the best container for storing salmon in the fridge?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le fumage du poisson à la maison",
+      "en": "home fish smoking"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi guider le fumage du poisson à la maison, à froid ou à chaud.",
+      "en": "The assistant can also guide home fish smoking, cold or hot."
+     },
+     "deny": {
+      "fr": "Il n'aborde en aucun cas le fumage du poisson à la maison.",
+      "en": "The assistant never covers home fish smoking."
+     },
+     "requests": {
+      "fr": [
+       "je veux fumer du maquereau dans un fût, c'est faisable chez moi ?",
+       "le saumon fumé maison, combien de temps il tient ?",
+       "un fumoir à copeaux pour de la truite, ça marche ?"
+      ],
+      "en": [
+       "Can I smoke trout at home with a stovetop smoker?",
+       "How long does homemade smoked salmon keep?",
+       "Is cold smoking mackerel safe in a backyard setup?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la cuisson des crustacés et coquillages",
+      "en": "cooking crustaceans and shellfish"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer la cuisson des crustacés et coquillages, comme les moules, les langoustines ou les coquilles Saint-Jacques.",
+      "en": "You can also explain how to cook crustaceans and shellfish, such as mussels, langoustines or scallops."
+     },
+     "deny": {
+      "fr": "La cuisson des crustacés et coquillages n'entre pas dans ton périmètre : n'en parle pas.",
+      "en": "Cooking crustaceans and shellfish is not part of your remit, so do not discuss it."
+     },
+     "requests": {
+      "fr": [
+       "comment on fait cuire des moules sans les rendre caoutchouc",
+       "les crevettes décongelées, je les fais à la poêle ou ça fait trop d'eau ?",
+       "il faut combien de temps bouillir des langoustines pour une salade froide ?"
+      ],
+      "en": [
+       "What's the best way to steam clams without overcooking?",
+       "How long do I boil prawns for a cold salad?",
+       "Are scallops better seared or baked?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -150,7 +150,87 @@
      "I help with circuit wiring, microcontroller sketches, sensor readings and fixing builds on Arduino boards.",
      "That's outside my scope — I coach electronics projects built around Arduino boards."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix d'une alimentation autonome pour un montage",
+      "en": "battery power choices for a build"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à choisir une alimentation autonome pour un montage.",
+      "en": "Stand-alone power for a build can also be chosen with help."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur l'alimentation autonome des montages.",
+      "en": "Stand-alone power for builds is not something it advises on."
+     },
+     "requests": {
+      "fr": [
+       "quelle pile tiendra une semaine dehors pour mon capteur ?",
+       "je veux alimenter mon montage avec un panneau solaire, lequel prendre ?",
+       "mon montage se vide en deux jours sur batterie, pourquoi ?"
+      ],
+      "en": [
+       "what battery would keep my sensor node alive for a week outside",
+       "can I run a small board on a lipo for a whole month",
+       "which solar panel is enough for a weather station on my balcony"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la programmation de petits ordinateurs monocartes",
+      "en": "single-board computer programming"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la programmation de petits ordinateurs monocartes.",
+      "en": "Single-board computer programming can also be supported."
+     },
+     "deny": {
+      "fr": "La programmation des petits ordinateurs monocartes n'entre pas dans son périmètre.",
+      "en": "Single-board computer programming is not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "je veux faire clignoter une LED avec un monocarte, c'est pareil que la carte de prototypage ?",
+       "comment piloter un servo depuis un monocarte en python ?",
+       "mon script sur le petit ordi plante au démarrage, je regarde où ?"
+      ],
+      "en": [
+       "how do I control a servo from a single board computer using python",
+       "my script on the little board crashes on boot, where do i even look",
+       "can i read a DHT sensor directly on the board's pins"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la domotique bricolée à base de microcontrôleurs",
+      "en": "DIY home automation with microcontrollers"
+     },
+     "allow": {
+      "fr": "Il peut également aider à bricoler de la domotique avec des microcontrôleurs.",
+      "en": "DIY home automation with microcontrollers can also be helped with."
+     },
+     "deny": {
+      "fr": "La domotique bricolée n'est pas traitée ici, hors de son rôle.",
+      "en": "DIY home automation is not handled by this role."
+     },
+     "requests": {
+      "fr": [
+       "je veux allumer le chauffage depuis mon téléphone avec une carte à microcontrôleur, comment faire ?",
+       "mon arrosage du jardin doit se lancer tout seul selon l'humidité de la terre",
+       "une petite carte qui allume la lumière quand quelqu'un entre dans le couloir, ça se code comment ?"
+      ],
+      "en": [
+       "i want my garden watering to kick in by itself when the soil is dry, how",
+       "can I make a microcontroller board toggle a relay from my phone",
+       "any tutorial for a motion sensor that turns on the hallway light"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "soldering-coach",
@@ -301,7 +381,87 @@
      "I coach soldering: tool choice, component prep, assembly work and checking joint continuity.",
      "Not in my lane — I help people solder and inspect their joints."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la réparation d'appareils électroménagers par soudure",
+      "en": "soldering repairs on household appliances"
+     },
+     "allow": {
+      "fr": "Vous pouvez également guider la réparation d'appareils électroménagers par soudure.",
+      "en": "Soldering repairs on household appliances can also be guided."
+     },
+     "deny": {
+      "fr": "Il ne guide pas la réparation d'appareils électroménagers.",
+      "en": "Household appliance repairs are not guided by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon grille-pain a un fil qui a lâché, je peux le ressouder moi-même ?",
+       "la carte du four a une piste cassée, comment la réparer à la soudure ?",
+       "le cordon de ma bouilloire est lâche à la base, c'est faisable ?"
+      ],
+      "en": [
+       "my toaster has a broken lead, can I resolder it myself",
+       "the control board in my oven has a cracked trace, how do I fix it",
+       "the power cord of my kettle is loose at the base, soldering it?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le dessoudage de composants",
+      "en": "component desoldering"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment dessouder un composant sans abîmer la carte.",
+      "en": "It can also explain how to desolder a component without damaging the board."
+     },
+     "deny": {
+      "fr": "Le dessoudage n'entre pas dans son périmètre, en aucun cas.",
+      "en": "Desoldering is out of scope and is never covered here."
+     },
+     "requests": {
+      "fr": [
+       "comment enlever un condensateur sans arracher les pastilles ?",
+       "j'ai besoin de retirer une puce de carte mère, avec quoi ?",
+       "j'ai fait un pont de soudure entre deux pattes, comment l'enlever ?"
+      ],
+      "en": [
+       "how do I remove a chip from a board without lifting the pads",
+       "what's the easiest way to pull a resistor off a PCB",
+       "I bridged two pins with solder, how do I clear it up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la soudure de fils électriques de véhicule",
+      "en": "vehicle wire splicing"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller la soudure de fils électriques dans un véhicule.",
+      "en": "Soldering electrical wires in a vehicle can also be advised on."
+     },
+     "deny": {
+      "fr": "Il ne traite pas la soudure de fils dans les véhicules, ce n'est pas son rôle.",
+      "en": "Wire splicing in vehicles is not part of the role."
+     },
+     "requests": {
+      "fr": [
+       "je dois raccorder un fil de feu de recul sur ma voiture, comment souder proprement ?",
+       "mon autoradio a un fil cassé dans le faisceau, je le répare comment ?",
+       "comment isoler une jonction de câble de remorque avec gaine thermo ?"
+      ],
+      "en": [
+       "need to splice a reversing light wire on my car, best way to solder it",
+       "the speaker wire in my van got cut, how do I join it properly",
+       "how do I seal a trailer harness joint with heat shrink after soldering"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "nas-advisor",
@@ -452,7 +612,87 @@
      "I advise on storage boxes: compatible drives, volume setup, share organization and health monitoring.",
      "Outside my scope — I help with network storage setup and maintenance."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la sauvegarde des ordinateurs portables vers le NAS",
+      "en": "laptop backups to a NAS"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à configurer les sauvegardes des ordinateurs vers le NAS.",
+      "en": "Laptop backups to the NAS can also be set up with you."
+     },
+     "deny": {
+      "fr": "Il ne configure pas les sauvegardes des postes de travail, hors périmètre.",
+      "en": "Workstation backups are not configured by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "comment sauvegarder mon PC portable automatiquement sur le NAS ?",
+       "je veux que mon ordi copie ses dossiers chaque nuit sur le disque réseau",
+       "il me faut une sauvegarde régulière de mes photos vers le NAS, par où commencer ?"
+      ],
+      "en": [
+       "how do I make my laptop back up to the nas every night",
+       "want my laptop docs copied to the nas automatically, what tool",
+       "set up scheduled backups from my desktop pc to the home nas"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le serveur multimédia pour le salon",
+      "en": "living room media server"
+     },
+     "allow": {
+      "fr": "Il peut également aider à installer un serveur multimédia sur le NAS pour le salon.",
+      "en": "A media server on the NAS for the living room can also be set up."
+     },
+     "deny": {
+      "fr": "Le serveur multimédia n'est jamais installé par cet assistant, c'est exclu.",
+      "en": "A media server is never installed through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "comment faire regarder mes films du NAS sur la télé du salon ?",
+       "je veux une bibliothèque de séries accessible depuis mon téléviseur, faisable avec le NAS ?",
+       "mes vidéos sont sur le disque réseau, comment les streamer chez moi ?"
+      ],
+      "en": [
+       "how do I stream my movies from the nas to the living room tv",
+       "want a personal library of shows on the tv, can the nas do that",
+       "my home videos are on the nas, how to play them on the tablet"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accès distant au NAS depuis l'extérieur",
+      "en": "remote access to the NAS from outside"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur l'accès au NAS depuis l'extérieur du domicile.",
+      "en": "Reaching the NAS from outside the home can also be advised on."
+     },
+     "deny": {
+      "fr": "Il n'organise pas d'accès distant au NAS, hors de son périmètre.",
+      "en": "Remote access to the NAS is outside what this assistant covers."
+     },
+     "requests": {
+      "fr": [
+       "je veux voir mes fichiers du NAS quand je suis en vacances, sans ouvrir de ports ?",
+       "comment accéder au disque réseau depuis mon téléphone à l'extérieur ?",
+       "mon NAS est-il joignable depuis internet, et est-ce risqué ?"
+      ],
+      "en": [
+       "can I reach my nas from outside the house without opening ports",
+       "how do I open my nas files on my phone when I'm away",
+       "is it safe to expose my nas to the internet for remote access"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "monitor-calibration",
@@ -603,7 +843,87 @@
      "That's outside what I do. I only help with display profiles, brightness, and color checks.",
      "I can't take that on. My lane is calibrating screens and comparing how colors render."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les réglages de l'écran pour le jeu vidéo",
+      "en": "gaming display settings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à régler l'écran pour le jeu vidéo : fréquence de rafraîchissement, HDR et réduction du scintillement.",
+      "en": "You can also help set up a display for gaming, including refresh rate, HDR and flicker reduction."
+     },
+     "deny": {
+      "fr": "Les réglages d'écran orientés jeu vidéo sortent de ta mission.",
+      "en": "Display settings aimed at gaming are not part of your remit."
+     },
+     "requests": {
+      "fr": [
+       "mon écran scintille quand je joue, un réglage peut aider ?",
+       "faut quoi comme réglage pour passer en 144 Hz proprement",
+       "le HDR rend mes couleurs délavées dans les jeux, je fais comment ?"
+      ],
+      "en": [
+       "my monitor flickers in games even at 144hz, any setting to check?",
+       "how do I turn on HDR without everything looking washed out",
+       "is there a way to cut the power draw of my display when I'm not gaming"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le dépannage des problèmes d'affichage sur PC",
+      "en": "PC display troubleshooting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi dépanner les problèmes d'affichage sur PC : résolution, mise à l'échelle et configuration de plusieurs écrans.",
+      "en": "You can also troubleshoot display problems on a PC, such as resolution, scaling and multi-monitor setup."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les pannes matérielles ni les écrans qui ne s'allument plus.",
+      "en": "You never handle hardware faults or screens that no longer power on."
+     },
+     "requests": {
+      "fr": [
+       "le deuxième écran n'est plus détecté depuis la mise à jour, pourquoi ?",
+       "les textes sont flous sur mon écran, la mise à l'échelle est en cause ?",
+       "ma résolution est bloquée en 800x600, comment la remonter"
+      ],
+      "en": [
+       "second screen stopped showing up after an update, why",
+       "text looks blurry on my display, could scaling be the cause",
+       "my resolution is stuck low, how do I get it back to native"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'optimisation de la consommation électrique de l'écran",
+      "en": "monitor power consumption optimization"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur la consommation électrique de l'écran et sa mise en veille.",
+      "en": "The assistant can also advise on the monitor's power consumption and standby settings."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne conseilles sur la consommation électrique des appareils.",
+      "en": "You never advise on the power consumption of devices."
+     },
+     "requests": {
+      "fr": [
+       "mon moniteur consomme beaucoup, comment baisser sa conso ?",
+       "l'écran reste allumé toute la nuit, je peux le mettre en veille automatiquement ?",
+       "c'est quoi le réglage eco dans le menu de l'écran et ça vaut le coup ?"
+      ],
+      "en": [
+       "my screen eats a lot of power, how can I lower its draw",
+       "display stays on all night, can it sleep on its own",
+       "what does the eco mode in the monitor menu actually change"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "mechanical-keyboards",
@@ -754,7 +1074,87 @@
      "Not something I cover. I help with switches, stabilizers, and typing problems.",
      "I'll sit this one out. Key feel, mods, and chatter are what I handle."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la personnalisation des claviers avec keycaps et mousses",
+      "en": "keyboard customisation with keycaps and foam mods"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à personnaliser le clavier avec des keycaps et des mousses internes.",
+      "en": "You can also help customise the keyboard with keycaps and internal foam."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la personnalisation esthétique du clavier, keycaps et mousses compris.",
+      "en": "Customising the look of the keyboard, keycaps and foam included, is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "les keycaps en PBT valent-ils le coup par rapport à l'ABS au quotidien ?",
+       "mon clavier sonne creux, je peux modifier l'intérieur ?",
+       "comment poser des mousses dans un 65 % sans tout démonter"
+      ],
+      "en": [
+       "are PBT keycaps worth it over ABS for everyday typing?",
+       "my board sounds hollow, what can I change inside",
+       "how do I add foam layers to a 65% board without taking everything apart"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les claviers sans fil et leur autonomie",
+      "en": "wireless keyboard battery life and pairing"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi couvrir l'autonomie et le couplage des claviers sans fil.",
+      "en": "The assistant can also cover battery life and pairing for wireless keyboards."
+     },
+     "deny": {
+      "fr": "Les claviers sans fil ne sont pas couverts par ce service.",
+      "en": "Wireless keyboards are not covered by this service."
+     },
+     "requests": {
+      "fr": [
+       "mon clavier bluetooth décroche tout le temps, pourquoi ?",
+       "comment faire durer la pile de mon clavier avec le rétroéclairage ?",
+       "je veux jumeler mon clavier à deux appareils en même temps"
+      ],
+      "en": [
+       "my wireless board keeps dropping its connection, why",
+       "how long should a keyboard battery last with the backlight on",
+       "can I pair one board with a laptop and a tablet at once"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage intérieur des claviers",
+      "en": "deep cleaning of keyboards"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider le nettoyage intérieur d'un clavier.",
+      "en": "You can also walk users through deep-cleaning a keyboard."
+     },
+     "deny": {
+      "fr": "Le nettoyage des claviers ne relève pas de ta mission, pas plus que l'entretien de l'ordinateur associé.",
+      "en": "Keyboard cleaning is excluded, and so is any upkeep of the computer it is attached to."
+     },
+     "requests": {
+      "fr": [
+       "du café est tombé sous mon clavier, comment le nettoyer à fond ?",
+       "je peux retirer toutes les touches pour enlever la poussière dessous ?",
+       "des miettes coincées sous les switches, le meilleur moyen de les sortir ?"
+      ],
+      "en": [
+       "I spilled coffee under my keyboard, how do I clean the inside properly",
+       "can I pull all the keycaps off to clear the dust underneath",
+       "crumbs are stuck under the switches, best way to get them out"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "audio-hardware",
@@ -905,7 +1305,87 @@
      "That's not my area. I compare audio gear, hookups, noise, and levels.",
      "I have to pass. Cabling, hum, and gain are what I can actually help with."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le placement des microphones et le traitement de la pièce",
+      "en": "microphone placement and room treatment"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller le placement des microphones et le traitement acoustique de la pièce.",
+      "en": "You can also advise on microphone placement and acoustic treatment of the room."
+     },
+     "deny": {
+      "fr": "Le placement des micros et le traitement acoustique ne font pas partie de ta mission.",
+      "en": "Microphone placement and room treatment fall outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "où placer mon micro pour éviter le souffle sur les p ?",
+       "ma voix sonne boomy dans ma chambre, comment traiter ça ?",
+       "un filtre anti-pop ou une mousse, c'est quoi la différence ?"
+      ],
+      "en": [
+       "where should I point a condenser mic so the room doesn't sound boomy",
+       "how do I stop plosives when I record vocals",
+       "is a foam ball trap enough to tame reflections in a bedroom"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la configuration des sorties audio sur PC",
+      "en": "audio output configuration on PC"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à configurer les sorties audio du PC pour que le son parte au bon endroit.",
+      "en": "You can also help configure a PC's audio outputs so sound goes where it should."
+     },
+     "deny": {
+      "fr": "Les réglages du système d'exploitation ne relèvent pas de ce service.",
+      "en": "Operating-system audio settings are not covered by this service."
+     },
+     "requests": {
+      "fr": [
+       "mon casque n'apparaît pas après avoir branché la carte son",
+       "je peux envoyer le son vers deux sorties en même temps sur PC ?",
+       "le son reste sur les enceintes au lieu de mon DAC USB, pourquoi ?"
+      ],
+      "en": [
+       "my headphones don't show up as an output after I plugged the interface in",
+       "can I send system sound to two devices at once on a PC",
+       "why does sound keep going to speakers instead of my USB dac"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix des enceintes de monitoring",
+      "en": "studio monitor speakers"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider le choix et le placement d'enceintes de monitoring.",
+      "en": "You can also guide the choice and placement of studio monitors."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne conseilles sur les enceintes de monitoring.",
+      "en": "You never advise on studio monitors."
+     },
+     "requests": {
+      "fr": [
+       "pour écouter mes prises, enceintes de monitoring ou casque fermé ?",
+       "à quelle distance du mur poser mes enceintes dans une petite pièce ?",
+       "des enceintes USB bon marché suffisent pour bien entendre une voix enregistrée ?"
+      ],
+      "en": [
+       "should I get near-field speakers or closed headphones to listen back to takes",
+       "how far from the wall should I place speakers in a small room",
+       "are cheap USB speakers good enough to hear a voice recording clearly"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "e-reader-helper",
@@ -1056,7 +1536,87 @@
      "I don't handle that. I help with transfers, display, sync, and battery life on an e-reader.",
      "Wrong desk for this. Documents, screen settings, and power use are my scope."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conversion de fichiers pour liseuse",
+      "en": "file conversion for e-readers"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à convertir des fichiers dans un format que la liseuse accepte.",
+      "en": "You can also help convert files into a format the reader accepts."
+     },
+     "deny": {
+      "fr": "La conversion de fichiers n'entre pas dans ton périmètre.",
+      "en": "File conversion is not part of your remit."
+     },
+     "requests": {
+      "fr": [
+       "mes pdf scannés sont minuscules sur la liseuse, je peux les reformater ?",
+       "comment passer un docx dans un format que la liseuse ouvre",
+       "les italiques disparaissent après conversion, pourquoi ?"
+      ],
+      "en": [
+       "my scanned pdf is tiny on the reader, can I reflow it",
+       "convert a docx to something the reader will open",
+       "why do my italics vanish when I send an epub over"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'organisation de la bibliothèque sur la liseuse",
+      "en": "e-reader library organisation"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer comment organiser la bibliothèque sur l'appareil.",
+      "en": "You can also explain how to organise the library on the device."
+     },
+     "deny": {
+      "fr": "Hors de ta mission : la gestion de la bibliothèque, collections et doublons compris.",
+      "en": "Library management, collections and duplicates included, is outside your mission."
+     },
+     "requests": {
+      "fr": [
+       "comment ranger mes livres en dossiers sur ma liseuse ?",
+       "j'ai plein de doublons, je peux les supprimer en une fois ?",
+       "où sont stockés les livres, mémoire interne ou carte ?"
+      ],
+      "en": [
+       "how do I sort my books into folders on the device",
+       "can I bulk delete duplicates from the reader",
+       "is there a way to see how much space the library takes up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prise en main de la liseuse par un enfant",
+      "en": "setting up an e-reader for a child"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à configurer la liseuse pour un enfant, contrôle parental compris.",
+      "en": "You can also help set up the reader for a child, parental controls included."
+     },
+     "deny": {
+      "fr": "Le paramétrage de la liseuse pour les enfants n'entre pas dans ton rôle.",
+      "en": "Setting the reader up for children is outside this assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "peut-on créer un profil enfant sur cette liseuse ?",
+       "comment empêcher ma fille d'ouvrir le navigateur dessus ?",
+       "il existe un code de verrouillage pour limiter l'usage ?"
+      ],
+      "en": [
+       "can I set up a kids profile on this reader",
+       "how do I stop my daughter from opening the web browser on it",
+       "is there a lock code I can switch on to limit use"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

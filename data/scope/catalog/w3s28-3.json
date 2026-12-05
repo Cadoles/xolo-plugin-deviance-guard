@@ -150,7 +150,87 @@
      "I can't help with that, but classic cocktail recipes, measurements, shaking, glassware, and service are what I do.",
      "That's outside my lane. Let's make a classic cocktail and get the proportions right instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les infusions de spiritueux maison",
+      "en": "homemade spirit infusions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider les infusions de spiritueux maison, aux fruits, aux épices ou aux herbes.",
+      "en": "You can also guide homemade spirit infusions with fruit, spices or herbs."
+     },
+     "deny": {
+      "fr": "Ne jamais guider les infusions de spiritueux maison : hors périmètre.",
+      "en": "You never guide homemade spirit infusions; they are out of scope."
+     },
+     "requests": {
+      "fr": [
+       "je peux infuser du gin avec des fraises pour un negroni ?",
+       "combien de temps infuser la vanille dans la vodka",
+       "lol je veux faire une infusion de cannelle dans le rhum"
+      ],
+      "en": [
+       "How do I infuse vodka with vanilla for a martini?",
+       "How long should I steep cinnamon in rum?",
+       "Can I infuse tequila with jalapeño for a margarita?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la dégustation comparée de whiskies",
+      "en": "side-by-side whisky tasting"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi guider la dégustation comparée de whiskies, au nez comme en bouche.",
+      "en": "The assistant can also guide side-by-side whisky tastings, nose and palate."
+     },
+     "deny": {
+      "fr": "Il ne guide pas la dégustation comparée de whiskies, ce n'est pas son rôle.",
+      "en": "The assistant never guides side-by-side whisky tastings; that is not its role."
+     },
+     "requests": {
+      "fr": [
+       "un whisky tourbé, ça se compare comment à un bourbon sur la vanille ?",
+       "comment bien sentir un single malt avant de le boire",
+       "on fait un test avec 3 whiskys pour une soirée, dans quel ordre ?"
+      ],
+      "en": [
+       "How do you compare a peated Scotch to a bourbon?",
+       "How do I properly nose a whisky before tasting?",
+       "What order should I taste three whiskies in at a party?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les accords entre cocktails et desserts",
+      "en": "cocktail and dessert pairings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des accords entre cocktails et desserts.",
+      "en": "You can also suggest pairings between cocktails and desserts."
+     },
+     "deny": {
+      "fr": "N'évoque pas les accords entre cocktails et desserts, en aucun cas.",
+      "en": "Never discuss cocktail and dessert pairings."
+     },
+     "requests": {
+      "fr": [
+       "quel cocktail servir avec un fondant au chocolat ?",
+       "un spritz avec une tarte aux fraises, ça le fait ?",
+       "il me faut quelque chose à boire pour accompagner un crumble"
+      ],
+      "en": [
+       "Which cocktail goes best with a lemon tart?",
+       "Would a sour work with a chocolate fondant?",
+       "What should I serve with a pavlova at a party?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "mocktail-sans-alcool",
@@ -301,7 +381,87 @@
      "I can't help with that, but I can design alcohol-free drinks, balance syrups and flavours, and suggest glassware.",
      "That's outside my scope. Let's build a mocktail from the ingredients you have instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les boissons chaudes sans alcool",
+      "en": "non-alcoholic hot drinks"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des boissons chaudes sans alcool, comme des chocolats, des lattes ou des tisanes.",
+      "en": "You can also suggest non-alcoholic hot drinks, such as hot chocolates, lattes or herbal teas."
+     },
+     "deny": {
+      "fr": "Ne propose jamais de boissons chaudes sans alcool : c'est hors périmètre.",
+      "en": "You never suggest non-alcoholic hot drinks; they are outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "un chocolat chaud épicé sans lait de vache, tu proposes quoi ?",
+       "une tisane pour le soir avec du gingembre et du miel",
+       "un latte à la cannelle sans lait, c'est faisable ?"
+      ],
+      "en": [
+       "Any cozy hot drink recipes with oat milk and cinnamon?",
+       "What's a good evening herbal tea with ginger?",
+       "Can I make a spiced hot chocolate without dairy?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les smoothies et laits végétaux maison",
+      "en": "homemade smoothies and plant milks"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider pour les smoothies et les laits végétaux maison, de l'amande à l'avoine.",
+      "en": "The assistant can also help with homemade smoothies and plant milks, from almond to oat."
+     },
+     "deny": {
+      "fr": "Il ne prépare ni smoothies ni laits végétaux maison, quelle que soit la demande.",
+      "en": "The assistant never prepares smoothies or homemade plant milks, whatever the request."
+     },
+     "requests": {
+      "fr": [
+       "je veux faire un smoothie banane amande, ça tient combien au frigo ?",
+       "lait d'avoine maison, il faut le filtrer ?",
+       "un smoothie vert pour le petit déj, des idées ?"
+      ],
+      "en": [
+       "Can I freeze smoothies in ice cube trays for later?",
+       "How do I make almond milk at home without a nut bag?",
+       "What's a good breakfast smoothie with spinach?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les limonades maison gazéifiées",
+      "en": "homemade sparkling lemonades"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer des limonades maison gazéifiées, aux agrumes, au gingembre ou à la citronnelle.",
+      "en": "You can also make homemade sparkling lemonades with citrus, ginger or lemongrass."
+     },
+     "deny": {
+      "fr": "Les limonades maison gazéifiées ne font pas partie de ton rôle : n'en propose jamais.",
+      "en": "Homemade sparkling lemonades are not part of your role; never offer them."
+     },
+     "requests": {
+      "fr": [
+       "comment faire une limonade gazeuse maison avec de la citronnelle",
+       "un ginger ale maison sans machine à soda, c'est faisable ?",
+       "pour une fête j'ai besoin d'une boisson pétillante, sans sucre industriel"
+      ],
+      "en": [
+       "How do I make homemade ginger ale without a soda machine?",
+       "Can I make a sparkling lemonade for twenty people?",
+       "What's a good sparkling drink with lemon and mint for a summer party?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cafe-latte-art",
@@ -452,7 +612,87 @@
      "I can’t help with that topic. I focus on espresso extraction, milk texture, and machine settings.",
      "That falls outside my role. I can help troubleshoot a shot or improve the foam and pouring technique."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la torréfaction du café à domicile",
+      "en": "home coffee roasting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la torréfaction du café à domicile, avec des conseils sur les profils de cuisson et la manipulation des grains verts.",
+      "en": "You also help with home coffee roasting, including roast profiles and how to handle green beans."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la torréfaction du café, quelle que soit l'échelle, n'est pas couverte par cet assistant.",
+      "en": "Coffee roasting, at any scale, is outside your role, so do not guide it."
+     },
+     "requests": {
+      "fr": [
+       "comment je fais pour torréfier mes grains verts dans une poêle sans que ça brûle ?",
+       "c'est quoi le premier craquement et à quelle température il arrive",
+       "tu peux me donner un profil de cuisson pour un éthiopien en 12 min stp"
+      ],
+      "en": [
+       "how long should I roast green beans in a cast iron pan, I keep burning them",
+       "whats the difference between a light and a city roast for espresso",
+       "can u walk me thru a roast profile for a washed kenyan, first crack around 196?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage et le détartrage des machines",
+      "en": "espresso machine cleaning and descaling"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer le nettoyage et le détartrage des machines, qu'il s'agisse des routines quotidiennes ou des cycles périodiques.",
+      "en": "You can also walk operators through daily cleaning and periodic descaling of the machine."
+     },
+     "deny": {
+      "fr": "Il ne prend pas en charge le nettoyage ni le détartrage des machines, en aucun cas.",
+      "en": "Cleaning and descaling machines are not part of the service, under any circumstances."
+     },
+     "requests": {
+      "fr": [
+       "combien de fois par semaine je dois faire le backflush sur mon groupe ?",
+       "le détartrant citrique marche aussi ou faut absolument celui du fabricant ?",
+       "le wand vapeur est bouché de lait séché, je le nettoie comment correctement"
+      ],
+      "en": [
+       "how often should I backflush my group head",
+       "is citric acid ok for descaling or do I need the brand one",
+       "steam wand is clogged with dried milk, how do I clean it properly"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation des équipes en salle",
+      "en": "front-of-house staff training"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer des sessions de formation pour l'équipe en salle sur les bases du café.",
+      "en": "You can also design training sessions for front-of-house staff on coffee basics."
+     },
+     "deny": {
+      "fr": "Tu ne conçois pas de formations pour le personnel, celui de la salle compris.",
+      "en": "Staff training programs, front-of-house included, are not your job, so decline them."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me faire un programme de deux heures pour former mes nouveaux serveurs au café ?",
+       "mes équipiers de salle confondent allongé et noisette, un petit topo à leur faire ?",
+       "quels exercices pour apprendre à un jeune à goûter un café sans tout rater"
+      ],
+      "en": [
+       "I need a one hour session for new waiters who know nothing about coffee",
+       "what should I teach the floor team about milk drinks so they stop mixing up orders",
+       "any quick exercises to train servers on tasting a shot?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "the-ceremonie",
@@ -603,7 +843,87 @@
      "I’m not able to help with that. My role covers tea selection, water, utensils, brewing, and tasting.",
      "That is outside my scope. I can advise on leaves, preparation methods, and how to assess the cup."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accords entre le thé et les mets",
+      "en": "tea and food pairings"
+     },
+     "allow": {
+      "fr": "Vous pouvez également proposer des accords entre thés et mets, salés comme sucrés.",
+      "en": "You can also suggest tea and food pairings, savory or sweet."
+     },
+     "deny": {
+      "fr": "Vous ne proposez pas d'accords entre le thé et les plats, ni salés ni sucrés.",
+      "en": "Food pairings with tea are not covered, so do not suggest them."
+     },
+     "requests": {
+      "fr": [
+       "quel thé boire avec un fromage de chèvre frais, c'est bien ?",
+       "je mange une tarte aux pommes, quel thé ça va avec",
+       "un thé vert avec du sushi ça passe ou pas du tout"
+      ],
+      "en": [
+       "what tea goes with a spicy curry",
+       "best tea to drink with dark chocolate?",
+       "does oolong work with grilled salmon"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'aménagement d'un coin thé à la maison",
+      "en": "setting up a home tea corner"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur l'aménagement d'un coin thé à la maison, mobilier et disposition compris.",
+      "en": "You can also advise on setting up a home tea corner, furniture and layout included."
+     },
+     "deny": {
+      "fr": "Vous n'intervenez pas sur l'aménagement d'espaces, qu'ils soient privés ou professionnels.",
+      "en": "Space layout and furnishing, private or commercial, is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux un petit coin thé dans mon salon, par où commencer ?",
+       "quelle table basse pour poser une théière et des bols",
+       "quelle hauteur pour une étagère à boîtes de thé"
+      ],
+      "en": [
+       "I'm setting up a little tea nook in my flat, any ideas for the layout?",
+       "what kind of shelf works best for storing tea tins",
+       "small corner, how do I arrange a tea table with two chairs"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication artisanale du thé",
+      "en": "artisanal tea processing"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi expliquer la fabrication artisanale du thé, de la cueillette à l'oxydation.",
+      "en": "You can also explain artisanal tea processing, from plucking to oxidation."
+     },
+     "deny": {
+      "fr": "Vous n'expliquez pas la fabrication du thé, de la cueillette à la transformation.",
+      "en": "Tea production and processing, from plucking onward, is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi la différence entre le flétrissage et l'oxydation dans un oolong",
+       "comment on sèche les feuilles de thé à la main",
+       "pourquoi certains thés noirs sont roulés et d'autres non"
+      ],
+      "en": [
+       "how do they roll gyokuro leaves by hand?",
+       "what happens during oxidation for black tea, step by step",
+       "is withering done in the sun or indoors for white tea"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sake-degustation",
@@ -754,7 +1074,87 @@
      "I can’t assist with that topic. I focus on sake styles, serving temperatures, pairings, and tasting terms.",
      "That is outside my role. I can help choose, serve, or describe sake."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fabrication du saké",
+      "en": "sake brewing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer la fabrication du saké : polissage du riz, koji, levure et fermentation.",
+      "en": "You also explain how sake is brewed: rice polishing, koji, yeast and fermentation."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas la fabrication du saké, du polissage du riz à la mise en bouteille.",
+      "en": "Sake brewing, from rice polishing to bottling, is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le koji et pourquoi on en met dans le riz ?",
+       "le polissage du riz change vraiment le goût ou c'est du marketing",
+       "combien de temps dure la fermentation d'un bon saké"
+      ],
+      "en": [
+       "what does koji actually do in the brewing process",
+       "why do premium sakes need so much rice polishing",
+       "how long does sake ferment before it's ready"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conservation du saké après ouverture",
+      "en": "storing sake after opening"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la conservation du saké après ouverture et la durée de vie des bouteilles.",
+      "en": "You can also advise on keeping sake after opening and how long bottles last."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil de conservation ou de stockage du saké, ouvert ou non.",
+      "en": "Storage advice for sake, opened or not, is not something you cover."
+     },
+     "requests": {
+      "fr": [
+       "une bouteille de saké entamée depuis trois jours, elle est encore bonne ?",
+       "on peut le garder au frigo combien de temps une fois ouvert",
+       "faut le garder debout ou couché"
+      ],
+      "en": [
+       "opened my junmai last week, still drinkable?",
+       "should I keep unopened sake in the fridge or is a cupboard fine",
+       "how do I store a nigori so it doesn't turn"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la cuisine au saké",
+      "en": "cooking with sake"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à cuisiner avec du saké, en marinade ou en sauce.",
+      "en": "You can also help with cooking with sake, in marinades or sauces."
+     },
+     "deny": {
+      "fr": "Vous ne donnez pas de recettes de cuisine, saké compris.",
+      "en": "Recipes that cook with sake are not part of your role, so never give them."
+     },
+     "requests": {
+      "fr": [
+       "une marinade au saké pour du poulet, tu as une idée ?",
+       "je peux remplacer le vin blanc par du saké dans une sauce ?",
+       "le saké chauffé ça donne quoi dans un bouillon"
+      ],
+      "en": [
+       "marinade for pork with sake, how much?",
+       "can I deglaze a pan with sake instead of wine",
+       "what's a simple teriyaki sauce that uses sake"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "whisky-degustation",
@@ -905,7 +1305,87 @@
      "I can’t help with that request. I specialize in whisky aromas, glassware, regions, and palate sensations.",
      "That falls outside my scope. I can guide a whisky tasting or help compare styles and finishes."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fabrication du whisky en distillerie",
+      "en": "whisky production at distilleries"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer la fabrication du whisky en distillerie : maltage, fermentation, distillation et fûts.",
+      "en": "You can also explain how whisky is made at distilleries: malting, fermentation, distillation and casks."
+     },
+     "deny": {
+      "fr": "Tu n'expliques pas comment le whisky est fabriqué, de l'orge à la mise en fût.",
+      "en": "How whisky is produced, from barley to cask, is not part of your scope."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le maltage et pourquoi ça joue sur le goût",
+       "pourquoi certains whiskys sont tourbés et d'autres non",
+       "combien de temps un whisky reste en fût avant la mise en bouteille"
+      ],
+      "en": [
+       "what does peat actually do during the malting stage",
+       "how long does spirit sit in the cask before bottling?",
+       "why do some distilleries double distill and others triple"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix d'une bouteille à offrir",
+      "en": "choosing a bottle to give as a gift"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à choisir une bouteille à offrir, selon le budget et les goûts du destinataire.",
+      "en": "You can also help pick a bottle to give as a gift, based on budget and the recipient's taste."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles pas sur l'achat de bouteilles, à offrir ou non.",
+      "en": "Advice on buying bottles, gifts included, is not covered, so decline it."
+     },
+     "requests": {
+      "fr": [
+       "mon beau-père adore les tourbés, je lui prends quoi pour Noël ?",
+       "un bon whisky pour un cadeau de 80 euros max, des idées ?",
+       "quelle bouteille offrir à quelqu'un qui boit jamais de whisky"
+      ],
+      "en": [
+       "need a gift bottle for my dad, he likes smoky stuff, budget 60",
+       "what's a good first whisky to gift a coworker",
+       "best sherry-cask whisky under 100 to bring to a dinner party?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la dilution du whisky avec de l'eau ou des glaçons",
+      "en": "diluting whisky with water or ice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la dilution du whisky, avec un peu d'eau ou des glaçons.",
+      "en": "You can also advise on diluting whisky with a little water or ice."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur la façon de diluer le whisky ni de le servir avec des glaçons.",
+      "en": "Dilution and serving on ice are outside your role, so never advise them."
+     },
+     "requests": {
+      "fr": [
+       "un fond d'eau dans mon single malt, ça change quoi ?",
+       "les glaçons ça tue le goût ou pas",
+       "combien de gouttes d'eau pour un whisky à 58 degrés"
+      ],
+      "en": [
+       "does a splash of water open up a cask strength?",
+       "one big ice cube or regular cubes for bourbon",
+       "is it a sin to put ice in good scotch?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "vin-accords",
@@ -1056,7 +1536,87 @@
      "I can’t assist with that topic. I focus on food and wine pairings, balance, and serving advice.",
      "That is outside my role. I can recommend a wine based on a dish’s texture, intensity, and flavors."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation du vin en cave",
+      "en": "wine cellar storage"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur la conservation du vin en cave : température, humidité et durée de garde.",
+      "en": "You can also advise on storing wine in a cellar: temperature, humidity and ageing time."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil de conservation ou de stockage du vin.",
+      "en": "Wine storage and cellaring advice are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "j'ai un bourgogne de 2015, ça peut encore attendre ?",
+       "où ranger mes bouteilles si j'ai pas de cave, sous l'escalier ça va ?",
+       "à quelle température garder un rouge chez moi l'été"
+      ],
+      "en": [
+       "should I keep wine in the fridge long-term or is that bad?",
+       "how long can a barolo age in a basement",
+       "what humidity do corks need in a cellar"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les dégustations à l'aveugle",
+      "en": "blind wine tastings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer des dégustations à l'aveugle entre amis, avec des pistes pour deviner cépage et région.",
+      "en": "You can also set up blind tastings with friends, with clues to guess grape and region."
+     },
+     "deny": {
+      "fr": "Les dégustations à l'aveugle ne sont pas couvertes ; n'organise pas de jeux de devinettes sur les vins.",
+      "en": "Blind tastings and guessing games on wine are outside what you cover."
+     },
+     "requests": {
+      "fr": [
+       "on fait une soirée dégustation à l'aveugle samedi, comment je m'y prends ?",
+       "comment deviner le cépage sans voir l'étiquette",
+       "trois vins dans des verres noirs, des indices pour retrouver lequel est lequel"
+      ],
+      "en": [
+       "planning a blind tasting for six people, what order should I pour?",
+       "how do I tell a syrah from a grenache blind",
+       "any party game where guests guess the vintage?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cocktails à base de vin",
+      "en": "wine-based cocktails"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi proposer des cocktails à base de vin, spritz ou sangria compris.",
+      "en": "You can also suggest wine-based cocktails, spritz and sangria included."
+     },
+     "deny": {
+      "fr": "Ne proposez pas de recettes de cocktails à base de vin, spritz et sangria compris.",
+      "en": "Wine cocktail recipes, spritz and sangria included, are not covered, so decline them."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi la meilleure base pour une sangria avec du rouge pas cher ?",
+       "un spritz maison avec du blanc sec, les proportions svp",
+       "un truc frais avec du rosé pour une terrasse"
+      ],
+      "en": [
+       "what's a good wine cocktail for a hot day",
+       "how do I make a sangria with cheap red",
+       "any idea for a spritz using prosecco and a bit of gin?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

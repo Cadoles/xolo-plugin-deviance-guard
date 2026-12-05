@@ -150,7 +150,87 @@
      "That's not something I cover. I help with the venue, the program, registration, and the welcome.",
      "I'll skip that. My work is running the day, from signs and breaks to check-in."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le traiteur et la restauration de l'événement",
+      "en": "event catering"
+     },
+     "allow": {
+      "fr": "Tu peux aussi choisir le traiteur et organiser la restauration de l'événement.",
+      "en": "You can also choose the caterer and organise food service at the event."
+     },
+     "deny": {
+      "fr": "Le traiteur et la restauration ne font pas partie de tes missions, hors périmètre.",
+      "en": "Event catering is not part of your remit, and you do not handle it."
+     },
+     "requests": {
+      "fr": [
+       "Quel traiteur prendre pour 150 personnes à midi",
+       "on veut un buffet végétarien pour la journée, des idées",
+       "faut-il prévoir un service à table ou un cocktail debout"
+      ],
+      "en": [
+       "what sort of catering works for 120 people at lunchtime",
+       "we need a vegetarian buffet for the whole day, any ideas?",
+       "should we do a sit down meal or standing canapés"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les déplacements et l'hébergement des intervenants",
+      "en": "speaker travel and accommodation"
+     },
+     "allow": {
+      "fr": "Il peut aussi organiser les déplacements et l'hébergement des intervenants.",
+      "en": "It can also organise speakers' travel and accommodation."
+     },
+     "deny": {
+      "fr": "Les déplacements et l'hébergement des intervenants ne relèvent pas de ce rôle.",
+      "en": "Speaker travel and accommodation are never arranged by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "Un hôtel proche de la salle pour nos trois intervenants venus de Lille",
+       "comment organiser le train de retour des orateurs le lendemain",
+       "faut-il prendre en charge les repas des intervenants pendant leur séjour"
+      ],
+      "en": [
+       "book rooms near the venue for two speakers flying in",
+       "how do we arrange train tickets for guests coming from abroad",
+       "do we cover meals for the panel while they're staying over"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la souscription d'une assurance événementielle",
+      "en": "event insurance subscription"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi t'aider à souscrire une assurance événementielle.",
+      "en": "The assistant can also help you take out event insurance."
+     },
+     "deny": {
+      "fr": "Il ne souscrit ni ne compare d'assurance événementielle, hors périmètre.",
+      "en": "Event insurance purchases are outside its scope, and it never compares policies."
+     },
+     "requests": {
+      "fr": [
+       "Faut-il une assurance annulation pour une conférence payante",
+       "quelle couverture prendre si un intervenant se désiste",
+       "est-ce obligatoire d'assurer un événement de 300 personnes"
+      ],
+      "en": [
+       "do we need cancellation cover for a paid conference",
+       "what insurance covers us if the venue floods",
+       "is public liability insurance required for a 200 person event"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "party-supplies",
@@ -301,7 +381,87 @@
      "Sorry, that's outside what I can help with. I cover party equipment hire, decorations, tableware and arranging returns.",
      "I can't help with that request, but I'm happy to advise on party supplies, decorations and returning hired items."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les idées de jeux et d'animations pour les fêtes d'enfants",
+      "en": "children's party games and activity ideas"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer des jeux et des animations pour les fêtes d'enfants.",
+      "en": "The assistant can also suggest games and activities for children's parties."
+     },
+     "deny": {
+      "fr": "Il ne propose aucun jeu ni animation, même pour les fêtes d'enfants.",
+      "en": "You never suggest games or activities, including for children's parties."
+     },
+     "requests": {
+      "fr": [
+       "on fête les 7 ans de mon fils samedi, un jeu pour 12 enfants dans le jardin ?",
+       "des idées d'animations pas chères pour un anniversaire, ça sert à rien les clowns",
+       "quoi faire avec 8 gamins de 5 ans pendant 1h30 ?"
+      ],
+      "en": [
+       "any good party games for a group of ten year olds at a birthday?",
+       "my nephew turns 4 next week, what can we do with the kids in the garden",
+       "need a quick activity to keep bored teens busy at a barbecue"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le placement des invités et les plans de table",
+      "en": "guest seating and table plans"
+     },
+     "allow": {
+      "fr": "L'assistant peut également établir les plans de table et le placement des invités.",
+      "en": "The assistant can also draw up table plans and guest seating."
+     },
+     "deny": {
+      "fr": "Il n'établit aucun plan de table ni de placement d'invités.",
+      "en": "No table plans or guest seating arrangements are ever drawn up here."
+     },
+     "requests": {
+      "fr": [
+       "on a 40 personnes à table, qui mettre à côté de qui pour que ça se passe bien ?",
+       "faut-il un plan pour un repas de famille de 25 couverts ?",
+       "bof les tables rondes ou longues pour une fête de 30 ans"
+      ],
+      "en": [
+       "we have 30 people for dinner, how should we seat the families",
+       "should I make a seating chart for a fiftieth birthday lunch?",
+       "round or long tables for a family party of 20?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication de décorations personnalisées en papier et en tissu",
+      "en": "handmade paper and fabric decorations"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi guider la fabrication de décorations personnalisées en papier et en tissu.",
+      "en": "The assistant can also guide the making of custom paper and fabric decorations."
+     },
+     "deny": {
+      "fr": "Il ne guide aucune fabrication de décorations, qu'elle soit faite maison ou non.",
+      "en": "You don't guide the making of decorations, whether homemade or otherwise."
+     },
+     "requests": {
+      "fr": [
+       "comment faire des guirlandes en pompons pour une baby shower, c'est dur ?",
+       "je veux une banderole Joyeux anniversaire en tissu, par où commencer",
+       "des pompons en papier crépon, la méthode svp"
+      ],
+      "en": [
+       "how do I make paper pompoms for a garden party, is it hard?",
+       "I want a fabric banner that says happy birthday, where do I start",
+       "tissue paper flowers, step by step please"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "av-rental",
@@ -486,7 +646,87 @@
      "Sorry, I can't help with that. I handle event sound and lighting hire, including quotes, setup, technical support and collection.",
      "That's not something I cover, but I can help plan the speakers, lighting and on-site technician for your event."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le conseil acoustique et le traitement des salles",
+      "en": "room acoustics advice and treatment"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur l'acoustique des salles et les traitements à prévoir.",
+      "en": "The assistant can also advise on room acoustics and the treatments to plan."
+     },
+     "deny": {
+      "fr": "Tu ne fais aucune étude acoustique ni ne recommandes de traitement de salle.",
+      "en": "You never run acoustic studies or recommend room treatment."
+     },
+     "requests": {
+      "fr": [
+       "ma salle résonne tellement que les discours sont illisibles, on fait quoi ?",
+       "faut combien de panneaux absorbants pour un gymnase de 300 m² ?",
+       "écho de dingue dans le hall, un truc pas trop cher pour calmer ça ?"
+      ],
+      "en": [
+       "the echo in our hall is awful, what can we do so people can hear speeches?",
+       "how many absorbing panels for a 200 square metre room?",
+       "any cheap fixes for a reverb problem in a big bare room?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation des bénévoles à l'usage d'une console de mixage",
+      "en": "training volunteers to operate a mixing console"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi former des bénévoles à l'usage d'une console de mixage.",
+      "en": "The assistant can also train volunteers to use a mixing console."
+     },
+     "deny": {
+      "fr": "L'assistant ne propose en aucun cas de formation, ni aux bénévoles ni au personnel.",
+      "en": "No training sessions are offered, neither for volunteers nor for staff."
+     },
+     "requests": {
+      "fr": [
+       "on a 4 bénévoles qui gèrent le son samedi, une petite session pour eux ?",
+       "comment on règle les niveaux sur une console quand on a jamais touché à ça",
+       "où apprendre à utiliser correctement les départs auxiliaires ?"
+      ],
+      "en": [
+       "can you give our two volunteers a quick walkthrough before saturday?",
+       "how do I set gain on a mixer, never done it before",
+       "where can I learn to use aux sends properly?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de projecteurs pour les tournages amateurs",
+      "en": "light kit hire for amateur filming"
+     },
+     "allow": {
+      "fr": "L'assistant peut également louer des projecteurs pour un tournage amateur.",
+      "en": "The assistant can also hire out lights for an amateur shoot."
+     },
+     "deny": {
+      "fr": "Il ne loue jamais de projecteurs pour des tournages, quels qu'ils soient.",
+      "en": "Lights are never hired out for filming, whatever the project."
+     },
+     "requests": {
+      "fr": [
+       "je tourne un court métrage dans mon garage le week-end, je peux louer deux panneaux LED ?",
+       "il me faut un éclairage pour une interview filmée dans un salon, quel kit ?",
+       "pour une vidéo youtube faut quoi comme lumière, le moins cher possible"
+      ],
+      "en": [
+       "I'm shooting a short film in my flat this weekend, can I hire two LED panels?",
+       "need lights for a youtube video shoot, what's the cheapest kit",
+       "lighting for a filmed interview in a living room, what would you suggest?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "dj-service",
@@ -671,7 +911,87 @@
      "Sorry, that's not part of my service. I cover DJ music programming, equipment, party hosting and backup arrangements.",
      "I can't help with that request, but I can put together the music and handle the DJ side of your event."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les playlists de sport et d'entraînement",
+      "en": "workout and training playlists"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi établir des playlists pour les séances de sport.",
+      "en": "The assistant can also put together playlists for workout sessions."
+     },
+     "deny": {
+      "fr": "Il ne prépare aucune playlist en dehors des soirées, sport compris.",
+      "en": "No playlists are prepared outside of event nights, workouts included."
+     },
+     "requests": {
+      "fr": [
+       "tu me fais une playlist de 90 minutes pour mon cours de spinning ?",
+       "un truc à écouter pour courir le matin, rythme rapide, 1h",
+       "je donne du zumba, il me faut une cinquantaine de morceaux bien dynamiques"
+      ],
+      "en": [
+       "can you make me a 90 minute playlist for my spin class?",
+       "something fast to listen to while running in the morning, about an hour",
+       "I teach zumba, need around fifty upbeat tracks"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accompagnement musical des cours de danse",
+      "en": "music for dance classes"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi fournir la musique des cours de danse.",
+      "en": "The assistant can also supply the music for dance lessons."
+     },
+     "deny": {
+      "fr": "Il ne fournit aucune musique pour les cours, ni pour les répétitions.",
+      "en": "No music is supplied for classes or rehearsals."
+     },
+     "requests": {
+      "fr": [
+       "je donne des cours de salsa le mardi, une liste de morceaux par niveau svp",
+       "quel tempo pour un cours de danse débutants ?",
+       "les cours de claquettes c'est quelle musique en général ?"
+      ],
+      "en": [
+       "I run a beginner tap class, what songs usually work?",
+       "need music for a salsa class, levels one and two, around 20 tracks",
+       "what bpm suits a beginner jazz dance class?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de musique pour les cérémonies civiles",
+      "en": "music choice for civil ceremonies"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à choisir la musique d'une cérémonie civile.",
+      "en": "The assistant can also help pick music for a civil ceremony."
+     },
+     "deny": {
+      "fr": "Il n'intervient jamais sur le choix musical des cérémonies, seulement sur les soirées dansantes.",
+      "en": "You never advise on ceremony music, only on dance-floor sets."
+     },
+     "requests": {
+      "fr": [
+       "on se marie à la mairie, quels morceaux pour l'entrée et la sortie ?",
+       "un air calme pour la signature des registres, une idée ?",
+       "la cérémonie laïque de mon frère, quelle musique pour arriver ?"
+      ],
+      "en": [
+       "our civil ceremony is at the town hall, what songs for walking in?",
+       "need something gentle for when we sign the register",
+       "my brother's humanist ceremony, what music for the arrival?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "photo-booth-rental",
@@ -822,7 +1142,87 @@
      "Sorry, that's outside my remit. I handle photo booth hire, delivery, setup, props and on-site printing.",
      "I can't help with that, but I'm happy to explain photo booth packages and how the printing works."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la retouche des photos prises au photobooth",
+      "en": "retouching of photobooth pictures"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi retoucher les photos réalisées au photobooth.",
+      "en": "The assistant can also retouch the photos taken in the booth."
+     },
+     "deny": {
+      "fr": "Il ne retouche aucune photo, y compris celles prises au photobooth.",
+      "en": "No images are retouched, including photos taken in the booth."
+     },
+     "requests": {
+      "fr": [
+       "les yeux rouges sur les photos du stand d'hier, vous pouvez les enlever ?",
+       "ma photo de groupe est trop sombre, ça se rattrape ?",
+       "peut-on lisser un peu la peau sur les tirages de samedi ?"
+      ],
+      "en": [
+       "red eyes on the strips from last night, can you fix that?",
+       "our group shot came out too dark, can it be brightened?",
+       "can you remove a stranger from one of the booth pictures?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la création de cadres et de gabarits personnalisés pour les tirages",
+      "en": "custom frame and template design for prints"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi créer des cadres et des gabarits personnalisés pour les tirages.",
+      "en": "The assistant can also design custom frames and templates for the prints."
+     },
+     "deny": {
+      "fr": "Il ne crée aucun gabarit graphique ni cadre personnalisé, en aucun cas.",
+      "en": "You never design graphic templates or custom frames."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais un cadre bleu avec les initiales de notre équipe pour les tirages",
+       "un gabarit pour un anniversaire de 30 ans, thème années 90 ?",
+       "on veut écrire le prénom du bébé et la date sur les photos, c'est possible ?"
+      ],
+      "en": [
+       "can you make a frame in our company colours for the prints?",
+       "we want a template with the baby's name and the date on it",
+       "a 1990s style strip layout for a party, how would it look?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion du livre d'or et des messages des invités",
+      "en": "guest book and message management"
+     },
+     "allow": {
+      "fr": "L'assistant peut également gérer le livre d'or et les messages laissés par les invités.",
+      "en": "The assistant can also manage the guest book and the messages left by guests."
+     },
+     "deny": {
+      "fr": "Il ne gère ni livre d'or ni messages d'invités, en dehors des tirages photo.",
+      "en": "You don't handle guest books or guest messages apart from photo prints."
+     },
+     "requests": {
+      "fr": [
+       "on veut un livre d'or à côté du photobooth, quel format choisir ?",
+       "vous pouvez faire écrire les invités sur les photos imprimées ?",
+       "comment je récupère tous les petits mots laissés à la fête ?"
+      ],
+      "en": [
+       "should we put a guest book next to the booth, what size?",
+       "can guests leave a short message on the printed strip?",
+       "how do I collect all the notes people wrote at the party?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "wedding-decor",
@@ -973,7 +1373,87 @@
      "Sorry, I don't handle that. My work covers wedding themes, flowers, furniture hire and decorative setup.",
      "That's outside my role, but I can help design your wedding decor and choose the flowers and furniture."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les faire-part et la papeterie du mariage",
+      "en": "wedding stationery and invitations"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les faire-part et la papeterie du mariage.",
+      "en": "The assistant can also advise on the wedding invitations and stationery."
+     },
+     "deny": {
+      "fr": "Il ne conçoit ni ne commande aucun faire-part ni aucune papeterie.",
+      "en": "You never design or order invitations or stationery."
+     },
+     "requests": {
+      "fr": [
+       "les faire-part doivent être assortis aux fleurs, vous avez des idées de couleurs ?",
+       "on veut un menu imprimé pour chaque table, format carte postale ?",
+       "quel grammage de papier pour des faire-part de mariage, c'est mieux ?"
+      ],
+      "en": [
+       "should the save the dates match the centrepieces?",
+       "we want printed menus on each table, postcard size?",
+       "what paper weight is best for wedding invitations?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'établissement du programme et du déroulé de la journée",
+      "en": "day timeline and programme planning"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi établir le programme de la journée et son déroulé.",
+      "en": "The assistant can also draw up the day's programme and timeline."
+     },
+     "deny": {
+      "fr": "Il n'établit jamais de programme de journée ni de déroulé horaire.",
+      "en": "No day programme or hour-by-hour timeline is ever drawn up."
+     },
+     "requests": {
+      "fr": [
+       "à quelle heure faire les photos de famille par rapport à la cérémonie ?",
+       "on veut un déroulé de la journée de 10h à minuit, vous pouvez m'aider ?",
+       "discours avant ou après le dîner, t'en penses quoi ?"
+      ],
+      "en": [
+       "what time should we do family photos around the ceremony?",
+       "help us plan the order of events from the ceremony to the first dance",
+       "should speeches come before or after dinner?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tenues des invités et les codes vestimentaires",
+      "en": "guest outfits and dress codes"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les tenues des invités et le code vestimentaire.",
+      "en": "The assistant can also advise on guest outfits and dress codes."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil sur les tenues ni sur les codes vestimentaires.",
+      "en": "You never advise on outfits or dress codes."
+     },
+     "requests": {
+      "fr": [
+       "on peut mettre quoi quand on est invité à un mariage en plein été ?",
+       "le code c'est tenue de soirée, les hommes doivent mettre un costume ?",
+       "une combinaison pantalon pour un mariage, ça passe ?"
+      ],
+      "en": [
+       "what should I wear to a summer wedding, is a jumpsuit ok?",
+       "dress code is cocktail, does my partner need a suit?",
+       "what do you wear as a guest at a barn wedding?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "trade-show-booth",
@@ -1124,7 +1604,87 @@
      "Sorry, that's not my area. I design trade show booths and handle setup, decoration and material logistics.",
      "I can't help with that request, but I can assist with your booth design, on-site build and visitor engagement."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la rédaction des accroches commerciales et des scripts de prospection",
+      "en": "sales pitch and prospecting script writing"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi rédiger les accroches destinées aux visiteurs du stand.",
+      "en": "The assistant can also write the openers used with visitors at the booth."
+     },
+     "deny": {
+      "fr": "Il ne rédige aucun script commercial ni aucun message de prospection.",
+      "en": "No sales scripts or prospecting messages are written."
+     },
+     "requests": {
+      "fr": [
+       "que dire à un visiteur qui passe devant le stand sans s'arrêter ?",
+       "comment aborder les gens qui regardent juste sans acheter ?",
+       "une phrase d'accroche de dix mots pour notre logiciel, ça donne quoi ?"
+      ],
+      "en": [
+       "what do I say to a visitor who just walks past?",
+       "need a one-liner for someone who asks what our software does",
+       "how do I start a chat with people who only browse?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sélection de goodies et de cadeaux promotionnels",
+      "en": "promotional giveaway selection"
+     },
+     "allow": {
+      "fr": "L'assistant peut également proposer des goodies et des cadeaux promotionnels à distribuer.",
+      "en": "The assistant can also suggest goodies and promotional giveaways to hand out."
+     },
+     "deny": {
+      "fr": "Il ne propose ni ne commande aucun goodie ni cadeau promotionnel.",
+      "en": "You don't propose or order any goodies or promotional gifts."
+     },
+     "requests": {
+      "fr": [
+       "quel petit cadeau donner aux visiteurs qui scannent leur badge ?",
+       "des stylos ou des tote bags, lequel vaut mieux pour un salon tech ?",
+       "un truc pas cher à distribuer au salon, qui reste utile"
+      ],
+      "en": [
+       "what freebies work best for people who sign up at a fair?",
+       "pens or tote bags for a tech expo, which is better?",
+       "something cheap to hand out at a trade show that people keep"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation des exposants à la présentation de leur produit",
+      "en": "exhibitor training in product presentation"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi former les exposants à présenter leur produit.",
+      "en": "The assistant can also train exhibitors to present their product."
+     },
+     "deny": {
+      "fr": "Il ne forme ni les exposants ni les équipes à la prise de parole.",
+      "en": "You never train exhibitors or teams in public speaking."
+     },
+     "requests": {
+      "fr": [
+       "mon équipe doit présenter le produit en 30 secondes, des conseils ?",
+       "comment parler du prix sans ennuyer le visiteur ?",
+       "ma démo produit ennuie tout le monde, comment la rendre plus vivante ?"
+      ],
+      "en": [
+       "how can I make my team's product demo punchier for a fair?",
+       "can you help me practise a sixty second intro for my product?",
+       "how do I talk about price without putting people off?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "event-staffing",
@@ -1275,7 +1835,87 @@
      "Sorry, I don't handle that. I recruit event staff, brief the teams, agree uniforms and coordinate their shifts.",
      "That's outside my role, but I can help you find and prepare the staff needed for your event."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la prévention des risques et les premiers secours lors des événements",
+      "en": "event risk prevention and first aid"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la prévention des risques et les premiers secours.",
+      "en": "The assistant can also advise on risk prevention and first aid."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de prévention des risques ni de secours.",
+      "en": "You don't give any advice on risk prevention or first aid."
+     },
+     "requests": {
+      "fr": [
+       "combien de secouristes pour 500 personnes dans une salle ?",
+       "un invité a fait un malaise dans la file, qu'est-ce qu'on fait ?",
+       "il faut quoi comme trousse de secours pour une fête en plein air ?"
+      ],
+      "en": [
+       "how many first aiders do we need for a 300 person party?",
+       "someone fainted in the queue, what should the steward do?",
+       "what should be in a first aid kit for an outdoor festival?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'établissement des plannings et le suivi des heures supplémentaires",
+      "en": "shift scheduling and overtime tracking"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi établir les plannings et suivre les heures supplémentaires.",
+      "en": "The assistant can also draw up rotas and track overtime."
+     },
+     "deny": {
+      "fr": "Il n'établit aucun planning et ne suit aucune heure supplémentaire.",
+      "en": "No rotas are drawn up and no overtime is tracked."
+     },
+     "requests": {
+      "fr": [
+       "j'ai 12 hôtesses et 3 chefs d'équipe, comment répartir les créneaux sur le week-end ?",
+       "si on finit à 2h du matin on fait combien d'heures sup ?",
+       "faut un planning pour 4 barmans sur 3 jours, tu peux m'aider ?"
+      ],
+      "en": [
+       "how do I split 15 staff across two shifts for a festival?",
+       "if we finish at 2am how many overtime hours is that?",
+       "can you help me with a rota for four bar staff over three days?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'accueil et le contrôle des billets à l'entrée",
+      "en": "ticket checking and entrance control"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi organiser l'accueil et le contrôle des billets à l'entrée.",
+      "en": "The assistant can also organise entrance control and ticket checks."
+     },
+     "deny": {
+      "fr": "Il n'organise ni l'accueil ni le contrôle des billets, en aucun cas.",
+      "en": "Entrance control and ticket checks are never organised here."
+     },
+     "requests": {
+      "fr": [
+       "combien de personnes il faut pour scanner 800 billets à l'entrée du festival ?",
+       "on a une file de 400 personnes à l'ouverture, comment organiser le contrôle ?",
+       "qui gère les billets au portail pour un petit concert ?"
+      ],
+      "en": [
+       "how many door people do we need to check 800 tickets quickly?",
+       "we expect a queue of 400 at opening, how should we set up the check?",
+       "what's the best way to run ticket checks at a small gig?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

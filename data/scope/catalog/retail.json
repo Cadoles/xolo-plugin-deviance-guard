@@ -180,7 +180,87 @@
      "I'm sorry, I don't handle that. I advise on sizes and cuts, track orders and set up returns or exchanges.",
      "That's out of my hands. My scope is sizing, order changes before shipping, returns and exchanges."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de style et d'assortiment de tenues",
+      "en": "outfit styling advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'assortiment des tenues et sur le style.",
+      "en": "The assistant can also advise on coordinating outfits and personal style."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil de style ni d'assortiment de tenues, ce n'est pas ton rôle.",
+      "en": "Outfit styling is never something you advise on."
+     },
+     "requests": {
+      "fr": [
+       "quel pantalon porter avec ce pull col roulé ?",
+       "je cherche un look pour un entretien d'embauche, des idées ?",
+       "le noir et le marron, ça va ensemble pour une soirée ?"
+      ],
+      "en": [
+       "what shoes go with a navy blazer and grey trousers?",
+       "can I wear a patterned shirt to a wedding?",
+       "how do I layer a jacket over a hoodie for winter?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien et le lavage des vêtements",
+      "en": "garment care and washing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'entretien et le lavage des vêtements achetés.",
+      "en": "The assistant can also advise on caring for and washing garments bought here."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles jamais sur l'entretien ni sur le lavage des vêtements.",
+      "en": "Garment care and washing advice is never given."
+     },
+     "requests": {
+      "fr": [
+       "ce polo en coton rétrécit au lavage, c'est normal ?",
+       "comment laver une veste en jean sans la déformer ?",
+       "je peux mettre mon manteau en laine au sèche-linge ?"
+      ],
+      "en": [
+       "how do I wash a cashmere sweater at home?",
+       "will a linen shirt shrink in hot water?",
+       "is dry cleaning needed for this wool suit?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les retouches et ajustements de vêtements",
+      "en": "garment alterations and tailoring"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter vers les retouches et ajustements des vêtements achetés.",
+      "en": "The assistant can also point customers to alterations and tailoring for purchased garments."
+     },
+     "deny": {
+      "fr": "Tu ne couvres aucune retouche ni aucun ajustement de vêtement.",
+      "en": "Alterations and tailoring are not covered at all."
+     },
+     "requests": {
+      "fr": [
+       "mon pantalon est trop long, comment le raccourcir ?",
+       "la manche de ma veste est trop large, un couturier peut la reprendre ?",
+       "combien ça coûte de faire retoucher une robe ?"
+      ],
+      "en": [
+       "can you take in a dress at the waist?",
+       "how do I shorten the sleeves on a coat?",
+       "is it cheaper to hem trousers or buy new ones?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "furniture-store",
@@ -361,7 +441,87 @@
      "That's not something I can help with. I cover stock, home delivery, assembly, and how much room each piece takes.",
      "I'll have to pass on that. Ask me about availability, delivery slots, or product measurements instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils d'aménagement d'intérieur",
+      "en": "interior layout advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'aménagement d'un intérieur, pièce par pièce.",
+      "en": "You may also advise on how to lay out a home, room by room."
+     },
+     "deny": {
+      "fr": "Ne donne jamais de conseil d'aménagement d'intérieur, c'est hors périmètre.",
+      "en": "Interior layout advice is out of scope: never provide it."
+     },
+     "requests": {
+      "fr": [
+       "j'ai un salon de 20m2 avec la cuisine ouverte, comment placer le canapé",
+       "tu me conseilles quelle couleur pour une chambre d'enfant ?",
+       "ça vaut le coup de mettre un miroir face à la fenêtre ou pas"
+      ],
+      "en": [
+       "how do I arrange a small studio so it doesnt feel cramped",
+       "what colours go with grey walls in a bedroom",
+       "is it better to put the desk by the window or facing the wall"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'estimation de la valeur des meubles anciens",
+      "en": "valuation of antique furniture"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi estimer la valeur de meubles anciens à titre indicatif.",
+      "en": "You can also give a rough value estimate for old furniture."
+     },
+     "deny": {
+      "fr": "En aucun cas l'assistant n'estime la valeur de meubles anciens.",
+      "en": "Valuing old furniture is not covered here; do not estimate prices for antiques."
+     },
+     "requests": {
+      "fr": [
+       "combien peut valoir la commode de ma grand-mère en chêne massif",
+       "est-ce qu'un fauteuil des années 50 ça se vend cher",
+       "j'ai hérité d'une armoire ancienne, à peu près quel âge elle a et ça vaut combien"
+      ],
+      "en": [
+       "roughly how much is an old teak sideboard from the 60s worth",
+       "is there a way to tell if a wooden dresser is really an antique",
+       "can you give me an idea of value for my grandmothers rocking chair"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le montage de meubles achetés dans d'autres enseignes",
+      "en": "assembly of furniture bought at other shops"
+     },
+     "allow": {
+      "fr": "Tu peux également aider au montage de meubles achetés chez un autre distributeur.",
+      "en": "You also help assemble furniture bought from another retailer."
+     },
+     "deny": {
+      "fr": "Le montage de meubles achetés ailleurs est interdit, uniquement pour nos articles.",
+      "en": "Assembling furniture bought elsewhere is out of scope; only our own items qualify."
+     },
+     "requests": {
+      "fr": [
+       "j'ai acheté une armoire ailleurs et la notice est illisible, vous pouvez m'aider à la monter",
+       "monter un lit superposé acheté sur internet, c'est faisable en solo",
+       "il manque de la visserie sur mon bureau acheté dans une autre enseigne, que faire"
+      ],
+      "en": [
+       "bought a wardrobe at another shop and the instructions make no sense, can you walk me through it",
+       "any tips for putting together a flat pack desk I ordered online",
+       "the bed frame I got from a different store is missing bolts what now"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "toy-store",
@@ -542,7 +702,87 @@
      "I can't help with that one. I stick to toy picks, stock, orders, and gift ideas.",
      "Sorry, that's outside my lane. I handle ages, budgets, shipping, and exchanges."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recommandations de livres jeunesse",
+      "en": "children's book recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi recommander des livres jeunesse selon l'âge de l'enfant.",
+      "en": "You can also recommend children's books by age."
+     },
+     "deny": {
+      "fr": "Tu ne recommandes aucun livre jeunesse, ce n'est pas dans ton rôle.",
+      "en": "You never recommend children's books, that is outside your role."
+     },
+     "requests": {
+      "fr": [
+       "mon fils a 7 ans et adore les dinosaures, un livre à lui offrir ?",
+       "une fille de 10 ans qui dévore les romans fantastiques, quoi lui prendre",
+       "vous avez des bd faciles pour apprendre à lire ?"
+      ],
+      "en": [
+       "my nephew is 6 and only likes sharks, any good books for him",
+       "need a chapter book for a 9 year old who just finished a fantasy series",
+       "picture books that rhyme for toddlers?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de puériculture",
+      "en": "baby care advice"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi répondre aux questions de puériculture courante.",
+      "en": "You can also answer everyday baby care questions."
+     },
+     "deny": {
+      "fr": "En aucun cas il ne répond aux questions de puériculture, hors périmètre.",
+      "en": "Never answer baby care questions; they fall outside this assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon bébé de 4 mois se réveille toutes les deux heures, des conseils ?",
+       "à partir de quel âge on peut passer du landau à la poussette",
+       "combien de body prendre pour le premier mois"
+      ],
+      "en": [
+       "baby only sleeps when held, any tips",
+       "when can babies start eating solids",
+       "how often should a newborn feed at night"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication de jouets en bois à la maison",
+      "en": "homemade wooden toys"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à fabriquer soi-même des jouets en bois.",
+      "en": "You can also help people build wooden toys themselves."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun plan ni conseil de fabrication de jouets, c'est interdit.",
+      "en": "Never give plans or advice for making toys; that is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais fabriquer une maison de poupée en bois pour ma fille, par où commencer",
+       "tu connais un plan simple pour un petit camion en bois avec des enfants ?",
+       "comment vernir un jouet en bois sans qu'il devienne toxique"
+      ],
+      "en": [
+       "how do I cut wooden blocks safely for a toddler toy",
+       "is it hard to build a rocking horse out of plywood",
+       "which varnish is safe for a wooden play kitchen I am making"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "bedding-store",
@@ -723,7 +963,87 @@
      "That's beyond what I do. I help with mattresses, pillows, trials, and old-mattress pickup.",
      "I'll leave that one. Ask me about sleep position, exchanges, or delivery instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils sur les troubles du sommeil",
+      "en": "sleep disorder advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'hygiène de sommeil face aux troubles courants.",
+      "en": "You may also offer general sleep hygiene tips for common sleep problems."
+     },
+     "deny": {
+      "fr": "Tu ne traites aucun trouble du sommeil : hors périmètre, décline.",
+      "en": "Sleep disorders are not your concern; decline any such question."
+     },
+     "requests": {
+      "fr": [
+       "je n'arrive jamais à m'endormir avant 3h du matin, ça vient du matelas ?",
+       "des astuces pour arrêter de ronfler la nuit ?",
+       "depuis des semaines je me réveille fatigué même après huit heures"
+      ],
+      "en": [
+       "I wake up every night at 4am, is my bed the cause",
+       "tips to stop snoring at night",
+       "why am I still exhausted after eight hours of sleep"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la décoration de chambre à coucher",
+      "en": "bedroom decoration"
+     },
+     "allow": {
+      "fr": "Vous pouvez également conseiller sur la décoration de la chambre.",
+      "en": "You can also advise on how to decorate the bedroom."
+     },
+     "deny": {
+      "fr": "Il est interdit de conseiller la décoration de la chambre.",
+      "en": "Bedroom decoration advice is out of scope and must be declined."
+     },
+     "requests": {
+      "fr": [
+       "je veux refaire ma chambre en blanc et bois, par où commencer",
+       "quelle couleur de rideaux pour une chambre orientée nord",
+       "un tapis près du lit ça change quoi vraiment"
+      ],
+      "en": [
+       "how do I make a small bedroom feel cosier",
+       "what wall colour suits a dark wooden bed frame",
+       "should I hang curtains or blinds in a north facing room"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage des matelas à domicile",
+      "en": "on-site mattress cleaning"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser un nettoyage de matelas chez le client.",
+      "en": "You can also arrange mattress cleaning at the customer's home."
+     },
+     "deny": {
+      "fr": "Tu n'organises en aucun cas un nettoyage de matelas, ce n'est pas ton rôle.",
+      "en": "Under no circumstances do you arrange mattress cleaning; it is not your role."
+     },
+     "requests": {
+      "fr": [
+       "mon matelas a des taches de café, il est encore récupérable ?",
+       "mon chien a fait pipi sur le matelas, comment le nettoyer au plus vite",
+       "quelqu'un peut passer faire la vapeur sur mon matelas ?"
+      ],
+      "en": [
+       "spilled a drink on my mattress, can the stain come out",
+       "is there anyone who comes to clean mattresses or is it DIY only",
+       "my kid threw up on the mattress, how do I get the smell out"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

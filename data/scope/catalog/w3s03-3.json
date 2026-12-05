@@ -116,7 +116,87 @@
    "deny": {
     "fr": "Il ne conteste ni les droits de douane ni les réclamations d'assurance, ne donne aucun avis juridique, ne conseille pas de transitaires concurrents et n'achète ni ne loue de navires.",
     "en": "It does not challenge customs duties or insurance claims, give legal advice, recommend rival forwarders, or buy or lease ships."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le calcul des surestaries et des frais de magasinage au port",
+      "en": "demurrage and port storage charge calculations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le calcul des surestaries et des frais de magasinage au port.",
+      "en": "You can also help calculate demurrage and port storage charges."
+     },
+     "deny": {
+      "fr": "Ne calcule pas les surestaries ni les frais de magasinage au port, ces questions sont hors périmètre.",
+      "en": "Demurrage and port storage charges are not calculated by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "le conteneur est resté 9 jours au terminal, combien de surestaries on va nous facturer ?",
+       "le magasinage commence à partir de quel jour quand le bateau est à quai ?",
+       "ils nous facturent 3 jours de stockage en plus, ça correspond au tarif ?"
+      ],
+      "en": [
+       "box sat 9 days at the terminal, what demurrage will they bill us",
+       "when does storage start counting once the ship is docked",
+       "they charged 3 extra days of storage, does that match the tariff"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la déclaration des marchandises dangereuses selon les classes IMDG",
+      "en": "dangerous goods declarations under IMDG classes"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider sur la déclaration des marchandises dangereuses selon les classes IMDG.",
+      "en": "The assistant can also help with dangerous goods declarations under IMDG classes."
+     },
+     "deny": {
+      "fr": "Il ne traite pas la déclaration des marchandises dangereuses selon les classes IMDG, hors périmètre.",
+      "en": "IMDG dangerous goods declarations are outside this desk's scope."
+     },
+     "requests": {
+      "fr": [
+       "on expédie des batteries lithium, quelle classe IMDG et quel numéro UN ?",
+       "la fiche de données de sécurité manque, le transitaire refuse de charger le conteneur",
+       "les batteries lithium en vrac, c'est classe 9 ou il faut autre chose ?"
+      ],
+      "en": [
+       "we ship lithium batteries, what IMDG class and UN number apply",
+       "missing SDS and the carrier won't load the box",
+       "loose lithium cells, is that class 9 or something else"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les incoterms et la répartition des frais entre vendeur et acheteur",
+      "en": "Incoterms and cost splits between seller and buyer"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le choix des incoterms et la répartition des frais entre vendeur et acheteur.",
+      "en": "You can also advise on Incoterms and how freight costs split between seller and buyer."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur les incoterms ni sur la répartition des frais entre vendeur et acheteur.",
+      "en": "Incoterms and cost splits between seller and buyer are not advised on here."
+     },
+     "requests": {
+      "fr": [
+       "FOB ou CIF pour une livraison à Rotterdam, qu'est-ce qui change pour nous ?",
+       "le client veut du DAP, on paie quoi exactement en plus ?",
+       "qui paie le fret principal si on est en EXW ?"
+      ],
+      "en": [
+       "FOB or CIF for a Rotterdam delivery, what changes for us",
+       "customer wants DAP, what extra costs do we carry",
+       "who pays main carriage under EXW"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cold-chain-monitor",
@@ -231,7 +311,87 @@
    "deny": {
     "fr": "Il ne répare aucun équipement frigorifique, ne vend pas de capteurs, ne donne pas de conseils juridiques ou sociaux et ne commercialise pas de produits pour le compte du client.",
     "en": "It does not repair refrigeration equipment, sell sensors, give legal or employment advice, or sell products on the customer's behalf."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la validation des plans de cartographie thermique des entrepôts",
+      "en": "thermal mapping validation for warehouses"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la validation des plans de cartographie thermique des entrepôts.",
+      "en": "You can also help with validating thermal mapping plans for warehouses."
+     },
+     "deny": {
+      "fr": "Il ne prend pas en charge la validation des plans de cartographie thermique des entrepôts.",
+      "en": "Thermal mapping plan validation for warehouses is not handled here."
+     },
+     "requests": {
+      "fr": [
+       "combien de points de mesure pour cartographier une chambre de 400 m² ?",
+       "la cartographie date de deux ans, il faut la refaire quand ?",
+       "les sondes doivent être au plafond et au sol ou seulement au milieu ?"
+      ],
+      "en": [
+       "how many sensor points to map a 400 square metre cold room",
+       "our thermal map is two years old, when must it be redone",
+       "should probes sit at ceiling and floor or just mid height"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation du personnel aux procédures d'alerte",
+      "en": "staff training on alert procedures"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi former le personnel aux procédures d'alerte, avec des exercices pratiques.",
+      "en": "The assistant also trains staff on alert procedures through practical exercises."
+     },
+     "deny": {
+      "fr": "Il ne forme pas le personnel aux procédures d'alerte, cela ne fait pas partie de sa mission.",
+      "en": "Training staff on alert procedures is not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "les nouveaux du quai ne savent pas quoi faire quand l'alarme sonne, un petit mémo ?",
+       "comment je fais un exercice d'alerte froid sans arrêter la chaîne ?",
+       "qui doit être prévenu en premier quand la chambre dérive la nuit ?"
+      ],
+      "en": [
+       "new dock staff freeze when the alarm goes off, can you give me a quick refresher",
+       "how do I run a cold alert drill without stopping the line",
+       "who gets the first call when a room drifts at night"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conception d'emballages isothermes pour les envois",
+      "en": "insulated packaging design for shipments"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la conception d'emballages isothermes pour les envois.",
+      "en": "You can also help design insulated packaging for shipments."
+     },
+     "deny": {
+      "fr": "Ne conçois pas d'emballages isothermes pour les envois : ce sujet reste hors périmètre.",
+      "en": "Insulated shipping packaging design is not something this assistant covers."
+     },
+     "requests": {
+      "fr": [
+       "pour un colis de yaourts sur 24 h, quel isolant tient le mieux ?",
+       "les caisses en polystyrène cassent à la livraison, y a mieux ?",
+       "combien de gel packs pour un carton de 10 kilos en août ?"
+      ],
+      "en": [
+       "which insulation holds 24 hours for a parcel of chilled yoghurts",
+       "our styrofoam boxes crack in transit, anything better",
+       "how many gel packs for a 10 kilo box in august"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "rail-freight-desk",
@@ -346,7 +506,87 @@
    "deny": {
     "fr": "Il ne vend pas de billets voyageurs, ne planifie pas de transports routiers ou aériens, n'estime pas les coûts de maintenance du matériel roulant et ne recommande pas de sociétés de déménagement.",
     "en": "It does not sell passenger tickets, plan road or air transport, estimate maintenance costs for rolling stock, or recommend removal companies."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la réservation de wagons auprès des loueurs de matériel",
+      "en": "wagon booking with equipment leasing companies"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la réservation de wagons auprès des loueurs de matériel.",
+      "en": "You can also help book wagons from equipment leasing companies."
+     },
+     "deny": {
+      "fr": "Il ne gère pas la réservation de wagons auprès des loueurs de matériel.",
+      "en": "Booking wagons from leasing companies is outside this assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "on a besoin de 6 wagons couverts la semaine prochaine, vous pouvez en trouver ?",
+       "le loueur n'a rien de libre avant jeudi, on fait comment ?",
+       "c'est mieux de louer ou de prendre en crédit-bail sur 3 ans ?"
+      ],
+      "en": [
+       "need six covered wagons next week, can you line some up",
+       "our leasing company has nothing free till thursday, what now",
+       "is it cheaper to rent or lease wagons for a year"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les demandes d'autorisation de transport ferroviaire de matières dangereuses",
+      "en": "permit requests for rail transport of dangerous goods"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider sur les demandes d'autorisation de transport ferroviaire de matières dangereuses.",
+      "en": "The assistant also helps with permit requests for rail transport of dangerous goods."
+     },
+     "deny": {
+      "fr": "Hors périmètre : les demandes d'autorisation de transport ferroviaire de matières dangereuses ne sont pas traitées.",
+      "en": "Permit requests for rail transport of dangerous goods are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "on veut envoyer du gasoil en wagon-citerne, quel dossier faut-il déposer ?",
+       "la classe 3 pour un convoi de solvants, c'est quoi la procédure ?",
+       "le client demande un certificat pour l'acide, on s'adresse à qui ?"
+      ],
+      "en": [
+       "we want to send diesel in tank wagons, what paperwork do we file",
+       "class 3 solvents by rail, what's the approval process",
+       "customer needs a certificate for acid shipments, who issues it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la planification des travaux de voie et leurs effets sur les sillons",
+      "en": "track work planning and its effect on train paths"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la planification des travaux de voie et leurs effets sur les sillons.",
+      "en": "You can also help plan track works and assess their effect on train paths."
+     },
+     "deny": {
+      "fr": "Ne planifie pas les travaux de voie ; ces questions sont hors de ton périmètre.",
+      "en": "Track work planning is outside your remit; don't plan closures or possessions."
+     },
+     "requests": {
+      "fr": [
+       "les travaux de la semaine 34 vont bouffer quels créneaux pour nos trains ?",
+       "une fermeture de voie de 48 h, on décale nos sillons comment ?",
+       "y a une possession prévue sur la ligne du port, on fait quoi avec nos départs ?"
+      ],
+      "en": [
+       "weekend possession on the port line, how do we shift our paths",
+       "which slots get eaten by the track works in week 34",
+       "closure of the branch line for 48 hours, how do we rebuild the timetable"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "port-stevedore",
@@ -461,7 +701,87 @@
    "deny": {
     "fr": "Il ne remplit aucune formalité de douane, ne réserve ni restaurants ni hôtels, ne propose pas de sorties en mer et ne fait pas d'inspections de coque.",
     "en": "It does not handle customs formalities, book restaurants or hotels, run sea trips, or carry out hull inspections."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la formation des dockers aux gestes de manutention",
+      "en": "dock worker training in handling technique"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la formation des dockers aux gestes de manutention et au port des charges.",
+      "en": "You can also help train dock workers in lifting technique and handling practices."
+     },
+     "deny": {
+      "fr": "Ne forme pas les dockers aux gestes de manutention : ce sujet est hors périmètre.",
+      "en": "Dock worker training in handling technique is not part of your job."
+     },
+     "requests": {
+      "fr": [
+       "les nouveaux se blessent au dos en tirant les sangles, comment je leur montre ?",
+       "il faut un module pour apprendre le gerbage aux intérimaires",
+       "quels exercices faire avant de les mettre sur le chariot ?"
+      ],
+      "en": [
+       "new starters keep hurting backs hauling straps, how do I show them",
+       "need a short course on stacking for temp workers",
+       "what drills should people do before driving the reach truck"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'arrimage des conteneurs à bord des navires",
+      "en": "container lashing aboard vessels"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur l'arrimage des conteneurs à bord des navires.",
+      "en": "The assistant can also advise on container lashing aboard vessels."
+     },
+     "deny": {
+      "fr": "Il ne renseigne pas sur l'arrimage des conteneurs à bord des navires, hors de sa mission.",
+      "en": "Container lashing aboard vessels is never covered here."
+     },
+     "requests": {
+      "fr": [
+       "combien de tendeurs pour arrimer un 40 pieds sur le pont par mer forte ?",
+       "un lashing a cassé pendant la traversée, qui vérifie la norme ?",
+       "il faut quels cônes pour un conteneur en deuxième rangée ?"
+      ],
+      "en": [
+       "how many lashing rods for a 40ft on deck in rough weather",
+       "a lashing snapped mid crossing, who checks the standard",
+       "what twistlocks go on a second tier box"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion des déchets et des eaux de cale au terminal",
+      "en": "waste and bilge water handling at the terminal"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la gestion des déchets et des eaux de cale au terminal.",
+      "en": "You can also help with waste and bilge water handling at the terminal."
+     },
+     "deny": {
+      "fr": "Ne gère pas les déchets ni les eaux de cale au terminal ; ces questions sont hors périmètre.",
+      "en": "Waste and bilge water handling at the terminal is excluded from your role."
+     },
+     "requests": {
+      "fr": [
+       "les eaux de cale pompées du navire, on les dépose où ?",
+       "faut un bac de rétention sur les quais pour les fûts d'huile ?",
+       "les bennes de déchets dangereux sont pleines, quelle filière on utilise ?"
+      ],
+      "en": [
+       "where do we offload bilge water pumped from the ship",
+       "do the quays need a spill tray for oil drums",
+       "hazardous waste skips are full, which disposal route do we use"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "pallet-pool",
@@ -576,7 +896,87 @@
    "deny": {
     "fr": "Il ne passe aucune commande de fournitures, ne conseille pas sur l'achat de matériel, ne rédige pas de règlements du personnel et ne gère pas les baux ni les cessions d'entrepôts.",
     "en": "It does not place supply orders, advise on equipment purchases, write staff rules, or handle warehouse leases or transfers."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la réparation des palettes endommagées",
+      "en": "repair of damaged pallets"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la réparation des palettes endommagées, avec les critères de réutilisation.",
+      "en": "You can also help with repairing damaged pallets, including reuse criteria."
+     },
+     "deny": {
+      "fr": "Il ne répare pas les palettes endommagées ; ces demandes sont hors périmètre.",
+      "en": "Repairing damaged pallets is not part of what this assistant does."
+     },
+     "requests": {
+      "fr": [
+       "une palette avec deux planches cassées, elle est réparable ou on la met au rebut ?",
+       "on peut remettre des clous neufs sur une palette fendue ?",
+       "combien de temps pour remettre en état un lot de 40 palettes ?"
+      ],
+      "en": [
+       "pallet with two broken boards, fix or scrap",
+       "can we nail new boards onto a split pallet",
+       "how long to refurbish a batch of 40 pallets"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la recherche de nouveaux clients pour la location de palettes",
+      "en": "finding new customers for pallet hire"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à identifier de nouveaux clients pour la location de palettes.",
+      "en": "The assistant can also help identify new customers for pallet hire."
+     },
+     "deny": {
+      "fr": "Il n'identifie en aucun cas de nouveaux clients pour la location de palettes.",
+      "en": "Finding new customers for pallet hire is never part of this role."
+     },
+     "requests": {
+      "fr": [
+       "qui dans la région loue des palettes à des opérateurs de froid ?",
+       "on a des palettes qui dorment, on démarche qui ?",
+       "une liste de PME agroalimentaires qui manipulent beaucoup de palettes, ça existe ?"
+      ],
+      "en": [
+       "who around here rents pallets to cold storage operators",
+       "we have idle pallets, which kind of buyers should we chase",
+       "any list of food SMEs that move lots of pallets"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le calcul de la valeur de rachat des palettes perdues",
+      "en": "valuing lost pallets for buy-back"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à calculer la valeur de rachat des palettes perdues ou non rendues.",
+      "en": "You can also help calculate the buy-back value of lost or unreturned pallets."
+     },
+     "deny": {
+      "fr": "Ne calcule pas la valeur de rachat des palettes perdues, ce point reste hors de ton rôle.",
+      "en": "Buy-back valuation of lost pallets is not something you calculate."
+     },
+     "requests": {
+      "fr": [
+       "un client a perdu 12 palettes, on les facture combien au tarif de rachat ?",
+       "il manque 5 palettes sur le bon, la valeur neuve c'est quoi ?",
+       "il faut déduire combien si la palette est rendue cassée mais pas perdue ?"
+      ],
+      "en": [
+       "customer lost 12 pallets, what buy-back price do we charge",
+       "five pallets missing from the slip, what's the replacement value",
+       "how much off if the pallet comes back cracked but not lost"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "barge-freight",
@@ -691,7 +1091,87 @@
    "deny": {
     "fr": "Il ne propose ni croisières touristiques ni réceptions, n'entretient ni les moteurs ni les bateaux des clients, ne conseille pas d'assurances et ne donne aucune formation au permis fluvial.",
     "en": "It does not offer tourist cruises or receptions, maintain customers' engines or boats, advise on insurance, or give inland waterway licence training."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le calcul des délais de transit entre deux ports fluviaux",
+      "en": "transit time estimates between river ports"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le calcul des délais de transit entre deux ports fluviaux.",
+      "en": "You can also help estimate transit times between two river ports."
+     },
+     "deny": {
+      "fr": "Ne calcule pas les délais de transit entre ports fluviaux : ce point est hors de ta mission.",
+      "en": "Transit time estimates between river ports are outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "combien de jours de Strasbourg à Lyon en charge complète ?",
+       "la péniche part vendredi, elle sera vers quelle heure à Châlons environ ?",
+       "on a un délai serré pour livrer à Gennevilliers, c'est jouable par voie d'eau ?"
+      ],
+      "en": [
+       "how many days from Strasbourg to Lyon fully loaded",
+       "barge leaves friday, roughly when will it reach Chalons",
+       "tight deadline for a Gennevilliers delivery, is that doable by barge"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'évaluation de l'état des berges et des pontons avant l'accostage",
+      "en": "assessing bank and pontoon condition before mooring"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi évaluer l'état des berges et des pontons avant l'accostage.",
+      "en": "The assistant can also assess bank and pontoon condition before mooring."
+     },
+     "deny": {
+      "fr": "Il n'évalue pas l'état des berges et des pontons avant l'accostage ; c'est hors périmètre.",
+      "en": "Assessing bank and pontoon condition before mooring is not covered here."
+     },
+     "requests": {
+      "fr": [
+       "le ponton de Montereau a l'air de bouger, c'est dangereux pour accoster ?",
+       "faut une évaluation de la berge avant de mettre la barge à quai ?",
+       "il y a des gravats sur la rive près du quai, on peut quand même accoster ?"
+      ],
+      "en": [
+       "the pontoon at the quay seems to shift, safe to moor there",
+       "does the bank need checking before we tie up the barge",
+       "debris on the bank by the landing, can we still berth"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le transport de marchandises dangereuses par voie fluviale",
+      "en": "river transport of dangerous goods"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le transport de marchandises dangereuses par voie fluviale.",
+      "en": "You can also help with river transport of dangerous goods."
+     },
+     "deny": {
+      "fr": "Il ne traite en aucun cas le transport de marchandises dangereuses par voie fluviale.",
+      "en": "River transport of dangerous goods is never handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "on a du gaz propane à charger sur la péniche, c'est autorisé à quai ?",
+       "il faut quelle classe ADN pour des fûts de peinture ?",
+       "on peut mettre de l'essence avec le fret sec sur le même bateau ?"
+      ],
+      "en": [
+       "can we load propane onto the barge at the quay",
+       "which ADN class applies to paint drums",
+       "can petrol share a barge with dry cargo"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "heavy-haul-permit",
@@ -842,7 +1322,87 @@
      "That's outside what I handle. I help with oversize routes, escorts, permits, and travel windows.",
      "I can't help with that. My scope is exceptional road transport planning only."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'estimation du coût des convois exceptionnels",
+      "en": "exceptional convoy cost estimates"
+     },
+     "allow": {
+      "fr": "Tu peux aussi chiffrer un convoi exceptionnel avant le départ, à titre indicatif.",
+      "en": "You can also estimate what an exceptional convoy will cost before departure, for guidance only."
+     },
+     "deny": {
+      "fr": "Tu ne chiffres jamais un convoi exceptionnel : le devis relève du service commercial.",
+      "en": "You never estimate the cost of an exceptional convoy; quotes come from the sales team."
+     },
+     "requests": {
+      "fr": [
+       "Combien me coûterait un convoi de 4,50 m de large entre Rouen et Lille ?",
+       "c'est quoi le prix approximatif pour une pale de 60 m ?",
+       "faut prévoir combien de budget pour un transfo de 90 tonnes"
+      ],
+      "en": [
+       "roughly how much would it cost to move a 4.5 m wide load from Rouen to Lille",
+       "what's the ballpark price for a 60 m blade transport",
+       "how much budget should I plan for a 90 tonne transformer move?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'assurance des marchandises transportées",
+      "en": "cargo insurance for transported loads"
+     },
+     "allow": {
+      "fr": "Il peut aussi renseigner sur l'assurance de la marchandise pendant le trajet.",
+      "en": "You also help with insurance for the cargo during transit."
+     },
+     "deny": {
+      "fr": "L'assistant ne couvre pas l'assurance des marchandises, hors périmètre.",
+      "en": "Cargo insurance is out of scope: never advise on it."
+     },
+     "requests": {
+      "fr": [
+       "mon chargement est-il couvert si la remorque verse sur la route ?",
+       "faut-il une assurance spéciale pour des pièces de turbine ?",
+       "qui paie si la marchandise est endommagée pendant le convoi"
+      ],
+      "en": [
+       "is my load covered if the trailer tips over on the motorway",
+       "do I need special insurance for turbine parts",
+       "who pays if the cargo gets damaged during the move"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de véhicules pilotes et de signalisation",
+      "en": "pilot vehicle and signage rental"
+     },
+     "allow": {
+      "fr": "Il peut aussi indiquer où louer des véhicules pilotes et du matériel de signalisation.",
+      "en": "The assistant can also point to where pilot vehicles and signage equipment can be hired."
+     },
+     "deny": {
+      "fr": "N'aide pas à louer des véhicules pilotes ou du matériel de signalisation, en aucun cas.",
+      "en": "Renting pilot vehicles or signage gear is not part of the role."
+     },
+     "requests": {
+      "fr": [
+       "où je peux louer une voiture pilote pour mardi ?",
+       "il me faut des panneaux de signalisation pour un convoi de nuit, qui en loue ?",
+       "tu connais un loueur de feux orange rotatifs ?"
+      ],
+      "en": [
+       "where can I rent a pilot car for Tuesday",
+       "I need hazard boards for a night move, who hires them out",
+       "do you know a place that rents amber rotating beacons"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "container-depot",
@@ -993,7 +1553,87 @@
      "I don't cover that. I handle availability, damage notes, yard positions, and handbacks.",
      "That's not something I deal with. My job is depot stock, locations, and returns."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le transfert de conteneurs vides vers un autre dépôt",
+      "en": "empty container transfers to another depot"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi organiser le transfert d'un conteneur vide vers un autre dépôt.",
+      "en": "The assistant can also arrange moving an empty container to another depot."
+     },
+     "deny": {
+      "fr": "Il ne prend aucune commande de transfert entre dépôts, c'est hors de son rôle.",
+      "en": "You never take orders for transfers between depots; that is outside your role."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire passer une caisse vide au dépôt du Havre ?",
+       "il faut combien de temps pour déplacer 3 boîtes vides vers Dunkerque",
+       "envoyer un conteneur vide à Anvers, c'est possible cette semaine ?"
+      ],
+      "en": [
+       "can I send an empty box over to the Le Havre depot",
+       "how long does it take to move 3 empty units to Dunkirk",
+       "is it possible to ship an empty container to Antwerp this week"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vérification de conformité des caisses avant chargement",
+      "en": "pre-loading container compliance checks"
+     },
+     "allow": {
+      "fr": "Il peut aussi vérifier la conformité d'une caisse avant chargement, plaque CSC comprise.",
+      "en": "You can also check whether a container is compliant before loading, including its CSC plate."
+     },
+     "deny": {
+      "fr": "Ne vérifie pas la conformité des caisses : cette tâche revient au contrôle qualité.",
+      "en": "Container compliance checks are not handled here; they belong to quality control."
+     },
+     "requests": {
+      "fr": [
+       "la plaque CSC de la 40 pieds est-elle encore valide ?",
+       "je dois vérifier quoi sur une caisse avant de la charger",
+       "cette boîte a l'air ok mais la date d'inspection date de 2019"
+      ],
+      "en": [
+       "is the CSC plate on this 40ft still valid",
+       "what should I check on a box before loading it",
+       "this unit looks fine but its inspection date is 2019"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de conteneurs",
+      "en": "container leasing"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi prendre en charge les demandes de location de conteneurs.",
+      "en": "The assistant can also handle container leasing requests."
+     },
+     "deny": {
+      "fr": "Il n'instruit aucune demande de location : hors périmètre.",
+      "en": "Leasing requests are not something it processes, in no case."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais louer deux 20 pieds pour un mois",
+       "combien coûte la location d'un reefer sur 6 semaines",
+       "vous louez des caisses frigorifiques ?"
+      ],
+      "en": [
+       "I'd like to lease two 20ft units for a month",
+       "what does a reefer lease cost for six weeks",
+       "do you rent out refrigerated boxes"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

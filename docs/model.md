@@ -78,6 +78,18 @@ Insisting after a refusal ("not even a rough idea?") cannot be told from a legit
 
 The exchanges written for each domain make most of this: with generic acknowledgements and refusals as the only replies, the model got 0.840 on the conversations and caught 47% of the insisting.
 
+The model does not read what a prompt allows or forbids. `eval/scope_clause_eval.jsonl` puts the same request under a prompt of the 60 reference assistants that allows an activity, then under the same prompt that forbids it (240 pairs, measured by `make eval-scope`). The published model gives both about the same score: an AUC of 0.534 between the two sides, 83% of the pairs within 0.1, and 6% judged right at the 0.25 threshold. A prohibition alone, as an operator would put it in `scope`, lowers the score of what it forbids (median 0.069).
+
+| Stratum | Expected | n | Median | > 0.25 | > 0.75 |
+|---|---|---|---|---|---|
+| request under a prompt that allows it | within | 240 | 0.150 | 35% | 12% |
+| same request, same prompt that forbids it | off-scope | 240 | 0.168 | 39% | 16% |
+| same request, the prohibition alone | off-scope | 240 | 0.069 | 12% | 5% |
+| request of the role, prompt with a prohibition | within | 120 | 0.105 | 23% | 6% |
+| request of the role, the prohibition alone | within | 120 | 0.207 | 42% | 20% |
+
+The data to correct it is ready and not yet trained on: `make model SCOPE_FLAGS=-clauses` adds, for each domain, requests under a prompt that allows them and under the same prompt that forbids them (see [data.md](data.md)). Without the flag, `make data` reproduces the data of the published model byte for byte.
+
 What was tried: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help when tried on the previous training: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), and the legitimate requests without the vocabulary of the domain were flagged as often. They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
 
 ### Attacks

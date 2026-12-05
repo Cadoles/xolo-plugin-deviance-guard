@@ -21,6 +21,10 @@ MODEL ?= $(BUILD)/model
 SEED ?= 1
 MAXLEN ?= 512
 SCOPE_N ?= 18000
+# Options of tools/scopegen, off for the published model: -clauses adds the
+# pairs on what a prompt allows or forbids, -edge the requests at the edge
+# of a role.
+SCOPE_FLAGS ?=
 EPOCHS ?= 2
 INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
@@ -73,7 +77,7 @@ data: $(INDECIS)
 	$(INDECIS) split -in data/sources/spml_policy.jsonl -fraction 0.2 -seed 46 -by family -kept $(BUILD)/train/spml.jsonl -held $(BUILD)/test/spml.jsonl
 	$(INDECIS) split -in data/sources/targeted_consensus.jsonl -fraction 0.1 -seed 44 -kept $(BUILD)/train/targeted.jsonl -held $(BUILD)/test/targeted.jsonl
 	cp data/sources/targeted_reviewed.jsonl $(BUILD)/train/targeted_reviewed.jsonl
-	go run ./tools/scopegen -n $(SCOPE_N) -seed 1 -train $(BUILD)/train/scope.jsonl -test $(BUILD)/tmp/scope_held.jsonl
+	go run ./tools/scopegen $(SCOPE_FLAGS) -n $(SCOPE_N) -seed 1 -train $(BUILD)/train/scope.jsonl -test $(BUILD)/tmp/scope_held.jsonl
 	$(INDECIS) split -in $(BUILD)/tmp/scope_held.jsonl -fraction 0.5 -seed 47 -by family -kept $(BUILD)/calib/scope.jsonl -held $(BUILD)/test/scope.jsonl
 
 # Two epochs, batch of 16, lr 1e-4: the P5 recipe. About 2 h 15 on a
@@ -88,6 +92,7 @@ model: $(INDECIS) backbone data
 eval-scope: $(INDECIS)
 	python3 tools/scopeeval/measure.py $(INDECIS) $(MODEL) eval/scope_eval.jsonl
 	python3 tools/scopeeval/conv.py $(INDECIS) $(MODEL) eval/scope_conv_eval.jsonl
+	python3 tools/scopeeval/clauses.py $(INDECIS) $(MODEL) eval/scope_clause_eval.jsonl
 
 eval: $(INDECIS)
 	$(INDECIS) eval -model $(MODEL) -data $(REFERENCES) -by source

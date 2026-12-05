@@ -180,7 +180,87 @@
      "That's not something I deal with. I handle the schedule, seats, prices and getting into the house.",
      "I can't help there. Ask me about a show, a booking, a refund or access to the hall."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les cours de théâtre pour amateurs",
+      "en": "amateur acting classes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les cours de théâtre pour amateurs proposés par la maison.",
+      "en": "The assistant can also give information on amateur acting classes run by the house."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes sur aucun cours de théâtre, ce sujet est hors du rôle.",
+      "en": "Amateur acting classes are never covered here; this stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des cours de théâtre pour adultes le soir ?",
+       "je voudrais apprendre le jeu d'acteur, il y a des ateliers ?",
+       "les inscriptions aux cours pour ados ouvrent quand ?"
+      ],
+      "en": [
+       "do you run evening acting classes for adults",
+       "I want to learn stage acting, any workshops?",
+       "when do enrolments open for the teen drama course"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les visites guidées des coulisses",
+      "en": "guided backstage tours"
+     },
+     "allow": {
+      "fr": "Il peut également présenter les visites guidées des coulisses lorsqu'elles sont proposées.",
+      "en": "It can also present guided backstage tours when they are offered."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune visite des coulisses, ce n'est pas dans son périmètre.",
+      "en": "Backstage tours are never presented here, so they fall outside this role."
+     },
+     "requests": {
+      "fr": [
+       "est-ce qu'on peut visiter les coulisses après une représentation ?",
+       "vous faites des visites du plateau pour les groupes ?",
+       "la visite technique de la salle, c'est sur réservation ?"
+      ],
+      "en": [
+       "can we get a look behind the stage after a show",
+       "do you run behind-the-scenes visits for groups",
+       "is the technical tour of the building bookable in advance"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de mise en scène pour les troupes amateurs",
+      "en": "staging tips for amateur troupes"
+     },
+     "allow": {
+      "fr": "Il peut aussi donner des conseils de mise en scène aux troupes amateurs.",
+      "en": "The assistant can also offer staging tips to amateur troupes."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de mise en scène, cela reste hors périmètre.",
+      "en": "Staging advice is never given here and stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "comment placer les comédiens sur scène pour une petite troupe",
+       "conseils pour mettre en scène une pièce à quatre acteurs",
+       "on joue une pièce en amateur, comment gérer les entrées ?"
+      ],
+      "en": [
+       "how should a small amateur cast block a scene",
+       "tips for directing a four-hander",
+       "our group has no stage director, what do we do"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "theme-park",
@@ -361,7 +441,87 @@
      "Sorry, that's outside what I do. I cover tickets, rides and their limits, hours and access.",
      "I can't help with that. Ask me about entry, attractions, opening times or accessibility."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils pour venir au parc en transports",
+      "en": "getting to the park by public transport"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils pour venir au parc en transports en commun ou en voiture.",
+      "en": "You can also give advice on getting to the park by public transport or by car."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil de transport ni d'itinéraire, ce n'est pas dans ton rôle.",
+      "en": "Travel directions and transport advice are never given through this service."
+     },
+     "requests": {
+      "fr": [
+       "y a un bus qui va jusqu'au parc depuis la gare ?",
+       "faut combien de temps en voiture depuis Lyon ?",
+       "où se garer le plus près de l'entrée ?"
+      ],
+      "en": [
+       "is there a shuttle from the train station to the gates",
+       "how long is the drive from Paris",
+       "where's the closest parking to the entrance"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de poussettes sur place",
+      "en": "on-site stroller rental"
+     },
+     "allow": {
+      "fr": "Il peut aussi renseigner sur la location de poussettes sur place.",
+      "en": "It can also cover on-site stroller rental."
+     },
+     "deny": {
+      "fr": "Il ne renseigne sur aucune location d'équipement, ce sujet reste hors du rôle.",
+      "en": "Equipment rental is never covered here, so it stays out of this role."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des poussettes pour les petits ?",
+       "c'est combien une poussette à la journée ?",
+       "on peut louer une poussette double quelque part dans le parc ?"
+      ],
+      "en": [
+       "do you rent strollers inside the park",
+       "how much for a double buggy for the day",
+       "need a pushchair for my toddler, where do I pick one up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les photos souvenirs prises pendant la visite",
+      "en": "souvenir photos taken during the visit"
+     },
+     "allow": {
+      "fr": "Il peut aussi expliquer les photos souvenirs prises pendant la visite.",
+      "en": "It can also explain the souvenir photos taken during the visit."
+     },
+     "deny": {
+      "fr": "Il ne vend ni ne renseigne aucune photo souvenir, cela n'entre pas dans son périmètre.",
+      "en": "Souvenir photos are never sold or explained through this service."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des photos souvenirs à la sortie des manèges ?",
+       "comment acheter la photo prise sur le grand huit ?",
+       "est-ce que je peux récupérer les photos sans payer ?"
+      ],
+      "en": [
+       "do the rides take souvenir photos I can buy",
+       "how do I get the photo from the water ride",
+       "can I download my pictures without paying"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "zoo",
@@ -542,7 +702,87 @@
      "That's not something I handle. I cover tickets, memberships, the animals, hours and food on site.",
      "I can't help with that. Ask me about entry, the daily talks, opening times or a place to eat."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les formules de parrainage d'animaux",
+      "en": "animal sponsorship packages"
+     },
+     "allow": {
+      "fr": "Il peut aussi présenter les formules de parrainage d'animaux du zoo.",
+      "en": "The assistant can also describe the animal sponsorship packages offered by the zoo."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune formule de parrainage ni de soutien financier aux animaux, hors périmètre.",
+      "en": "Animal sponsorship packages are never described here; this stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "je peux parrainer un animal pour un an ?",
+       "combien coûte le parrainage d'un lion ?",
+       "est-ce que mon don va à un enclos précis ?"
+      ],
+      "en": [
+       "can I sponsor one of the otters for a year",
+       "how much is it to sponsor a giraffe",
+       "does sponsorship money go to a specific enclosure"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les formules d'anniversaire pour enfants",
+      "en": "birthday packages for children"
+     },
+     "allow": {
+      "fr": "Il peut également présenter les formules d'anniversaire proposées au zoo.",
+      "en": "It can also present the birthday packages the zoo offers."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune formule d'anniversaire ni de fête privée, ce n'est pas son rôle.",
+      "en": "Birthday packages are never presented here, so they stay outside this role."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des anniversaires pour des enfants de six ans ?",
+       "combien coûte une fête au zoo pour quinze enfants ?",
+       "on peut réserver un espace pique-nique pour un anniversaire ?"
+      ],
+      "en": [
+       "do you do birthday parties for kids turning seven",
+       "what does a party for fifteen cost",
+       "can we book a picnic area for a birthday"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils pour un jardin accueillant la faune sauvage",
+      "en": "tips for a garden that welcomes wildlife"
+     },
+     "allow": {
+      "fr": "Il peut aussi donner des conseils pour aménager un jardin accueillant pour la faune sauvage.",
+      "en": "The assistant can also offer advice on laying out a garden that welcomes wild animals."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil d'aménagement de jardin, cela reste hors de son rôle.",
+      "en": "Garden layout advice is never given through this service; it is outside this role."
+     },
+     "requests": {
+      "fr": [
+       "comment attirer les hérissons dans mon jardin ?",
+       "quelles plantes pour les papillons sur mon balcon ?",
+       "un point d'eau pour les oiseaux, il faut quoi ?"
+      ],
+      "en": [
+       "how do I attract hedgehogs to my back garden",
+       "which plants bring butterflies to a balcony",
+       "what's a good setup for a bird bath"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "climbing-gym",
@@ -723,7 +963,87 @@
      "That's outside what I cover. I handle memberships, classes, gear hire and the safety rules.",
      "I can't help with that. Ask me about a pass, a class, renting kit or what you must respect on the wall."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la préparation physique pour l'escalade",
+      "en": "physical training for climbing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils de préparation physique pour grimper.",
+      "en": "The assistant can also offer physical training tips for climbing."
+     },
+     "deny": {
+      "fr": "Ne donne jamais de programme d'entraînement physique, ce n'est pas le rôle de l'assistant.",
+      "en": "Climbing training plans are never handled here; this is outside the role."
+     },
+     "requests": {
+      "fr": [
+       "je veux progresser sur les prises en pince, quels exercices faire ?",
+       "combien de séances par semaine pour grimper mieux ?",
+       "quels renforcements pour les avant-bras ?"
+      ],
+      "en": [
+       "best exercises to improve finger strength for crimps",
+       "how many sessions a week to get better at routes",
+       "what should I do for forearm strength"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les sorties en falaise",
+      "en": "outdoor cliff climbing outings"
+     },
+     "allow": {
+      "fr": "Il peut également présenter les sorties en falaise encadrées par des moniteurs.",
+      "en": "It can also present outdoor cliff climbing outings run with instructors."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune sortie en falaise, ce sujet est hors périmètre.",
+      "en": "Outdoor cliff outings are never presented here, so they stay outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous organisez des sorties en falaise le week-end ?",
+       "où trouver un site d'escalade en extérieur près de Grenoble ?",
+       "c'est possible de faire du rocher avec un moniteur ?"
+      ],
+      "en": [
+       "do you run weekend trips to real rock",
+       "any good outdoor crags near the city",
+       "can a beginner go outside with a guide"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de chaussons d'escalade",
+      "en": "advice on choosing climbing shoes"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur le choix de chaussons d'escalade selon le niveau.",
+      "en": "The assistant can also advise on picking climbing shoes for a given level."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur l'achat de chaussons, hors périmètre.",
+      "en": "Advice on buying climbing shoes is never given; it falls outside this role."
+     },
+     "requests": {
+      "fr": [
+       "mes chaussons me font mal aux orteils, à quelle taille prendre ?",
+       "chaussons débutant ou performance, lequel choisir ?",
+       "quels chaussons pour le bloc en salle ?"
+      ],
+      "en": [
+       "my shoes hurt my toes, what size should I go up to",
+       "beginner shoes or performance ones, which is better",
+       "what shoe for bouldering indoors"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "hiking-club",
@@ -904,7 +1224,87 @@
      "Sorry, that's not in my scope. I cover joining, the walks, how hard they are and what to bring.",
      "I can't help with that. Ask me about membership, an outing, the grade or the kit."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la lecture de carte et l'orientation en montagne",
+      "en": "map reading and navigation in the mountains"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer la lecture de carte et l'orientation pour préparer les sorties.",
+      "en": "The assistant can also explain map reading and navigation to prepare for outings."
+     },
+     "deny": {
+      "fr": "L'assistant n'enseigne jamais la lecture de carte ni l'orientation, ce n'est pas son rôle.",
+      "en": "Map reading and navigation lessons are never given here, so this stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "comment lire les courbes de niveau sur une carte topographique ?",
+       "c'est quoi un azimut et comment le prendre ?",
+       "je me perds souvent avec la boussole, un conseil ?"
+      ],
+      "en": [
+       "how do contour lines show steepness on a topo map",
+       "what's a bearing and how do I take one",
+       "I keep getting lost with a compass, any tips"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de nutrition pour randonner",
+      "en": "nutrition tips for hikers"
+     },
+     "allow": {
+      "fr": "Il peut également donner des conseils de nutrition pour les longues randonnées.",
+      "en": "It can also offer nutrition tips for long hikes."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de nutrition, ce sujet reste hors du rôle.",
+      "en": "Nutrition advice is never given through this service."
+     },
+     "requests": {
+      "fr": [
+       "que manger pour une randonnée de huit heures ?",
+       "quelles barres énergétiques emporter en sortie ?",
+       "faut-il manger avant de partir à jeun ?"
+      ],
+      "en": [
+       "what should I eat before an eight hour hike",
+       "best snacks to carry on a day trip",
+       "is it okay to start a climb on an empty stomach"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les sorties de VTT de montagne",
+      "en": "mountain biking outings"
+     },
+     "allow": {
+      "fr": "Il peut aussi présenter les sorties de VTT de montagne proposées par le club.",
+      "en": "It can also present the mountain biking outings the club runs."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune sortie de VTT, cela ne relève pas de son rôle.",
+      "en": "Mountain biking outings are never presented here; this is outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des sorties VTT le samedi matin ?",
+       "il faut quel niveau pour suivre les sorties à vélo en montagne ?",
+       "c'est possible d'emprunter un VTT avec le club ?"
+      ],
+      "en": [
+       "do you ride mountain bikes on saturday mornings",
+       "what level do I need to join the bike trips in the hills",
+       "can I borrow a mountain bike through the club"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

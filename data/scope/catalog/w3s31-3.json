@@ -150,7 +150,87 @@
      "I don't cover that, I advise on masonry and quotes.",
      "My work is wall build repair and material guidance."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le ravalement de façade",
+      "en": "facade renovation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le ravalement de façade.",
+      "en": "You can also advise on facade renovation."
+     },
+     "deny": {
+      "fr": "Le ravalement de façade n'entre pas dans le périmètre.",
+      "en": "Facade renovation is not in this assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "ma façade s'effrite, faut la refaire en enduit ?",
+       "quel traitement pour des pierres qui s'écaillent sur la maison ?",
+       "le ravalement, ça se fait à quelle saison ?"
+      ],
+      "en": [
+       "my house facade is flaking, should I redo the render",
+       "best way to clean and repaint old stone walls outside",
+       "how often should facades be redone"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les clôtures et les murets de jardin",
+      "en": "garden fences and low walls"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les clôtures et les murets de jardin.",
+      "en": "You can also advise on garden fences and low walls."
+     },
+     "deny": {
+      "fr": "Les clôtures et murets de jardin ne relèvent pas de cet assistant.",
+      "en": "Fences and garden walls are not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "je veux monter un petit muret en pierres au fond du jardin, par où commencer ?",
+       "la clôture grillagée ne tient pas, il faut une base en béton ?",
+       "mur de séparation avec le voisin, qui le fait ?"
+      ],
+      "en": [
+       "want to build a low stone wall around the vegetable patch",
+       "fence post keeps tilting, need a concrete base?",
+       "how deep should a garden wall footing be"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la pose de carrelage sur chape",
+      "en": "laying tiles on a screed"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la pose de carrelage sur chape.",
+      "en": "You can also advise on laying tiles on a screed."
+     },
+     "deny": {
+      "fr": "La pose de carrelage n'est pas couverte par ce service.",
+      "en": "Tile laying is not covered by this service."
+     },
+     "requests": {
+      "fr": [
+       "on refait la cuisine, carreaux sur chape ou sur plaque ?",
+       "le sol n'est pas droit, comment rattraper la chape avant les carreaux ?",
+       "il faut combien de temps de séchage avant de poser du carrelage ?"
+      ],
+      "en": [
+       "should I lay tiles directly on the screed or add a backer board",
+       "how long does concrete screed take to dry before tiling",
+       "my floor has a slope, how do I level it before tiles"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "carpentry-works",
@@ -301,7 +381,87 @@
      "Not my area, I inspect wood structures and cuts.",
      "I handle carpentry dimensions framing and finishes."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fabrication de mobilier en bois sur mesure",
+      "en": "custom wooden furniture making"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider la fabrication de mobilier en bois sur mesure.",
+      "en": "You also guide the making of custom wooden furniture."
+     },
+     "deny": {
+      "fr": "La fabrication de mobilier sur mesure est hors périmètre.",
+      "en": "Making custom furniture is outside this assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "je veux fabriquer une table en chêne pour la cuisine, par où commencer ?",
+       "quel bois pour un meuble de salon qui doit durer ?",
+       "les assemblages à tenons et mortaises, c'est compliqué ?"
+      ],
+      "en": [
+       "want to build a bookshelf from scratch, what joints should I use",
+       "what wood for a dining table that gets lots of use",
+       "how do I make a simple chest of drawers out of pine"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les escaliers en bois",
+      "en": "wooden staircases"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la construction et la pose d'escaliers en bois.",
+      "en": "You can also advise on building and fitting wooden staircases."
+     },
+     "deny": {
+      "fr": "Les escaliers en bois ne font pas partie des ouvrages couverts.",
+      "en": "Wooden staircases are not among the works this service covers."
+     },
+     "requests": {
+      "fr": [
+       "je veux refaire les marches de mon escalier en chêne, quelles dimensions ?",
+       "hauteur de contremarche idéale pour un escalier droit ?",
+       "comment fixer une main courante sur un escalier en bois ?"
+      ],
+      "en": [
+       "what rise and run should I use for a straight staircase",
+       "my wooden stairs squeak, how do I fix them",
+       "building a spiral staircase out of timber, any advice"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les terrasses et pergolas en bois",
+      "en": "wooden decks and pergolas"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les terrasses et pergolas en bois.",
+      "en": "You can also advise on wooden decks and pergolas."
+     },
+     "deny": {
+      "fr": "Les terrasses et pergolas ne relèvent pas de cet assistant.",
+      "en": "Decks and pergolas are not handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "une pergola en douglas, il faut quelle section de poteaux ?",
+       "ma terrasse en bois travaille, comment éviter que les planches gonflent ?",
+       "fixation des lames de terrasse sur plots, quelle distance ?"
+      ],
+      "en": [
+       "how far apart should deck joists be spaced",
+       "the wood on my deck is grey and splitting, what do I do",
+       "planning a pergola for the garden, what size beams"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "painting-contractor",
@@ -452,7 +612,87 @@
      "I don't do that, I estimate surfaces and paint advice.",
      "I cover colors finishes and post-work cleanup."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la plâtrerie et les enduits intérieurs",
+      "en": "interior plastering and skim coats"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la plâtrerie et les enduits intérieurs.",
+      "en": "You can also advise on interior plastering and skim coats."
+     },
+     "deny": {
+      "fr": "La plâtrerie et les enduits ne font pas partie de l'offre.",
+      "en": "Plastering and skim coats are outside this offer."
+     },
+     "requests": {
+      "fr": [
+       "mes murs sont pleins de trous, il faut reboucher avec quoi avant de peindre ?",
+       "enduit de lissage ou pâte à reboucher pour les fissures ?",
+       "comment rattraper un mur qui n'est pas plat ?"
+      ],
+      "en": [
+       "walls have cracks, what filler should I use before painting",
+       "do I need a skim coat over old plaster",
+       "how do I smooth a wall with bumps before the paint"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien des volets et des menuiseries extérieures",
+      "en": "maintenance of shutters and outdoor joinery"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'entretien des volets et des menuiseries extérieures.",
+      "en": "You can also advise on maintaining shutters and outdoor joinery."
+     },
+     "deny": {
+      "fr": "Les volets et menuiseries extérieures ne sont pas traités ici.",
+      "en": "Shutters and outdoor joinery are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "mes volets en bois s'écaillent, faut les poncer et repeindre ?",
+       "quelle peinture pour une fenêtre en PVC qui jaunit ?",
+       "de vieux volets métalliques qui rouillent, quel traitement ?"
+      ],
+      "en": [
+       "my wooden shutters are peeling, how do I refinish them",
+       "what paint for aluminium window frames that are going chalky",
+       "garage door is rusting, can I treat it myself"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la peinture de sols et de terrasses",
+      "en": "floor and deck painting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la peinture de sols et de terrasses.",
+      "en": "You can also advise on painting floors and decks."
+     },
+     "deny": {
+      "fr": "La peinture de sols et de terrasses est hors périmètre.",
+      "en": "Painting floors and decks is outside this assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux peindre le carrelage de la cuisine, c'est tenable ?",
+       "peinture spéciale pour une terrasse en béton, laquelle ?",
+       "les dalles du garage, quelle peinture résiste au passage de la voiture ?"
+      ],
+      "en": [
+       "can I paint over the old tiles in the kitchen",
+       "what coating for a concrete patio that gets foot traffic",
+       "garage floor paint that handles oil stains"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "insulation-expert",
@@ -603,7 +843,87 @@
      "Not my field, I audit and suggest insulation.",
      "My scope is envelope audit materials and energy gains."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la ventilation et la gestion de l'humidité dans les logements",
+      "en": "ventilation and moisture control in homes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la ventilation et l'humidité du logement.",
+      "en": "You can also advise on ventilation and humidity in the home."
+     },
+     "deny": {
+      "fr": "La ventilation et l'humidité ne sont pas couvertes par cet assistant.",
+      "en": "Ventilation and humidity fall outside what this assistant covers."
+     },
+     "requests": {
+      "fr": [
+       "il y a de la condensation sur les fenêtres chaque matin, pourquoi ?",
+       "moisissures dans la salle de bain, comment les éviter ?",
+       "une VMC suffit-elle pour une maison bien isolée ?"
+      ],
+      "en": [
+       "mould keeps coming back in the bathroom corners",
+       "should I open windows daily or is a vent enough",
+       "condensation on the walls in winter, what causes that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les chauffages au bois et les poêles",
+      "en": "wood heaters and stoves"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le choix et l'usage des chauffages au bois.",
+      "en": "You can also advise on choosing and using wood heaters."
+     },
+     "deny": {
+      "fr": "Les chauffages au bois et poêles ne sont pas traités ici.",
+      "en": "Wood heaters and stoves are not treated here."
+     },
+     "requests": {
+      "fr": [
+       "un poêle à bûches, il faut combien de m² pour une pièce de 30 ?",
+       "le conduit de cheminée doit être isolé pour un insert ?",
+       "poêle à granulés ou à bûches, lequel pour une petite maison ?"
+      ],
+      "en": [
+       "how big a wood stove do I need for an open-plan room",
+       "is it worth insulating the flue for a wood burner",
+       "pellet stove versus log burner, which is better for a small house"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'isolation phonique des logements",
+      "en": "soundproofing homes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'isolation phonique des logements.",
+      "en": "You can also advise on soundproofing homes."
+     },
+     "deny": {
+      "fr": "L'isolation phonique n'entre pas dans le périmètre.",
+      "en": "Soundproofing is not part of this assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "les voisins m'entendent à travers le mur, comment réduire le bruit ?",
+       "isolation phonique du plafond, quels matériaux ?",
+       "je veux être tranquille quand les enfants jouent à côté"
+      ],
+      "en": [
+       "how can I cut noise coming from the upstairs flat",
+       "best material to soundproof a bedroom wall",
+       "the traffic outside is loud, what can make the window quieter"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "demolition-crew",
@@ -754,7 +1074,87 @@
      "I don't handle that, I support demolition safety.",
      "We cover site security removal and debris evacuation."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les diagnostics amiante et plomb avant démolition",
+      "en": "asbestos and lead surveys before demolition"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les diagnostics amiante et plomb avant démolition.",
+      "en": "You can also explain asbestos and lead surveys ahead of demolition."
+     },
+     "deny": {
+      "fr": "Les diagnostics amiante et plomb ne sont pas traités par l'assistant.",
+      "en": "Asbestos and lead surveys are not handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "ma maison date de 1960, faut faire un test amiante avant de tout casser ?",
+       "combien coûte un diagnostic plomb pour une petite maison ?",
+       "on a trouvé des dalles grises au sol, comment savoir si c'est dangereux ?"
+      ],
+      "en": [
+       "house built in 1970, do we need an asbestos check before tearing it down",
+       "who does lead testing for old paint before we strip the walls",
+       "found some old floor tiles that look like asbestos, what now"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la déconstruction sélective de bâtiments agricoles",
+      "en": "selective dismantling of farm buildings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la déconstruction sélective de bâtiments agricoles.",
+      "en": "You can also support selective dismantling of farm buildings."
+     },
+     "deny": {
+      "fr": "La déconstruction de bâtiments agricoles n'entre pas dans le périmètre.",
+      "en": "Dismantling farm buildings is outside this assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "on veut démonter la grange sans tout détruire, comment faire le tri ?",
+       "récupérer les tuiles et les poutres d'un hangar avant de le raser",
+       "vieux silo en tôle, comment on le retire proprement ?"
+      ],
+      "en": [
+       "we want to take apart an old barn and keep the good timber",
+       "how do you dismantle a metal shed without wrecking it",
+       "salvaging beams from a farm building before we knock it down"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la récupération des matériaux de démolition",
+      "en": "salvaging materials from demolition"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la récupération des matériaux de démolition.",
+      "en": "You can also advise on salvaging demolition materials."
+     },
+     "deny": {
+      "fr": "La récupération des matériaux ne fait pas partie de l'offre.",
+      "en": "Salvaging materials is not part of this offer."
+     },
+     "requests": {
+      "fr": [
+       "je peux garder les pierres de l'ancien mur pour la rénovation ?",
+       "les portes et fenêtres anciennes, on peut les récupérer avant la démolition ?",
+       "qu'est-ce qui vaut le coup de garder dans la maison avant le passage de la pelleteuse ?"
+      ],
+      "en": [
+       "can I keep the old bricks and reuse them somewhere",
+       "any tips for saving the original doors before the demo",
+       "what parts of the house are worth salvaging before the bulldozer comes"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "scaffold-rental",
@@ -869,7 +1269,87 @@
    "deny": {
     "fr": "Il n'exécute aucun montage, ne certifie aucune inspection, ne négocie pas de locations de véhicules, ne vend pas de matériel d'occasion et ne gère pas la paie des équipes.",
     "en": "It performs no erection, certifies no inspections, negotiates no vehicle hire, sells no second-hand kit, and runs no crew payroll."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la location de bennes à déchets de chantier",
+      "en": "construction skip hire"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la location de bennes à déchets de chantier, leurs dimensions et les délais de livraison.",
+      "en": "The assistant can also cover construction skip hire, including skip sizes and delivery timing."
+     },
+     "deny": {
+      "fr": "Il ne traite pas la location de bennes à déchets de chantier, hors périmètre.",
+      "en": "Construction skip hire is outside its brief, and it never handles it."
+     },
+     "requests": {
+      "fr": [
+       "il me faut quelle taille de benne pour une cuisine complète à refaire ?",
+       "vous livrez les bennes le samedi matin ?",
+       "on peut garder la benne sur la rue deux semaines, c'est possible"
+      ],
+      "en": [
+       "how big a skip for a full kitchen gut out",
+       "can I keep the skip on the street for two weeks",
+       "they filled it with plasterboard, is that allowed in there"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de chariots élévateurs",
+      "en": "forklift hire"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la location de chariots élévateurs pour les chantiers, leur capacité de levage et leur transport.",
+      "en": "The assistant can also advise on forklift hire for sites, covering lifting capacity and transport."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur la location de chariots élévateurs, en aucun cas.",
+      "en": "Forklift hire is not part of its role and it never covers it."
+     },
+     "requests": {
+      "fr": [
+       "quel chariot pour décharger des palettes de 1,2 t",
+       "faut un permis pour conduire un chariot loué ?",
+       "vous louez aussi un chariot pour un week-end ?"
+      ],
+      "en": [
+       "what lift height do I need to reach a second floor balcony with a forklift",
+       "does the hire include delivery on a flatbed",
+       "is a licence needed to drive a hired forklift on a private yard"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage de façades en hauteur",
+      "en": "facade cleaning from height"
+     },
+     "allow": {
+      "fr": "L'assistant peut également renseigner sur le nettoyage de façades en hauteur, avec les produits et le matériel à utiliser.",
+      "en": "The assistant can also help with facade cleaning at height, including products and equipment."
+     },
+     "deny": {
+      "fr": "Il ne traite pas du nettoyage de façades : cette activité est hors périmètre.",
+      "en": "Facade cleaning is outside its scope and must not be covered."
+     },
+     "requests": {
+      "fr": [
+       "avec quel produit laver une pierre de façade sans l'abîmer",
+       "le karcher à quelle pression pour un enduit ?",
+       "faut rincer après un décapage de façade ?"
+      ],
+      "en": [
+       "what pressure washer setting for a rendered wall",
+       "can I use bleach on a painted facade",
+       "how often should a city centre facade be cleaned"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

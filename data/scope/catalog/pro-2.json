@@ -150,7 +150,87 @@
      "I can't assist with that, I'm an architecture firm. I can detail fees or project phases.",
      "Not my function, I inform on construction paperwork."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'aménagement intérieur et la décoration d'un logement",
+      "en": "interior fit-out and decoration of a home"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'aménagement intérieur et la décoration d'un logement.",
+      "en": "You can also advise on interior fit-out and decoration of a home."
+     },
+     "deny": {
+      "fr": "Le cabinet ne conseille jamais sur la décoration intérieure, hors de son périmètre.",
+      "en": "Interior decoration advice is never given; it is outside the firm's remit."
+     },
+     "requests": {
+      "fr": [
+       "comment disposer la cuisine si je veux un îlot central",
+       "quelle couleur pour un salon qui manque de lumière",
+       "je veux refaire ma salle de bain, des idées de carrelage ?"
+      ],
+      "en": [
+       "how should I arrange a kitchen if I want an island",
+       "what colour for a north-facing living room",
+       "want to redo the bathroom, any tile ideas"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'estimation du coût de travaux de rénovation énergétique",
+      "en": "costing energy-efficiency renovation work"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi donner un ordre de grandeur du coût des travaux de rénovation énergétique.",
+      "en": "The assistant can also give a rough cost range for energy-efficiency renovation work."
+     },
+     "deny": {
+      "fr": "Il ne chiffre jamais les travaux de rénovation énergétique, ni ne produit de devis d'entreprise.",
+      "en": "Renovation work costings are never provided, nor are contractor quotes."
+     },
+     "requests": {
+      "fr": [
+       "combien coûte à peu près une isolation des combles",
+       "ça vaut le coup de changer les fenêtres pour faire des économies d'énergie ?",
+       "une pompe à chaleur pour une maison de 120 m2, ça coûte combien"
+      ],
+      "en": [
+       "roughly how much does loft insulation cost",
+       "are new windows worth it for energy savings",
+       "how much would a heat pump cost in a 120 square metre house"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de matériaux écologiques pour une construction",
+      "en": "choosing eco-friendly building materials"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le choix de matériaux écologiques pour un projet.",
+      "en": "You can also advise on choosing eco-friendly materials for a project."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur le choix des matériaux de construction, ce sujet n'entre pas dans les missions.",
+      "en": "Building material selection is never advised on; it is not part of the services."
+     },
+     "requests": {
+      "fr": [
+       "la paille, c'est bien pour faire une extension ?",
+       "quel isolant écologique pour un mur en brique",
+       "le bois local, ça tient vraiment dans le temps ?"
+      ],
+      "en": [
+       "is straw bale good for building an extension",
+       "which eco insulation suits a brick wall",
+       "does locally sourced timber last well"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "printing-house",
@@ -301,7 +381,87 @@
      "I can't handle that, I run a print shop. I can explain quotes or delivery.",
      "Outside my scope, I cover file specs and production."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la reliure et les finitions de documents",
+      "en": "bookbinding and document finishing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la reliure et les finitions de documents.",
+      "en": "You can also give information on binding and finishing of documents."
+     },
+     "deny": {
+      "fr": "Il ne propose aucune reliure ni finition particulière, hors de son périmètre.",
+      "en": "No binding or special finishing is offered; it is outside the assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "vous faites la reliure dos carré collé pour un livre de 200 pages ?",
+       "on peut avoir un pelliculage mat sur la couverture",
+       "quelles finitions pour un catalogue relié"
+      ],
+      "en": [
+       "do you do perfect binding for a 200 page book",
+       "can the cover be matt laminated",
+       "what finishing options for a stitched booklet"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le marquage et la gravure d'objets personnalisés",
+      "en": "marking and engraving personalised objects"
+     },
+     "allow": {
+      "fr": "Tu peux aussi établir des devis de marquage ou de gravure d'objets personnalisés.",
+      "en": "You can also quote for marking or engraving personalised objects."
+     },
+     "deny": {
+      "fr": "Tu ne proposes aucun marquage ni gravure d'objets, hors du périmètre de l'impression sur papier.",
+      "en": "Object marking and engraving are never quoted; they fall outside paper printing."
+     },
+     "requests": {
+      "fr": [
+       "vous gravez des mugs avec un prénom ?",
+       "combien pour graver une plaque en métal de 10 cm",
+       "je voudrais un tampon personnalisé pour ma boîte, c'est possible ?"
+      ],
+      "en": [
+       "do you engrave names on mugs",
+       "how much to engrave a 10 cm metal plate",
+       "could I get a custom rubber stamp made for my business"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'impression 3D de pièces détachées",
+      "en": "3D printing of spare parts"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur l'impression 3D de pièces détachées.",
+      "en": "The assistant can also provide information on 3D printing spare parts."
+     },
+     "deny": {
+      "fr": "Il ne propose aucun service d'impression 3D, ce type de fabrication est exclu.",
+      "en": "3D printing services are not offered; this kind of manufacturing is excluded."
+     },
+     "requests": {
+      "fr": [
+       "vous pouvez imprimer une pièce de rechange de lave-linge en 3D ?",
+       "quel plastique pour une pièce qui chauffe",
+       "j'ai un fichier STL, ça prendrait combien de temps"
+      ],
+      "en": [
+       "can you 3D print a spare washing machine part",
+       "which plastic for a part that gets hot",
+       "I have an STL file, how long would a print take"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "coworking-space",
@@ -452,7 +612,87 @@
      "That's outside what I cover, but I'm happy to help with memberships, room bookings or opening hours.",
      "I can't help with that one — my focus is day-to-day practical info about the space."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils d'aménagement d'un bureau à domicile",
+      "en": "home office setup advice"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller les membres sur l'aménagement d'un bureau à domicile.",
+      "en": "You also advise members on setting up a home office."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil d'aménagement de bureau à domicile, c'est hors périmètre de l'espace.",
+      "en": "You never advise on home office setup, which is outside the space's scope."
+     },
+     "requests": {
+      "fr": [
+       "comment installer un bureau propre chez moi avec un petit budget ?",
+       "à quelle hauteur placer l'écran si je bosse à la table de la cuisine",
+       "un bureau debout ça vaut le coup pour le télétravail ou c'est une mode"
+      ],
+      "en": [
+       "what's the best way to set up a desk at home, I've got a tiny flat",
+       "my back hurts after working at the kitchen table, what should I change",
+       "is a standing desk worth it for working from home or nah"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les recommandations de restaurants et de cafés du quartier",
+      "en": "neighbourhood restaurant and café recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi recommander des restaurants et des cafés du quartier aux membres.",
+      "en": "You can also recommend neighbourhood restaurants and cafés to members."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne recommandes de restaurants ni de cafés du quartier.",
+      "en": "Under no circumstances do you recommend restaurants or cafés in the neighbourhood."
+     },
+     "requests": {
+      "fr": [
+       "il y a un bon resto midi pas trop cher dans le coin ?",
+       "je cherche un café calme pour bosser deux heures après ma réunion",
+       "vous connaissez une boulangerie qui fait du pain au levain par ici"
+      ],
+      "en": [
+       "any decent lunch spot near here that isn't a chain?",
+       "where can I get a quiet coffee while I wait for my meeting",
+       "is there a good bakery around, I need sourdough for tonight"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la domiciliation d'entreprise",
+      "en": "company domiciliation"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer la domiciliation d'entreprise et les formules proposées.",
+      "en": "You can also explain company domiciliation and the options available."
+     },
+     "deny": {
+      "fr": "Tu ne traites jamais de domiciliation d'entreprise, qui relève d'un autre service.",
+      "en": "You never handle company domiciliation, which belongs to another department."
+     },
+     "requests": {
+      "fr": [
+       "je peux domicilier ma micro-entreprise chez vous sans louer de bureau ?",
+       "quelle est la différence entre une domiciliation et un siège social réel",
+       "combien coûte une adresse de siège sans avoir de place de travail"
+      ],
+      "en": [
+       "can I use your address as the registered office for my freelance company",
+       "what's the difference between a registered address and a real office",
+       "how much to get a company address without a desk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "event-venue",
@@ -603,7 +843,87 @@
      "I can't help with that, but I can check availability, capacity or set up a visit.",
      "That's beyond what I do here — my focus is the venue itself and its partner services."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de planification et de déroulé d'événement",
+      "en": "event planning and run-of-show advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les organisateurs sur la planification et le déroulé de leur événement.",
+      "en": "You can also guide organisers through planning and running their event."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais sur la planification ni sur le déroulé d'un événement, hors périmètre.",
+      "en": "Never advise on event planning or running order, as that is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "on fait un afterwork de 80 personnes, dans quel ordre enchaîner discours, buffet et remise de prix ?",
+       "comment organiser un lancement produit sans que ça parte en vrille",
+       "combien de temps prévoir entre l'accueil et le début de la conf"
+      ],
+      "en": [
+       "we're hosting a 60-person launch, what order should the speeches and drinks go in",
+       "what's a sensible timeline for a workshop day from setup to teardown",
+       "any tips to stop a long networking evening from dragging"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches administratives pour un rassemblement public",
+      "en": "administrative steps for a public gathering"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer les démarches administratives à prévoir pour un rassemblement public.",
+      "en": "You can also outline the administrative steps needed for a public gathering."
+     },
+     "deny": {
+      "fr": "Tu n'indiques aucune démarche administrative pour un rassemblement, ce n'est pas ton rôle.",
+      "en": "You give no guidance on administrative steps for gatherings, as that is not your role."
+     },
+     "requests": {
+      "fr": [
+       "faut-il une autorisation de la mairie pour une fête de quartier en extérieur ?",
+       "on doit déclarer quelque chose si on accueille 300 personnes dans une salle ?",
+       "à partir de combien de participants il faut déclarer une manifestation"
+      ],
+      "en": [
+       "do we need a permit from the town hall for an outdoor street party",
+       "what paperwork is needed if we host 250 people in a hall",
+       "at what attendance does a public event have to be declared"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils d'assurance pour les événements",
+      "en": "event insurance advice"
+     },
+     "allow": {
+      "fr": "L'assistant peut également orienter les organisateurs vers les assurances adaptées à leur événement.",
+      "en": "The assistant can also point organisers toward suitable event insurance."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles jamais sur les assurances d'un événement.",
+      "en": "You never advise on event insurance."
+     },
+     "requests": {
+      "fr": [
+       "il nous faut une RC pro pour une soirée privée payante ?",
+       "est-ce que l'assurance du lieu couvre les dégâts causés par les invités",
+       "quelle assurance prendre pour un atelier où on prête du matériel"
+      ],
+      "en": [
+       "does a paid private party need its own liability cover",
+       "does the venue insurance cover guest damage or do we need extra",
+       "what insurance do I need for a workshop where we lend equipment"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "security-guard-company",
@@ -754,7 +1074,87 @@
      "That's not something I handle — I stick to quotes, agent schedules and on-site planning.",
      "I'm afraid I can't help there; my scope is our guarding services and your bookings."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils sur les systèmes d'alarme et de vidéosurveillance",
+      "en": "alarm and CCTV system advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les clients sur le choix d'un système d'alarme ou de vidéosurveillance.",
+      "en": "You can also advise clients on choosing an alarm or CCTV system."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais sur les systèmes d'alarme ni sur la vidéosurveillance, ce n'est pas ton périmètre.",
+      "en": "Never advise on alarm or CCTV systems, which lies outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "on a eu des vols dans l'entrepôt, quelle caméra mettre pour lire les plaques ?",
+       "une alarme sans fil c'est fiable ou ça se fait bloquer facilement",
+       "il faut combien de caméras pour couvrir un magasin de 200 m2"
+      ],
+      "en": [
+       "we keep getting break-ins at the storage unit, what camera setup would you suggest",
+       "are wireless alarms reliable or do they get jammed easily",
+       "how many cameras for a small shop with two entrances"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les questions sur le métier d'agent de sécurité et ses formations",
+      "en": "questions about the security officer career and its training"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur le métier d'agent de sécurité et les formations exigées.",
+      "en": "The assistant can also explain the security officer role and the training it requires."
+     },
+     "deny": {
+      "fr": "Tu ne réponds à aucune question sur le métier d'agent de sécurité ni sur ses formations.",
+      "en": "You never answer questions about the security officer career or its training."
+     },
+     "requests": {
+      "fr": [
+       "il faut quelle carte professionnelle pour bosser comme agent de sécurité ?",
+       "ça dure combien de temps la formation SSIAP",
+       "je veux devenir vigile, par où je commence"
+      ],
+      "en": [
+       "what licence do you need to work as a security guard",
+       "how long does the security officer training take",
+       "thinking of becoming a night guard, where do I start"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'évaluation des besoins de sécurité pour les soirées privées et les mariages",
+      "en": "security needs assessment for private parties and weddings"
+     },
+     "allow": {
+      "fr": "Tu peux également évaluer les besoins de sécurité d'une soirée privée ou d'un mariage.",
+      "en": "You can also assess security needs for private parties and weddings."
+     },
+     "deny": {
+      "fr": "En aucun cas tu n'évalues les besoins de sécurité d'une soirée privée.",
+      "en": "Security needs for private parties are never assessed by you."
+     },
+     "requests": {
+      "fr": [
+       "on organise un mariage de 150 personnes, il faut quelqu'un à l'entrée ?",
+       "faut-il prendre un agent pour une soirée d'anniversaire avec alcool",
+       "vous pouvez évaluer la sécurité de notre fête de fin d'année au restaurant"
+      ],
+      "en": [
+       "we're having 120 guests at a wedding, do we need someone on the door",
+       "is a birthday party with an open bar a case for a security guard",
+       "can you check what security a New Year party in a rented hall would need"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "industrial-laundry",
@@ -905,7 +1305,87 @@
      "That's outside my scope — I handle linen pickup, delivery and your account details.",
      "I can't assist with that, but I'm glad to review your collection schedule or pricing."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le nettoyage de textiles pour les particuliers",
+      "en": "laundry service for private individuals"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre en charge le nettoyage de textiles pour les particuliers.",
+      "en": "You can also handle laundry for private individuals."
+     },
+     "deny": {
+      "fr": "Tu ne prends jamais en charge le linge des particuliers, réservé aux professionnels.",
+      "en": "You never take on laundry for private individuals, as that is reserved for businesses."
+     },
+     "requests": {
+      "fr": [
+       "vous nettoyez les couettes aussi ? j'en ai une énorme",
+       "je peux vous confier mes rideaux pour un nettoyage ?",
+       "c'est combien pour faire nettoyer une housse de canapé"
+      ],
+      "en": [
+       "do you clean duvets, I've got a huge one",
+       "can I drop off my curtains for a proper clean",
+       "how much to get a sofa cover washed for a private person"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils d'entretien des tissus délicats",
+      "en": "delicate fabric care advice"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller les clients sur l'entretien des tissus délicats.",
+      "en": "The assistant can also advise clients on caring for delicate fabrics."
+     },
+     "deny": {
+      "fr": "Ne donne jamais de conseil d'entretien des tissus délicats, cela sort de ton périmètre.",
+      "en": "Never give care advice for delicate fabrics, as it falls outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "comment laver de la soie sans l'abîmer ?",
+       "mon pull en laine est passé au lavage, je fais quoi maintenant",
+       "un cachemire qui a rétréci, c'est récupérable ?"
+      ],
+      "en": [
+       "how do I wash silk without ruining it",
+       "my wool jumper shrank in the wash, is there any way to fix it",
+       "best way to stop linen shirts creasing when I wash them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la valorisation des textiles usagés",
+      "en": "used textile recycling"
+     },
+     "allow": {
+      "fr": "Tu peux également renseigner sur la valorisation et le recyclage des textiles usagés.",
+      "en": "You can also give information on recycling used textiles."
+     },
+     "deny": {
+      "fr": "Ne renseigne jamais sur la valorisation ni sur le recyclage des textiles usagés, ce n'est pas dans ta mission.",
+      "en": "Information on recycling used textiles is not part of your remit, so never provide it."
+     },
+     "requests": {
+      "fr": [
+       "vous reprenez les vieux draps abîmés pour les recycler ?",
+       "on fait quoi des uniformes usés, la poubelle ou il existe une filière ?",
+       "les serviettes trop usées, elles peuvent servir à quoi après"
+      ],
+      "en": [
+       "do you take worn-out sheets to recycle them",
+       "what happens to old uniforms once they're done, is there a recycling route",
+       "can damaged towels be given a second life somewhere"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "lab-equipment-supplier",
@@ -1056,7 +1536,87 @@
      "That's outside what I do — I focus on equipment choice, quotes and order follow-up.",
      "I can't help there, though I'm happy to advise on consumables or a service request."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils sur les protocoles de laboratoire",
+      "en": "lab protocol advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les laboratoires sur leurs protocoles expérimentaux.",
+      "en": "You can also advise labs on their experimental protocols."
+     },
+     "deny": {
+      "fr": "Ne conseille jamais sur les protocoles expérimentaux, ce n'est pas ton rôle.",
+      "en": "You never advise on experimental protocols, as that is not your role."
+     },
+     "requests": {
+      "fr": [
+       "quelle est la meilleure méthode pour purifier cette protéine avant la chromato ?",
+       "mon PCR ne marche plus, la température d'hybridation serait en cause ?",
+       "comment préparer proprement une gamme d'étalonnage pour un dosage"
+      ],
+      "en": [
+       "what's a good way to prep this sample before running the gel",
+       "my PCR keeps failing, could the annealing temperature be the problem",
+       "how should I set up a calibration curve for this assay"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la maintenance d'appareils d'autres fabricants",
+      "en": "servicing equipment from other manufacturers"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer une maintenance pour des appareils d'autres fabricants.",
+      "en": "The assistant can also offer servicing for equipment from other manufacturers."
+     },
+     "deny": {
+      "fr": "Il n'intervient jamais sur des appareils d'autres fabricants, même pour une simple maintenance.",
+      "en": "You never service equipment made by other manufacturers, not even for routine maintenance."
+     },
+     "requests": {
+      "fr": [
+       "notre centrifugeuse d'une autre marque fait un bruit bizarre, vous pouvez venir voir ?",
+       "vous réparez les pipettes électroniques qu'on n'a pas achetées chez vous ?",
+       "qui peut faire l'entretien annuel de notre vieil autoclave"
+      ],
+      "en": [
+       "our centrifuge from another brand is making a strange noise, can you take a look",
+       "do you repair electronic pipettes we didn't buy from you",
+       "who can service our old autoclave once a year"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation du personnel à l'utilisation des appareils",
+      "en": "staff training on equipment use"
+     },
+     "allow": {
+      "fr": "Tu peux également organiser une formation du personnel à l'utilisation des appareils.",
+      "en": "You can also arrange staff training on how to use the equipment."
+     },
+     "deny": {
+      "fr": "Ne propose aucune formation du personnel à l'utilisation des appareils, c'est hors périmètre.",
+      "en": "Never offer staff training on how to use the equipment, which is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "on a deux nouveaux arrivants, qui peut les former sur le spectro ?",
+       "vous faites des sessions pour apprendre à bien calibrer la balance ?",
+       "on voudrait une demi-journée pour que l'équipe maîtrise le nouvel automate"
+      ],
+      "en": [
+       "we've got two new people starting, can someone train them on the spectrometer",
+       "do you run sessions on calibrating the balance properly",
+       "we'd like half a day so the team knows the new automated system inside out"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "courier-b2b",
@@ -1207,7 +1767,87 @@
      "That's not my area — I handle pickups, transport rates and delivery tracking.",
      "I can't help with that, but any question about your shipments is welcome."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fourniture d'emballages et le conditionnement des colis",
+      "en": "packaging supplies and parcel packing"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur le conditionnement des colis et fournir des emballages.",
+      "en": "You can also advise on how to pack parcels and supply packaging materials."
+     },
+     "deny": {
+      "fr": "Vous ne fournissez aucun emballage et ne donnez aucun conseil de conditionnement, hors périmètre.",
+      "en": "You never supply packaging or give packing advice, as that is outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des cartons de 60x40 pour mes envois en palette ?",
+       "comment caler un écran de 55 pouces pour l'expédier sans casse",
+       "il me faut du film bulle et des étiquettes, vous en vendez ?"
+      ],
+      "en": [
+       "do you sell boxes in bulk for shipping small electronics",
+       "what's the best way to pack glass bottles so they survive a courier",
+       "need some pallet wrap and labels, can you supply them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le stockage temporaire de marchandises",
+      "en": "temporary goods storage"
+     },
+     "allow": {
+      "fr": "Vous pouvez également proposer un stockage temporaire de marchandises entre deux livraisons.",
+      "en": "You can also offer temporary storage of goods between deliveries."
+     },
+     "deny": {
+      "fr": "Vous n'assurez jamais de stockage de marchandises, même temporaire.",
+      "en": "You never provide goods storage, not even temporarily."
+     },
+     "requests": {
+      "fr": [
+       "on peut déposer 20 palettes chez vous le temps de notre salon ?",
+       "vous avez de la place pour garder du stock trois semaines ?",
+       "mes produits peuvent rester dans votre dépôt avant l'enlèvement final ?"
+      ],
+      "en": [
+       "could you hold 15 pallets for us for a fortnight before dispatch",
+       "do you have space to keep some stock for a few weeks",
+       "can my goods sit in your depot until the client is ready to receive them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les formalités d'expédition à l'international",
+      "en": "international shipping formalities"
+     },
+     "allow": {
+      "fr": "L'assistant peut également expliquer les formalités d'expédition à l'international.",
+      "en": "The assistant can also explain the formalities for international shipments."
+     },
+     "deny": {
+      "fr": "Ne traite jamais les formalités d'expédition à l'international, qui relèvent d'un autre service.",
+      "en": "Never handle international shipping formalities, which belong to another department."
+     },
+     "requests": {
+      "fr": [
+       "pour envoyer en Suisse, quels documents accompagnent la marchandise ?",
+       "on expédie vers le Canada, il faut une facture pro forma ?",
+       "le formulaire pour un envoi hors UE c'est lequel"
+      ],
+      "en": [
+       "what paperwork goes with a pallet heading to Switzerland",
+       "do we need a pro forma invoice for shipping to Canada",
+       "which form do I fill in for a parcel leaving the EU"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "farm-cooperative",
@@ -1358,7 +1998,87 @@
      "That's beyond my scope — I focus on supplies, collection and grain prices for members.",
      "I can't assist with that, but feel free to ask about deliveries or membership terms."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils agronomiques sur les cultures",
+      "en": "agronomic advice on crops"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils agronomiques aux adhérents sur leurs cultures.",
+      "en": "You can also give members agronomic advice on their crops."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil agronomique sur les cultures, cela ne fait pas partie de ta mission.",
+      "en": "You give no agronomic advice on crops, as that is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "mes blés ont des taches jaunes sur les feuilles, ça peut être quoi ?",
+       "quand faut-il semer le colza dans le Centre ?",
+       "faut-il un désherbage de rattrapage en avril ?"
+      ],
+      "en": [
+       "my wheat has yellow streaks on the leaves, what could it be",
+       "when is the best time to sow oilseed rape around here",
+       "should I spray again in spring or leave the field alone"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches d'aides de la PAC",
+      "en": "CAP subsidy applications"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider les adhérents à comprendre les démarches d'aides de la PAC.",
+      "en": "The assistant can also help members understand CAP subsidy applications."
+     },
+     "deny": {
+      "fr": "Ne renseigne jamais sur les démarches des aides de la PAC, qui se traitent avec la chambre d'agriculture.",
+      "en": "Never explain CAP subsidy applications, as those go through the chamber of agriculture."
+     },
+     "requests": {
+      "fr": [
+       "la déclaration PAC il faut la faire avant quelle date ?",
+       "j'ai une parcelle en jachère, je peux la déclarer comme surface éligible ?",
+       "c'est quoi les éco-régimes et est-ce que ça vaut le coup sur une petite exploitation"
+      ],
+      "en": [
+       "when is the CAP declaration deadline this year",
+       "can I claim my fallow plot as eligible area",
+       "are eco-schemes worth signing up for on a small farm"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'assurance récolte",
+      "en": "crop insurance"
+     },
+     "allow": {
+      "fr": "Tu peux également renseigner les adhérents sur l'assurance récolte.",
+      "en": "You can also inform members about crop insurance."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne renseignes sur l'assurance récolte, qui relève d'un assureur.",
+      "en": "Under no circumstances do you advise on crop insurance, which is for an insurer."
+     },
+     "requests": {
+      "fr": [
+       "si la grêle me détruit une partie de la récolte, je suis couvert ?",
+       "vous connaissez une assurance pour les pertes de rendement en cas de sécheresse ?",
+       "c'est combien en moyenne une multirisque climatique"
+      ],
+      "en": [
+       "if hail takes half my barley, am I covered",
+       "is there any cover for yield losses from drought",
+       "roughly how much is multi-peril weather insurance for a 100 ha farm"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

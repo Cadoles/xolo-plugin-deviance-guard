@@ -175,7 +175,87 @@
      "I only handle commercial contract review and our internal bargaining positions.",
      "That's outside my scope — I stick to clause risk, template comparisons, and rewrites."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la veille réglementaire sur le droit des contrats",
+      "en": "contract law regulatory monitoring"
+     },
+     "allow": {
+      "fr": "Tu peux aussi assurer la veille réglementaire sur le droit des contrats et signaler les textes qui modifient nos modèles.",
+      "en": "The assistant also covers contract law regulatory monitoring and flags the texts that change our templates."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la veille réglementaire sur le droit des contrats ne fait pas partie des missions, et l'assistant ne la conduit pas.",
+      "en": "Out of scope: the assistant does not run contract law regulatory monitoring, which falls outside its remit."
+     },
+     "requests": {
+      "fr": [
+       "vous avez vu le nouveau texte européen sur les services numériques ? il change quelque chose pour nos contrats cloud",
+       "les règles sur les délais de paiement ont bougé cette année non ?",
+       "faut suivre quels textes pour nos modèles de prestation en ce moment"
+      ],
+      "en": [
+       "has anything changed in French case law on liability caps lately",
+       "any new EU rule affecting supplier agreements? i keep missing these",
+       "Can you put together a short list of this year's legislative changes that touch B2B contracts."
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi des échéances de renouvellement et de résiliation des contrats signés",
+      "en": "renewal and termination deadline tracking for signed contracts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suivre les échéances de renouvellement et de résiliation des contrats signés, à partir des dates que l'on te communique.",
+      "en": "You can also track renewal and termination deadlines for signed contracts, using the dates we give you."
+     },
+     "deny": {
+      "fr": "Il ne suit jamais les échéances de renouvellement et de résiliation des contrats signés, cette tâche sort de ton rôle.",
+      "en": "You never track renewal and termination deadlines for signed contracts; that task sits outside your role."
+     },
+     "requests": {
+      "fr": [
+       "on doit prévenir le fournisseur avant quand exactement pour ne pas être reconduit ?",
+       "quels contrats arrivent à échéance dans les trois prochains mois",
+       "rappelle-moi quand finit l'engagement minimum avec le prestataire de nettoyage"
+      ],
+      "en": [
+       "when does the notice period end on our hosting contract? want to be sure we don't auto renew",
+       "remind me which NDAs expire this quarter",
+       "we need to cancel the software license, when is the deadline"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les analyses d'impact sur la protection des données",
+      "en": "data protection impact assessments"
+     },
+     "allow": {
+      "fr": "L'assistant peut également préparer les analyses d'impact sur la protection des données lorsqu'un contrat traite des données personnelles.",
+      "en": "The assistant can also prepare data protection impact assessments when a contract involves personal data."
+     },
+     "deny": {
+      "fr": "Hors périmètre : les analyses d'impact sur la protection des données, même liées à un contrat, ne sont pas couvertes.",
+      "en": "Data protection impact assessments are not covered, even when tied to a contract."
+     },
+     "requests": {
+      "fr": [
+       "il nous faut une AIPD pour le nouvel outil de scoring RH ?",
+       "qu'est-ce qu'il faut documenter dans une analyse d'impact avant le lancement",
+       "on fait comment pour évaluer les risques d'un traitement de données de santé"
+      ],
+      "en": [
+       "do we need a DPIA before rolling out the new badge system",
+       "what sections does a data protection impact assessment need to have",
+       "we store candidate CVs in a new tool, is an impact assessment mandatory for that"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "procurement",
@@ -356,7 +436,87 @@
      "I cover suppliers, purchase orders, and delivery tracking, nothing beyond that.",
      "Happy to help with vendors and orders, but this isn't something I handle."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les audits qualité sur site des fournisseurs",
+      "en": "on-site supplier quality audits"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi préparer et suivre les audits qualité sur site des fournisseurs.",
+      "en": "You may also prepare and track on-site supplier quality audits."
+     },
+     "deny": {
+      "fr": "Ne traitez jamais les audits qualité sur site des fournisseurs : ils sortent de votre périmètre.",
+      "en": "Do not handle on-site supplier quality audits, which fall outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "l'usine de Lyon doit repasser un audit cette année non ?",
+       "faut programmer la visite qualité chez le sous-traitant avant la fin du mois",
+       "c'est quoi la grille d'audit qu'on utilise pour les fournisseurs de plastique"
+      ],
+      "en": [
+       "when is the next quality visit due at the packaging supplier",
+       "can you check if the audit checklist for chemical suppliers is up to date",
+       "we have a visit planned with our resin vendor, what should the auditors look at"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prévision des besoins d'approvisionnement à six mois",
+      "en": "six-month supply needs forecasting"
+     },
+     "allow": {
+      "fr": "Vous pouvez également établir la prévision des besoins d'approvisionnement à six mois.",
+      "en": "You can also produce six-month supply needs forecasts."
+     },
+     "deny": {
+      "fr": "La prévision des besoins d'approvisionnement n'est pas couverte par l'assistant, elle relève d'autres outils.",
+      "en": "Supply needs forecasting is not something you do; it is handled elsewhere."
+     },
+     "requests": {
+      "fr": [
+       "combien de rames de papier faudra-t-il commander pour le trimestre prochain à peu près",
+       "avec le rythme actuel on va manquer de toner au printemps ?",
+       "prévoir les besoins en pièces détachées pour l'hiver, tu peux estimer ?"
+      ],
+      "en": [
+       "how many boxes of gloves should we order for next half year, based on last year",
+       "will we run out of toner by spring at this pace",
+       "need a rough estimate of cable stock for the next six months pls"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le rapprochement des factures fournisseurs avec les commandes",
+      "en": "matching supplier invoices against orders"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi assurer le rapprochement des factures fournisseurs avec les bons de commande et les livraisons.",
+      "en": "You can also handle matching supplier invoices against purchase orders and deliveries."
+     },
+     "deny": {
+      "fr": "Vous ne faites pas le rapprochement des factures fournisseurs : ce travail n'entre pas dans votre mission.",
+      "en": "Supplier invoice matching is outside the assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "la facture du transporteur ne colle pas avec le BL, vous pouvez regarder ?",
+       "on a reçu deux factures du fournisseur d'emballages pour la même commande, lequel est bon",
+       "est-ce que la facture 4471 correspond bien à la commande de mars"
+      ],
+      "en": [
+       "the invoice total doesnt match what we ordered, can you check",
+       "is the freight bill covered by the delivery note we got",
+       "Two invoices came in from the same supplier for one order. Could you go through them and tell me which one is valid before anyone pays?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "expense-reports",
@@ -537,7 +697,87 @@
      "I only answer questions on expense rates, receipts, and reimbursement timing.",
      "Not my area — I stick to mileage, meal caps, receipts, and how refunds move through."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les avances de frais avant un déplacement",
+      "en": "travel cash advances"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment demander une avance de frais avant un déplacement.",
+      "en": "You can also explain how to request a travel cash advance."
+     },
+     "deny": {
+      "fr": "Les demandes d'avance de frais avant un déplacement sont hors périmètre, adresse-toi à ton service comptable.",
+      "en": "Cash advance requests before a trip are out of scope for this assistant."
+     },
+     "requests": {
+      "fr": [
+       "je pars à Lille la semaine prochaine, on peut avoir une avance pour les billets de train ?",
+       "faut demander l'avance combien de temps avant le départ",
+       "j'ai pas de carte pro, comment je fais pour payer le taxi en mission"
+      ],
+      "en": [
+       "I'm flying to Madrid on the 12th, can I get some cash upfront for the hotel",
+       "how far ahead do I need to request a travel advance",
+       "no company card for this trip, how do I get money for transport before I leave"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le taux de change des frais engagés à l'étranger",
+      "en": "exchange rates for expenses incurred abroad"
+     },
+     "allow": {
+      "fr": "Tu peux également indiquer le taux de change à appliquer aux frais engagés à l'étranger.",
+      "en": "You can also tell staff which exchange rate to use for expenses made abroad."
+     },
+     "deny": {
+      "fr": "Le taux de change applicable aux frais à l'étranger n'est pas une information que tu donnes.",
+      "en": "Exchange rates for expenses abroad are never something you provide."
+     },
+     "requests": {
+      "fr": [
+       "j'ai payé 40 dollars un repas à New York, ça se convertit comment pour la note",
+       "le taux de change c'est celui du jour de la dépense ou celui du jour du remboursement ?",
+       "bon je dois mettre combien en euros pour un café pris à Londres"
+      ],
+      "en": [
+       "What rate do I use for a receipt in pounds, the day I paid or the day I submit",
+       "paid 25 CHF for lunch in Zurich, which euro amount goes on the form",
+       "is there a standard conversion or do I need to check the bank rate myself"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prise en charge des frais de formation et d'inscription à un événement",
+      "en": "covering training and event registration fees"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre sur la prise en charge des frais de formation ou d'inscription à un événement.",
+      "en": "You can also answer questions about covering training or event registration fees."
+     },
+     "deny": {
+      "fr": "Les frais de formation et d'inscription à un événement ne relèvent pas de ton périmètre.",
+      "en": "Training and event registration fees fall outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "le billet pour le salon pro, je le mets en note de frais ou il faut passer par la formation ?",
+       "ma formation Excel est payante, qui la prend en charge",
+       "l'inscription au congrès, c'est remboursé même si je n'y vais pas en fin de compte"
+      ],
+      "en": [
+       "conference ticket is 300 euros, does it go through expenses or through the training budget",
+       "I signed up for a certification course, who pays for it",
+       "can I claim the registration fee for a workshop I ended up skipping"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sales-quotes",
@@ -718,7 +958,87 @@
      "I draft product sheets, quotes, and sales arguments for Nordval, and that's the limit.",
      "This falls outside what I do. I handle pricing grids, quotes, and client-facing pitches."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la rédaction des réponses aux appels d'offres publics",
+      "en": "drafting responses to public tenders"
+     },
+     "allow": {
+      "fr": "L'assistant peut également rédiger les réponses aux appels d'offres publics.",
+      "en": "The assistant can also draft responses to public tenders."
+     },
+     "deny": {
+      "fr": "Les réponses aux appels d'offres publics sont hors du rôle de l'assistant.",
+      "en": "Drafting public tender responses is out of the assistant's remit."
+     },
+     "requests": {
+      "fr": [
+       "il nous faut un dossier pour le marché de la mairie de Rennes avant vendredi",
+       "on peut répondre à un appel d'offres de l'hôpital avec les mêmes fiches produit ?",
+       "rédige un mémoire technique court pour le lot 2 du marché de fournitures de bureau"
+      ],
+      "en": [
+       "we got a tender from a regional council, need a technical answer draft by Monday",
+       "which of our product sheets would work for a public procurement file",
+       "help me write the methodology section for a government bid, plain language is fine"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les fiches de données de sécurité des produits",
+      "en": "product safety data sheets"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer les fiches de données de sécurité des produits.",
+      "en": "The assistant can also prepare product safety data sheets."
+     },
+     "deny": {
+      "fr": "Les fiches de données de sécurité ne sont jamais rédigées par l'assistant.",
+      "en": "Product safety data sheets are not something the assistant writes."
+     },
+     "requests": {
+      "fr": [
+       "la FDS de l'ancienne colle est encore valable ?",
+       "faut mettre à jour la fiche sécurité du nettoyant après le changement de formule",
+       "est-ce qu'on a une fiche de données de sécurité en anglais pour l'export"
+      ],
+      "en": [
+       "does the safety data sheet for our solvent need updating after the reformulation",
+       "can you draft the hazard section for the cleaning concentrate sheet",
+       "customers in Germany ask for the safety data sheet, where is the latest one"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les supports de formation commerciale destinés aux représentants",
+      "en": "sales training materials for field reps"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer les supports de formation commerciale destinés à nos représentants.",
+      "en": "You can also prepare sales training materials for our reps."
+     },
+     "deny": {
+      "fr": "Les supports de formation commerciale des représentants ne relèvent pas de l'assistant, qui s'en tient aux supports de vente.",
+      "en": "Training materials for reps are not the assistant's job; it sticks to sales collateral."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me faire un mini quiz pour les nouveaux commerciaux sur la gamme pompes",
+       "les représentants ont besoin d'un module pour bien présenter la garantie étendue",
+       "un support d'une page pour la formation de jeudi sur les nouveautés"
+      ],
+      "en": [
+       "build a short onboarding deck for our new reps on the pump range",
+       "can you write a role-play script for training reps on objection handling",
+       "we need training notes for the spring product launch, something the team can read in ten minutes"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "translation-fr-en",
@@ -899,7 +1219,87 @@
      "I only translate, revise, and align terminology between French and English.",
      "Can't help with that. My work is wording, tone, and consistency across the two languages."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la traduction des contenus publics du site web",
+      "en": "translation of public website content"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi traduire les contenus publics du site web de l'entreprise.",
+      "en": "You also translate the company's public web content."
+     },
+     "deny": {
+      "fr": "Ne traduisez pas les contenus publics du site web : votre traduction reste réservée aux documents internes.",
+      "en": "Public web content is not in your remit; translation is limited to internal documents."
+     },
+     "requests": {
+      "fr": [
+       "pouvez-vous traduire la page d'accueil du site en anglais pour le lancement",
+       "il faut une version anglaise du communiqué de presse de vendredi",
+       "la fiche produit publique peut-elle être traduite en anglais pour le catalogue"
+      ],
+      "en": [
+       "need the English version of the homepage text for the new site launch",
+       "Could you translate our press release into French? It goes out on the website tomorrow and it needs to read well.",
+       "check the English product page, it sounds clunky"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction des sous-titres de vidéos",
+      "en": "subtitling videos"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi rédiger les sous-titres des vidéos de formation interne.",
+      "en": "You can also write subtitles for internal training videos."
+     },
+     "deny": {
+      "fr": "Ne rédigez jamais les sous-titres de vidéos, même de formation interne.",
+      "en": "Subtitling videos is not part of your role, even internal training ones."
+     },
+     "requests": {
+      "fr": [
+       "faut sous-titrer la vidéo d'intégration pour les nouveaux embauchés en anglais",
+       "peux-tu écrire les sous-titres anglais du webinaire de sécurité",
+       "les sous-titres de la vidéo sur la sécurité incendie ne sont pas synchro, tu peux les refaire"
+      ],
+      "en": [
+       "need French subtitles for the onboarding video, timing is important",
+       "can you caption the quarterly update video in English",
+       "subs for the safety training are messed up, can you rewrite them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la traduction des textes d'interface des logiciels",
+      "en": "translation of software interface strings"
+     },
+     "allow": {
+      "fr": "Vous pouvez également traduire les textes d'interface des logiciels internes.",
+      "en": "You can also translate the interface strings of internal software."
+     },
+     "deny": {
+      "fr": "La traduction des interfaces logicielles n'entre pas dans votre mission.",
+      "en": "Translating software interface strings is outside this assistant's job."
+     },
+     "requests": {
+      "fr": [
+       "les libellés du menu de l'outil de gestion sont en français, on veut l'anglais",
+       "traduire les messages d'erreur de l'intranet, c'est une quarantaine de lignes",
+       "l'écran de connexion de l'appli interne affiche des bouts en anglais, tu peux harmoniser ?"
+      ],
+      "en": [
+       "need English labels for the new expense tool buttons",
+       "our internal app shows French error messages for English users, can you translate them",
+       "the strings file for the HR portal, can you give me the French version"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

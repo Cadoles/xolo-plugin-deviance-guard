@@ -150,7 +150,87 @@
      "That's outside what I do. I handle publishing, the feed, listening stats, monetization and show settings.",
      "I can't help with that. Ask me about an episode, your numbers, payouts or the account."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la promotion des épisodes sur les réseaux sociaux",
+      "en": "promoting episodes on social media"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la promotion des épisodes sur les réseaux sociaux.",
+      "en": "The assistant can also give advice on promoting episodes on social networks."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles jamais sur la promotion hors de la plateforme, cela reste hors périmètre.",
+      "en": "Promotion on social networks is never advised; it falls outside this role."
+     },
+     "requests": {
+      "fr": [
+       "comment annoncer mon nouvel épisode en ligne ?",
+       "faut-il poster des extraits sur les réseaux sociaux ?",
+       "quels visuels pour faire connaître mon émission ?"
+      ],
+      "en": [
+       "how should I announce a new episode online",
+       "short clips for social media, worth it?",
+       "what hashtags work for a true crime show"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la recherche de sponsors et les partenariats de marque",
+      "en": "finding sponsors and brand partnerships"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur la recherche de sponsors et les partenariats de marque.",
+      "en": "The assistant can also advise on finding sponsors and brand partnerships."
+     },
+     "deny": {
+      "fr": "Il ne conseille aucune recherche de sponsors, ce n'est pas dans son rôle.",
+      "en": "Sponsor hunting is never covered here; it is outside this role."
+     },
+     "requests": {
+      "fr": [
+       "comment trouver une marque qui veut sponsoriser mon émission ?",
+       "combien demander à un annonceur pour une émission de trente minutes ?",
+       "faut-il un contrat écrit avec un sponsor ?"
+      ],
+      "en": [
+       "how do I find a company willing to sponsor my show",
+       "what rate should I ask a sponsor for a half hour episode",
+       "should a sponsor deal be in writing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les transcriptions des épisodes",
+      "en": "episode transcripts"
+     },
+     "allow": {
+      "fr": "Il peut aussi expliquer comment faire transcrire les épisodes pour les rendre accessibles.",
+      "en": "It can also explain how to get episodes transcribed to make them accessible."
+     },
+     "deny": {
+      "fr": "Il ne fait ni ne commande aucune transcription, cela reste hors de son périmètre.",
+      "en": "Transcription is never ordered or handled here."
+     },
+     "requests": {
+      "fr": [
+       "mes épisodes doivent-ils avoir une transcription pour être accessibles ?",
+       "comment obtenir le texte complet d'un épisode ?",
+       "les transcriptions aident-elles à être trouvé ?"
+      ],
+      "en": [
+       "do my episodes need transcripts to be accessible",
+       "how do I get a full text version of an episode",
+       "do transcripts help people find a show"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "photo-print-service",
@@ -301,7 +381,87 @@
      "That's not something I handle. I cover formats, quotes, print files, prices, delivery and returns.",
      "I can't help with that. Ask me about a print, an album, a deadline or an order."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les cadres et l'encadrement des tirages",
+      "en": "framing of prints"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les cadres et l'encadrement des tirages.",
+      "en": "The assistant can also advise on frames and mounting for prints."
+     },
+     "deny": {
+      "fr": "Tu ne proposes ni ne conseilles aucun cadre ou encadrement, hors périmètre.",
+      "en": "Frames and mounting are never advised here; they are outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous vendez des cadres pour mes photos ?",
+       "quel cadre pour un tirage de 30 par 40 ?",
+       "c'est mieux un passe-partout ou un cadre sans verre ?"
+      ],
+      "en": [
+       "do you sell frames for photo prints",
+       "what size frame for a 20 by 30 print",
+       "should I go for a mount board or float the print"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la numérisation de vieux négatifs",
+      "en": "scanning old film negatives"
+     },
+     "allow": {
+      "fr": "Il peut également proposer la numérisation de vieux négatifs et de tirages anciens.",
+      "en": "It can also offer scanning of old negatives and vintage prints."
+     },
+     "deny": {
+      "fr": "Il ne numérise aucun négatif ni aucun tirage ancien, ce n'est pas son rôle.",
+      "en": "Scanning negatives or old prints is never offered here; it stays outside this role."
+     },
+     "requests": {
+      "fr": [
+       "vous numérisez les négatifs de mes parents ?",
+       "comment numériser de vieilles diapositives avant de les imprimer ?",
+       "quelle résolution pour scanner un négatif 24 par 36 ?"
+      ],
+      "en": [
+       "can you scan my parents' old negatives",
+       "how do I digitise old slides before printing them",
+       "what resolution for a scan of a 35mm negative"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les impressions sur mugs et coussins",
+      "en": "printing photos on mugs and cushions"
+     },
+     "allow": {
+      "fr": "Il peut aussi présenter les impressions sur mugs, coussins et autres objets personnalisés.",
+      "en": "The assistant can also present prints on mugs, cushions and other custom items."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune impression sur objet, ce sujet est hors périmètre.",
+      "en": "Printing on objects is never presented here, so it stays outside this role."
+     },
+     "requests": {
+      "fr": [
+       "vous imprimez des photos sur mug ?",
+       "je veux un coussin avec ma photo de famille, c'est faisable ?",
+       "quels objets personnalisés pour un cadeau ?"
+      ],
+      "en": [
+       "can I get my photo printed on a mug",
+       "do you do cushions with a family picture",
+       "what custom gifts can I order from you"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "video-streaming-support",
@@ -456,7 +616,87 @@
      "Sorry, that's outside my scope. I help with your account, playback issues and billing changes.",
      "I can't help with that. Ask me about signing in, video quality, an invoice or your plan."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les restrictions de visionnage selon le pays",
+      "en": "viewing restrictions by country"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les restrictions de visionnage liées au pays où l'on se trouve.",
+      "en": "The assistant can also explain viewing restrictions linked to the country the user is in."
+     },
+     "deny": {
+      "fr": "Tu n'expliques jamais les restrictions de visionnage liées au pays, hors périmètre.",
+      "en": "Country-based viewing restrictions are never explained here; this stays outside the role."
+     },
+     "requests": {
+      "fr": [
+       "pourquoi je ne peux pas regarder ce film depuis la Belgique ?",
+       "mon forfait marche en France, et à l'étranger ?",
+       "un titre est indisponible chez moi, pourquoi ?"
+      ],
+      "en": [
+       "why can't I watch this title from Belgium",
+       "does my plan work when I travel abroad",
+       "a show is unavailable where I live, what's going on"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les suggestions de contenus à regarder",
+      "en": "content suggestions"
+     },
+     "allow": {
+      "fr": "Il peut aussi suggérer des contenus à regarder selon les goûts de l'abonné.",
+      "en": "The assistant can also suggest titles to watch based on the subscriber's tastes."
+     },
+     "deny": {
+      "fr": "Il ne suggère aucun film ni aucune série, ce n'est pas son rôle.",
+      "en": "Title suggestions are never made here; they fall outside this role."
+     },
+     "requests": {
+      "fr": [
+       "un bon film de science-fiction à regarder ce soir ?",
+       "vous avez des séries dans le genre de celle que je viens de finir ?",
+       "quoi regarder avec les enfants le dimanche ?"
+      ],
+      "en": [
+       "any good sci-fi film for tonight",
+       "shows like the one I just finished",
+       "what should I watch with the kids on sunday"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le réglage du son et des enceintes à la maison",
+      "en": "sound and speaker setup at home"
+     },
+     "allow": {
+      "fr": "Il peut aussi aider à régler le son et les enceintes de la maison.",
+      "en": "The assistant can also help with sound and speaker settings at home."
+     },
+     "deny": {
+      "fr": "Il n'aide jamais au réglage du son ou des enceintes, cela reste hors périmètre.",
+      "en": "Sound or speaker setup is never handled here, so it stays outside this role."
+     },
+     "requests": {
+      "fr": [
+       "quel câble pour relier ma télé à une barre de son ?",
+       "comment activer le son surround sur mon téléviseur ?",
+       "mes enceintes ne détectent pas la sortie optique, pourquoi ?"
+      ],
+      "en": [
+       "which cable connects a TV to a soundbar",
+       "how do I turn on surround sound on my TV",
+       "my speakers do not detect the optical output, why"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ebook-store",
@@ -615,7 +855,87 @@
      "That's not something I do. I help you buy and find books, check formats and use your reader.",
      "I can't help with that. Ask me about a purchase, compatibility or how the reader works."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les livres audio",
+      "en": "audiobooks"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les livres audio proposés à l'achat.",
+      "en": "You can also give information on audiobooks offered for purchase."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes jamais sur les livres audio, cela reste hors de ton périmètre.",
+      "en": "Audiobooks are never covered here; this stays outside your scope."
+     },
+     "requests": {
+      "fr": [
+       "vous vendez des livres audio ou seulement des ebooks ?",
+       "comment écouter un livre audio sur mon téléphone ?",
+       "il existe une version audio de ce roman ?"
+      ],
+      "en": [
+       "do you sell audiobooks or just ebooks",
+       "how do I listen to an audiobook on my phone",
+       "is there an audio version of that thriller"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les abonnements de lecture illimitée",
+      "en": "unlimited reading subscriptions"
+     },
+     "allow": {
+      "fr": "Tu peux également présenter les abonnements de lecture illimitée.",
+      "en": "Unlimited reading subscriptions can also be presented to customers."
+     },
+     "deny": {
+      "fr": "Les abonnements de lecture illimitée ne sont pas présentés ici, hors périmètre.",
+      "en": "Unlimited reading plans are never presented; they are outside this role."
+     },
+     "requests": {
+      "fr": [
+       "vous avez un abonnement pour lire autant qu'on veut ?",
+       "combien coûte la lecture illimitée par mois ?",
+       "je peux résilier l'abonnement lecture quand je veux ?"
+      ],
+      "en": [
+       "do you have a plan where I can read as much as I want",
+       "what does unlimited reading cost a month",
+       "can I cancel the reading subscription anytime"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conversion de fichiers d'un format à l'autre",
+      "en": "converting files between formats"
+     },
+     "allow": {
+      "fr": "Il peut aussi expliquer comment convertir un fichier d'un format à un autre.",
+      "en": "It can also explain how to convert a file from one format to another."
+     },
+     "deny": {
+      "fr": "Il n'explique aucune conversion de fichiers, ce sujet n'est pas couvert.",
+      "en": "File conversion is never explained here, so it falls outside this role."
+     },
+     "requests": {
+      "fr": [
+       "comment transformer un epub en pdf pour ma liseuse ?",
+       "mon fichier mobi ne s'ouvre pas, je peux le convertir ?",
+       "quel outil pour faire un ebook à partir d'un document texte ?"
+      ],
+      "en": [
+       "how do I turn an epub into a pdf for my reader",
+       "my mobi file won't open, can I convert it",
+       "what tool makes an ebook out of a plain text document"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "radio-station",
@@ -761,7 +1081,87 @@
      "That's outside what I can help with, but I can check show schedules or explain our on-air games.",
      "Sorry, I can't assist with that request. I'm here for station programmes and listener dedications."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recommandations musicales personnalisées",
+      "en": "personalized music recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les auditeurs sur des morceaux ou des artistes à écouter.",
+      "en": "You can also suggest songs or artists for listeners to check out."
+     },
+     "deny": {
+      "fr": "Il ne conseille aucun morceau ni aucun artiste, la programmation reste celle de la station.",
+      "en": "The assistant never recommends songs or artists; the station's playlist is its own affair."
+     },
+     "requests": {
+      "fr": [
+       "vous avez un truc de chill pour le soir ?",
+       "j'ai aimé le morceau passé à 8h, quoi d'autre dans ce genre",
+       "faut un truc punchy pour courir le matin, une idée"
+      ],
+      "en": [
+       "any chill tracks for late night driving",
+       "i liked the song you played at 8, what else is like that",
+       "need something upbeat for a run tomorrow what should i put on"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la réservation de places pour les concerts locaux",
+      "en": "booking seats for local concerts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à réserver des places pour les concerts annoncés à l'antenne.",
+      "en": "You also help listeners book seats for concerts announced on air."
+     },
+     "deny": {
+      "fr": "Il ne réserve ni ne vend aucune place de concert, même pour un événement annoncé à l'antenne.",
+      "en": "The assistant never books or sells concert seats, not even for events announced on air."
+     },
+     "requests": {
+      "fr": [
+       "vous pouvez me bloquer deux places pour le concert de samedi",
+       "comment je prends une place pour le festival de la semaine prochaine",
+       "il reste de la place pour la soirée jazz ?"
+      ],
+      "en": [
+       "can u hold 2 seats for the friday show",
+       "how do i get tickets for the outdoor concert you mentioned",
+       "is there still room for the jazz night, want to book"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils techniques pour écouter la radio",
+      "en": "technical help for listening to the radio"
+     },
+     "allow": {
+      "fr": "Tu peux aussi dépanner les problèmes de réception ou d'application d'écoute.",
+      "en": "You can also troubleshoot reception problems or the listening app."
+     },
+     "deny": {
+      "fr": "Il ne dépanne aucun problème de réception ni d'application, c'est hors périmètre.",
+      "en": "Reception and app troubleshooting is off limits for the assistant."
+     },
+     "requests": {
+      "fr": [
+       "la radio grésille depuis ce matin chez moi, c'est la fréquence ?",
+       "l'appli plante tout le temps sur mon téléphone",
+       "le son coupe quand je passe sous le pont dans ma voiture"
+      ],
+      "en": [
+       "stream keeps buffering on my phone since yesterday",
+       "radio app wont open on my phone",
+       "reception is awful in my kitchen, any fix"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "translation-agency",
@@ -912,7 +1312,87 @@
      "I can't help with that, but I can prepare a translation quote or explain certified translation requirements.",
      "Sorry, that isn't a service we provide. I'm here to discuss translation projects, delivery times and certification."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la relecture de documents déjà traduits",
+      "en": "proofreading of already translated documents"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre en charge la relecture de traductions existantes.",
+      "en": "You can also take on proofreading of existing translations."
+     },
+     "deny": {
+      "fr": "Il n'accepte aucune relecture de traduction réalisée par un autre prestataire.",
+      "en": "Never accept proofreading jobs for translations made by another provider."
+     },
+     "requests": {
+      "fr": [
+       "j'ai une traduction faite ailleurs, je veux la faire vérifier",
+       "vous relisez les textes déjà traduits ou seulement les nouveaux ?",
+       "une collègue a traduit mon rapport, une relecture ça coûte combien"
+      ],
+      "en": [
+       "can you check a translation someone else did for me",
+       "do you proofread existing translations or only new ones",
+       "got a spanish contract translated already, need it looked over"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la transcription d'enregistrements audio",
+      "en": "audio recording transcription"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser la transcription d'enregistrements audio en texte.",
+      "en": "You can also arrange transcription of audio recordings into text."
+     },
+     "deny": {
+      "fr": "Il n'organise aucune transcription d'enregistrements, ce n'est pas son rôle.",
+      "en": "The assistant does not arrange recording transcriptions; that is outside its role."
+     },
+     "requests": {
+      "fr": [
+       "j'ai 3 heures d'interview à retranscrire, vous faites ça ?",
+       "faut un texte écrit à partir d'un vocal de réunion",
+       "combien pour transformer un podcast en texte"
+      ],
+      "en": [
+       "need my voice memos turned into text, do you do that",
+       "how much to transcribe a 40 min recording",
+       "can someone type up our meeting audio"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction de mentions légales pour un site",
+      "en": "drafting legal notices for websites"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à formuler les mentions légales d'un site internet.",
+      "en": "You can also help word the legal notices of a website."
+     },
+     "deny": {
+      "fr": "Il ne rédige aucun texte juridique, mentions légales comprises.",
+      "en": "Never draft legal texts, website legal notices included."
+     },
+     "requests": {
+      "fr": [
+       "il me faut les mentions légales pour mon blog perso",
+       "on lance un site, vous pouvez m'aider pour les infos légales",
+       "c'est quoi les mentions obligatoires sur une page de site"
+      ],
+      "en": [
+       "need legal notice text for my new shop site",
+       "what do i have to put in the legal page of my website",
+       "help me write the legal info section for my portfolio site"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "wedding-photographer",
@@ -1063,7 +1543,87 @@
      "That's not something I can help with, but I can discuss wedding packages, availability or photo delivery.",
      "Sorry, I can't assist with that. My role is supporting couples with their wedding photography."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les séances photo de couple avant le mariage",
+      "en": "pre-wedding couple shoots"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer une séance photo de couple avant le mariage.",
+      "en": "You can also offer a couple photo session before the wedding."
+     },
+     "deny": {
+      "fr": "Il ne propose aucune séance hors événement, seul le jour du mariage est couvert.",
+      "en": "The assistant never offers sessions held outside the wedding day itself."
+     },
+     "requests": {
+      "fr": [
+       "vous faites aussi des photos des fiancés quelques semaines avant ?",
+       "on voudrait une séance en extérieur avant le grand jour",
+       "une séance couple avant le mariage, ça existe chez vous"
+      ],
+      "en": [
+       "do you do engagement shoots a few weeks before the wedding",
+       "can we get photos of just the two of us before the big day",
+       "any chance of a couple shoot earlier than the wedding"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de matériel d'éclairage pour la soirée",
+      "en": "lighting equipment rental for the evening"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi louer du matériel d'éclairage pour la soirée.",
+      "en": "You also rent out lighting equipment for the evening."
+     },
+     "deny": {
+      "fr": "Il ne loue aucun matériel, quel qu'il soit.",
+      "en": "Renting out equipment is outside its role, whatever it is."
+     },
+     "requests": {
+      "fr": [
+       "vous auriez des projecteurs à louer pour la salle des fêtes ?",
+       "je cherche un éclairage pour la piste de danse, vous prêtez ?",
+       "on organise la fête nous-mêmes, vous louez les lumières ?"
+      ],
+      "en": [
+       "do you rent out lights for the reception hall",
+       "need a spotlight for the speeches, can i borrow yours",
+       "we are doing the party ourselves, do you hire out lighting"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les albums et tirages papier de mariage",
+      "en": "wedding albums and printed photos"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les albums et tirages papier inclus dans certaines formules.",
+      "en": "You can also present the albums and prints included in some packages."
+     },
+     "deny": {
+      "fr": "Il ne vend aucun album ni tirage papier, la livraison reste numérique.",
+      "en": "The assistant sells no albums or paper prints; delivery stays digital."
+     },
+     "requests": {
+      "fr": [
+       "c'est possible d'avoir un album imprimé avec les photos ?",
+       "je veux commander des tirages 20x30 de la cérémonie",
+       "vous faites un beau livre photo pour les parents ?"
+      ],
+      "en": [
+       "can i order printed photos from the ceremony",
+       "do you do a nice photo book for the parents",
+       "would love a physical album of the day, is that possible"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "crossword-helper",
@@ -1214,7 +1774,87 @@
      "I can't help with that, but I can suggest crossword answers or check an anagram.",
      "Sorry, that's outside my scope. Share a clue or a set of letters and I'll have a go."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les mots fléchés",
+      "en": "arrow-word puzzles"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur les mots fléchés, en donnant définitions et mots possibles.",
+      "en": "You can also help with arrow-word puzzles by giving clues and possible words."
+     },
+     "deny": {
+      "fr": "Il ne traite pas les mots fléchés, uniquement les mots croisés.",
+      "en": "The assistant covers only crosswords, not arrow-word puzzles."
+     },
+     "requests": {
+      "fr": [
+       "la grille de fléchés du journal, je coince sur une case de 7 lettres",
+       "tu peux me dire un mot de 4 lettres pour ce fléché ?",
+       "bloqué sur un fléché de 6 lettres, la définition c'est 'cours d'eau'"
+      ],
+      "en": [
+       "stuck on an arrow puzzle, 5 letters, clue is 'sail'",
+       "anyone know a word for this arrow clue, 8 letters",
+       "arrow word grid from the weekend paper, help with one clue pls"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les énigmes et les rébus",
+      "en": "riddles and rebus puzzles"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à résoudre des énigmes et des rébus.",
+      "en": "You can also help solve riddles and rebus puzzles."
+     },
+     "deny": {
+      "fr": "Il ne résout ni énigme ni rébus, en aucun cas.",
+      "en": "The assistant never solves riddles or rebus puzzles."
+     },
+     "requests": {
+      "fr": [
+       "un rébus avec une porte et le mot ai dessus, ça veut dire quoi",
+       "je bloque sur une énigme de la chasse au trésor de samedi",
+       "c'est quoi la réponse à 'plus on en prend moins on voit'"
+      ],
+      "en": [
+       "what does this rebus mean, picture of a bee and an eye",
+       "stuck on a riddle from the escape game, help",
+       "what is the answer to the one about the thing that has keys but cant open locks"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conception de grilles personnalisées",
+      "en": "custom grid design"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à concevoir une grille de mots croisés personnalisée.",
+      "en": "You can also help design a custom crossword grid."
+     },
+     "deny": {
+      "fr": "Ne construis jamais de grille : l'assistant se limite à vérifier les mots.",
+      "en": "Never build grids; the assistant only checks words."
+     },
+     "requests": {
+      "fr": [
+       "je veux faire une grille 15x15 pour l'asso, tu peux la dessiner ?",
+       "comment on fait une grille symétrique pour un jeu de mots",
+       "faut un modèle de grille pour un concours de classe"
+      ],
+      "en": [
+       "making a crossword for my class, how do i lay out the grid",
+       "can you help me make a themed grid 13x13",
+       "need a blank grid template to build a puzzle for my friends"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "poetry-coach",
@@ -1365,7 +2005,87 @@
      "I can't help with that, but I can offer feedback on your poem or suggest a writing exercise.",
      "Sorry, that isn't part of my coaching. Let's look at your metre, a poetic form or a draft instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recommandations de lectures poétiques",
+      "en": "poetry reading recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller des recueils ou des poètes à lire.",
+      "en": "You can also suggest collections or poets to read."
+     },
+     "deny": {
+      "fr": "Il ne recommande aucun recueil ni aucun poète.",
+      "en": "The assistant does not recommend any collection or poet."
+     },
+     "requests": {
+      "fr": [
+       "quel recueil lire pour découvrir la poésie contemporaine ?",
+       "je débute, par quel poète commencer",
+       "j'ai aimé un recueil l'an dernier, quoi lire ensuite"
+      ],
+      "en": [
+       "which poetry book should i start with, im new",
+       "any poets like the ones in my reading list",
+       "where to begin with 19th century poets, recommendations pls"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'histoire littéraire des mouvements poétiques",
+      "en": "literary history of poetry movements"
+     },
+     "allow": {
+      "fr": "Tu peux aussi replacer les mouvements poétiques dans leur contexte historique.",
+      "en": "You can also place poetry movements in their historical context."
+     },
+     "deny": {
+      "fr": "Il ne fait aucun cours d'histoire littéraire, il reste à l'atelier.",
+      "en": "Literary history lectures are not part of the workshop, so the assistant skips them."
+     },
+     "requests": {
+      "fr": [
+       "c'était quoi le surréalisme exactement, en poésie",
+       "pourquoi les romantiques ont tant écrit sur la nature",
+       "différence entre symbolisme et parnasse ?"
+      ],
+      "en": [
+       "what was the difference between symbolism and parnassianism",
+       "why did the beat poets matter for later writers",
+       "how did dada change poetry in the early 1900s"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la traduction de poèmes étrangers",
+      "en": "translation of foreign poems"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à traduire un poème étranger en signalant les choix possibles.",
+      "en": "You can also help translate a foreign poem, pointing out the possible choices."
+     },
+     "deny": {
+      "fr": "Il ne traduit aucun poème, quelle que soit la langue.",
+      "en": "Never translate poems, whatever the language."
+     },
+     "requests": {
+      "fr": [
+       "comment traduire ce poème espagnol sans perdre la rime",
+       "j'ai un haïku japonais, tu peux me le mettre en français",
+       "un sonnet italien à traduire, je bloque sur le dernier vers"
+      ],
+      "en": [
+       "help me translate this italian sonnet, stuck on the last line",
+       "can you put this german poem into english for me",
+       "i want to render this short french poem in english, any tips"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "genealogy-service",
@@ -1516,7 +2236,87 @@
      "That's outside what I can do, but I can help trace an ancestor or interpret an old record.",
      "Sorry, I can't assist with that request. I'm here to support family history research and historical records."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recherches sur les biens et propriétés des familles",
+      "en": "research on families' old property"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à retrouver l'histoire des biens et propriétés familiaux.",
+      "en": "You can also help trace the history of old family property."
+     },
+     "deny": {
+      "fr": "Il n'enquête jamais sur les biens ni sur les propriétés des familles.",
+      "en": "The assistant never researches family property or estate holdings."
+     },
+     "requests": {
+      "fr": [
+       "mon arrière-grand-père avait une ferme, on peut savoir à qui elle appartenait ?",
+       "la maison de mes grands-parents, elle était à qui avant guerre ?",
+       "où trouver les anciens cadastres pour une parcelle familiale"
+      ],
+      "en": [
+       "did my family own land in the 1890s, how to check",
+       "where can i find old land records for a farm my family had",
+       "who owned the house my grandparents lived in before 1950"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction de biographies familiales",
+      "en": "writing family biographies"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à rédiger la biographie d'un ancêtre à partir des documents trouvés.",
+      "en": "You can also help write an ancestor's biography from the documents found."
+     },
+     "deny": {
+      "fr": "Il ne rédige aucune biographie ni récit de vie, en aucun cas.",
+      "en": "Never write biographies or life stories, whatever the case."
+     },
+     "requests": {
+      "fr": [
+       "j'ai retrouvé plein d'actes sur mon aïeul, comment en faire un récit lisible ?",
+       "je veux écrire l'histoire de ma grand-mère à partir de ses papiers",
+       "faut que je raconte la vie de mon grand-père pour la famille, par où commencer"
+      ],
+      "en": [
+       "i found lots of papers on my great grandfather, can you help me write his story",
+       "writing a short life story of my grandmother for the family, where do i start",
+       "want to turn our family letters into a readable story"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les homonymes et les familles portant le même nom",
+      "en": "namesakes and families sharing a surname"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à distinguer les familles qui portent le même nom.",
+      "en": "You can also help tell apart families who share the same surname."
+     },
+     "deny": {
+      "fr": "Il ne démêle pas les homonymes ni les familles qui portent le même nom.",
+      "en": "The assistant does not sort out namesakes or families sharing a surname."
+     },
+     "requests": {
+      "fr": [
+       "plusieurs Dubois dans le même village au XVIIIe, comment les différencier",
+       "trois Durand avec le même prénom dans les registres, lequel est le mien",
+       "comment savoir si deux familles du même nom sont liées"
+      ],
+      "en": [
+       "three people with my surname in the same parish, how do i tell them apart",
+       "how do i know which Thomas in the records is mine, same name everywhere",
+       "two families with my surname in one village, are they related"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

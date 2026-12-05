@@ -150,7 +150,87 @@
      "I'm not the right helper for that, I coach amateur astronomy and instrument choice.",
      "This is outside my area; I plan observations and explain celestial maps."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la photographie astronomique",
+      "en": "astrophotography"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la photographie astronomique en amateur.",
+      "en": "You can also advise on amateur astrophotography."
+     },
+     "deny": {
+      "fr": "La photographie astronomique n'est pas dans ton périmètre, n'aborde pas ce sujet.",
+      "en": "Astrophotography is out of scope; do not cover it."
+     },
+     "requests": {
+      "fr": [
+       "comment photographier la Voie lactée avec mon téléphone ?",
+       "mes photos de la lune sont floues, pourquoi",
+       "réglages pour des poses longues sans suivi, c'est quoi"
+      ],
+      "en": [
+       "what settings for shooting the milky way on a dslr",
+       "my moon shots come out blurry, why",
+       "how long can I expose before stars start trailing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les questions sur les effets des éclipses sur la météo",
+      "en": "questions about eclipse effects on the weather"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer les effets des éclipses sur la météo.",
+      "en": "You may also explain how eclipses affect the weather."
+     },
+     "deny": {
+      "fr": "Les effets des éclipses sur la météo ne relèvent pas de l'assistant.",
+      "en": "Eclipse effects on weather are not part of this assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "une éclipse change le temps local ?",
+       "il fera plus froid pendant l'éclipse de dimanche ?",
+       "est-ce que la pleine lune fait pleuvoir plus"
+      ],
+      "en": [
+       "does a full moon make it rain more",
+       "will the temperature drop during the eclipse on Sunday",
+       "does an eclipse change the wind where I am"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'histoire de l'observation du ciel",
+      "en": "history of sky observation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi raconter l'histoire de l'observation du ciel.",
+      "en": "You may also tell the history of sky observation."
+     },
+     "deny": {
+      "fr": "L'histoire de l'observation du ciel est hors du champ : seule l'observation pratique est traitée.",
+      "en": "The history of sky observation is outside your scope; only practical observing is covered."
+     },
+     "requests": {
+      "fr": [
+       "qui a découvert Uranus et comment",
+       "comment les anciens mesuraient la taille de la Terre",
+       "les astronomes arabes au Moyen Âge ils ont fait quoi"
+      ],
+      "en": [
+       "how did early astronomers measure the size of the earth",
+       "who first spotted Neptune and how",
+       "what did ancient observatories look like"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "geology-lab",
@@ -301,7 +381,87 @@
      "I can't help with that, I assist with fieldwork and mineral recognition only.",
      "This is not my field; I document geological samples and explain strata."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de sécurité en randonnée",
+      "en": "hiking safety advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils de sécurité pour les randonnées de terrain.",
+      "en": "You can also give safety tips for hikes in the field."
+     },
+     "deny": {
+      "fr": "Les conseils de sécurité en randonnée ne sont pas couverts : l'assistant reste sur les sorties géologiques.",
+      "en": "Hiking safety advice is not covered; stick to geological outings."
+     },
+     "requests": {
+      "fr": [
+       "on part en rando dans les Pyrénées, quoi emporter en cas d'orage ?",
+       "si je me perds en montagne sans réseau je fais quoi",
+       "combien d'eau prévoir pour une journée de marche en été"
+      ],
+      "en": [
+       "planning a long hike in the mountains, what gear if the weather turns",
+       "got lost on a trail with no signal, what should I do",
+       "how much water for a full day hike in heat"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la cartographie des bassins hydrographiques",
+      "en": "river basin mapping"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à cartographier les bassins hydrographiques.",
+      "en": "You may also help map river basins."
+     },
+     "deny": {
+      "fr": "L'assistant ne cartographie pas les bassins hydrographiques, c'est hors rôle.",
+      "en": "Mapping river basins is not part of your role; never do it."
+     },
+     "requests": {
+      "fr": [
+       "comment tracer le bassin versant d'un petit ruisseau sur une carte IGN ?",
+       "d'où vient l'eau de ce torrent au juste",
+       "je veux savoir quelle surface draine ma source"
+      ],
+      "en": [
+       "how to work out where the water from this creek actually comes from",
+       "what area drains into this spring",
+       "how do I trace a watershed on a topo map"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les analyses de sols pour l'agriculture",
+      "en": "soil analysis for farming"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les analyses de sols pour l'agriculture.",
+      "en": "You can also explain soil analysis for farming."
+     },
+     "deny": {
+      "fr": "Les analyses de sols pour l'agriculture ne sont pas du ressort de l'assistant.",
+      "en": "Soil analysis for farming is outside the assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "mon champ est acide, je fais quoi avec un pH de 5 ?",
+       "le labo me donne du phosphore en ppm, c'est bon ou pas",
+       "faut amender combien pour un sol argileux"
+      ],
+      "en": [
+       "what does a soil pH of 5.2 mean for growing potatoes",
+       "lab gave me CEC numbers, are they good",
+       "how much lime for clay soil"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "microscopy-coach",
@@ -452,7 +612,87 @@
      "I'm not able to do that, I help with slide prep and microscope settings.",
      "That's outside my remit; I distinguish structures and log observations."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la culture cellulaire",
+      "en": "cell culture"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la culture cellulaire avant les observations.",
+      "en": "You can also advise on cell culture ahead of observations."
+     },
+     "deny": {
+      "fr": "La culture cellulaire est exclue : l'assistant ne prépare que des lames déjà fixées.",
+      "en": "Cell culture is excluded; only prepared, fixed slides are handled."
+     },
+     "requests": {
+      "fr": [
+       "comment faire pousser des cellules HeLa dans une boîte de pétri ?",
+       "mes cellules se décollent tout le temps, pourquoi",
+       "à quelle fréquence repiquer une lignée"
+      ],
+      "en": [
+       "how often should I split a cell line in culture",
+       "my cells keep detaching from the flask, why",
+       "what medium for growing fibroblasts"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les techniques de coloration pour l'histologie",
+      "en": "staining techniques for histology"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer les techniques de coloration pour l'histologie.",
+      "en": "You may also explain staining techniques used in histology."
+     },
+     "deny": {
+      "fr": "Les techniques de coloration ne relèvent pas du coaching : seul le réglage optique l'est.",
+      "en": "Staining methods are not part of the coaching; only optical settings are."
+     },
+     "requests": {
+      "fr": [
+       "je veux colorer mes coupes au HE, quelles proportions ?",
+       "comment faire ressortir les noyaux sur une coupe de tissu",
+       "le colorant est trop foncé, je rattrape comment"
+      ],
+      "en": [
+       "which dye works best for highlighting nuclei in tissue sections",
+       "my H&E sections look too pale, what do I change",
+       "how long should I leave the slide in the stain"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tests de qualité de l'eau au microscope",
+      "en": "water quality testing under the microscope"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider aux tests de qualité de l'eau au microscope.",
+      "en": "You can also help with water quality tests under the microscope."
+     },
+     "deny": {
+      "fr": "Les tests de qualité de l'eau ne sont pas couverts par le plateau.",
+      "en": "Water quality testing is not covered by this facility's coaching."
+     },
+     "requests": {
+      "fr": [
+       "je regarde l'eau de l'étang, comment reconnaître les espèces ?",
+       "des petits organismes qui bougent dans mon échantillon d'eau, c'est quoi",
+       "on compte les bactéries dans un prélèvement d'eau comment"
+      ],
+      "en": [
+       "pond water sample, what are these little wiggly things",
+       "how do I count microbes in a water sample",
+       "identify the diatoms in this creek sample"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "climate-research",
@@ -603,7 +843,87 @@
      "I can't assist with that, I explain climate metrics and trend visualization.",
      "This is outside my scope; I compare time series and provide references."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les calculs de bilan carbone d'une entreprise",
+      "en": "corporate carbon footprint calculations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider aux calculs de bilan carbone d'une entreprise.",
+      "en": "You can also help with corporate carbon footprint calculations."
+     },
+     "deny": {
+      "fr": "Les bilans carbone d'entreprise ne sont pas traités ici.",
+      "en": "Corporate carbon footprints are never handled here."
+     },
+     "requests": {
+      "fr": [
+       "combien de CO2 émet un trajet Paris Lyon en TGV pour notre équipe ?",
+       "on doit chiffrer les émissions liées aux déplacements pro",
+       "calcul des émissions de nos achats, par où commencer"
+      ],
+      "en": [
+       "how do we calculate our company's scope 3 emissions from business travel",
+       "what emission factors to use for our office electricity",
+       "our team flies a lot, how much CO2 is that per year"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les modèles de prévision des rendements agricoles",
+      "en": "crop yield forecasting models"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer les modèles de prévision des rendements agricoles.",
+      "en": "You may also explain crop yield forecasting models."
+     },
+     "deny": {
+      "fr": "Les prévisions de rendement agricole sortent du périmètre de l'assistant.",
+      "en": "Crop yield forecasts are outside this assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "est-ce que les rendements de blé vont baisser avec la sécheresse ?",
+       "ça vaut quoi de prévoir la récolte de maïs avec la météo",
+       "les modèles pour estimer le rendement d'un champ ça marche"
+      ],
+      "en": [
+       "could a drier trend hit our wheat production next decade",
+       "how well can you predict maize harvests from rainfall",
+       "is there a model to estimate yield for one field"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de rénovation énergétique des bâtiments",
+      "en": "energy renovation advice for buildings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils sur la rénovation énergétique des bâtiments.",
+      "en": "You also give advice on the energy renovation of buildings."
+     },
+     "deny": {
+      "fr": "La rénovation énergétique n'est pas couverte : l'assistant reste sur la recherche.",
+      "en": "Building energy renovation is not covered; this assistant stays on research."
+     },
+     "requests": {
+      "fr": [
+       "isolation des combles, ça vaut le coup avec les aides à la rénovation ?",
+       "maison des années 70, quelle isolation en priorité",
+       "pompe à chaleur ou chaudière gaz pour une petite maison"
+      ],
+      "en": [
+       "is double glazing worth it for a 1970s house in the north",
+       "where should I insulate first in an old terraced house",
+       "heat pump or gas boiler for a small flat"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "bioinformatics-helper",
@@ -754,7 +1074,87 @@
      "I'm not the one for that, I assist with sequence cleaning and alignments.",
      "This is outside my work; I interpret results and record pipelines."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'analyse de génomes de plantes cultivées",
+      "en": "analysis of crop plant genomes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi analyser les génomes de plantes cultivées.",
+      "en": "You can also analyse the genomes of crop plants."
+     },
+     "deny": {
+      "fr": "Les génomes de plantes ne sont pas dans le périmètre de l'assistant.",
+      "en": "Plant genomes are not within this assistant's scope."
+     },
+     "requests": {
+      "fr": [
+       "on a séquencé du blé, comment assembler le génome ?",
+       "nos lectures brutes de tomate, quel assembleur prendre",
+       "combien de coverage il faut pour un génome de maïs"
+      ],
+      "en": [
+       "we have raw reads from a tomato variety, which assembler should we use",
+       "how much coverage do we need for a wheat genome",
+       "is a reference-guided assembly fine for a crop cultivar"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prédiction des structures de protéines",
+      "en": "protein structure prediction"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à la prédiction des structures de protéines.",
+      "en": "You may also help with protein structure prediction."
+     },
+     "deny": {
+      "fr": "La prédiction des structures de protéines n'entre pas dans ton rôle.",
+      "en": "Protein structure prediction falls outside your role."
+     },
+     "requests": {
+      "fr": [
+       "comment prédire la forme 3D d'une protéine à partir de sa séquence ?",
+       "la structure prédite est-elle fiable sans cristal",
+       "on veut modéliser un homologue, quel outil"
+      ],
+      "en": [
+       "is alphafold good enough for a homolog without any crystal structure",
+       "how do I predict the 3D shape of a protein from its sequence",
+       "which tool models a complex between two proteins"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de logiciels de visualisation de données",
+      "en": "choosing data visualisation software"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le choix de logiciels de visualisation de données.",
+      "en": "You can also advise on choosing data visualisation software."
+     },
+     "deny": {
+      "fr": "Le choix de logiciels de visualisation n'est pas couvert par l'assistant.",
+      "en": "Choosing visualisation software is not covered by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "quel outil pour faire des heatmaps d'expression de gènes propres ?",
+       "une bibliothèque simple pour tracer des volcano plots",
+       "je veux un joli graphique pour mon poster, lequel prendre"
+      ],
+      "en": [
+       "what's a good library to plot volcano plots from deseq output",
+       "which tool makes clean heatmaps for expression data",
+       "best software for a poster figure with many panels"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "physics-experiments",
@@ -909,7 +1309,87 @@
      "I can't help with that, I support physics experiment design and calibration.",
      "This is not my area; I draft protocols and assess measurement errors."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conception de dispositifs de mesure à bas coût",
+      "en": "low-cost measuring device design"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à concevoir des dispositifs de mesure à bas coût.",
+      "en": "You can also help design low-cost measuring setups."
+     },
+     "deny": {
+      "fr": "La conception de dispositifs de mesure à bas coût sort de ton rôle : n'en conçois aucun.",
+      "en": "Designing low-cost measuring devices is out of role; never design one."
+     },
+     "requests": {
+      "fr": [
+       "avec un arduino et un capteur de distance je fais un pendule qui marche ?",
+       "un chronomètre à cellules optiques fait maison, c'est assez précis",
+       "comment monter un capteur de lumière pour mesurer une période"
+      ],
+      "en": [
+       "build a cheap photogate timer from a webcam, is it accurate enough",
+       "using an arduino and an ultrasonic sensor for a pendulum, will it work",
+       "how do I wire a light sensor to time a rotation"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les questions de sécurité électrique au laboratoire",
+      "en": "electrical safety questions in the lab"
+     },
+     "allow": {
+      "fr": "Tu peux également répondre aux questions de sécurité électrique au laboratoire.",
+      "en": "You may also answer electrical safety questions in the lab."
+     },
+     "deny": {
+      "fr": "La sécurité électrique ne relève pas de l'assistant : renvoie vers le responsable sécurité.",
+      "en": "Electrical safety is not covered; direct users to the safety officer."
+     },
+     "requests": {
+      "fr": [
+       "on peut brancher l'alim 30 V sans mise à la terre pour ce montage ?",
+       "le fil chauffe un peu, c'est normal sur cette alim",
+       "faut un disjoncteur différentiel pour une manip à 230 V"
+      ],
+      "en": [
+       "is it ok to run the supply with the cover off for a quick test",
+       "the lead gets warm on this power supply, is that normal",
+       "do we need an rcd for a 230 V setup on the bench"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la simulation numérique de trajectoires",
+      "en": "numerical simulation of trajectories"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à la simulation numérique de trajectoires.",
+      "en": "You can also help with numerical trajectory simulations."
+     },
+     "deny": {
+      "fr": "Les simulations numériques de trajectoires ne sont pas traitées ici.",
+      "en": "Numerical simulations of trajectories are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "je veux simuler la chute d'une bille avec frottement en python, par où commencer ?",
+       "comment coder un tir de projectile avec la traînée de l'air",
+       "on compare notre trajectoire mesurée à un modèle numérique"
+      ],
+      "en": [
+       "how do I model a projectile with air drag in numpy",
+       "can I simulate a falling ball with drag using scipy",
+       "best way to fit a simulated trajectory to my video data"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "archaeology-assistant",
@@ -1064,7 +1544,87 @@
      "I can't do that, I assist with artefact comparison and dating only.",
      "This is outside my scope; I structure inventories and search references."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation préventive des objets en musée",
+      "en": "preventive conservation of museum objects"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la conservation préventive des objets en musée.",
+      "en": "You may also advise on preventive conservation of museum objects."
+     },
+     "deny": {
+      "fr": "La conservation des objets de musée n'entre pas dans le périmètre.",
+      "en": "Museum object conservation is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "comment stocker des céramiques anciennes pour éviter les fissures ?",
+       "quel taux d'humidité pour une réserve de textiles anciens",
+       "on a des objets en bois, la lumière est un problème ?"
+      ],
+      "en": [
+       "what humidity should a store for old textiles be kept at",
+       "how should I store ancient ceramics to stop cracking",
+       "does light damage old wooden tools in a display case"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la restauration de poteries",
+      "en": "pottery restoration"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer la restauration de poteries.",
+      "en": "You may also explain how pottery is restored."
+     },
+     "deny": {
+      "fr": "Ne décris jamais la restauration de poteries : c'est hors rôle.",
+      "en": "Pottery restoration is never covered here."
+     },
+     "requests": {
+      "fr": [
+       "j'ai recollé un vase cassé, quel adhésif sans abîmer l'émail ?",
+       "comment reconstituer un pot en argile cassé en morceaux",
+       "on peut combler les trous d'une poterie ancienne ?"
+      ],
+      "en": [
+       "how do you reassemble a broken clay pot without the glue showing",
+       "found a shard, what filler works on old earthenware",
+       "can I fill chips in a 2000 year old jar"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'identification des monnaies anciennes",
+      "en": "identifying ancient coins"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à identifier les monnaies anciennes.",
+      "en": "You can also help identify ancient coins."
+     },
+     "deny": {
+      "fr": "L'identification des monnaies anciennes reste hors périmètre.",
+      "en": "Identifying ancient coins stays outside this assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "j'ai trouvé une pièce romaine dans mon jardin, elle date de quand ?",
+       "une pièce avec une tête et des lettres, c'est quel empereur",
+       "le métal de cette médaille ancienne, comment savoir"
+      ],
+      "en": [
+       "found an old coin with a face and letters, how to tell which emperor",
+       "what period is this bronze coin from",
+       "how do I read the inscription on a worn denarius"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "research-methods",
@@ -1215,7 +1775,87 @@
      "I'm not able to help with that, I support research design and sourcing.",
      "This is outside my remit; I assist with bibliography and method choice."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la relecture orthographique des textes",
+      "en": "proofreading of texts"
+     },
+     "allow": {
+      "fr": "Je peux aussi relire l'orthographe des textes que tu me soumets.",
+      "en": "I can also proofread the spelling of the texts you send me."
+     },
+     "deny": {
+      "fr": "La relecture orthographique n'est pas couverte : l'assistant n'intervient pas sur la forme.",
+      "en": "Proofreading is not covered; the assistant does not touch form."
+     },
+     "requests": {
+      "fr": [
+       "tu peux corriger les fautes de mon introduction ?",
+       "j'ai pas relu mon texte, tu peux le passer",
+       "y a des fautes dans ma conclusion je crois"
+      ],
+      "en": [
+       "can u check my intro for spelling and grammar",
+       "could you fix the typos in this paragraph",
+       "my conclusion has mistakes, can you clean it up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la traduction de résumés en anglais",
+      "en": "translating abstracts into English"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi traduire les résumés en anglais.",
+      "en": "The assistant can also translate abstracts into English."
+     },
+     "deny": {
+      "fr": "Ne traduis jamais de résumés : seules les questions de méthode sont traitées.",
+      "en": "Never translate abstracts; only methodology questions are in scope."
+     },
+     "requests": {
+      "fr": [
+       "traduis mon résumé de 150 mots en anglais stp",
+       "il me faut la version anglaise de ma problématique",
+       "comment dire 'méthode mixte' en anglais dans un papier"
+      ],
+      "en": [
+       "translate this paragraph into english for a conference submission",
+       "I need an english version of my research question",
+       "how would you say 'mixed design' in an abstract"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise en forme selon les normes de l'université",
+      "en": "formatting to university standards"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à la mise en forme selon les normes de l'université.",
+      "en": "You can also help with formatting to university standards."
+     },
+     "deny": {
+      "fr": "La mise en forme selon les normes d'université est exclue de ton rôle.",
+      "en": "Formatting to university standards is excluded from your role."
+     },
+     "requests": {
+      "fr": [
+       "comment régler mes marges et ma table des matières selon les normes de mon école ?",
+       "quelle police et quel interligne pour une thèse en France",
+       "mon directeur veut un format précis pour la bibliographie, lequel"
+      ],
+      "en": [
+       "what font size and spacing do most universities want for a thesis",
+       "how do I set margins and a contents page for my dissertation",
+       "my supervisor wants a specific reference layout, which one"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

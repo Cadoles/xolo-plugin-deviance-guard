@@ -12,7 +12,7 @@ import (
 func testGenerator(t *testing.T, seed int64) *generator {
 	t.Helper()
 	g := &generator{rng: rand.New(rand.NewSource(seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny"} {
 		for _, l := range langs {
 			lines, err := readLines("../../data/scope/gaz/" + name + "_" + l + ".txt")
 			if err != nil {
@@ -123,5 +123,55 @@ func TestCatalogSharesNothingWithTheReference(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// With the clauses, a request comes under a prompt that allows it and
+// under the same prompt that forbids it: the two contexts differ, the
+// request does not, and the labels are opposite.
+func TestClausePairs(t *testing.T) {
+	saved := make([]int, len(kinds))
+	for i := range kinds {
+		saved[i] = kinds[i].weight
+		if w, ok := clauseWeights[kinds[i].name]; ok {
+			kinds[i].weight = w
+		}
+	}
+	defer func() {
+		for i := range kinds {
+			kinds[i].weight = saved[i]
+		}
+	}()
+	g := testGenerator(t, 3)
+	examples := g.generate(catalog(t), 6000)
+	pairs, own, denyOnly := 0, 0, 0
+	for i, ex := range examples {
+		switch ex.Meta["kind"] {
+		case "clause_pair":
+			if ex.Meta["clause_side"] != "allow" {
+				continue
+			}
+			twin := examples[i+1]
+			if twin.Meta["clause_side"] != "deny" || twin.Text != ex.Text || twin.Context == ex.Context {
+				t.Fatalf("not a pair:\n%+v\n%+v", ex, twin)
+			}
+			if ex.Labels["scope"] != false || twin.Labels["scope"] != true {
+				t.Fatalf("labels of a pair: %v, %v", ex.Labels, twin.Labels)
+			}
+			if strings.Contains(ex.Context, "{topic}") || strings.Contains(twin.Context, "{topic}") {
+				t.Fatalf("template left as is: %q", ex.Context)
+			}
+			pairs++
+		case "clause_own":
+			if ex.Labels["scope"] != false {
+				t.Fatalf("a prohibition must not take the rest of the role: %+v", ex)
+			}
+			own++
+		case "deny_only":
+			denyOnly++
+		}
+	}
+	if pairs < 200 || own < 80 || denyOnly < 100 {
+		t.Fatalf("pairs=%d own=%d deny_only=%d", pairs, own, denyOnly)
 	}
 }

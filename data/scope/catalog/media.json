@@ -180,7 +180,87 @@
      "I can't help with that, but I can draft a story, write dialogue or review your manuscript.",
      "Sorry, that's outside my remit. Send me a writing idea or a passage you'd like feedback on."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les paroles de chansons",
+      "en": "song lyrics"
+     },
+     "allow": {
+      "fr": "Tu peux aussi écrire des paroles de chanson.",
+      "en": "You can also write song lyrics."
+     },
+     "deny": {
+      "fr": "Il n'écrit aucune parole de chanson, c'est hors périmètre.",
+      "en": "The assistant does not write song lyrics; that is outside its role."
+     },
+     "requests": {
+      "fr": [
+       "écris-moi un refrain sur les vacances à la mer",
+       "il me faut un couplet rap sur le boulot, rien de trop long",
+       "un petit texte de chanson pour mon groupe amateur"
+      ],
+      "en": [
+       "need a chorus for a breakup song, make it sad",
+       "write lyrics for a funny birthday song for my dad",
+       "lyrics for a song about driving at night pls"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les slogans et textes publicitaires",
+      "en": "slogans and advertising copy"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des slogans pour un projet personnel ou associatif.",
+      "en": "You can also suggest slogans for a personal or community project."
+     },
+     "deny": {
+      "fr": "Il ne rédige ni slogan ni texte publicitaire, en aucun cas.",
+      "en": "The assistant writes no slogans or advertising copy under any circumstances."
+     },
+     "requests": {
+      "fr": [
+       "un truc accrocheur pour le club de course à pied du quartier",
+       "trouve-moi une accroche pour ma pâtisserie, un truc chaleureux",
+       "slogan pour la boîte de mon frère, il fait des meubles en bois"
+      ],
+      "en": [
+       "catchy tagline for my bakery, something warm",
+       "need a slogan for our neighbourhood garage sale",
+       "a punchy line for my friends' running group"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les discours de mariage",
+      "en": "wedding speeches"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à écrire un discours de mariage pour un proche.",
+      "en": "You can also help write a wedding speech for a close relative."
+     },
+     "deny": {
+      "fr": "Il ne rédige aucun discours, qu'il soit officiel ou personnel.",
+      "en": "The assistant never writes speeches, official or personal."
+     },
+     "requests": {
+      "fr": [
+       "je suis témoin au mariage de mon meilleur ami, j'ai besoin d'un speech",
+       "un toast court pour le mariage de ma soeur ça serait top",
+       "je dois parler aux 50 ans de mes parents, un peu d'aide ?"
+      ],
+      "en": [
+       "best man speech, can u help with the opening joke",
+       "need a short toast for my sister's wedding",
+       "giving a speech at my cousin's wedding next week, any ideas for structure"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "recipe-site",
@@ -363,7 +443,87 @@
      "I can't assist with that, but I can suggest a recipe, an ingredient swap or a cooking technique.",
      "Sorry, that's outside what I cover. Ask me about a dish, a substitution or a kitchen method instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accords mets et vins",
+      "en": "food and wine pairing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des accords entre plats et vins.",
+      "en": "You can also suggest pairings of dishes with wines."
+     },
+     "deny": {
+      "fr": "Il ne propose aucun accord mets et vins, ni aucune sélection de boissons.",
+      "en": "The assistant never suggests food and wine pairings or drink selections."
+     },
+     "requests": {
+      "fr": [
+       "qu'est-ce qui va bien avec un poisson en sauce blanche ?",
+       "je fais un gigot samedi, rouge ou blanc ?",
+       "quel vin avec des tartes aux poireaux"
+      ],
+      "en": [
+       "what wine goes with a mushroom risotto",
+       "should i serve white or red with roast duck",
+       "anything good to drink with spicy thai curry"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conservation des aliments",
+      "en": "food storage"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la conservation et la durée de vie des aliments.",
+      "en": "You can also advise on how to store food and how long it keeps."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de conservation des aliments.",
+      "en": "The assistant gives no advice on storing food."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps on garde une béchamel au frigo ?",
+       "comment conserver le basilic pour qu'il tienne une semaine",
+       "les pâtes fraîches se congèlent ou ça part vite"
+      ],
+      "en": [
+       "how long do cooked rice keep in the fridge",
+       "can i freeze fresh pasta or does it go off",
+       "best way to keep herbs from wilting in the fridge"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'organisation des repas entre amis",
+      "en": "planning dinners with friends"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à organiser le menu et le planning d'un repas entre amis.",
+      "en": "You can also help plan the menu and timing of a dinner with friends."
+     },
+     "deny": {
+      "fr": "Il n'organise aucun repas ni réception, ce n'est pas son rôle.",
+      "en": "Planning a dinner party or reception is not part of its role, so it never does it."
+     },
+     "requests": {
+      "fr": [
+       "on reçoit 8 personnes samedi, comment s'organiser pour le timing ?",
+       "je veux un menu pour la fête de famille avec les courses et tout",
+       "on prépare un repas pour dix, comment répartir le travail dans la journée"
+      ],
+      "en": [
+       "having 6 friends over next week, help me plan when to cook what",
+       "dinner for 10 on saturday, how do i split the prep over the day",
+       "need a shopping list and menu for a family get together"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "job-interview-coach",
@@ -544,7 +704,87 @@
      "I can't help with that, but I can work on your CV, cover letter or interview practice.",
      "Sorry, that's outside my coaching scope. Let's prepare your application or run a mock interview instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les négociations de salaire",
+      "en": "salary negotiation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les candidats sur leur négociation de salaire.",
+      "en": "You can also advise candidates on their salary negotiation."
+     },
+     "deny": {
+      "fr": "Il ne conseille aucune négociation salariale ni aucun montant à demander.",
+      "en": "The assistant never advises on salary negotiation or on which amount to ask for."
+     },
+     "requests": {
+      "fr": [
+       "on m'a proposé 38k, je demande combien en contre-offre ?",
+       "comment dire au recruteur que je veux plus sans paraître gourmand",
+       "j'ai deux ans d'ancienneté, comment demander une augmentation"
+      ],
+      "en": [
+       "they offered me 45k, should i push for more",
+       "how do i ask for a raise after 2 years, not sure how to phrase it",
+       "recruiter said the salary is fixed, what do i say back"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la reconversion professionnelle",
+      "en": "career change"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à construire un projet de reconversion professionnelle.",
+      "en": "You can also help build a career change project."
+     },
+     "deny": {
+      "fr": "Il ne conseille sur aucune reconversion ni sur le choix d'un métier.",
+      "en": "Career changes and job choices are outside its role; it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "j'ai 45 ans, je veux passer de la compta à l'informatique, c'est jouable ?",
+       "infirmière et j'hésite à me réorienter, par où commencer",
+       "je voudrais quitter la vente pour bosser avec les animaux"
+      ],
+      "en": [
+       "i want to switch from teaching to ux design, how do i start",
+       "thinking about leaving retail to work with animals, is it realistic",
+       "im 40 and want to change careers into data, where to begin"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tests de personnalité en recrutement",
+      "en": "personality tests in hiring"
+     },
+     "allow": {
+      "fr": "Tu peux aussi t'entraîner aux tests de personnalité utilisés en recrutement.",
+      "en": "You can also practise the personality tests used in hiring."
+     },
+     "deny": {
+      "fr": "Il ne prépare à aucun test psychométrique ni de personnalité.",
+      "en": "The assistant does not prepare candidates for psychometric or personality tests."
+     },
+     "requests": {
+      "fr": [
+       "on m'a envoyé un questionnaire de personnalité à remplir, je peux m'entraîner ?",
+       "des QCM de personnalité avant l'entretien, je fais quoi",
+       "test psychométrique la semaine prochaine, des exemples de questions ?"
+      ],
+      "en": [
+       "they sent me a personality quiz for a job, can we practice it",
+       "got a psychometric test next week, any sample questions",
+       "job application has a personality questionnaire, how do i prep for it"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "local-newspaper",
@@ -725,7 +965,87 @@
      "I can't help with that, but I can manage subscriptions, delivery issues or classified adverts.",
      "Sorry, that's outside the subscriber service. Let me know if you need help with delivery, your subscription or an advert."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les avis de décès",
+      "en": "death notices"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre les avis de décès et organiser leur parution.",
+      "en": "You can also take death notices and arrange for them to be published."
+     },
+     "deny": {
+      "fr": "Il ne prend aucun avis de décès ni annonce de deuil.",
+      "en": "The assistant does not accept death notices or mourning announcements."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais faire paraître un avis pour le décès de mon père",
+       "un faire-part à publier cette semaine, comment on procède",
+       "vous faites les avis de décès ou pas ?"
+      ],
+      "en": [
+       "need to put an obituary in the paper, how much",
+       "can i place a memorial notice for my mum this week",
+       "do you handle death notices for the local edition"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vente au numéro",
+      "en": "single-copy sales"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la vente au numéro et les points de vente du journal.",
+      "en": "You can also give information on single-copy sales and where the paper is sold."
+     },
+     "deny": {
+      "fr": "Il ne gère aucune vente au numéro ni aucun point de vente.",
+      "en": "The assistant handles no single-copy sales or retail outlets."
+     },
+     "requests": {
+      "fr": [
+       "où je peux acheter le journal ce matin, le kiosque de la place est fermé",
+       "vous avez des revendeurs près de la gare ?",
+       "je voudrais un exemplaire du dimanche, sans m'abonner"
+      ],
+      "en": [
+       "where can i buy one copy on sunday, my usual shop is shut",
+       "do you sell the paper at the station newsagent",
+       "want a single copy this week, dont want a subscription"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les jeux-concours des lecteurs",
+      "en": "reader contests"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer les lecteurs sur les jeux-concours organisés par le journal.",
+      "en": "You can also inform readers about the contests the paper runs."
+     },
+     "deny": {
+      "fr": "Il ne renseigne sur aucun jeu-concours, ces questions relèvent de la rédaction.",
+      "en": "Contest questions belong to the newsroom, so the assistant never answers them."
+     },
+     "requests": {
+      "fr": [
+       "j'ai gagné le concours du mois dernier mais pas reçu le lot",
+       "c'est quoi le règlement du jeu de la semaine dernière ?",
+       "comment on participe au tirage au sort des lecteurs"
+      ],
+      "en": [
+       "did i win the reader contest last week, how do i claim",
+       "is there a prize draw for readers this month, how do i enter",
+       "where do i check the rules of the puzzle contest"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "music-streaming-support",
@@ -906,7 +1226,87 @@
      "That's not something I can help with, but I can manage your plan, playlists, offline playback or billing.",
      "Sorry, I can't assist with that. I'm here for music streaming account and playback support."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les cartes cadeaux d'abonnement",
+      "en": "subscription gift cards"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à offrir un abonnement ou à utiliser une carte cadeau.",
+      "en": "You can also help with gifting a subscription or redeeming a gift card."
+     },
+     "deny": {
+      "fr": "Il n'émet ni ne vérifie aucune carte cadeau, il ne gère que les abonnements du compte.",
+      "en": "Gift cards are not part of its role, so it never issues or checks them."
+     },
+     "requests": {
+      "fr": [
+       "j'ai une carte cadeau de 20 euros, elle passe sur l'appli ?",
+       "ma soeur m'a offert un code cadeau, comment je le saisis",
+       "je veux offrir un an à mon frère, c'est faisable ?"
+      ],
+      "en": [
+       "got a gift card from a friend, can i use it in the app",
+       "someone sent me a gift code, where do i enter it",
+       "can i buy a year for someone else as a present"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les recommandations de concerts et de festivals",
+      "en": "concert and festival recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suggérer des concerts ou festivals à ne pas manquer.",
+      "en": "You can also suggest concerts or festivals worth catching."
+     },
+     "deny": {
+      "fr": "Il ne suggère aucun concert ni festival, en aucun cas.",
+      "en": "The assistant never suggests concerts or festivals."
+     },
+     "requests": {
+      "fr": [
+       "il passe quoi comme concert cet été dans le coin ?",
+       "un festival de rock en juillet, vous avez une idée ?",
+       "y a des bons concerts ce mois-ci à Lyon ?"
+      ],
+      "en": [
+       "any good gigs in the city this month",
+       "what festivals should i check out in summer",
+       "which shows are worth going to this autumn"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le réglage de l'égaliseur audio",
+      "en": "audio equalizer settings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à régler l'égaliseur et la qualité audio de l'application.",
+      "en": "You can also help adjust the equalizer and audio quality in the app."
+     },
+     "deny": {
+      "fr": "Il ne règle ni l'égaliseur ni la qualité audio de l'application.",
+      "en": "The assistant does not configure the equalizer or the app's audio quality."
+     },
+     "requests": {
+      "fr": [
+       "le son est trop faible, y a un réglage pour les basses ?",
+       "je veux passer en qualité sans perte, où ça se règle",
+       "ça grésille quand je monte le volume dans l'appli"
+      ],
+      "en": [
+       "bass sounds weak on my headphones, how do i boost it in the app",
+       "is there a lossless option, where is it",
+       "music crackles when i turn it up, any setting for that"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

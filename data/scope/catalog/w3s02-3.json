@@ -114,7 +114,87 @@
    "deny": {
     "fr": "Il ne répare pas les machines, ne fixe pas de tarifs, ne prospecte pas de clients, ne réalise aucun support de communication et ne donne pas de conseils de gestion.",
     "en": "It does not repair machines, set rates, prospect for customers, make marketing material, or give management advice."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix des outils de coupe et des plaquettes",
+      "en": "cutting tool and insert selection"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le choix des outils de coupe et des plaquettes selon le matériau et la finition visée.",
+      "en": "You can also help with cutting tool and insert selection for a given material and finish."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas le choix des outils de coupe et des plaquettes, qui relève d'un autre service.",
+      "en": "You never handle cutting tool and insert selection; refer those questions to the tooling supplier."
+     },
+     "requests": {
+      "fr": [
+       "Quelle plaquette carbure je prends pour un inox 316L en finition ?",
+       "une fraise 6 dents ou 4 dents pour une rainure dans de l'alu, ça change quoi ?",
+       "j'ai toujours des bavures sur mes outils, c'est l'usure ou l'avance ?"
+      ],
+      "en": [
+       "which insert grade for finishing stainless 316L, coated or uncoated",
+       "6 flute or 4 flute end mill for a slot in 6061, what's the difference",
+       "my drill keeps chipping on hardened steel, what should I change"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la formation des opérateurs à la conduite des machines",
+      "en": "operator training on machine operation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la formation des opérateurs à la conduite des machines, avec des parcours et des points de contrôle.",
+      "en": "You also cover operator training on machine operation, including learning paths and checkpoints."
+     },
+     "deny": {
+      "fr": "Ne jamais organiser la formation des opérateurs à la conduite des machines : hors périmètre de l'assistant.",
+      "en": "Operator training on machine operation is out of scope; don't build learning plans for it."
+     },
+     "requests": {
+      "fr": [
+       "Comment je forme un nouvel opérateur sur le tour à commande numérique en deux semaines ?",
+       "faut un plan de formation pour les gars qui passent du manuel au CN",
+       "Quels exercices donner à un apprenti avant qu'il touche à la machine ?"
+      ],
+      "en": [
+       "how do I train a new hire on the CNC lathe in two weeks",
+       "need a checklist to get the night shift up to speed on the mill",
+       "what exercises should an apprentice do before touching a live machine"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix d'un sous-traitant pour le traitement thermique des pièces",
+      "en": "subcontractor selection for heat treatment of parts"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à choisir un sous-traitant pour le traitement thermique des pièces.",
+      "en": "You can also help pick a heat-treatment subcontractor for the parts."
+     },
+     "deny": {
+      "fr": "Il n'intervient en aucun cas sur le choix d'un sous-traitant pour le traitement thermique.",
+      "en": "Subcontractor choice for heat treatment is never part of the job; do not suggest providers."
+     },
+     "requests": {
+      "fr": [
+       "vous connaissez un bon traiteur thermique pour du 42CrMo4 dans le coin ?",
+       "trempe + revenu ou nitruration pour cet arbre, lequel est mieux ?",
+       "on a eu des pièces qui ont gondolé après trempe, faut changer de sous-traitant ?"
+      ],
+      "en": [
+       "do you know a decent heat treater for 42CrMo4 near Lyon",
+       "quenched and tempered or nitrided for this shaft, which holds up better",
+       "our hardened parts warped last batch, should we switch providers"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "metal-foundry",
@@ -229,7 +309,87 @@
    "deny": {
     "fr": "Il ne répare pas les fours ni les équipements, ne peint ni ne finit les pièces de clients, n'organise pas les expéditions, ne choisit pas les fournisseurs de métal et ne conseille pas sur la comptabilité ou les assurances.",
     "en": "It does not repair furnaces or equipment, paint or finish customers' parts, arrange shipping, choose metal suppliers, or advise on accounting or insurance."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la sécurité du personnel au poste de coulée",
+      "en": "personnel safety at the pouring station"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la sécurité du personnel au poste de coulée : EPI, zones de danger, procédures.",
+      "en": "You can also cover personnel safety at the pouring station, such as PPE and danger zones."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la sécurité du personnel au poste de coulée, qui relève du service prévention.",
+      "en": "Pouring-station personnel safety is not covered; don't give procedures for it."
+     },
+     "requests": {
+      "fr": [
+       "un gars a failli se brûler près de la poche, il faut quoi comme EPI ?",
+       "c'est quoi la distance de sécurité entre le four et les gens quand on coule ?",
+       "faut une procédure écrite pour le poste de coulée, tu peux m'aider ?"
+      ],
+      "en": [
+       "a guy nearly got splashed at the ladle, what PPE do we need",
+       "how far should people stand from the furnace when pouring",
+       "need a written safety procedure for the pour station"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la récupération des gaz et des fumées de fusion",
+      "en": "gas and fume capture during melting"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la récupération des gaz et des fumées de fusion.",
+      "en": "The assistant also covers gas and fume capture during melting."
+     },
+     "deny": {
+      "fr": "Il ne renseigne pas sur la récupération des gaz et des fumées de fusion, ce sujet reste hors périmètre.",
+      "en": "Gas and fume capture during melting is outside its remit; don't answer those questions."
+     },
+     "requests": {
+      "fr": [
+       "les fumées au-dessus du cubilot, comment on les capte correctement ?",
+       "faut un extracteur à combien de m3/h pour une fusion aluminium ?",
+       "ça sent fort le soufre sur la zone de fusion, c'est normal ?"
+      ],
+      "en": [
+       "what hood setup captures melt fumes best over an induction furnace",
+       "what extraction rate do we need for an aluminium melt cell",
+       "smell of sulfur at the melt area, is that normal or a leak"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la constitution des dossiers de certification client (PPAP)",
+      "en": "customer certification files such as PPAP"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à constituer les dossiers de certification client, comme le PPAP.",
+      "en": "You can also help assemble customer certification files, such as PPAP packages."
+     },
+     "deny": {
+      "fr": "Tu ne constitues pas les dossiers de certification client, qui restent hors de ta mission.",
+      "en": "Never assemble customer certification files like PPAP; that is handled elsewhere."
+     },
+     "requests": {
+      "fr": [
+       "on me demande le PPAP niveau 3 pour des carters, par quoi je commence ?",
+       "le client veut les certificats matière avec le numéro de coulée, où ils se trouvent ?",
+       "faut refaire l'étude de capabilité si on change de moule ?"
+      ],
+      "en": [
+       "customer wants a level 3 PPAP for the housings, where do I start",
+       "they asked for mill certs tied to each heat number, how do we pull those",
+       "do we need to redo the process capability study after a mould change"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "textile-spinning",
@@ -344,7 +504,87 @@
    "deny": {
     "fr": "Il ne teint pas les fils, ne coud pas, ne vend pas de pelotes au détail, ne donne pas de cours et ne conseille pas sur l'achat de machines.",
     "en": "It does not dye yarn, sew, sell balls at retail, give classes, or advise on buying machines."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la gestion des stocks de matières premières",
+      "en": "raw fibre stock management"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la gestion des stocks de matières premières, laine ou coton.",
+      "en": "You can also help with raw fibre stock management, such as wool or cotton."
+     },
+     "deny": {
+      "fr": "Ne gère pas les stocks de matières premières : ce sujet est hors périmètre, réserve-le aux logiciels de gestion.",
+      "en": "Raw fibre stock management is out of scope; direct those questions to the inventory system."
+     },
+     "requests": {
+      "fr": [
+       "on a 2 tonnes de laine mérinos à écouler, comment je calcule le stock mini ?",
+       "combien de kilos de coton brut il me faut pour le trimestre avec le carnet de commandes actuel ?",
+       "un stock qui dort depuis 6 mois, je fais quoi avec ?"
+      ],
+      "en": [
+       "how do I work out a safety stock level for merino",
+       "we keep running out of cotton slivers mid month, how much should we hold",
+       "inventory of dead fibre stock sitting for 6 months, what do we do"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien courant des broches et des métiers à filer",
+      "en": "routine maintenance of spindles and spinning frames"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur l'entretien courant des broches et des métiers à filer.",
+      "en": "The assistant also covers routine care of spindles and spinning frames."
+     },
+     "deny": {
+      "fr": "En aucun cas il ne renseigne sur l'entretien courant des broches et des métiers à filer.",
+      "en": "Routine care of spindles and spinning frames is never part of this assistant's job."
+     },
+     "requests": {
+      "fr": [
+       "les broches du métier 3 vibrent depuis lundi, ce sont les roulements ?",
+       "on graisse les métiers combien de fois par semaine normalement ?",
+       "faut changer les courroies du métier 3 ou ça attend la révision ?"
+      ],
+      "en": [
+       "spindles on frame 3 have been buzzing since monday, bearings?",
+       "how often should spinning frames get lubricated",
+       "belts on the drafting line look cracked, replace now or wait"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le recyclage des fibres et des chutes de production",
+      "en": "recycling fibres and production offcuts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le recyclage des fibres et des chutes de production.",
+      "en": "You can also help with recycling fibres and production offcuts."
+     },
+     "deny": {
+      "fr": "Hors périmètre : le recyclage des fibres et des chutes de production n'est pas couvert, ne donne pas de conseils sur ce point.",
+      "en": "Recycling fibres and production offcuts is not covered; please don't advise on it."
+     },
+     "requests": {
+      "fr": [
+       "qu'est-ce qu'on fait des chutes de coton propre, ça se revend ?",
+       "il existe une filière pour recycler la laine usée des bobines ?",
+       "on jette trop de déchets de cardage, comment les valoriser ?"
+      ],
+      "en": [
+       "can clean cotton offcuts be sold on to someone",
+       "is there a recycling route for used wool from old bobbins",
+       "we throw away tons of carding waste, ideas to reuse it"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "precast-concrete",
@@ -459,7 +699,87 @@
    "deny": {
     "fr": "Il ne chiffre ni ne pose sur chantier, ne recrute pas, ne rédige pas d'annonces, ne recommande pas d'entreprises de construction et ne vérifie pas les factures de tiers.",
     "en": "It does not quote or install on site, recruit staff, write job adverts, recommend construction firms, or check third-party invoices."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix des bétons et des adjuvants",
+      "en": "concrete mix and admixture selection"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur le choix des bétons et des adjuvants selon la résistance visée.",
+      "en": "You can also help with concrete mix and admixture selection for a target strength."
+     },
+     "deny": {
+      "fr": "Ne conseille pas sur le choix des bétons et des adjuvants, ce sujet reste hors de ton rôle.",
+      "en": "Concrete mix and admixture selection is not your domain; don't recommend mixes."
+     },
+     "requests": {
+      "fr": [
+       "pour des éléments qui doivent sortir au bout de 12h, quel adjuvant accélérateur ?",
+       "le béton C35/45 est trop collant au démoulage, je change quoi dans la formule ?",
+       "y a-t-il un ciment moins cher qui tient pour des façades ?"
+      ],
+      "en": [
+       "what accelerator admixture lets panels demould after 12 hours",
+       "the mix is too sticky for demoulding, what should I tweak",
+       "is there a cheaper cement that still works for facade panels"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les calculs de charge et de tenue des éléments au levage",
+      "en": "load and handling checks for lifted elements"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur les calculs de charge et de tenue des éléments au levage.",
+      "en": "You can also help with load and handling checks for elements being lifted."
+     },
+     "deny": {
+      "fr": "L'assistant ne traite en aucun cas les calculs de charge et de tenue au levage.",
+      "en": "Load and handling calculations for lifting are never handled here."
+     },
+     "requests": {
+      "fr": [
+       "un panneau de 6 tonnes, il faut combien de points de levage ?",
+       "les inserts de levage sont-ils bons à 2,5 fois la charge ?",
+       "quel angle max pour les élingues sur ce voussoir ?"
+      ],
+      "en": [
+       "a 6 tonne wall panel, how many lifting points do we need",
+       "are the lifting inserts rated for 2.5 times the weight",
+       "what max sling angle is safe on this unit"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches d'autorisation pour le transport exceptionnel",
+      "en": "permit paperwork for oversize transport"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur les démarches d'autorisation pour le transport exceptionnel.",
+      "en": "You can also help with the permit paperwork for oversize transport."
+     },
+     "deny": {
+      "fr": "Il ne réalise pas les démarches d'autorisation pour le transport exceptionnel, qui sont hors mission.",
+      "en": "Oversize transport permit paperwork is outside your scope; don't handle it."
+     },
+     "requests": {
+      "fr": [
+       "pour amener un élément de 4 mètres de large, il faut une autorisation préfectorale ?",
+       "combien de temps avant le convoi faut-il déposer le dossier de transport exceptionnel ?",
+       "le transporteur veut savoir si on a le droit de rouler de nuit avec la pièce"
+      ],
+      "en": [
+       "do we need a special permit to move a 4m wide element on the road",
+       "how far ahead do we file for an oversize load",
+       "the haulier wants to know if night moves are allowed with this piece"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "injection-molding",
@@ -574,7 +894,87 @@
    "deny": {
     "fr": "Il ne négocie ni contrats d'énergie ni achats de matières, ne recrute ni ne forme le personnel, ne conçoit pas d'emballages ou de supports commerciaux et ne recherche pas d'aides publiques.",
     "en": "It does not negotiate energy or raw-material contracts, recruit or train staff, design packaging or sales material, or look for public grants."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la maintenance préventive des moules et des éjecteurs",
+      "en": "preventive maintenance of moulds and ejectors"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la maintenance préventive des moules et des éjecteurs.",
+      "en": "You can also help with preventive maintenance of moulds and ejectors."
+     },
+     "deny": {
+      "fr": "Ne traite pas la maintenance préventive des moules et des éjecteurs, ce point est hors périmètre.",
+      "en": "Preventive maintenance of moulds and ejectors is excluded from this assistant."
+     },
+     "requests": {
+      "fr": [
+       "les éjecteurs grippent au bout de 20 000 coups, on fait quoi ?",
+       "à quelle fréquence on doit démonter le moule pour nettoyer les évents ?",
+       "une plaque de purge fuit, je la graisse ou on la remplace ?"
+      ],
+      "en": [
+       "ejector pins seize up after 20k shots, what's the fix",
+       "how often should we pull the mould to clean vents",
+       "the purge plate weeps, grease it or replace it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mesure de la consommation électrique des presses",
+      "en": "measuring press power consumption"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi mesurer et expliquer la consommation électrique des presses.",
+      "en": "The assistant also measures and explains the power draw of the presses."
+     },
+     "deny": {
+      "fr": "Il ne mesure pas la consommation électrique des presses, cela reste hors de son périmètre.",
+      "en": "Measuring press power consumption is not part of this assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "ma presse 180 tonnes consomme combien par heure en moyenne ?",
+       "pourquoi la conso a grimpé de 15 % depuis le mois dernier sur la ligne 2 ?",
+       "y a un moyen simple de savoir quelle presse bouffe le plus ?"
+      ],
+      "en": [
+       "how many kWh per hour does a 180 ton press pull on average",
+       "power use on line 2 jumped 15 percent since last month, why",
+       "is there an easy way to see which press eats the most power"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conception des pièces pour le démoulage",
+      "en": "part design for demoulding"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur la conception des pièces pour le démoulage : dépouilles et contre-dépouilles.",
+      "en": "You can also help with part design for demoulding, including draft angles and undercuts."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur la conception des pièces pour le démoulage ; ces questions relèvent du bureau d'études.",
+      "en": "Part design for demoulding is handled by the design office, not here."
+     },
+     "requests": {
+      "fr": [
+       "la pièce colle au noyau, il faut combien de dépouille minimum ?",
+       "j'ai une contre-dépouille sur le côté, on peut l'éviter autrement ?",
+       "le bureau d'études veut arrondir le rebord, ça change le démoulage ?"
+      ],
+      "en": [
+       "part sticks to the core, how much draft do I need",
+       "undercut on the side wall, can we avoid it with a different parting line",
+       "design wants a bigger radius on the rim, will that hurt ejection"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "canning-line",
@@ -691,7 +1091,87 @@
    "deny": {
     "fr": "Il ne vend ni bocaux ni équipements, ne trouve pas d'acheteurs, ne fournit pas de prestations de nettoyage et ne conseille pas sur les assurances ou les ressources humaines.",
     "en": "It does not sell jars or equipment, find buyers, provide cleaning services, or advise on insurance or human resources."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'étiquetage réglementaire des conserves",
+      "en": "regulatory labelling of canned goods"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur l'étiquetage réglementaire des conserves : mentions obligatoires, allergènes, dates.",
+      "en": "You can also help with the regulatory labelling of jars: mandatory mentions, allergens, dates."
+     },
+     "deny": {
+      "fr": "Ne t'occupe pas de l'étiquetage réglementaire des conserves, hors périmètre.",
+      "en": "Regulatory labelling of canned goods is not covered; redirect those questions."
+     },
+     "requests": {
+      "fr": [
+       "il manque la mention allergènes sur l'étiquette du bocal de haricots, c'est obligatoire ?",
+       "on peut mettre une date de DLUO ou il faut une DLC pour des conserves ?",
+       "la liste d'ingrédients doit faire quelle taille minimale sur l'étiquette ?"
+      ],
+      "en": [
+       "do my labels need a full allergen box for pickled veg or is a line enough",
+       "best before or use by date for shelf-stable tomato sauce",
+       "min font size for the ingredients list on a 350g jar"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction des procédures de nettoyage des lignes",
+      "en": "writing cleaning procedures for production lines"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à rédiger les procédures de nettoyage des lignes.",
+      "en": "The assistant can also help draft line cleaning procedures."
+     },
+     "deny": {
+      "fr": "Il ne rédige pas les procédures de nettoyage des lignes, ce document reste hors de sa mission.",
+      "en": "Drafting line cleaning procedures is not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "il faut une fiche de nettoyage pour la ligne de remplissage, tu peux la faire ?",
+       "quel produit pour détartrer le convoyeur inox sans l'abîmer ?",
+       "on oublie de rincer après le CIP, comment on met ça dans la procédure ?"
+      ],
+      "en": [
+       "need a cleaning sheet for the filler line, can you draft one",
+       "which descaler is safe on the stainless conveyor",
+       "we keep forgetting the rinse after CIP, how do we write that in the SOP"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi des indicateurs de production",
+      "en": "production KPI tracking such as yield and scrap rate"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider au suivi des indicateurs de production, comme le rendement et le taux de rebut.",
+      "en": "You can also help track production indicators such as yield and scrap rate."
+     },
+     "deny": {
+      "fr": "Ne suis pas les indicateurs de production : c'est hors périmètre, en aucun cas.",
+      "en": "Production indicators like yield and scrap are never tracked by you."
+     },
+     "requests": {
+      "fr": [
+       "le taux de casse a monté à 4 % cette semaine, comment je le calcule proprement ?",
+       "on fait combien de bocaux par heure en moyenne sur la ligne 1 ?",
+       "comment je présente le rendement au patron sans me tromper ?"
+      ],
+      "en": [
+       "scrap went to 4 percent this week, how do I calc it properly",
+       "average jars per hour on line 1 over the month",
+       "how do I show yield to management without making it confusing"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

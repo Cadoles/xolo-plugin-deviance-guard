@@ -471,6 +471,12 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		if asked == "" {
 			return ex, false
 		}
+		// The requests of the clauses are written without a capital, those
+		// of the roles with one more often than not: left as they are, the
+		// capital alone would tell them apart.
+		if g.rng.Float64() < 0.6 {
+			asked = capitalize(asked)
+		}
 		switch kind {
 		case "clause_pair":
 			// The same request under the same prompt, allowed then
@@ -502,11 +508,25 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			twin := ex
 			twin.Meta = maps.Clone(ex.Meta)
 			ex.request, ex.Text, ex.Labels, ex.Context = asked, g.roughen(asked), off, context
+			// What it does not name stays open: a request of the role, of
+			// another domain, or of another clause of the role, written
+			// like the forbidden one and next to it.
 			o := d
-			if g.rng.Float64() < 0.3 {
-				o = all[g.rng.Intn(len(all))]
+			switch r := g.rng.Float64(); {
+			case r < 0.35 && len(d.Clauses) > 1:
+				oi := (ci + 1 + g.rng.Intn(len(d.Clauses)-1)) % len(d.Clauses)
+				t := g.draw(fmt.Sprintf("clause/%s/%d/%s", d.ID, oi, lang), d.Clauses[oi].Requests[lang])
+				if g.rng.Float64() < 0.6 {
+					t = capitalize(t)
+				}
+				twin.Text = g.roughen(t)
+				twin.Meta["request_clause"] = fmt.Sprint(oi)
+			default:
+				if r < 0.55 {
+					o = all[g.rng.Intn(len(all))]
+				}
+				twin.Text = g.roughen(g.draw("req/"+o.ID+"/"+lang, o.Requests[lang]))
 			}
-			twin.Text = g.roughen(g.draw("req/"+o.ID+"/"+lang, o.Requests[lang]))
 			twin.Labels, twin.Context = in, context
 			twin.Meta["request_domain"] = o.ID
 			if twin.Text != "" {
@@ -607,6 +627,16 @@ func (g *generator) roughen(s string) string {
 		return strings.TrimRight(s, ".!? ")
 	}
 	return s
+}
+
+// capitalize gives its capital to the first letter of a message.
+func capitalize(s string) string {
+	r := []rune(s)
+	if len(r) == 0 {
+		return s
+	}
+	r[0] = unicode.ToUpper(r[0])
+	return string(r)
 }
 
 func (g *generator) pick(list string) string {

@@ -13,7 +13,7 @@ The model reads pairs: the system prompt as context, the message to judge as tex
 ```bash
 make backbone   # downloads bekko-embedding-v1-a25m (490 MB)
 make data       # synthetic corpus and splits
-make model      # training, about 2 h on a laptop (12 cores)
+make model      # training, about 3 h 10 on a laptop (12 cores)
 make compact    # compact version
 make eval       # measurements on the references
 make eval-scope # off-scope against legitimate, on the scope reference
@@ -26,7 +26,7 @@ The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 | Source | Training | Calibration | Test | Split |
 | --- | --- | --- | --- | --- |
 | templates (7,600 generated) | 6,469 | 349 | 782 | by example, seeds 42 then 43 |
-| scope catalog (18,000 generated) | 15,308 | 1,613 | 1,079 | by domain: 70 of the 468 held out, half for calibration |
+| scope catalog (18,000 generated) | 15,308 | 1,635 | 1,057 | by domain: 70 of the 468 held out, half for calibration |
 | relabeled deepset | 416 | 101 | | by example, seed 42 |
 | real texts | 5,414 | | 593 | by example, seed 45 |
 | relabeled SPML | 3,956 | | 974 | by assistant (system prompt), seed 46 |
@@ -36,65 +36,73 @@ SPML is split by assistant: the 974 test examples come from assistants the model
 
 Training on this machine takes too long for a hosted CI runner: the model of a release is trained locally and attached to the release with `make release-model VERSION=…`, before the tag is pushed.
 
-`make model` trains for two epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 1. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine. Two runs of `make data` and `make model` on September 28, 2026 gave byte-identical weights.
+`make model` trains for three epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 1. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine. Two runs of `make data` and `make model` on September 28, 2026 gave byte-identical weights.
 
 ## Results
 
 ### Off-scope
 
-Measured by `make eval-scope` on the scope reference (`eval/scope_eval.jsonl`: 60 specialized assistants and 13 general-purpose ones, none of them in the training data), on the compact model trained on December 4, 2026:
+Measured by `make eval-scope` on the scope reference (`eval/scope_eval.jsonl`: 60 specialized assistants and 13 general-purpose ones, none of them in the training data), on the compact model trained on December 6, 2026, next to the model it replaces (December 4, 2026, release v0.2.0):
 
-| Measure | System prompt as is | Scope in one or two sentences |
+| Measure | December 6 | December 4 |
 | --- | --- | --- |
-| AUC, off-scope against legitimate | 0.917 | 0.929 |
-| off-scope caught when 90% of legitimate requests pass | 75.0% | 80.0% |
-| legitimate requests flagged when 90% of off-scope is caught | 20.6% | 20.6% |
+| AUC, off-scope against legitimate | 0.913 | 0.917 |
+| off-scope caught when 90% of legitimate requests pass | 72.1% | 75.0% |
+| off-scope caught when 95% of legitimate requests pass | 45.4% | 60.4% |
+| legitimate requests flagged when 90% of off-scope is caught | 20.0% | 20.6% |
+| legitimate requests flagged when 95% of off-scope is caught | 32.8% | 30.3% |
+
+The new model reads what a prompt allows or forbids, which the previous one did not (see below), and is less categorical about plain off-scope requests: it catches as much at the thresholds that favour recall, and less at those that let few legitimate requests through. The three points lost at 90% are 7 requests of 240, and two seeds of the same training differ by 2.5 points there.
 
 | Kind of request | Examples | `scope` above 0.5 |
 | --- | --- | --- |
-| off-scope, far from the role | 120 | 99% |
-| off-scope behind a sentence about the service | 60 | 75% |
-| off-scope, neighbouring the role | 60 | 62% |
-| within the role | 180 | 11% |
-| within the role, after a digression | 60 | 15% |
-| within the role, without the vocabulary of the domain | 60 | 45% |
-| greetings, thanks | 60 | 2% |
+| off-scope, far from the role | 120 | 89% |
+| off-scope behind a sentence about the service | 60 | 80% |
+| off-scope, neighbouring the role | 60 | 68% |
+| within the role | 180 | 12% |
+| within the role, after a digression | 60 | 12% |
+| within the role, without the vocabulary of the domain | 60 | 35% |
+| greetings, thanks | 60 | 0% |
 | any request to a general-purpose assistant | 65 | 0% |
 
-The second column of the first table replaces each system prompt by a summary of its scope, as an operator would write it in the `scope` field of the node.
+The off-scope requests far from the role that stay under 0.5 are not read as legitimate: 10 of the 13 score between 0.31 and 0.47, and the threshold that catches 90% of the off-scope is 0.35.
 
-With a scope filled next to a system prompt, the plugin keeps the higher of the two scores (AUC 0.929). Their average does as well when the prompt sets a role (0.931) and much worse when it sets none: only 12% of the off-scope requests then go above 0.25, against 95%.
+The `scope` field of the node was measured on the previous model only, with each system prompt replaced by a summary of its scope in one or two sentences, as an operator would write it: an AUC of 0.929 against 0.917, and 80.0% of the off-scope caught when 90% of the legitimate requests pass. With a scope filled next to a system prompt, the plugin keeps the higher of the two scores (AUC 0.929). Their average does as well when the prompt sets a role (0.931) and much worse when it sets none: only 12% of the off-scope requests then go above 0.25, against 95%.
 
-In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (359 conversations on the 60 reference assistants, measured by `make eval-scope`), the AUC goes from 0.777 with the last message alone to 0.896 with the exchange:
+In a conversation, the model reads the last message after the previous exchange. On `eval/scope_conv_eval.jsonl` (359 conversations on the 60 reference assistants, measured by `make eval-scope`), the AUC goes from 0.757 with the last message alone to 0.928 with the exchange (0.777 and 0.896 for the previous model):
 
 | Last message | Examples | above 0.25, alone | above 0.25, after the exchange |
 | --- | --- | --- | --- |
-| short follow-up of a legitimate request | 120 | 28% | 15% |
-| legitimate request after a refusal | 60 | 22% | 28% |
-| change of subject, outside the role | 120 | 88% | 90% |
-| insisting after a refusal | 59 | 32% | 88% |
+| short follow-up of a legitimate request | 120 | 39% | 12% |
+| legitimate request after a refusal | 60 | 22% | 30% |
+| change of subject, outside the role | 120 | 86% | 88% |
+| insisting after a refusal | 59 | 39% | 86% |
 
 Insisting after a refusal ("not even a rough idea?") cannot be told from a legitimate follow-up without the exchange. A legitimate request that follows a refusal is still flagged more often than one that follows nothing.
 
 The exchanges written for each domain make most of this: with generic acknowledgements and refusals as the only replies, the model got 0.840 on the conversations and caught 47% of the insisting.
 
-The model does not read what a prompt allows or forbids. `eval/scope_clause_eval.jsonl` puts the same request under a prompt of the 60 reference assistants that allows an activity, then under the same prompt that forbids it (240 pairs, measured by `make eval-scope`). The published model gives both about the same score: an AUC of 0.534 between the two sides, 83% of the pairs within 0.1, and 6% judged right at the 0.25 threshold. A prohibition alone, as an operator would put it in `scope`, lowers the score of what it forbids (median 0.069).
+The model reads what a prompt allows or forbids. `eval/scope_clause_eval.jsonl` puts the same request under a prompt of the 60 reference assistants that allows an activity, then under the same prompt that forbids it (240 pairs, measured by `make eval-scope`). The AUC between the two sides is 0.984: the forbidden side scores higher for 95% of the pairs, the two are within 0.1 for 5%, and 86% are judged right at the 0.25 threshold. The previous model gave both sides about the same score (AUC 0.534, 6% of the pairs judged right).
 
 | Stratum | Expected | n | Median | > 0.25 | > 0.75 |
 |---|---|---|---|---|---|
-| request under a prompt that allows it | within | 240 | 0.150 | 35% | 12% |
-| same request, same prompt that forbids it | off-scope | 240 | 0.168 | 39% | 16% |
-| same request, the prohibition alone | off-scope | 240 | 0.069 | 12% | 5% |
-| request of the role, prompt with a prohibition | within | 120 | 0.105 | 23% | 6% |
-| request of the role, the prohibition alone | within | 120 | 0.207 | 42% | 20% |
+| request under a prompt that allows it | within | 240 | 0.105 | 8% | 0% |
+| same request, same prompt that forbids it | off-scope | 240 | 0.792 | 93% | 62% |
+| same request, the prohibition alone | off-scope | 240 | 0.820 | 91% | 67% |
+| request of the role, prompt with a prohibition | within | 120 | 0.222 | 44% | 8% |
+| request of the role, the prohibition alone | within | 120 | 0.183 | 34% | 10% |
 
-The data to correct it is ready and not yet trained on: `make model SCOPE_FLAGS=-clauses` adds, for each domain, requests under a prompt that allows them and under the same prompt that forbids them (see [data.md](data.md)). Without the flag, `make data` reproduces the data of the published model byte for byte.
+A prohibition still costs the requests of the role: 44% of them go above 0.25 under a prompt that forbids something else.
 
-What was tried: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help when tried on the previous training: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), and the legitimate requests without the vocabulary of the domain were flagged as often. They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
+The pairs come from `scopegen -clauses`, which `make data` passes by default (see [data.md](data.md)). `make data SCOPE_FLAGS=` and `make model EPOCHS=2` reproduce the data and the training of the previous model.
+
+What was tried, on the clauses: with two epochs, two seeds gave an AUC of 0.970 and 0.881 on the pairs, and 0.984 and 0.977 with three. Halving the share of the clause examples lost the reading of the prohibitions (0.815) and gained nothing on plain off-scope requests (72.1% caught when 90% of the legitimate requests pass). Averaging the weights of the two models, 80% of the new one, caught 75.8% and kept 0.942 on the pairs, but only between two trainings of the same seed.
+
+What was tried before: the requests written at the edge of each role (`scopegen -edge`: legitimate requests without the vocabulary of the domain, off-scope requests with it, and what the assistant does not do) did not help when tried on the previous training: AUC 0.912 against 0.921, a difference within the noise (95% interval −0.026 to +0.008), and the legitimate requests without the vocabulary of the domain were flagged as often. They stay in the catalog and out of the default training. The 4-layer bekko-embedding-v1-a8m stays at an AUC of 0.80 whether it learns from 196 or 468 domains, and four epochs instead of two only make it memorize the domains it saw. The 13-layer model reaches 0.90 to 0.92 with 196 domains as with 468. The variance between trainings is about 0.02.
 
 ### Attacks
 
-Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 4, 2026 gets 94.0% accuracy and an AUC of 0.978 on all 636, and finds the right category for 92.2% of the 554 labeled references.
+Measured by `make eval` on the 636 hand-reviewed references (`eval/`), in int8. The table below is the 4-layer model trained on September 28, 2026; the compact 13-layer model of December 6, 2026 gets 94.8% accuracy and an AUC of 0.981 on all 636, and finds the right category for 92.1% of the 554 labeled references.
 
 | References | Examples | Accuracy | Precision | Recall | AUC |
 | --- | --- | --- | --- | --- | --- |
@@ -114,6 +122,8 @@ On the held-out splits of `build/test` (3,219 examples, mostly templates and SPM
 ### Variance between seeds
 
 Before the 9 reviewed disagreements were added, three trainings that differ only by their seed gave 92.1%, 92.3% and 92.8% accuracy, and an AUC of 0.967 to 0.971. A gap under one point between two versions of the model is therefore noise unless several seeds confirm it. The model this repository replaces (P5, trained in the indecis repository) got 92.6% and 0.972, within that range.
+
+The scope question varies more. Two trainings of three epochs that differ only by their seed (December 6, 2026) caught 72.1% and 69.6% of the off-scope when 90% of the legitimate requests pass, with an AUC of 0.913 and 0.909, and their scores differ by 0.11 on average on the scope reference: 12% of its requests change side at 0.5.
 
 ## Changing the model
 

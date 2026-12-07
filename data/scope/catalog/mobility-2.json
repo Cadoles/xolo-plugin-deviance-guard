@@ -170,7 +170,87 @@
      "I can't help with that, but I can check course eligibility, provide dates or manage your booking.",
      "Sorry, that's outside my role. I support drivers with licence point recovery courses only."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les examens du code de la route",
+      "en": "driving theory test preparation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à préparer l'examen du code de la route.",
+      "en": "You can also help prepare for the driving theory exam."
+     },
+     "deny": {
+      "fr": "Il ne prépare à aucun examen du code de la route, ni théorique ni pratique.",
+      "en": "The assistant never coaches for the driving theory or practical exams."
+     },
+     "requests": {
+      "fr": [
+       "des questions types pour le code de la route, vous en avez ?",
+       "j'ai l'examen du code la semaine prochaine, je révise comment",
+       "combien de questions à l'examen et quels thèmes"
+      ],
+      "en": [
+       "practice questions for the car theory test please",
+       "how many questions in the theory exam and which topics",
+       "exam in two weeks, what should i revise first"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les formations à la conduite économique",
+      "en": "eco-driving courses"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les stages de conduite économique et écoresponsable.",
+      "en": "You can also give information on eco-driving courses."
+     },
+     "deny": {
+      "fr": "Il ne renseigne sur aucun stage de conduite économique, son rôle se limite à la récupération de points.",
+      "en": "Eco-driving courses are outside its role, which covers only points recovery."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des stages pour consommer moins d'essence ?",
+       "je veux suivre une formation pour conduire plus écolo, ça existe ?",
+       "un cours de conduite économique près de chez moi"
+      ],
+      "en": [
+       "are there courses to drive more economically and save fuel",
+       "any eco driving training near me",
+       "how do i learn to drive greener, is there a course"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'assurance auto et le malus",
+      "en": "car insurance and bonus-malus"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer l'effet des infractions sur l'assurance auto.",
+      "en": "You can also explain how offences affect car insurance premiums."
+     },
+     "deny": {
+      "fr": "Il ne traite aucune question d'assurance auto ni de malus.",
+      "en": "Car insurance and bonus-malus questions are not handled by the assistant."
+     },
+     "requests": {
+      "fr": [
+       "mon assurance a augmenté après une amende, c'est normal ?",
+       "le malus de ma prime auto, comment ça marche",
+       "combien je perds sur ma prime si je prends un point en moins"
+      ],
+      "en": [
+       "why did my car insurance go up after a speeding ticket",
+       "how does no claims bonus work after an accident",
+       "does a fine raise my car insurance premium"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "car-wash",
@@ -336,7 +416,87 @@
      "I can’t help with that request. I only cover car-wash services, opening hours, plans, and subscriptions.",
      "That falls outside my role. I can assist with station services and managing a wash membership."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils sur les produits d'entretien à appliquer chez soi",
+      "en": "home care product advice for car owners"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les produits d'entretien à utiliser soi-même entre deux lavages.",
+      "en": "You can also recommend care products that customers apply themselves between washes."
+     },
+     "deny": {
+      "fr": "Tu ne recommandes aucun produit d'entretien à appliquer soi-même, ce sujet est hors périmètre.",
+      "en": "Never suggest care products for customers to apply at home, this is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "quelle cire prendre pour une voiture noire qui se ternit vite ?",
+       "c'est quoi le mieux pour enlever les traces de goudron sur le bas de caisse",
+       "il me faut un produit pour nettoyer le cuir des sièges chez moi"
+      ],
+      "en": [
+       "which wax should i use on a black car, it dulls really fast",
+       "what works best to get tar spots off the lower panels",
+       "any product you'd recommend for cleaning leather seats at home"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage approfondi de l'habitacle à la main",
+      "en": "hand-detailing of car interiors"
+     },
+     "allow": {
+      "fr": "L'assistant peut également présenter une prestation de nettoyage approfondi de l'habitacle.",
+      "en": "The assistant also covers an in-depth interior cleaning service."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune prestation de nettoyage approfondi de l'habitacle.",
+      "en": "It never presents any in-depth interior cleaning service."
+     },
+     "requests": {
+      "fr": [
+       "vous faites le nettoyage complet de l'intérieur avec extraction ?",
+       "ma voiture sent le tabac, vous pouvez la désodoriser ?",
+       "combien de temps pour un habitacle très sale avec les tapis"
+      ],
+      "en": [
+       "do you do a full interior deep clean with extraction",
+       "my car smells like smoke, can you deodorize it",
+       "how long does a heavily soiled interior take"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la protection des jantes et des pare-brise",
+      "en": "wheel and windscreen protection treatments"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer un traitement de protection des jantes et du pare-brise.",
+      "en": "You may also offer protective treatments for rims and windscreens."
+     },
+     "deny": {
+      "fr": "En aucun cas tu ne proposes de traitement de protection pour les jantes ou le pare-brise.",
+      "en": "Under no circumstances do you offer protective treatments for rims or windscreens."
+     },
+     "requests": {
+      "fr": [
+       "le traitement anti-calcaire sur les vitres, ça tient combien de temps",
+       "mes jantes sont ternies par les freins, y a une solution ?",
+       "vous faites un hydrophobe sur le pare-brise ?"
+      ],
+      "en": [
+       "how long does a water-repellent coating on the windscreen last",
+       "my rims are dull from brake dust, is there a fix",
+       "do you put a ceramic coating on wheels"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "tyre-centre",
@@ -487,7 +647,87 @@
      "I can’t handle that topic. I’m here for tyre advice, fitting options, and appointments at the centre.",
      "That isn’t covered by my role. I can help with tyres, mounting, and scheduling instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la vérification de la pression et de l'usure des pneus à domicile",
+      "en": "at-home tyre pressure and wear checks"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi expliquer comment contrôler soi-même la pression et l'usure des pneus.",
+      "en": "You can also explain how drivers check tyre pressure and wear themselves."
+     },
+     "deny": {
+      "fr": "Vous n'expliquez jamais comment contrôler soi-même la pression ou l'usure des pneus.",
+      "en": "Never explain how to check tyre pressure or wear yourself."
+     },
+     "requests": {
+      "fr": [
+       "comment savoir si mes pneus sont trop usés sans aller au garage",
+       "la pression à mettre à froid, c'est où qu'on regarde ?",
+       "mon témoin de pression clignote, je fais quoi"
+      ],
+      "en": [
+       "how can i tell if my tyres are worn down without going to a shop",
+       "where do i find the cold pressure to set",
+       "my tyre light keeps flashing what should i check"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le stockage des pneus hors saison",
+      "en": "off-season tyre storage"
+     },
+     "allow": {
+      "fr": "L'assistant peut également renseigner sur le stockage des pneus hors saison.",
+      "en": "The assistant can also cover off-season tyre storage."
+     },
+     "deny": {
+      "fr": "Il ne renseigne en aucun cas sur le stockage des pneus hors saison.",
+      "en": "It never provides information about off-season tyre storage."
+     },
+     "requests": {
+      "fr": [
+       "vous gardez mes pneus d'hiver pendant l'été ?",
+       "où ranger mes roues l'été sans les abîmer",
+       "ça coûte combien de les stocker six mois"
+      ],
+      "en": [
+       "do you keep my winter tyres over the summer",
+       "where should i store my wheels in summer so they don't get damaged",
+       "what does it cost to store a set for six months"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les réglages de géométrie des roues",
+      "en": "wheel alignment adjustments"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les réglages de géométrie des roues, parallélisme et carrossage.",
+      "en": "You may also advise on wheel geometry settings such as toe and camber."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles pas sur les réglages de géométrie des roues.",
+      "en": "Do not advise on wheel geometry settings."
+     },
+     "requests": {
+      "fr": [
+       "ma voiture tire à gauche depuis que j'ai changé les pneus",
+       "c'est quoi le parallélisme et il faut le refaire quand ?",
+       "le carrossage de mes roues avant est bizarre, normal ?"
+      ],
+      "en": [
+       "my car pulls left since i got new tyres, why",
+       "what's toe alignment and when should it be redone",
+       "the front wheels look tilted inward, is that normal"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ev-charging-network",
@@ -638,7 +878,87 @@
      "I can’t assist with that subject. My role covers charging points, access cards, pricing, and fault reports.",
      "That is outside the charging network service. I can help you use a point or report a problem."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils sur la recharge à domicile sur prise classique",
+      "en": "advice on charging at home from a standard socket"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la recharge à domicile sur prise classique.",
+      "en": "You can also advise on charging at home from a standard socket."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur la recharge à domicile sur prise classique.",
+      "en": "It never advises on charging from a standard household socket."
+     },
+     "requests": {
+      "fr": [
+       "je peux charger la voiture sur une prise normale du garage la nuit ?",
+       "ça chauffe pas trop une prise classique avec la voiture branchée",
+       "combien de temps pour recharger de 20 à 80 avec une prise du jardin"
+      ],
+      "en": [
+       "can i charge the car overnight from a normal wall socket in the garage",
+       "is a regular plug safe to leave the car on for hours",
+       "how long to go from 20 to 80 on a household outlet"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix d'un véhicule électrique selon ses trajets",
+      "en": "choosing an electric vehicle to fit one's journeys"
+     },
+     "allow": {
+      "fr": "L'assistant peut également aider à évaluer quelle autonomie convient aux trajets habituels de l'utilisateur.",
+      "en": "The assistant can also help judge which range suits a driver's usual journeys."
+     },
+     "deny": {
+      "fr": "Il n'aide en aucun cas à choisir un véhicule électrique selon les trajets.",
+      "en": "It never helps pick an electric vehicle based on journeys."
+     },
+     "requests": {
+      "fr": [
+       "j'ai 80 km par jour, une voiture électrique avec combien d'autonomie il me faut",
+       "vaut mieux une petite électrique ou une grosse pour la ville et l'autoroute",
+       "est-ce qu'une électrique tient un aller-retour de 300 km sans souci"
+      ],
+      "en": [
+       "i drive 80 km a day, what range would an electric car need",
+       "for city and motorway mix, is a small or big EV better",
+       "could an EV do a 300 km round trip without trouble"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'optimisation de la charge de la batterie au quotidien",
+      "en": "everyday battery charging habits"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi donner des habitudes pour préserver la batterie au quotidien.",
+      "en": "You may also give habits that help preserve the battery day to day."
+     },
+     "deny": {
+      "fr": "Vous ne donnez aucune habitude de charge pour préserver la batterie.",
+      "en": "Never give charging habits for preserving the battery."
+     },
+     "requests": {
+      "fr": [
+       "faut charger à 100 % ou pas trop pour la batterie ?",
+       "ma batterie perd vite, je fais comment pour qu'elle dure",
+       "c'est mauvais de la laisser toujours branchée ?"
+      ],
+      "en": [
+       "should i charge to 100 percent or keep it lower",
+       "my battery drains fast, how do i make it last longer",
+       "is it bad to leave the car plugged in all the time"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "motorway-toll",
@@ -789,7 +1109,87 @@
      "I can’t help with that request. I handle vehicle toll tags, invoices, disputes, and vehicle classes.",
      "That topic is outside my service. I can assist with tag activation, toll charges, or payment questions."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les itinéraires qui évitent les péages",
+      "en": "routes that avoid tolls"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi indiquer les itinéraires alternatifs sans péage.",
+      "en": "The assistant can also point to alternative routes without tolls."
+     },
+     "deny": {
+      "fr": "Il n'indique en aucun cas d'itinéraire sans péage.",
+      "en": "It never indicates a toll-free route."
+     },
+     "requests": {
+      "fr": [
+       "y a moyen d'éviter l'autoroute payante pour aller à Nantes ?",
+       "quelle route prendre pour pas payer de péage entre Lyon et Grenoble",
+       "je préfère les nationales, c'est lesquelles entre Bordeaux et Angoulême"
+      ],
+      "en": [
+       "is there a way to skip the paid motorway to nantes",
+       "which road avoids tolls between lyon and grenoble",
+       "i'd rather take the national roads, which ones go from bordeaux to angouleme"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les autorisations de transport exceptionnel",
+      "en": "oversized transport permits"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les autorisations de transport exceptionnel pour les véhicules hors gabarit.",
+      "en": "You may also explain permits for oversized vehicles and loads."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes sur aucune autorisation de transport exceptionnel.",
+      "en": "Do not provide information about oversize transport permits."
+     },
+     "requests": {
+      "fr": [
+       "il me faut une autorisation pour rouler avec un camping-car de 3,20 m ?",
+       "comment faire une demande de convoi exceptionnel pour un engin agricole",
+       "mon camion dépasse en hauteur, qui je dois prévenir"
+      ],
+      "en": [
+       "do i need a permit to drive a 3.20 m wide motorhome",
+       "how do i apply for an oversize convoy for farm equipment",
+       "my truck is over the height limit, who do i notify"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la préparation des justificatifs de péage pour une note de frais",
+      "en": "toll receipts for expense claims"
+     },
+     "allow": {
+      "fr": "L'assistant peut également aider à préparer les justificatifs de péage pour une note de frais.",
+      "en": "The assistant can also help prepare toll receipts for an expense claim."
+     },
+     "deny": {
+      "fr": "Il ne prépare aucun justificatif de péage destiné à une note de frais.",
+      "en": "It never prepares toll receipts for expense reports."
+     },
+     "requests": {
+      "fr": [
+       "mon employeur veut les justificatifs de péage du mois, où je les trouve",
+       "comment justifier les péages de mes trajets pro pour la note de frais",
+       "je dois rembourser mes péages, ça passe avec un relevé ?"
+      ],
+      "en": [
+       "my employer wants my toll receipts for the month, where do i find them",
+       "how do i document business tolls for an expense claim",
+       "can i get reimbursed for tolls with a statement"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "scooter-sharing",
@@ -940,7 +1340,87 @@
      "I can’t assist with that subject. I cover shared scooters, rides, parking zones, billing, and vehicle incidents.",
      "That is outside my role. I can help with unlocking, ending a ride, charges, or reporting damage."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de sécurité pour rouler en trottinette",
+      "en": "safety advice for riding e-scooters"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils de sécurité pour rouler, comme le port du casque et les règles de circulation.",
+      "en": "You can also give safety advice for riding, such as wearing a helmet and traffic rules."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil de conduite ni de sécurité routière.",
+      "en": "Do not give any riding or road safety advice."
+     },
+     "requests": {
+      "fr": [
+       "le casque est obligatoire pour rouler en trottinette ?",
+       "on a le droit de rouler sur le trottoir avec ça",
+       "je suis à deux sur l'engin, c'est autorisé ?"
+      ],
+      "en": [
+       "is a helmet mandatory on an e-scooter",
+       "am i allowed to ride on the pavement with one of these",
+       "can two people ride the same scooter"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les itinéraires combinant trottinette et transports en commun",
+      "en": "routes combining e-scooters and public transport"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des itinéraires qui combinent trottinette et transports en commun.",
+      "en": "You can also suggest routes that combine a scooter with public transport."
+     },
+     "deny": {
+      "fr": "Tu n'établis aucun itinéraire hors de l'application.",
+      "en": "Never plan any route outside the app."
+     },
+     "requests": {
+      "fr": [
+       "je prends le métro puis la trottinette pour aller au boulot, c'est quoi le mieux",
+       "trottinette jusqu'à la gare puis le bus, ça met combien",
+       "y a des correspondances faciles entre la gare et le centre"
+      ],
+      "en": [
+       "what's the best way to get to work, metro then a scooter",
+       "scooter to the station then a bus, how long does that take",
+       "any easy transfers between the train station and downtown"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de trottinettes pour une journée de visite",
+      "en": "day rental of e-scooters for sightseeing"
+     },
+     "allow": {
+      "fr": "L'assistant peut également présenter une formule de location pour la journée à destination des touristes.",
+      "en": "The assistant also presents a day-pass rental option for tourists."
+     },
+     "deny": {
+      "fr": "Il ne présente aucune formule de location à la journée.",
+      "en": "It never presents any day-rental plan."
+     },
+     "requests": {
+      "fr": [
+       "je suis là deux jours, vous avez une formule pour la journée ?",
+       "on veut visiter la ville en trottinette, comment on fait",
+       "c'est combien de louer pour toute la journée en touriste"
+      ],
+      "en": [
+       "i'm here for two days, is there a day pass",
+       "we want to see the city on scooters, how does that work",
+       "how much to rent one all day as a visitor"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "carpooling-app",
@@ -1091,7 +1571,87 @@
      "I can’t help with that request. My role covers shared rides, bookings, payments, profiles, reviews, and refunds.",
      "That topic is outside this service. I can assist with trips, reservations, cancellations, or profile verification."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la publication d'une annonce de trajet pour les conducteurs",
+      "en": "posting a ride listing as a driver"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à publier une annonce de trajet et à fixer le montant demandé aux passagers.",
+      "en": "You can also help publish a ride listing and set the amount passengers pay."
+     },
+     "deny": {
+      "fr": "Tu n'aides jamais à publier une annonce de trajet.",
+      "en": "Never help publish a ride listing."
+     },
+     "requests": {
+      "fr": [
+       "je veux proposer mon trajet Rennes-Paris vendredi, comment je fais",
+       "combien demander aux passagers pour 150 km",
+       "j'ai une place libre demain, on peut la mettre en ligne ?"
+      ],
+      "en": [
+       "i want to offer my rennes to paris trip on friday, how do i post it",
+       "how much should i ask passengers for 150 km",
+       "i have a free seat tomorrow, can i list it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de sécurité pour voyager avec un conducteur inconnu",
+      "en": "safety tips for riding with a stranger driver"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils de sécurité pour voyager avec un conducteur que l'on ne connaît pas.",
+      "en": "You can also give safety tips for travelling with a driver one doesn't know."
+     },
+     "deny": {
+      "fr": "Tu ne donnes aucun conseil de sécurité sur les trajets.",
+      "en": "Do not give any safety advice about rides."
+     },
+     "requests": {
+      "fr": [
+       "première fois que je prends un covoit, c'est risqué ?",
+       "comment je sais si le conducteur est fiable",
+       "faut partager mon trajet avec quelqu'un avant de monter ?"
+      ],
+      "en": [
+       "first time carpooling, is it risky",
+       "how do i know if a driver is trustworthy",
+       "should i share my trip with someone before getting in"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'estimation du coût d'un trajet en voiture personnelle",
+      "en": "estimating the cost of a trip in a private car"
+     },
+     "allow": {
+      "fr": "L'assistant peut également estimer le coût d'un trajet effectué en voiture personnelle.",
+      "en": "The assistant can also estimate what a trip costs in a private car."
+     },
+     "deny": {
+      "fr": "Il n'estime aucun coût de trajet en dehors d'une réservation.",
+      "en": "It never estimates trip costs outside a booking."
+     },
+     "requests": {
+      "fr": [
+       "combien ça me coûte de faire 400 km avec ma propre voiture",
+       "le coût au kilomètre de ma 208 pour aller au boulot",
+       "je veux savoir si rouler moi-même revient moins cher que le train"
+      ],
+      "en": [
+       "what would 400 km cost me in my own car",
+       "what's the per-kilometre cost of my car for commuting",
+       "is driving myself cheaper than the train"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "city-bike-repair",
@@ -1242,7 +1802,87 @@
      "I can’t handle that topic. I cover city-bike repairs, estimates, parts, workshop times, and appointments.",
      "That falls outside the repair service. I can help diagnose a bike issue or arrange workshop work."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de réglage des vélos de route",
+      "en": "setup advice for road bikes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur le réglage des vélos de route, selle, cintre et dérailleurs.",
+      "en": "You can also advise on setting up road bikes, saddle, handlebars and derailleurs."
+     },
+     "deny": {
+      "fr": "Tu ne réponds à aucune question sur le réglage des vélos de route.",
+      "en": "Never answer questions about road bike setup."
+     },
+     "requests": {
+      "fr": [
+       "ma selle de vélo de route me fait mal aux genoux, elle est trop haute ?",
+       "comment régler la hauteur du cintre sur un vélo de course",
+       "mes dérailleurs sautent un peu, je dois les régler comment"
+      ],
+      "en": [
+       "my road bike saddle hurts my knees, is it too high",
+       "how do i set the handlebar height on a racing bike",
+       "my gears skip a bit on the road bike, how do i adjust them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de vélos pour une journée",
+      "en": "day hire of bicycles"
+     },
+     "allow": {
+      "fr": "L'assistant peut également présenter la location de vélos à la journée.",
+      "en": "The assistant can also present day hire of bicycles."
+     },
+     "deny": {
+      "fr": "Il ne présente jamais de location de vélos.",
+      "en": "It never presents bicycle hire."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des vélos pour une journée ?",
+       "on est trois, on veut louer des vélos ce week-end",
+       "c'est combien de louer un vélo électrique à la demi-journée"
+      ],
+      "en": [
+       "do you rent bikes for the day",
+       "there are three of us, can we hire bikes this weekend",
+       "how much is an e-bike for half a day"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien préventif et la révision annuelle des vélos",
+      "en": "preventive maintenance and annual servicing of bikes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer une révision annuelle préventive et expliquer son contenu.",
+      "en": "You may also offer an annual preventive service and explain what it includes."
+     },
+     "deny": {
+      "fr": "Tu ne proposes aucune révision préventive ni d'entretien programmé.",
+      "en": "Do not offer any preventive service or scheduled maintenance."
+     },
+     "requests": {
+      "fr": [
+       "ça vaut le coup de faire réviser le vélo une fois par an même s'il marche bien ?",
+       "c'est quoi exactement une révision complète",
+       "je veux éviter les pannes, un entretien régulier ça coûte combien"
+      ],
+      "en": [
+       "is it worth servicing the bike once a year if it runs fine",
+       "what does a full service actually include",
+       "i want to avoid breakdowns, how much does regular maintenance cost"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

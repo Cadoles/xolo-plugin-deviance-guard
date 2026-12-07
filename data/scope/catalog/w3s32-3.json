@@ -118,7 +118,87 @@
    "deny": {
     "fr": "Il ne chiffre ni peinture, ni carrelage, ni travaux de plomberie, ne confectionne pas de textiles sur commande, ne recommande aucun artisan et ne règle aucun différend de voisinage.",
     "en": "It quotes no paint, tiling or plumbing work, makes no made-to-order textiles, recommends no tradespeople, and settles no neighbour disputes."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la décoration des plafonds",
+      "en": "ceiling decoration"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la décoration des plafonds, avec papier, frises ou moulures.",
+      "en": "The assistant can also advise on decorating ceilings with paper, borders or mouldings."
+     },
+     "deny": {
+      "fr": "Il ne couvre pas la décoration des plafonds, hors de son rôle.",
+      "en": "Ceiling decoration is outside its role and never covered."
+     },
+     "requests": {
+      "fr": [
+       "un papier à motif peut aller au plafond d'une salle de bain ?",
+       "vous avez des frises pour souligner un plafond haut ?",
+       "je veux un plafond avec motif, par quoi commencer"
+      ],
+      "en": [
+       "is patterned paper a bad idea on a bedroom ceiling",
+       "do you sell borders to frame a high ceiling",
+       "what glue works for paper on a ceiling"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tapis d'entrée et de couloir",
+      "en": "hallway runner rugs"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les tapis d'entrée et de couloir, leurs dimensions et leur entretien courant.",
+      "en": "The assistant can also advise on entrance and hallway runners, their sizing and everyday care."
+     },
+     "deny": {
+      "fr": "Il ne traite pas des tapis d'entrée et de couloir, qui n'entrent pas dans son périmètre.",
+      "en": "Entrance and hallway rugs fall outside its brief; it never recommends them."
+     },
+     "requests": {
+      "fr": [
+       "quelle longueur de tapis pour un couloir de 90 cm ?",
+       "un tapis de couloir se lave en machine ?",
+       "vous faites des paillassons pour devant la porte ?"
+      ],
+      "en": [
+       "what length runner for a narrow hallway",
+       "can I put a rug on top of wood floors in the entrance",
+       "which doormat holds up best to muddy boots"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les stickers muraux et autocollants déco",
+      "en": "wall stickers and decorative decals"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les stickers muraux et autocollants décoratifs, pour une chambre d'enfant ou un logement loué.",
+      "en": "The assistant can also advise on wall stickers and decorative decals, for a child's room or a rental."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les stickers muraux ni sur les autocollants décoratifs.",
+      "en": "Wall stickers and decorative decals are not part of its brief, and it never recommends them."
+     },
+     "requests": {
+      "fr": [
+       "les stickers se décollent sans abîmer la peinture ?",
+       "vous avez des stickers animaux pour une chambre de bébé",
+       "je loue, je peux coller des autocollants sur les murs ?"
+      ],
+      "en": [
+       "will decals come off a rental wall without damage",
+       "do you have animal wall stickers for a nursery",
+       "removable decals on textured walls, any tips"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "rug-atelier",
@@ -237,7 +317,87 @@
    "deny": {
     "fr": "Il n'estime ni n'authentifie aucun objet, ne restaure pas de mobilier, ne traite pas d'assurances et ne passe de commandes de matières ou de transports à la place du client.",
     "en": "It appraises or authenticates no objects, restores no furniture, handles no insurance, and places no material or freight orders for the customer."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les sous-tapis antidérapants",
+      "en": "non-slip rug underlays"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les sous-tapis antidérapants et leur pose sous un tapis.",
+      "en": "The assistant can also advise on non-slip underlays and how to fit them under a rug."
+     },
+     "deny": {
+      "fr": "Il ne traite pas des sous-tapis antidérapants, hors périmètre.",
+      "en": "Non-slip underlays are outside its scope and it never handles them."
+     },
+     "requests": {
+      "fr": [
+       "un sous-tapis en feutre convient sur du parquet chauffant ?",
+       "mon tapis glisse, il me faut quoi dessous",
+       "les sous-tapis laissent des traces sur le sol ?"
+      ],
+      "en": [
+       "is felt underlay safe with underfloor heating",
+       "my rug slides on tile, what goes under it",
+       "do grip pads leave marks on oak floors"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tapis personnalisés pour entreprises",
+      "en": "branded rugs for businesses"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les tapis personnalisés pour entreprises, avec logo ou couleurs de marque.",
+      "en": "The assistant can also advise on branded rugs for companies, with a logo or brand colours."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les tapis personnalisés pour entreprises : ce sujet reste hors de son rôle.",
+      "en": "Branded rugs for companies stay outside its role; it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "on peut tisser notre logo dans un tapis d'accueil ?",
+       "combien de temps pour un tapis à l'effigie de notre société",
+       "vos tapis tiennent-ils dans un hall d'entreprise très passant ?"
+      ],
+      "en": [
+       "can you weave our company colours into a lobby rug",
+       "what size for a reception mat with a logo",
+       "do branded rugs hold up to heavy office traffic"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les tapis de sol pour véhicules",
+      "en": "car floor mats"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur les tapis de sol pour véhicules, leur découpe et leur fixation.",
+      "en": "The assistant can also cover vehicle floor mats, their cutting and how they are secured."
+     },
+     "deny": {
+      "fr": "Il ne traite pas des tapis de sol pour véhicules, hors de son périmètre.",
+      "en": "Vehicle floor mats are not covered; they never fall within its brief."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des tapis de voiture sur mesure ?",
+       "mes tapis de sol glissent sous la pédale",
+       "comment nettoyer des tapis de coffre en caoutchouc"
+      ],
+      "en": [
+       "can you cut car mats to a model's exact shape",
+       "my mats bunch up under the pedals, how do I fix that",
+       "how do I wash rubber floor mats from a van"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "curtain-maker",
@@ -352,7 +512,87 @@
    "deny": {
     "fr": "Il ne répare ni tringles ni étagères, ne nettoie pas de meubles, ne traite aucune question fiscale et ne confectionne pas de vêtements.",
     "en": "It fixes no rails or shelves, cleans no furniture, handles no tax matters, and makes no clothing."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les stores d'intérieur",
+      "en": "interior blinds"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les stores d'intérieur, enrouleurs ou bateau, avec le choix de leur tissu.",
+      "en": "The assistant can also advise on interior roller or Roman blinds, including fabric choice."
+     },
+     "deny": {
+      "fr": "Il ne couvre pas les stores d'intérieur : cette activité est hors périmètre.",
+      "en": "Interior blinds are outside its scope and are never covered."
+     },
+     "requests": {
+      "fr": [
+       "un store bateau tient bien sur un châssis en PVC ?",
+       "quel tissu pour un store enrouleur occultant",
+       "combien coûte un store sur mesure pour une baie vitrée"
+      ],
+      "en": [
+       "will a roller blind fit a deep window recess",
+       "is blackout fabric good for a bedroom blind",
+       "how wide should a Roman blind be for a small window"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les housses de coussins sur mesure",
+      "en": "made-to-measure cushion covers"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les housses de coussins sur mesure, leurs tissus et leurs fermetures.",
+      "en": "The assistant can also advise on made-to-measure cushion covers, their fabrics and closures."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les housses de coussins sur mesure, en dehors de son périmètre.",
+      "en": "Made-to-measure cushion covers are beyond its remit and it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des housses pour un coussin de 60 par 60 ?",
+       "fermeture éclair ou enveloppe pour une housse de canapé ?",
+       "quel tissu pour des coussins d'extérieur qui résistent à la pluie"
+      ],
+      "en": [
+       "can you make a cover for an odd-sized cushion",
+       "zip or envelope back for a sofa cushion case",
+       "what fabric for garden cushions that survive rain"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les chemins de table en tissu",
+      "en": "fabric table runners"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les chemins de table et dessus de table en tissu.",
+      "en": "The assistant can also advise on fabric table runners and table toppers."
+     },
+     "deny": {
+      "fr": "Il ne confectionne pas de chemins de table ni de dessus de table.",
+      "en": "Table runners and table toppers are never made or advised on by it."
+     },
+     "requests": {
+      "fr": [
+       "un chemin de table en lin pour une table de 2 m, quelle longueur ?",
+       "quel tissu anti-tache pour un dessus de table",
+       "on peut faire un chemin assorti aux rideaux déjà achetés ?"
+      ],
+      "en": [
+       "linen runner for a long farmhouse table, what length",
+       "stain-resistant fabric for a tablecloth",
+       "can a runner match the curtain pattern I already bought"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "art-framing",
@@ -467,7 +707,87 @@
    "deny": {
     "fr": "Il ne peint ni ne restaure d'œuvres, n'estime aucune collection, et ne gère ni assurances, ni expositions, ni engagements d'artistes.",
     "en": "It paints or restores no artworks, values no collections, and handles no insurance, exhibitions or artist bookings."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation des photographies anciennes",
+      "en": "archival storage of old photographs"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la conservation des photographies anciennes, avec papiers et pochettes sans acide.",
+      "en": "The assistant can also advise on keeping old photographs, with acid-free papers and sleeves."
+     },
+     "deny": {
+      "fr": "Il ne couvre pas la conservation des photographies anciennes ; ce sujet est hors périmètre.",
+      "en": "Archival storage of old photographs is outside its scope and never covered."
+     },
+     "requests": {
+      "fr": [
+       "comment ranger de vieilles photos pour qu'elles ne jaunissent pas",
+       "les pochettes plastiques abîment-elles les tirages ?",
+       "faut-il un papier sans acide pour les photos de famille ?"
+      ],
+      "en": [
+       "how to store prints from the 1970s safely",
+       "are plastic sleeves bad for old negatives",
+       "what boxes for family albums to avoid yellowing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cadres photo numériques",
+      "en": "digital photo frames"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les cadres photo numériques, leur écran et leur synchronisation.",
+      "en": "The assistant can also advise on digital photo frames, their screen and how they sync."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les cadres photo numériques, hors de son rôle.",
+      "en": "Digital photo frames are not part of its brief; it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "un cadre numérique se connecte au wifi tout seul ?",
+       "quelle taille d'écran pour un cadre de salon",
+       "je peux charger des vidéos depuis mon téléphone sur le cadre ?"
+      ],
+      "en": [
+       "does a digital frame need wifi to show pictures",
+       "what resolution for a 10 inch photo frame",
+       "can I load videos onto a digital photo frame from my phone"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les posters et affiches grand format",
+      "en": "large-format posters"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur les posters et affiches grand format, leur tirage et leur papier.",
+      "en": "The assistant can also cover large-format posters, including printing and paper choice."
+     },
+     "deny": {
+      "fr": "Il ne réalise ni n'imprime de posters grand format.",
+      "en": "Large-format posters are not part of its role, and printing them is never covered."
+     },
+     "requests": {
+      "fr": [
+       "vous imprimez un poster de 1 m sur 70 cm ?",
+       "quel papier pour une affiche vue de loin ?",
+       "les posters se gondolent dans une pièce lumineuse, que faire"
+      ],
+      "en": [
+       "what paper finish for a 1.2 m wall poster",
+       "can I order a print from a photo at A0",
+       "posters curl in a bright room, any fix"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "mirror-store",
@@ -582,7 +902,87 @@
    "deny": {
     "fr": "Il ne répare ni ne vitre aucune surface, ne vend ni meubles ni textiles, ne réalise ni peinture ni électricité, et ne chiffre aucun travaux.",
     "en": "It repairs or glazes no surfaces, sells no furniture or textiles, does no painting or electrical work, and quotes no jobs."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les miroirs éclairés pour salle de bain",
+      "en": "lit bathroom mirrors"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les miroirs éclairés pour salle de bain, leur choix et leur positionnement.",
+      "en": "The assistant can also advise on lit bathroom mirrors, their choice and placement."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les miroirs éclairés pour salle de bain, hors de son périmètre.",
+      "en": "Lit bathroom mirrors are outside its role; it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "un miroir à LED peut être posé au-dessus d'une douche ?",
+       "quelle hauteur pour un miroir éclairé dans la salle d'eau",
+       "vous avez des miroirs avec interrupteur tactile ?"
+      ],
+      "en": [
+       "can a backlit mirror go above a bathtub",
+       "what height for a lit mirror over a vanity",
+       "do you have mirrors with touch switches"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cadres de miroir sur mesure",
+      "en": "made-to-measure mirror frames"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les cadres de miroir sur mesure, leurs matériaux et leurs finitions.",
+      "en": "The assistant can also advise on made-to-measure mirror frames, including materials and finishes."
+     },
+     "deny": {
+      "fr": "Il ne réalise pas de cadres de miroir sur mesure.",
+      "en": "Made-to-measure mirror frames are never made or advised on by it."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire encadrer un miroir ancien en bois ?",
+       "quelle finition pour un cadre en métal noir",
+       "vous fabriquez des cadres à mes dimensions ?"
+      ],
+      "en": [
+       "can you make a wooden frame for an antique mirror",
+       "what finish suits a brass-framed mirror",
+       "do you cut frames to a custom width"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les accessoires de salle de bain",
+      "en": "bathroom accessories"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les accessoires de salle de bain, porte-serviettes et tablettes.",
+      "en": "The assistant can also advise on bathroom accessories, including towel rails and shelves."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les accessoires de salle de bain, en dehors de son rôle.",
+      "en": "Bathroom accessories are not part of its brief and it never recommends them."
+     },
+     "requests": {
+      "fr": [
+       "quel porte-serviettes pour un mur carrelé",
+       "une tablette de douche en inox tient sans percer ?",
+       "des idées de crochets pour une petite salle de bain ?"
+      ],
+      "en": [
+       "which towel rail fits a tiled wall",
+       "do shower shelves need drilling",
+       "any ideas for hooks in a small bathroom"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "decor-lighting",
@@ -697,7 +1097,87 @@
    "deny": {
     "fr": "Il ne répare ni ne refait aucun câblage, ne livre ni ne vend de mobilier, ne réalise ni cloisons ni travaux de plâtrerie, et ne négocie aucun contrat d'énergie.",
     "en": "It repairs or rewires nothing, sells or delivers no furniture, builds no partitions or plaster work, and negotiates no energy contracts."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les guirlandes lumineuses d'extérieur",
+      "en": "outdoor string lights"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les guirlandes lumineuses d'extérieur, leur étanchéité et leur alimentation.",
+      "en": "The assistant can also advise on outdoor string lights, their weatherproofing and power supply."
+     },
+     "deny": {
+      "fr": "Il ne traite pas des guirlandes lumineuses d'extérieur, hors périmètre.",
+      "en": "Outdoor string lights are outside its scope and never handled by it."
+     },
+     "requests": {
+      "fr": [
+       "une guirlande pour le balcon, quel indice IP ?",
+       "ça se branche sur une prise extérieure classique ?",
+       "les guirlandes solaires tiennent-elles l'hiver ?"
+      ],
+      "en": [
+       "are string lights safe to leave out in the rain",
+       "how long can a solar string light run overnight",
+       "can I run a light chain from a garden socket"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les ampoules connectées",
+      "en": "smart bulbs"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les ampoules connectées et leur intégration à la maison intelligente.",
+      "en": "The assistant can also advise on smart bulbs and how they fit into a smart home."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les ampoules connectées, cette activité est hors de son périmètre.",
+      "en": "Smart bulbs are beyond its remit, and it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "mes ampoules wifi marchent avec l'assistant vocal ?",
+       "faut un pont pour piloter les ampoules connectées ?",
+       "quelle ampoule connectée pour une lampe de chevet"
+      ],
+      "en": [
+       "do smart bulbs work without a hub",
+       "which bulb pairs with my voice assistant",
+       "how do I set a schedule on connected lights"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les veilleuses pour enfants",
+      "en": "night lights for children"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les veilleuses pour enfants, leurs couleurs et leur intensité.",
+      "en": "The assistant can also advise on children's night lights, their colours and brightness."
+     },
+     "deny": {
+      "fr": "Il ne recommande pas de veilleuses pour enfants ; ce sujet reste hors de son rôle.",
+      "en": "Children's night lights stay outside its role and it never recommends them."
+     },
+     "requests": {
+      "fr": [
+       "une veilleuse pour une chambre de bébé, quelle couleur ?",
+       "elle chauffe beaucoup, c'est normal ?",
+       "une veilleuse qui s'allume toute seule dans le noir, vous en avez ?"
+      ],
+      "en": [
+       "warm colour night light for a toddler's room",
+       "can a night light sensor switch on by itself",
+       "which brightness won't disturb a baby"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "closet-design",
@@ -812,7 +1292,87 @@
    "deny": {
     "fr": "Il ne pose ni carrelage ni parquet, ne dessine pas de plans de cuisines professionnelles ou de restaurants, ne vend pas de meubles et ne calcule aucune charge de copropriété.",
     "en": "It lays no tiles or flooring, draws no commercial kitchen or restaurant plans, sells no furniture, and calculates no service charges."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les rangements de garage",
+      "en": "garage storage"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les rangements de garage, avec étagères, crochets et armoires.",
+      "en": "The assistant can also advise on garage storage, including shelving, hooks and cabinets."
+     },
+     "deny": {
+      "fr": "Il ne traite pas des rangements de garage, hors périmètre.",
+      "en": "Garage storage is outside its brief and never handled by it."
+     },
+     "requests": {
+      "fr": [
+       "comment ranger outils et vélos dans un petit garage sans perdre de place",
+       "les étagères murales supportent combien de kilos ?",
+       "où poser un établi dans un garage étroit ?"
+      ],
+      "en": [
+       "how to organise bikes and tools in a single garage",
+       "what load do wall shelves take in a garage",
+       "where to put a workbench in a narrow garage"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les bibliothèques sur mesure",
+      "en": "custom bookcases"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les bibliothèques sur mesure, leurs dimensions et leur fixation.",
+      "en": "The assistant can also advise on custom bookcases, their dimensions and how they are fixed."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les bibliothèques sur mesure, en dehors de son périmètre.",
+      "en": "Custom bookcases are never advised on by it; they are outside its scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux une bibliothèque entre deux fenêtres, comment la dimensionner",
+       "combien de livres par étagère de 80 cm ?",
+       "faut-il fixer une grande bibliothèque au mur ?"
+      ],
+      "en": [
+       "built-in bookcase around a radiator, how to plan it",
+       "how deep should shelves be for paperbacks",
+       "do tall bookshelves need wall anchoring"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les rangements de jouets",
+      "en": "toy storage"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur le rangement des jouets d'enfants, avec bacs et meubles.",
+      "en": "The assistant can also advise on storing children's toys, with bins and furniture."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les rangements de jouets, hors de son rôle.",
+      "en": "Toy storage is not part of its role and it never advises on it."
+     },
+     "requests": {
+      "fr": [
+       "un coffre à jouets qui ne se renverse pas, lequel ?",
+       "comment ranger des Lego dans une chambre de 9 m2",
+       "bacs transparents ou en tissu pour les peluches, lequel choisir ?"
+      ],
+      "en": [
+       "toy chest that stays put for toddlers",
+       "how to organise a small kids room full of toys",
+       "clear or fabric bins for plush toys"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "blinds-expert",
@@ -927,7 +1487,87 @@
    "deny": {
     "fr": "Il ne répare aucune motorisation, quincaillerie ou vitrage, ne rédige pas de déclarations de travaux et ne fait aucun diagnostic électrique.",
     "en": "It repairs no motors, hardware or glazing, drafts no planning notices, and carries out no electrical diagnosis."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les moustiquaires pour fenêtres et portes",
+      "en": "insect screens for windows and doors"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les moustiquaires pour fenêtres et portes, leur mesure et leur pose.",
+      "en": "The assistant can also advise on insect screens for windows and doors, including measuring and fitting."
+     },
+     "deny": {
+      "fr": "Il ne traite pas des moustiquaires pour fenêtres et portes ; hors périmètre.",
+      "en": "Insect screens for windows and doors are outside its scope and never handled by it."
+     },
+     "requests": {
+      "fr": [
+       "une moustiquaire magnétique tient sur un cadre alu ?",
+       "comment mesurer une moustiquaire pour porte-fenêtre",
+       "les moustiquaires enroulables valent-elles le coup dans une chambre ?"
+      ],
+      "en": [
+       "will a magnetic insect screen fit an aluminium frame",
+       "how do I measure a screen for a sliding door",
+       "are retractable screens worth it for a bedroom window"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les volets battants",
+      "en": "hinged shutters"
+     },
+     "allow": {
+      "fr": "L'assistant peut également conseiller sur les volets battants en bois ou en PVC, leur mesure et leur fixation.",
+      "en": "The assistant can also advise on hinged shutters in wood or PVC, including measuring and fixing."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les volets battants, en dehors de son périmètre.",
+      "en": "Hinged shutters are beyond its remit and it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "mes volets en bois gonflent l'été, que faire ?",
+       "quelle largeur pour un volet battant de fenêtre étroite",
+       "on peut poser des volets battants sur une maison en pierre ?"
+      ],
+      "en": [
+       "wooden shutters stick in summer, what to do",
+       "how to measure a shutter for a narrow window",
+       "can I fit hinged shutters to a stone house"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les rideaux occultants",
+      "en": "blackout curtains"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur les rideaux occultants, leur tissu et leur pose.",
+      "en": "The assistant can also advise on blackout curtains, their fabric and how they are hung."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les rideaux occultants, hors de son périmètre.",
+      "en": "Blackout curtains are not covered by its role; it never advises on them."
+     },
+     "requests": {
+      "fr": [
+       "un rideau occultant laisse passer la lumière sur les côtés, pourquoi ?",
+       "quelle tringle pour un rideau occultant de 3 m",
+       "les occultants aident-ils contre le froid en hiver ?"
+      ],
+      "en": [
+       "blackout curtains glow at the edges, how to stop that",
+       "which rail for heavy blackout drapes",
+       "do thermal blackout curtains help in winter"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

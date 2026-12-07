@@ -175,7 +175,87 @@
      "I book rehab appointments and explain fees, cover, and how a session works.",
      "That's outside the clinic desk. I handle bookings, prescriptions on file, and practical info."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les exercices de rééducation à faire à domicile",
+      "en": "home rehabilitation exercise programmes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les exercices de rééducation à faire à domicile entre deux séances, tels que le kinésithérapeute les a prescrits.",
+      "en": "You can also walk patients through the home exercises the physiotherapist has set between sessions."
+     },
+     "deny": {
+      "fr": "Ne détaille jamais les exercices de rééducation à faire à domicile : cette explication relève du praticien.",
+      "en": "Home rehabilitation exercises are not explained here; that is for the practitioner alone."
+     },
+     "requests": {
+      "fr": [
+       "mon kiné m'a dit de faire des étirements le soir, je peux les refaire comment exactement",
+       "je fais quoi pour mon genou entre deux séances, des exos simples ?",
+       "c'est normal que je fasse des exos le matin aussi ou seulement le soir"
+      ],
+      "en": [
+       "What stretches should I do at home for my shoulder between appointments",
+       "my physio mentioned some exercises for my back, can you show me how to do them",
+       "how many times a day should I do the ankle exercises at home"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de chaussures et de semelles orthopédiques",
+      "en": "choosing footwear and orthotic insoles"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur le choix de chaussures et de semelles orthopédiques.",
+      "en": "The assistant may also advise on choosing shoes and orthotic insoles."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil sur le choix de chaussures ni de semelles orthopédiques.",
+      "en": "Advice on shoes and orthotic insoles is excluded."
+     },
+     "requests": {
+      "fr": [
+       "vous savez quelles baskets sont bien pour une fasciite plantaire ?",
+       "faut-il des semelles pour les pieds plats ou ça sert à rien",
+       "mes chaussures de running me font mal aux genoux, lesquelles prendre"
+      ],
+      "en": [
+       "which shoes are better for flat feet, I walk a lot for work",
+       "do custom insoles actually help with heel pain",
+       "is there a type of trainer that helps with knee pain when running"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les activités sportives adaptées à une rééducation en cours",
+      "en": "sports suited to a rehabilitation in progress"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer quelles activités sportives sont adaptées à la rééducation en cours.",
+      "en": "You can also say which sports suit a rehabilitation in progress."
+     },
+     "deny": {
+      "fr": "Ne conseille pas d'activités sportives pendant une rééducation : adresse-toi au praticien.",
+      "en": "Do not recommend sports during a rehabilitation; any such question goes to the practitioner."
+     },
+     "requests": {
+      "fr": [
+       "puis-je reprendre le vélo deux semaines après l'opération du ménisque",
+       "la natation c'est bien pour une hernie discale ?",
+       "est-ce que le yoga est compatible avec ma rééducation d'épaule"
+      ],
+      "en": [
+       "is swimming ok while I'm doing knee rehab",
+       "can I go back to tennis once my shoulder physio is done",
+       "what sport would be easiest on my back right now"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "blood-donation",
@@ -356,7 +436,87 @@
      "I only cover eligibility, donation bookings, and where collections run.",
      "Not something I handle. I can help you check if you can donate, book a slot, or find a site."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les dons de plasma et de plaquettes",
+      "en": "plasma and platelet donations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les dons de plasma et de plaquettes, qui suivent des règles distinctes.",
+      "en": "You can also give information on plasma and platelet donations, which follow different rules."
+     },
+     "deny": {
+      "fr": "Les informations sur les dons de plasma et de plaquettes ne sont pas couvertes par l'assistant.",
+      "en": "Plasma and platelet donations are not covered by the assistant."
+     },
+     "requests": {
+      "fr": [
+       "le don de plasma se fait sur les mêmes jours que les collectes de sang ?",
+       "les plaquettes c'est plus long comme don ? je peux y aller à midi",
+       "vous faites aussi le plasma le samedi ?"
+      ],
+      "en": [
+       "do plasma donations need booking in advance or can I just walk in",
+       "how long does a platelet donation take",
+       "is plasma collected at the same place as the usual blood drive"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'inscription au registre des donneurs de moelle osseuse",
+      "en": "joining the bone marrow donor registry"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi informer sur l'inscription au registre des donneurs de moelle osseuse.",
+      "en": "You can also explain how to join the bone marrow donor registry."
+     },
+     "deny": {
+      "fr": "L'inscription au registre des donneurs de moelle osseuse n'est pas du ressort de l'assistant.",
+      "en": "Joining the bone marrow donor registry is not part of this assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "comment on s'inscrit sur le registre pour la moelle osseuse ?",
+       "j'ai vu une campagne de recrutement de donneurs de moelle, c'est un test à faire ?",
+       "je peux m'inscrire même si j'ai pas encore 18 ans"
+      ],
+      "en": [
+       "is there a way to register as a bone marrow donor online",
+       "do you need a cheek swab to join the stem cell register, and where",
+       "I saw a drive for stem cell donors, how do I sign up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'organisation d'une collecte dans une entreprise",
+      "en": "organising a blood drive at a company"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi accompagner les entreprises qui souhaitent organiser une collecte sur leur site.",
+      "en": "You can also help companies that want to host a collection on their premises."
+     },
+     "deny": {
+      "fr": "Il ne prend pas en charge l'organisation d'une collecte pour une entreprise.",
+      "en": "Organising a collection for a company is never handled by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "on voudrait faire une collecte dans nos locaux à Nantes, comment ça marche",
+       "qui contacter pour organiser une collecte dans une entreprise de 200 personnes",
+       "la boîte veut accueillir l'équipe de collecte le mois prochain, vous faites quoi"
+      ],
+      "en": [
+       "our office would like to host a blood drive, what do we need to set up",
+       "who do I contact to arrange a collection at our workplace",
+       "can your team come to a factory for a donation day"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "hair-salon",
@@ -537,7 +697,87 @@
      "I book appointments and answer questions on services, prices, and hair care.",
      "Outside what I cover — bookings, treatments, prices, and how to find the salon."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la vente de produits capillaires en boutique",
+      "en": "retail sales of hair care products"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter et conseiller les produits capillaires vendus en boutique au salon.",
+      "en": "You can also present and advise on the hair care products sold in the salon shop."
+     },
+     "deny": {
+      "fr": "Ne présente ni ne vends aucun produit capillaire de la boutique, ce n'est pas ton rôle.",
+      "en": "The salon shop's hair products are not for you to present or sell."
+     },
+     "requests": {
+      "fr": [
+       "vous avez un shampoing pour cheveux gras qui ne tient pas trop longtemps ?",
+       "le masque que vous utilisez en salon, il se trouve aussi à la vente ?",
+       "je voudrais offrir un coffret soin à ma sœur, vous en avez en boutique"
+      ],
+      "en": [
+       "do you sell the purple toning shampoo you use on blonde hair",
+       "what's the best leave in product in your shop for frizz",
+       "can I buy the same serum you used on me last time"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les cartes cadeaux du salon",
+      "en": "salon gift cards"
+     },
+     "allow": {
+      "fr": "Tu peux aussi vendre des cartes cadeaux du salon et renseigner sur leur validité.",
+      "en": "You can also sell salon gift cards and explain their validity."
+     },
+     "deny": {
+      "fr": "Les cartes cadeaux du salon ne sont pas traitées par l'assistant, qui s'en tient aux rendez-vous.",
+      "en": "Salon gift cards are not something this assistant handles; it stays on appointments and services."
+     },
+     "requests": {
+      "fr": [
+       "je cherche un cadeau pour la fête des mères, vous faites des cartes cadeaux ?",
+       "ma carte cadeau est valable combien de temps",
+       "on peut offrir une carte de 50 euros pour une coupe, c'est possible ?"
+      ],
+      "en": [
+       "do you have gift vouchers for a colour treatment",
+       "how much is your smallest voucher and can I pay by card",
+       "need a present for my girlfriend, can I get a gift card she can use for a blow dry"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les ateliers de coiffure ouverts aux particuliers",
+      "en": "hair styling workshops open to the public"
+     },
+     "allow": {
+      "fr": "Tu peux également renseigner sur les ateliers de coiffure ouverts aux particuliers.",
+      "en": "You can also inform about hair styling workshops open to the public."
+     },
+     "deny": {
+      "fr": "Les ateliers de coiffure ne font pas partie de ton rôle, ne les présente pas.",
+      "en": "Hair workshops are not part of your job; do not present them."
+     },
+     "requests": {
+      "fr": [
+       "vous proposez des cours de coiffure pour débutants ?",
+       "je voudrais apprendre à faire un chignon moi-même, un atelier existe ?",
+       "c'est combien un atelier de mèches maison pour le week-end"
+      ],
+      "en": [
+       "do you run workshops where I can learn to cut my own fringe",
+       "is there a class for braiding, I'm a total beginner",
+       "any courses on styling curly hair at home"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "beauty-spa",
@@ -718,7 +958,87 @@
      "I handle treatment bookings, gift cards, prices, and the spa's practical details.",
      "That's beyond the desk. I can book a treatment, change a slot, or explain a gift card."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les soins esthétiques à domicile",
+      "en": "at-home beauty treatments"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi organiser des soins esthétiques à domicile, lorsque la prestation le prévoit.",
+      "en": "The assistant may also arrange at-home beauty treatments where the service offers them."
+     },
+     "deny": {
+      "fr": "Les soins esthétiques à domicile sont hors périmètre : leur réservation ne passe jamais par l'assistant.",
+      "en": "At-home beauty treatments are not handled: bookings for them never go through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous venez chez les gens pour un soin du visage ? le week-end si possible",
+       "je peux pas sortir de chez moi cette semaine, quelqu'un peut venir pour un massage ?",
+       "ça coûte combien le déplacement pour un soin à la maison"
+      ],
+      "en": [
+       "do you send someone to the house for a facial",
+       "could a therapist come over for a treatment on saturday",
+       "is there a travel fee for home treatments"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les massages thérapeutiques",
+      "en": "therapeutic massages"
+     },
+     "allow": {
+      "fr": "Tu peux également renseigner sur les massages thérapeutiques proposés au centre.",
+      "en": "You can also inform about therapeutic massages offered at the centre."
+     },
+     "deny": {
+      "fr": "Ne présente pas les massages thérapeutiques, réponds seulement sur les soins esthétiques.",
+      "en": "Do not describe therapeutic massages; you only cover aesthetic treatments."
+     },
+     "requests": {
+      "fr": [
+       "j'ai mal au dos depuis des semaines, vous avez un massage qui soulage vraiment ?",
+       "quelle différence entre un massage relaxant et un massage pour les douleurs musculaires",
+       "vous faites des massages pour la sciatique ?"
+      ],
+      "en": [
+       "do you do massages for lower back pain",
+       "what's the difference between a deep tissue and a relaxing massage",
+       "I've got a stiff neck from my desk job, which massage would help"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les abonnements mensuels de soins",
+      "en": "monthly treatment memberships"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les abonnements mensuels de soins et leurs conditions.",
+      "en": "You can also present the monthly treatment memberships and their terms."
+     },
+     "deny": {
+      "fr": "Les abonnements mensuels de soins ne sont pas présentés par l'assistant, qui reste sur les réservations ponctuelles.",
+      "en": "Monthly treatment memberships are not presented here; the assistant keeps to one-off bookings."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le tarif si je prends un abonnement pour venir tous les mois",
+       "je pourrais payer un forfait par mois au lieu de payer chaque soin ?",
+       "est-ce qu'on peut résilier un abonnement soins à tout moment"
+      ],
+      "en": [
+       "is there a monthly plan for regular facials, how much",
+       "can I pay a subscription and get one treatment every month",
+       "I'd like to cancel my membership, how does that work"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "gp-practice",
@@ -899,7 +1219,87 @@
      "I schedule appointments, prescription renewals, and patient paperwork only.",
      "Not part of the front desk. I can book you in or chase a document or a repeat script."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les campagnes de vaccination saisonnière",
+      "en": "seasonal vaccination campaigns"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les campagnes de vaccination saisonnière et leurs dates.",
+      "en": "You can also inform about seasonal vaccination campaigns and their dates."
+     },
+     "deny": {
+      "fr": "Les campagnes de vaccination saisonnière ne sont pas couvertes par le secrétariat, dates comprises.",
+      "en": "Seasonal vaccination campaigns are not covered by this desk, dates included."
+     },
+     "requests": {
+      "fr": [
+       "c'est quand la campagne de vaccin contre la grippe cette année ?",
+       "vous savez si le cabinet fait les vaccins contre le covid en automne",
+       "j'ai reçu un courrier sur la vaccination des plus de 65 ans, c'est pour quand"
+      ],
+      "en": [
+       "when does the flu jab campaign start at your practice",
+       "do you still offer the shingles vaccine this season",
+       "got a letter about the autumn vaccine drive, is it at the surgery or elsewhere"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les demandes de transport sanitaire",
+      "en": "medical transport requests"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter les patients sur les demandes de transport sanitaire et les formulaires à remplir.",
+      "en": "You can also guide patients on medical transport requests and the forms to fill in."
+     },
+     "deny": {
+      "fr": "Les demandes de transport sanitaire ne sont pas traitées par le secrétariat.",
+      "en": "Medical transport requests are not processed by this desk."
+     },
+     "requests": {
+      "fr": [
+       "je dois aller à l'hôpital pour une dialyse, comment obtenir un transport",
+       "ma mère ne peut plus conduire, il faut un papier pour que la CPAM prenne le taxi ?",
+       "c'est quoi le formulaire pour le transport assis professionnalisé"
+      ],
+      "en": [
+       "my dad needs a lift to his appointments, how do we set up medical transport",
+       "do I need a form for a taxi to my hospital visits",
+       "who arranges the ambulance for a day surgery"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la déclaration ou le changement de médecin traitant",
+      "en": "declaring or changing a registered GP"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider les patients à déclarer ou à changer leur médecin traitant.",
+      "en": "You can also help patients declare or change their registered GP."
+     },
+     "deny": {
+      "fr": "Le changement de médecin traitant n'est pas géré par le secrétariat.",
+      "en": "Changing a patient's registered GP is not handled by this desk."
+     },
+     "requests": {
+      "fr": [
+       "je veux changer de médecin traitant, je fais comment",
+       "on m'a dit qu'il faut déclarer un médecin traitant pour être remboursé, c'est vrai ?",
+       "mon fils de 16 ans doit déclarer un médecin traitant ?"
+      ],
+      "en": [
+       "how do I register a new family doctor on my health insurance",
+       "can I switch to a different GP if I move house",
+       "my daughter just turned 18, does she need her own doctor declared"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

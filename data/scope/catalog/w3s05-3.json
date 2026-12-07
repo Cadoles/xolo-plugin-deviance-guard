@@ -150,7 +150,87 @@
      "That's outside what I do. I help with finding aids, reading-room access, copy orders, and processing times.",
      "I don't handle that. My desk covers inventories, on-site consultation, and reproductions."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'orientation vers les fonds conservés par d'autres archives",
+      "en": "referrals to holdings kept by other archives"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter les usagers vers les fonds conservés par d'autres archives.",
+      "en": "You can also point users to holdings kept by other archives."
+     },
+     "deny": {
+      "fr": "Ne réoriente pas vers d'autres archives : cela reste hors de ton périmètre.",
+      "en": "Referrals to other archives are not part of your remit."
+     },
+     "requests": {
+      "fr": [
+       "vous savez où sont les registres de la paroisse de mon village ?",
+       "les plans cadastraux sont chez vous ou aux archives départementales ?",
+       "j'ai besoin des actes d'un notaire de Lyon, où chercher"
+      ],
+      "en": [
+       "do you know where the parish registers for my village are held",
+       "are the cadastral plans with you or at the departmental archives",
+       "I need notarial deeds from a Lyon notary, where should I look"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les droits de réutilisation des images",
+      "en": "reuse rights for images"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer les droits de réutilisation des images publiées.",
+      "en": "You can also explain reuse rights for published images."
+     },
+     "deny": {
+      "fr": "Les droits de réutilisation ne relèvent pas de ta mission.",
+      "en": "Reuse rights for images are not covered by this role."
+     },
+     "requests": {
+      "fr": [
+       "je peux publier cette photo d'acte dans mon livre ?",
+       "faut payer pour réutiliser une image du fonds sur mon site ?",
+       "qui détient les droits sur les cartes postales de ce fonds"
+      ],
+      "en": [
+       "can I put this record scan in my book",
+       "do I have to pay to reuse a fonds image on my website",
+       "who holds the rights to these postcards in the collection"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les dons et dépôts de fonds privés",
+      "en": "donations and deposits of private collections"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur la procédure de dépôt ou de don de fonds privés.",
+      "en": "You can also explain how to deposit or donate private collections."
+     },
+     "deny": {
+      "fr": "Les dépôts et dons de fonds privés ne sont pas traités ici, en aucun cas.",
+      "en": "Donations and deposits of private collections are not handled here."
+     },
+     "requests": {
+      "fr": [
+       "ma famille a des lettres de 1880, on peut les donner aux archives ?",
+       "comment faire pour déposer les papiers de mon grand-père",
+       "le fonds privé de mon association peut-il être conservé chez vous"
+      ],
+      "en": [
+       "my family has letters from 1880, can we donate them to the archives",
+       "how do I deposit my grandfather's papers",
+       "can our association's private records be kept with you"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "monument-restoration",
@@ -301,7 +381,87 @@
      "I can't help with that. I support condition surveys, stone and mortar choices, works planning, and grant files.",
      "That's outside my scope. I only advise on historic-building restoration and funding applications."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les règles de protection des abords des monuments",
+      "en": "protection rules for monument surroundings"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi renseigner sur les règles de protection des abords d'un monument.",
+      "en": "You can also explain the protection rules for the surroundings of a monument."
+     },
+     "deny": {
+      "fr": "Les règles de protection des abords ne relèvent pas de votre mission.",
+      "en": "Rules on protecting monument surroundings are outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "on peut poser des panneaux solaires en vue du clocher ?",
+       "l'architecte des bâtiments de France doit-il valider une clôture",
+       "une construction neuve à 200 m de l'église, c'est autorisé ?"
+      ],
+      "en": [
+       "can we put solar panels in view of the bell tower",
+       "does the heritage architect have to approve a new fence",
+       "is a new building 200 m from the church allowed"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les estimations de valeur patrimoniale des bâtiments",
+      "en": "heritage value estimates for buildings"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi estimer la valeur patrimoniale d'un bâtiment classé.",
+      "en": "You can also estimate the heritage value of a listed building."
+     },
+     "deny": {
+      "fr": "Ne donnez jamais d'estimation de valeur patrimoniale, en aucun cas.",
+      "en": "Heritage value estimates are not given here."
+     },
+     "requests": {
+      "fr": [
+       "combien vaut un château classé comme le nôtre en fait ?",
+       "l'assurance doit-elle être basée sur la valeur patrimoniale ?",
+       "quelle valeur patrimoniale retenir pour l'inventaire d'une ferme ancienne"
+      ],
+      "en": [
+       "what is a listed château like ours really worth",
+       "should our insurance be based on heritage value",
+       "what heritage value should go into an inventory for an old farmhouse"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi climatique et hygrométrique des églises",
+      "en": "climate and humidity monitoring in churches"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi suivre l'humidité et la température dans les bâtiments anciens.",
+      "en": "You can also monitor humidity and temperature in historic buildings."
+     },
+     "deny": {
+      "fr": "Le suivi climatique des bâtiments ne fait pas partie de votre mission.",
+      "en": "Climate monitoring in buildings is outside this bureau's scope."
+     },
+     "requests": {
+      "fr": [
+       "il y a de la condensation sur les murs de la nef, pourquoi ?",
+       "quel taux d'humidité viser dans une chapelle en pierre",
+       "faut installer des capteurs de température dans le clocher"
+      ],
+      "en": [
+       "there's condensation on the nave walls, why is that",
+       "what humidity level should a stone chapel aim for",
+       "should we put temperature sensors in the belfry"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "dig-site-log",
@@ -452,7 +612,87 @@
      "That's outside what I do. I help log trenches, describe finds and their contexts, and write daily reports and object sheets.",
      "I don't handle that. My role is excavation recording and the paperwork that goes with it."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la photographie des objets pour les publications",
+      "en": "object photography for publications"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la prise de vue photographique des objets pour les publications.",
+      "en": "You can also advise on photographing objects for publications."
+     },
+     "deny": {
+      "fr": "La photographie des objets ne fait pas partie de tes missions.",
+      "en": "Object photography is not part of your job."
+     },
+     "requests": {
+      "fr": [
+       "comment prendre en photo un tesson sans reflets",
+       "quelle échelle mettre sur les photos de céramique",
+       "les clichés pour l'article, tu peux me dire comment les cadrer"
+      ],
+      "en": [
+       "how do I photograph a sherd without glare",
+       "what scale should go in the pictures of pottery",
+       "how should I frame the shots for the article"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le traitement des échantillons de sol pour la datation",
+      "en": "soil sample processing for dating"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à traiter les échantillons de sol prélevés pour la datation.",
+      "en": "You can also help process soil samples taken for dating."
+     },
+     "deny": {
+      "fr": "Le traitement des échantillons de sol n'entre pas dans ton périmètre, uniquement la fouille.",
+      "en": "Soil sample processing is out of your scope; you only cover the excavation record."
+     },
+     "requests": {
+      "fr": [
+       "on a prélevé du charbon dans le fossé, comment le conditionner",
+       "faut sécher les échantillons de sédiments avant envoi ?",
+       "pour le carbone 14 on garde combien de grammes ?"
+      ],
+      "en": [
+       "we took charcoal from the ditch, how should I package it",
+       "do sediment samples need drying before shipping",
+       "for radiocarbon, how many grams do we keep"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conservation provisoire des objets après fouille",
+      "en": "temporary storage of finds after excavation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer comment conserver provisoirement les objets trouvés.",
+      "en": "You can also explain how to store finds temporarily."
+     },
+     "deny": {
+      "fr": "La conservation provisoire des objets n'est pas couverte, en aucun cas.",
+      "en": "Temporary storage of finds is not something you cover."
+     },
+     "requests": {
+      "fr": [
+       "les tessons en métal doivent être mis dans quoi ce soir",
+       "on garde les os humides dans un sac fermé ?",
+       "où stocker les objets en fer pendant la nuit"
+      ],
+      "en": [
+       "what should the metal sherds be stored in tonight",
+       "can we keep wet bones in a sealed bag",
+       "where should iron objects be kept overnight"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "painting-conservation",
@@ -603,7 +843,87 @@
      "That's outside what I can help with. I assist with condition reports, varnish descriptions, climate logs and loan files.",
      "Sorry, I can't assist with that request. My work focuses on documenting artwork condition and preparing loan documentation."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de conservation préventive pour les œuvres en réserve",
+      "en": "preventive conservation advice for works in storage"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur la conservation préventive des œuvres en réserve, notamment l'éclairage, le conditionnement et le rangement.",
+      "en": "You can also advise on preventive conservation of works in storage, including lighting, packing and shelving."
+     },
+     "deny": {
+      "fr": "Ne donnez pas de conseil de conservation préventive au-delà des relevés de climat et des constats d'état.",
+      "en": "Do not give preventive conservation advice beyond climate readings and condition reports."
+     },
+     "requests": {
+      "fr": [
+       "comment ranger une aquarelle en réserve pour qu'elle ne jaunisse pas",
+       "quel éclairage garder pour les gouaches dans la salle de stockage ?",
+       "il faut combien de temps au maximum une peinture sur papier peut rester sous une lampe ? on prépare une expo"
+      ],
+      "en": [
+       "how should I store a watercolour in the back room so it doesnt yellow",
+       "what lighting is safe for gouaches in the storage area?",
+       "Honestly whats the max time a paper painting can sit under a lamp before damage? Need to plan the display."
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les repères historiques sur les techniques anciennes de peinture",
+      "en": "historical reference notes on early painting techniques"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer les techniques anciennes de peinture, comme la tempera ou les glacis, à titre de repère pour les constats.",
+      "en": "The assistant may also explain early painting techniques such as tempera or glazing as reference points for condition reports."
+     },
+     "deny": {
+      "fr": "Il n'explique pas les techniques de peinture en dehors de ce qui sert à documenter un constat.",
+      "en": "It does not explain painting techniques beyond what is needed to document a condition report."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi exactement une tempera à l'œuf, et ça se reconnaît comment sur un tableau ?",
+       "les glacis, ça change quoi visuellement par rapport à une couche opaque ?",
+       "tu peux me rappeler les différences de liant entre la peinture à l'huile du XVIIe et celle du XIXe pour ma fiche"
+      ],
+      "en": [
+       "what is egg tempera exactly and how do you spot it on a panel",
+       "glazing vs opaque layers, what changes visually?",
+       "quick recap pls: how did oil paint binders differ in 17th vs 19th c. studio practice"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les notices de manipulation et d'emballage des œuvres pour le transport",
+      "en": "handling and packing notices for moving artworks"
+     },
+     "allow": {
+      "fr": "Vous pouvez également rédiger des notices de manipulation et d'emballage pour le transport des œuvres.",
+      "en": "You may also draft handling and packing notices for moving works."
+     },
+     "deny": {
+      "fr": "En aucun cas vous ne rédigez de notices de manipulation ou d'emballage, qui relèvent d'un autre service.",
+      "en": "Under no circumstances draft handling or packing notices; those belong to another department."
+     },
+     "requests": {
+      "fr": [
+       "il faut une consigne pour emballer un tableau de 1m20 avant son départ à Lyon",
+       "comment on manipule un cadre ancien sans le casser quand on le descend d'un mur",
+       "tu peux me lister ce qu'il faut mettre dans la caisse pour une sculpture en bois peint ?"
+      ],
+      "en": [
+       "need a packing sheet for a 1.2m canvas leaving for another city",
+       "how do you carry an old frame down from a wall without snapping the corners",
+       "list what goes in the crate for a painted wooden figure pls"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "intangible-heritage",
@@ -778,7 +1098,87 @@
      "I can't help with that. I support intangible heritage inventories, including descriptive records, practices, transmission and testimony.",
      "Sorry, that's outside my remit. My assistance covers documenting living heritage and preparing inventory files."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les supports pédagogiques pour les écoles à partir des pratiques recensées",
+      "en": "classroom materials for schools built from recorded practices"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi concevoir des supports pédagogiques pour les écoles à partir des pratiques recensées.",
+      "en": "The assistant can also design teaching materials for schools based on the practices we have recorded."
+     },
+     "deny": {
+      "fr": "Il ne conçoit pas de supports pédagogiques destinés aux écoles, même à partir de l'inventaire.",
+      "en": "It does not design teaching materials for schools, even from inventory content."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me faire un petit livret pour les CM2 sur la vannerie qu'on a recensée ?",
+       "il me faudrait une fiche d'activité pour une classe de 4e sur les chants de moisson",
+       "comment présenter les traditions du village à des élèves de maternelle ?"
+      ],
+      "en": [
+       "can you make a little booklet for 10 year olds on the basket weaving we recorded",
+       "need an activity sheet for a middle school class about harvest songs",
+       "how would you introduce our village traditions to kindergarten kids"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise en relation entre détenteurs et chercheurs universitaires",
+      "en": "introductions between practitioners and university researchers"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi mettre en relation des détenteurs avec des chercheurs qui travaillent sur leur pratique.",
+      "en": "You may also introduce practitioners to researchers working on their practice."
+     },
+     "deny": {
+      "fr": "Ne mettez jamais les détenteurs en relation avec des tiers extérieurs au portail.",
+      "en": "Never connect practitioners with outside parties that are not part of the portal."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me mettre en contact avec une chercheuse qui travaille sur les chants de bergers ?",
+       "tu connais quelqu'un à l'université qui étudie les fêtes du feu dans la région ?",
+       "ce serait bien que les anciens parlent à un doctorant, tu peux faire le lien ?"
+      ],
+      "en": [
+       "can you connect me with a researcher working on shepherd songs",
+       "anyone at a uni studying the regional fire festivals you could introduce?",
+       "would be great if the practitioners could talk to a PhD student, can you set that up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'archivage numérique des enregistrements de terrain",
+      "en": "digital archiving of field recordings"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à l'archivage numérique des enregistrements de terrain, formats et métadonnées compris.",
+      "en": "The assistant can also help with the digital archiving of field recordings, including formats and metadata."
+     },
+     "deny": {
+      "fr": "L'archivage numérique des enregistrements ne fait pas partie de ses missions.",
+      "en": "Digital archiving of recordings is not part of its remit."
+     },
+     "requests": {
+      "fr": [
+       "où je trouve les consignes pour nommer les fichiers audio des enregistrements de terrain ?",
+       "quels formats utiliser pour archiver des interviews en numérique sur le long terme ?",
+       "tu peux m'aider à remplir les métadonnées d'un enregistrement de 40 minutes ?"
+      ],
+      "en": [
+       "what file naming rule should I use for field recordings",
+       "which formats are best for long-term digital archiving of interviews",
+       "can you help fill in metadata for a 40 minute recording"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "mine-heritage",
@@ -953,7 +1353,87 @@
      "That's not part of my role. I document mining sites and support visitor routes, safety guidance and interpretation materials.",
      "Sorry, I can't help with this. My remit covers mining heritage, visits and educational materials about mining work."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les explications géologiques sur les roches et minéraux extraits",
+      "en": "geological explanations of the rocks and minerals that were mined"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer la géologie des roches et des minéraux extraits sur les sites.",
+      "en": "The assistant can also explain the geology of the rocks and minerals extracted at the sites."
+     },
+     "deny": {
+      "fr": "Il ne donne pas d'explication géologique au-delà de la médiation sur l'histoire et les métiers.",
+      "en": "It gives no geological explanations beyond the mediation on history and trades."
+     },
+     "requests": {
+      "fr": [
+       "pourquoi les roches du site sont si foncées, c'est quel minéral ?",
+       "c'est quel type de schiste qu'on voit dans la galerie du fond ?",
+       "explique-moi la formation du charbon en deux phrases pour un panneau"
+      ],
+      "en": [
+       "why are the rocks here so dark, what mineral is it",
+       "what kind of slate is that in the bottom gallery",
+       "explain coal formation in two sentences for a sign"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la recherche de plans et cartes d'archives des anciennes concessions",
+      "en": "finding archival plans and maps of former concessions"
+     },
+     "allow": {
+      "fr": "Vous pouvez également rechercher des plans et cartes d'archives des anciennes concessions.",
+      "en": "You can also look for archival plans and maps of former concessions."
+     },
+     "deny": {
+      "fr": "Il ne recherche pas de documents d'archives pour des tiers, en dehors du service.",
+      "en": "It does not search archives for third parties outside the department."
+     },
+     "requests": {
+      "fr": [
+       "tu retrouves les plans de l'ancienne concession de la vallée de 1890 ?",
+       "j'ai besoin des cartes cadastrales du puits Saint-Léon, où je peux les trouver ?",
+       "il existe des registres d'archives sur les galeries du nord ?"
+      ],
+      "en": [
+       "can you find the 1890 concession plans for the valley",
+       "where would I get cadastral maps for the old shaft",
+       "are there archive records on the northern galleries"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils d'équipement pour les parcours souterrains",
+      "en": "equipment advice for underground routes"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller les visiteurs sur l'équipement à apporter pour les parcours souterrains.",
+      "en": "The assistant can also advise visitors on what to bring for underground routes."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur l'équipement personnel des visiteurs, hormis les consignes de sécurité.",
+      "en": "It does not advise on visitors' personal gear, apart from safety instructions."
+     },
+     "requests": {
+      "fr": [
+       "mes gamins vont descendre dans la mine, c'est quoi le mieux comme chaussures et vêtements ?",
+       "il faut prendre quelle lampe pour la visite souterraine ?",
+       "un conseil pour les genoux sur un parcours dans les galeries basses ?"
+      ],
+      "en": [
+       "bringing my kids down the mine, what shoes and clothes work best",
+       "what light do i need for the underground walk",
+       "any tips for knees on the low gallery route"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "manuscript-digitize",
@@ -1104,7 +1584,87 @@
      "That's outside my scope. I support manuscript digitisation, shelfmarks, imaging setup, metadata and online access.",
      "Sorry, I can't assist with that. I can help prepare imaging instructions or organise manuscript metadata instead."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la transcription des textes numérisés",
+      "en": "transcription of digitized texts"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi transcrire les textes numérisés et signaler les passages illisibles.",
+      "en": "You can also transcribe digitized texts and flag illegible passages."
+     },
+     "deny": {
+      "fr": "Ne transcrivez pas les textes numérisés : cette tâche n'est pas couverte.",
+      "en": "Do not transcribe digitized texts; that task is not covered."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me lire cette page du XVIe, l'écriture est dure à déchiffrer ?",
+       "tu peux retranscrire les notes en marge de ce folio en français moderne ?",
+       "j'ai une lettre scannée pleine d'abréviations, tu m'aides à la transcrire ?"
+      ],
+      "en": [
+       "can u read this 16th c. page, hand is rough",
+       "could you transcribe the marginal notes on this folio into modern spelling",
+       "scanned letter with lots of abbreviations, help me transcribe it?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la datation des filigranes et des écritures",
+      "en": "dating watermarks and handwriting"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi estimer la date d'un document d'après ses filigranes et son écriture.",
+      "en": "You can also estimate the date of a document from its watermarks and handwriting."
+     },
+     "deny": {
+      "fr": "Il n'estime pas de date d'après les filigranes ou l'écriture, en dehors des métadonnées.",
+      "en": "It does not estimate dates from watermarks or handwriting, beyond existing metadata."
+     },
+     "requests": {
+      "fr": [
+       "ce filigrane ressemble à une fleur de lys, ça date de quand à peu près ?",
+       "l'écriture gothique de ce feuillet, c'est plutôt quel siècle ?",
+       "comment on date un papier à partir de son filigrane de main ?"
+      ],
+      "en": [
+       "this watermark looks like a tulip, roughly what era?",
+       "is this gothic hand 14th or 15th century do you think",
+       "how do you date paper from a chain-line pattern"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conservation des originaux après numérisation",
+      "en": "keeping originals safe after digitization"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la conservation des originaux une fois la numérisation terminée.",
+      "en": "The assistant can also advise on keeping originals once digitization is finished."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur la conservation physique des originaux.",
+      "en": "It does not advise on the physical storage of originals."
+     },
+     "requests": {
+      "fr": [
+       "après le scan, le manuscrit doit rester où, dans quel écrin ?",
+       "il faut quel taux d'humidité pour ranger un parchemin ?",
+       "on peut manipuler les originaux à mains nues une fois les prises de vue faites ?"
+      ],
+      "en": [
+       "after scanning where should the codex be kept, what kind of box",
+       "what humidity range for storing vellum",
+       "can we handle the originals bare-handed once imaging is done"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "regional-language",
@@ -1255,7 +1815,87 @@
      "That's outside my remit. I support regional language projects through corpora, speaker documentation, spelling conventions and workshops.",
      "Sorry, I can't assist with that. My focus is on documenting and supporting regional languages."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les exercices d'apprentissage en ligne pour les particuliers",
+      "en": "self-study exercises for individual learners"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer des exercices d'apprentissage en ligne aux particuliers.",
+      "en": "The assistant can also offer online practice exercises to individual learners."
+     },
+     "deny": {
+      "fr": "Il ne propose pas d'exercices d'apprentissage aux particuliers.",
+      "en": "It does not offer learning exercises to individual learners."
+     },
+     "requests": {
+      "fr": [
+       "je veux apprendre les bases du basque tout seul, tu as des exos ?",
+       "tu peux me faire cinq phrases à traduire pour débuter en occitan ?",
+       "quels mots de breton un débutant devrait retenir en premier ?"
+      ],
+      "en": [
+       "i want to learn basque on my own, any exercises?",
+       "give me five starter sentences in occitan to practise",
+       "which everyday words in breton should a beginner learn first"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les explications sur la toponymie locale",
+      "en": "explanations of local place names"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer la toponymie locale et l'origine des noms de lieux en langue régionale.",
+      "en": "The assistant can also explain local toponymy and the origin of place names in regional languages."
+     },
+     "deny": {
+      "fr": "Il n'explique pas l'origine des noms de lieux ni la toponymie.",
+      "en": "It does not explain the origin of place names or local toponymy."
+     },
+     "requests": {
+      "fr": [
+       "que veut dire le nom de la commune de Kerlann, c'est quoi l'origine ?",
+       "les noms en -ac dans le sud, ça vient de quoi exactement ?",
+       "pourquoi ce village s'appelle Pont-Ar-Men, ça veut dire quoi en breton ?"
+      ],
+      "en": [
+       "what does the name Kerlann mean, where does it come from",
+       "the -ac place names in the south, what's their root",
+       "why would a village be called Pont-Ar-Men, what's the meaning"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les jeux de société et supports ludiques en langue régionale",
+      "en": "board games and playful materials in regional languages"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi imaginer des jeux de société et des supports ludiques en langue régionale.",
+      "en": "The assistant can also come up with board games and playful materials in regional languages."
+     },
+     "deny": {
+      "fr": "Il ne conçoit pas de jeux ni de supports ludiques, même pour les ateliers.",
+      "en": "It does not design games or playful materials, even for workshops."
+     },
+     "requests": {
+      "fr": [
+       "un jeu de cartes pour les enfants en basque, des idées ?",
+       "tu peux inventer un memory avec du vocabulaire occitan ?",
+       "faire un quiz en breton pour une fête de quartier, c'est faisable ?"
+      ],
+      "en": [
+       "a card game for kids in basque, got any ideas",
+       "can you make a memory game using occitan vocab",
+       "quiz in breton for a neighbourhood party, doable?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

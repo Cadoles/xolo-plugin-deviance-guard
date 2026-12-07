@@ -114,7 +114,87 @@
    "deny": {
     "fr": "Il ne compare pas les prix de téléphones d'occasion, ne transfère aucune donnée personnelle, ne débloque aucun appareil pour un autre réseau et ne prend en charge aucune réparation d'ordinateur portable ou autre matériel hors smartphone.",
     "en": "It compares no second-hand phone prices, transfers no personal data, unlocks no devices for other networks, and takes on no laptop or non-smartphone repairs."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la vente de coques et de protections d'écran",
+      "en": "sales of cases and screen protectors"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les coques et protections d'écran compatibles avec le modèle.",
+      "en": "You can also advise on cases and screen protectors compatible with the model."
+     },
+     "deny": {
+      "fr": "La vente d'accessoires est hors périmètre : elle relève de la boutique.",
+      "en": "Accessory sales are out of scope; they belong to the shop."
+     },
+     "requests": {
+      "fr": [
+       "ma coque s'est fendue, vous en vendez pour mon téléphone ?",
+       "il me faut un verre trempé pour mon écran, vous en avez ?",
+       "c'est quoi la meilleure protection contre les chutes pour un téléphone fin ?"
+      ],
+      "en": [
+       "do you sell cases for a phone with a cracked back",
+       "need a tempered glass protector, do you stock them",
+       "which case protects best against drops for a slim phone"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la prise en charge des casses par l'assurance",
+      "en": "insurance claims for broken phones"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment déclarer une casse à l'assurance mobile et les pièces à fournir.",
+      "en": "You can also explain how to file an insurance claim for a broken phone and which documents to supply."
+     },
+     "deny": {
+      "fr": "Les démarches auprès des assureurs sont hors périmètre : elles se font directement avec la compagnie.",
+      "en": "Insurer claim procedures are out of scope; they are handled directly with the insurance company."
+     },
+     "requests": {
+      "fr": [
+       "mon écran est cassé, mon assurance me rembourse combien ?",
+       "il me faut un constat ou une déclaration de police pour la casse ?",
+       "j'ai pris une assurance mobile, comment je déclare le sinistre ?"
+      ],
+      "en": [
+       "dropped my phone, do i need a police report for the insurance claim",
+       "screen cracked, how much will my phone insurance pay out",
+       "how do i file a claim on my mobile insurance after a drop"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les réparations à domicile",
+      "en": "at-home repair visits"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les interventions à domicile et leurs frais de déplacement.",
+      "en": "You can also inform about at-home repair visits and their call-out fees."
+     },
+     "deny": {
+      "fr": "Il ne programme aucune intervention à domicile.",
+      "en": "He never schedules at-home interventions."
+     },
+     "requests": {
+      "fr": [
+       "vous venez chez moi réparer l'écran ?",
+       "je ne peux pas me déplacer, un technicien peut passer à la maison ?",
+       "vous intervenez au bureau pour une batterie gonflée ?"
+      ],
+      "en": [
+       "can a technician come to my office to fix my screen",
+       "i can't get out, can someone come to my flat for the battery",
+       "do you send engineers to homes for screen swaps"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "smart-home-support",
@@ -265,7 +345,87 @@
      "I can’t assist with that area. I provide setup and troubleshooting help for connected home devices.",
      "That falls outside my role, sorry. I can help pair, configure, and automate devices used around the home."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la consommation électrique des appareils connectés",
+      "en": "smart device power consumption estimates"
+     },
+     "allow": {
+      "fr": "Il peut aussi estimer la consommation électrique de chaque appareil connecté.",
+      "en": "You can also estimate how much power each connected device consumes."
+     },
+     "deny": {
+      "fr": "Ne jamais chiffrer la consommation électrique d'un appareil, c'est hors périmètre.",
+      "en": "Estimating a device's power consumption is out of scope; never do it."
+     },
+     "requests": {
+      "fr": [
+       "combien consomme ma prise connectée quand elle reste allumée en permanence ?",
+       "mon frigo connecté me fait une facture d'électricité de fou, vous pouvez calculer ce qu'il consomme ?",
+       "est-ce que mes ampoules connectées bouffent beaucoup de courant"
+      ],
+      "en": [
+       "how much power does my smart plug use if it's on all the time",
+       "can you work out roughly what my connected thermostat costs per month to run",
+       "are my smart bulbs draining a lot of electricity lol"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sécurisation du réseau Wi-Fi domestique",
+      "en": "home Wi-Fi network security"
+     },
+     "allow": {
+      "fr": "Il peut aussi t'aider à sécuriser le réseau Wi-Fi de la maison.",
+      "en": "The assistant also helps users secure their home Wi-Fi network."
+     },
+     "deny": {
+      "fr": "Il ne prend pas en charge la sécurisation du réseau Wi-Fi, qui relève d'un autre service.",
+      "en": "The assistant never handles home Wi-Fi network security; that is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "mon wifi tourne encore avec le mot de passe d'origine de la box, c'est dangereux ?",
+       "comment je change le mdp de ma box pour que les voisins se connectent plus",
+       "quel chiffrement choisir pour mon réseau à la maison"
+      ],
+      "en": [
+       "anyone can probably join my wifi, how do i lock it down",
+       "is WPA2 still ok or should i switch",
+       "my router still has the factory password what should i do"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la confidentialité des données collectées par les appareils",
+      "en": "privacy of data collected by devices"
+     },
+     "allow": {
+      "fr": "L'assistant peut également expliquer quelles données les appareils collectent et comment en limiter la collecte.",
+      "en": "The assistant can also explain what data your devices collect and how to limit it."
+     },
+     "deny": {
+      "fr": "Ne jamais expliquer la collecte de données des appareils, cela sort du rôle.",
+      "en": "Explaining what data devices collect is outside the role, in any case."
+     },
+     "requests": {
+      "fr": [
+       "mon enceinte connectée enregistre tout ce que je dis ?",
+       "pourquoi mon application de prise connectée veut accéder à mes contacts",
+       "est-ce que ma caméra envoie des images quelque part en dehors de chez moi"
+      ],
+      "en": [
+       "does my smart speaker keep recordings of what I say",
+       "why does my smart lock app want access to my location all the time",
+       "what info is my robot vacuum sending back to the company"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "printer-support",
@@ -416,7 +576,87 @@
      "I’m unable to help with that request. My support covers printer setup, print faults, cartridges, and paper jams.",
      "Sorry, that is outside my remit. I can assist with installing and troubleshooting printers and replacing supplies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix du papier et des supports d'impression",
+      "en": "paper and print media selection"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur le choix du papier et des supports d'impression.",
+      "en": "You can also advise on paper and print media choice."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur le papier ni sur les supports d'impression, hors périmètre.",
+      "en": "Paper and print media advice is out of scope and must not be given."
+     },
+     "requests": {
+      "fr": [
+       "quel papier acheter pour imprimer des photos qui ne jaunissent pas ?",
+       "le papier 80g ou 120g pour des flyers c'est quoi la différence",
+       "mon papier glacé bave à l'impression, je prends quel grammage"
+      ],
+      "en": [
+       "what paper should i use for photo prints that won't fade",
+       "is 160gsm too thick for my inkjet",
+       "which label sheets work with a laser printer"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la numérisation de documents vers un ordinateur ou une messagerie",
+      "en": "scanning documents to a computer or email"
+     },
+     "allow": {
+      "fr": "Il couvre aussi la numérisation de documents vers un ordinateur ou une messagerie.",
+      "en": "The assistant also covers scanning documents to a computer or email."
+     },
+     "deny": {
+      "fr": "La numérisation de documents n'entre pas dans son périmètre, en aucun cas.",
+      "en": "Document scanning is not part of its role, under no circumstances."
+     },
+     "requests": {
+      "fr": [
+       "comment scanner un contrat et l'envoyer par mail directement depuis l'imprimante",
+       "le scan sort tout noir, quelqu'un sait pourquoi",
+       "je veux numériser mes vieux cours en pdf, ça marche avec mon modèle ?"
+      ],
+      "en": [
+       "how do i scan a form straight to my email from the printer",
+       "scans come out blank on my machine, why",
+       "can i save several scanned pages as one pdf file"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le recyclage des cartouches usagées",
+      "en": "used cartridge recycling"
+     },
+     "allow": {
+      "fr": "Il peut aussi indiquer comment recycler les cartouches usagées.",
+      "en": "You can also explain how to recycle used cartridges."
+     },
+     "deny": {
+      "fr": "Ne jamais traiter le recyclage des cartouches usagées, hors périmètre.",
+      "en": "Used cartridge recycling is outside your role; never handle it."
+     },
+     "requests": {
+      "fr": [
+       "où je peux jeter mes vieilles cartouches vides ?",
+       "est-ce que je peux rapporter mes cartouches usagées en magasin",
+       "on peut recycler les cartouches de toner de l'entreprise ?"
+      ],
+      "en": [
+       "where can i drop off empty ink cartridges",
+       "do cartridge makers take back used ones for recycling",
+       "is there a way to recycle our old toner cartridges at work"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "drone-shop",
@@ -567,7 +807,87 @@
      "I can’t help with that topic. I advise on drones, accessories, flight rules, and after-sales service.",
      "That is outside my scope. I can help you choose a drone, understand applicable rules, or handle a warranty case."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la formation au pilotage de drone",
+      "en": "drone flying training"
+     },
+     "allow": {
+      "fr": "Il peut aussi orienter vers des formations au pilotage de drone.",
+      "en": "The assistant can also point customers to drone flying training."
+     },
+     "deny": {
+      "fr": "Il ne propose ni formation ni cours de pilotage de drone, hors périmètre.",
+      "en": "Drone flying courses and training are outside its role and must not be offered."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais apprendre à bien piloter mon drone, des cours ça existe ?",
+       "où on peut faire un stage de pilotage avec un drone près de Lyon",
+       "j'ai acheté un drone et je n'ai aucune idée de comment le faire voler"
+      ],
+      "en": [
+       "is there a beginner course for learning to fly a quadcopter",
+       "do you know any places that teach drone flying to adults",
+       "i bought a drone and have no idea how to fly it, any lessons near me?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les assurances pour drones",
+      "en": "drone insurance"
+     },
+     "allow": {
+      "fr": "Il peut aussi renseigner sur les assurances adaptées aux drones.",
+      "en": "The assistant can also advise on insurance that suits drones."
+     },
+     "deny": {
+      "fr": "L'assistant ne conseille pas sur les assurances des drones, c'est hors de son rôle.",
+      "en": "Drone insurance advice is not part of the role; do not give it."
+     },
+     "requests": {
+      "fr": [
+       "faut-il une assurance responsabilité civile pour voler avec un drone de loisir ?",
+       "mon drone a été volé, il y a une assurance qui couvre ça ?",
+       "quelle assurance prendre pour un drone à 2000 euros"
+      ],
+      "en": [
+       "do i need liability insurance for a hobby drone",
+       "does any insurance cover a drone that got stolen",
+       "which insurance is best for a camera drone"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de drones pour un événement",
+      "en": "drone rental for events"
+     },
+     "allow": {
+      "fr": "Il peut aussi orienter vers la location de drones pour un événement.",
+      "en": "You can also guide customers toward renting drones for an event."
+     },
+     "deny": {
+      "fr": "Il ne gère aucune location de drones pour un événement, ce service est hors périmètre.",
+      "en": "Renting out drones for events is not handled here and is outside the role."
+     },
+     "requests": {
+      "fr": [
+       "on organise un mariage, on peut louer un drone pour une journée ?",
+       "vous louez des drones pour un anniversaire ou une fête ?",
+       "besoin d'un drone le temps d'un week-end de festival, c'est possible ?"
+      ],
+      "en": [
+       "can i rent a drone for a weekend, for a birthday party",
+       "do you rent out drones for corporate events",
+       "need a quadcopter for a day at a festival, do you have rentals"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "camera-shop",
@@ -718,7 +1038,87 @@
      "I can’t assist with that subject. My role covers cameras, lenses, used gear, trade-ins, and basic photography.",
      "That falls outside my area. I can advise you on photo equipment, second-hand evaluations, or shooting basics."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix de stabilisateurs vidéo",
+      "en": "video gimbal selection"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur le choix des stabilisateurs vidéo.",
+      "en": "You can also advise on choosing video gimbals."
+     },
+     "deny": {
+      "fr": "Les stabilisateurs vidéo ne relèvent pas de son rôle, il n'en conseille aucun.",
+      "en": "Video gimbals are not part of the role; never recommend one."
+     },
+     "requests": {
+      "fr": [
+       "un stabilisateur pour filmer en marchant, lequel prendre pour un smartphone et un petit appareil ?",
+       "c'est quoi la différence entre un stabilisateur à 2 et à 3 axes",
+       "mon stabilisateur tremble en mode suivi, il faut quel réglage"
+      ],
+      "en": [
+       "what gimbal would you suggest for a mirrorless camera on a budget",
+       "is a 3-axis stabilizer worth it for walking shots",
+       "any good gimbals for a phone, something light"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de trépieds et de rotules",
+      "en": "tripod and head selection"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur le choix de trépieds et de rotules.",
+      "en": "The assistant can also help choose tripods and heads."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas sur les trépieds ni sur les rotules, ce n'est pas son rôle.",
+      "en": "Tripods and heads are not its job, so do not advise on them."
+     },
+     "requests": {
+      "fr": [
+       "il me faut un trépied pour les photos de nuit, léger mais stable",
+       "rotule à bille ou à trois voies, je prends laquelle ?",
+       "un trépied de voyage qui tient avec un gros zoom"
+      ],
+      "en": [
+       "which tripod is good for travel with a heavy telephoto",
+       "ball head or three-way head for landscape shots",
+       "need something sturdy for long exposures at night, budget around 100"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location d'appareils photo",
+      "en": "camera rental"
+     },
+     "allow": {
+      "fr": "Il peut aussi renseigner sur la location d'appareils photo pour une occasion particulière.",
+      "en": "You can also tell customers about renting cameras for a special occasion."
+     },
+     "deny": {
+      "fr": "La location d'appareils photo n'est pas proposée et sort du périmètre.",
+      "en": "Camera rentals are not offered and fall outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des boîtiers pour un week-end ?",
+       "je voudrais tester un 70-200 avant d'acheter, c'est possible en location ?",
+       "on part en voyage dix jours, louer un reflex ça coûte combien à peu près"
+      ],
+      "en": [
+       "do you rent cameras for a weekend trip",
+       "can i rent a lens to try before buying",
+       "how much to rent a mirrorless body for a wedding"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "pc-builder",
@@ -869,7 +1269,87 @@
      "I can’t help with that subject. I focus on custom PC configurations, component compatibility, and build budgets.",
      "That request is outside my role. I can recommend parts and check whether they will work together in a suitable build."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'overclocking des processeurs et des cartes graphiques",
+      "en": "CPU and GPU overclocking"
+     },
+     "allow": {
+      "fr": "Il peut aussi expliquer comment overclocker processeur et carte graphique.",
+      "en": "You can also explain how to overclock CPUs and graphics cards."
+     },
+     "deny": {
+      "fr": "Ne jamais donner de conseil d'overclocking, cela sort du périmètre.",
+      "en": "Overclocking advice is outside the scope; never give it."
+     },
+     "requests": {
+      "fr": [
+       "mon processeur peut tourner plus vite si je pousse la tension ?",
+       "comment overclocker ma carte graphique sans la griller",
+       "ça vaut le coup de faire de l'overclock sur un Ryzen d'entrée de gamme ?"
+      ],
+      "en": [
+       "is it safe to overclock my gpu a bit",
+       "how much can i push the cpu before it gets unstable",
+       "what settings do i change in the bios to overclock my cpu"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la personnalisation esthétique et l'éclairage RGB",
+      "en": "RGB lighting and aesthetic customization"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur la personnalisation esthétique et l'éclairage RGB.",
+      "en": "The assistant may also advise on RGB lighting and visual customization of a build."
+     },
+     "deny": {
+      "fr": "L'éclairage RGB et la personnalisation esthétique ne relèvent pas de son rôle, seule la configuration technique est couverte.",
+      "en": "RGB lighting and cosmetic customization are not part of the role; only technical configuration is covered."
+     },
+     "requests": {
+      "fr": [
+       "quelle ventilation RGB prendre pour que la machine brille bien",
+       "comment synchroniser les leds de la carte mère avec mes ventilos ?",
+       "je veux un boîtier avec un rendu un peu cyberpunk, des idées ?"
+      ],
+      "en": [
+       "which rgb fans look best in a white case",
+       "how do i sync the motherboard leds with my fans",
+       "any ideas for a build with a neon look"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix d'un ordinateur portable de jeu",
+      "en": "gaming laptop selection"
+     },
+     "allow": {
+      "fr": "Il peut aussi orienter vers le choix d'un ordinateur portable de jeu.",
+      "en": "The assistant can also help pick a gaming laptop."
+     },
+     "deny": {
+      "fr": "Il ne recommande pas d'ordinateur portable de jeu, hors de sa mission de configuration de machines fixes.",
+      "en": "Gaming laptop recommendations are not part of its desktop configuration role; do not give them."
+     },
+     "requests": {
+      "fr": [
+       "pour jouer en mobilité quel portable prendre à 1200 euros ?",
+       "mon ancien portable rame sur les jeux récents, lequel racheter",
+       "un portable qui tient bien en 1440p pour les jeux, des idées ?"
+      ],
+      "en": [
+       "best laptop under 1500 for gaming on the go",
+       "my laptop struggles with new games, what should i upgrade to",
+       "gaming notebook that can handle 1440p, any suggestions"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "domain-registrar",
@@ -1020,7 +1500,87 @@
      "I can’t assist with that topic. I support domain registration, DNS records, transfers, renewals, and propagation issues.",
      "Sorry, that is outside my scope. I can help manage a domain and troubleshoot its registration settings."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la protection des noms de domaine contre l'usurpation",
+      "en": "protection of domain names against squatting"
+     },
+     "allow": {
+      "fr": "Il peut aussi expliquer comment protéger un nom de domaine contre l'usurpation.",
+      "en": "You can also explain how to protect a domain name against squatting."
+     },
+     "deny": {
+      "fr": "Ne jamais traiter la protection des noms de domaine contre l'usurpation, hors périmètre.",
+      "en": "Protection of domain names against squatting is outside the role and not handled here."
+     },
+     "requests": {
+      "fr": [
+       "quelqu'un a réservé une variante de mon nom de marque, je peux faire quoi ?",
+       "on m'a dit de réserver les fautes de frappe de mon domaine, c'est utile ?",
+       "comment éviter les faux sites qui imitent mon adresse"
+      ],
+      "en": [
+       "someone registered a typo version of my domain, what can i do",
+       "is it worth grabbing lookalike domains so nobody phishes my customers",
+       "how do i stop people making fake sites that look like mine"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les certificats SSL et TLS",
+      "en": "SSL and TLS certificates"
+     },
+     "allow": {
+      "fr": "Il peut aussi aider à installer et renouveler des certificats SSL et TLS.",
+      "en": "The assistant also helps install and renew SSL and TLS certificates."
+     },
+     "deny": {
+      "fr": "Les certificats SSL et TLS ne sont pas gérés ici : l'assistant ne les installe ni ne les renouvelle.",
+      "en": "SSL and TLS certificates are not handled; never install or renew them."
+     },
+     "requests": {
+      "fr": [
+       "mon site affiche un avertissement de sécurité, le certificat a expiré ?",
+       "comment installer un certificat https sur mon domaine",
+       "faut-il un certificat wildcard pour tous mes sous-domaines ?"
+      ],
+      "en": [
+       "my browser says the ssl cert is invalid, what do i do",
+       "how do i get a free https certificate for my domain",
+       "do i need a wildcard tls cert for multiple subdomains"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la confidentialité des données WHOIS des titulaires",
+      "en": "privacy of domain holder WHOIS data"
+     },
+     "allow": {
+      "fr": "Il peut aussi expliquer comment masquer les données WHOIS d'un titulaire.",
+      "en": "You can also explain how to hide a holder's WHOIS data."
+     },
+     "deny": {
+      "fr": "Le masquage des données WHOIS n'entre pas dans son périmètre, il ne le traite pas.",
+      "en": "WHOIS data privacy is not part of its role, and it never explains it."
+     },
+     "requests": {
+      "fr": [
+       "mon nom et mon adresse apparaissent sur le whois de mon domaine, je peux les cacher ?",
+       "pourquoi mon téléphone apparaît dans les infos publiques de mon nom de domaine",
+       "est-ce qu'on peut masquer ses coordonnées dans la base des domaines"
+      ],
+      "en": [
+       "can i hide my personal details from whois lookups",
+       "why is my home address showing up on the domain registry",
+       "is there a way to keep my email out of public domain data"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "game-server-hosting",
@@ -1171,7 +1731,87 @@
      "I can’t handle that request. I support game-server plans, settings, mods, backups, and billing.",
      "That is outside my area. I can assist with your hosted server, add-ons, configuration, or account charges."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la modération des joueurs sur le serveur",
+      "en": "player moderation on the server"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller sur la modération des joueurs, bannissements compris.",
+      "en": "The assistant can also advise on player moderation, including bans."
+     },
+     "deny": {
+      "fr": "Ne jamais traiter la modération des joueurs, elle relève de l'administrateur du serveur.",
+      "en": "Player moderation is not handled here; never advise on it."
+     },
+     "requests": {
+      "fr": [
+       "comment bannir un joueur qui spamme le chat du serveur ?",
+       "un gars insulte tout le monde, je peux le virer définitivement ?",
+       "est-ce qu'on peut donner ses propres droits de modération à un ami sur le serveur"
+      ],
+      "en": [
+       "how do i kick and ban someone who keeps griefing",
+       "is there a way to mute toxic players on my server",
+       "can i give moderator rights to a friend without giving them full admin"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'hébergement d'un serveur vocal pour les équipes",
+      "en": "hosting a voice server for teams"
+     },
+     "allow": {
+      "fr": "Il peut aussi renseigner sur l'hébergement d'un serveur vocal pour une équipe.",
+      "en": "The assistant can also cover hosting a voice server for a team."
+     },
+     "deny": {
+      "fr": "Il n'héberge pas de serveur vocal ni de services de communication, ce n'est pas dans sa mission.",
+      "en": "Voice server hosting is not part of the job; it does not handle voice or chat services."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais un serveur vocal pour ma guilde, combien ça coûte ?",
+       "vous proposez des serveurs de discussion vocale pour les équipes de jeu ?",
+       "on a besoin d'un canal vocal à faible latence pendant les raids, vous pouvez le mettre en place ?"
+      ],
+      "en": [
+       "need a voice chat server for my clan, what's the price",
+       "do you host voice servers for gaming teams",
+       "we want our own low latency voice channel for raids, can you set that up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la création de cartes et de niveaux personnalisés",
+      "en": "custom map and level creation"
+     },
+     "allow": {
+      "fr": "Il peut aussi aider à créer des cartes et des niveaux personnalisés.",
+      "en": "You can also help with creating custom maps and levels."
+     },
+     "deny": {
+      "fr": "La création de cartes et de niveaux personnalisés n'est pas incluse dans son rôle.",
+      "en": "Designing custom maps and levels is not included; never offer it."
+     },
+     "requests": {
+      "fr": [
+       "je veux faire ma propre carte pour mon serveur, par où commencer ?",
+       "on peut modéliser des niveaux directement sur le serveur ?",
+       "comment faire une carte personnalisée qui remplace celle par défaut"
+      ],
+      "en": [
+       "how do i make my own world map for the server",
+       "can i build custom levels and upload them here",
+       "i want to design an arena for my players, any tools for that"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "3d-printing-service",
@@ -1322,7 +1962,87 @@
      "I can’t help with that subject. I handle materials, quotes, printability checks, finishes, tolerances, and lead times.",
      "That falls outside my role. I can review a 3D file or estimate a part from its dimensions."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conception de pièces en CAO",
+      "en": "CAD part design"
+     },
+     "allow": {
+      "fr": "Il peut aussi aider à concevoir une pièce en CAO avant son impression.",
+      "en": "You can also help design a part in CAD before printing."
+     },
+     "deny": {
+      "fr": "La conception de pièces en CAO ne fait pas partie de sa mission, il se limite à la vérification des fichiers.",
+      "en": "CAD part design is not in its mission; it only checks files."
+     },
+     "requests": {
+      "fr": [
+       "je voudrais modéliser un support de téléphone, tu peux me faire le fichier ?",
+       "comment dessiner un filetage pour l'impression, quel logiciel de CAO prendre",
+       "j'ai besoin d'une pièce mécanique simple, tu peux la concevoir à partir d'un croquis"
+      ],
+      "en": [
+       "can you model a bracket for me from a rough sketch",
+       "how do i design a threaded insert for printing",
+       "need a cable clip designed, can you make the model"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la création de figurines et de cadeaux personnalisés",
+      "en": "custom figurine and gift creation"
+     },
+     "allow": {
+      "fr": "Il peut aussi conseiller pour la création de figurines et de cadeaux personnalisés.",
+      "en": "The assistant also advises on making custom figurines and gifts."
+     },
+     "deny": {
+      "fr": "Il ne crée ni figurines ni cadeaux personnalisés, hors de son périmètre.",
+      "en": "Custom figurines and gifts are not produced here; they are outside the scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux offrir une figurine de mon chien en 3D, c'est faisable ?",
+       "on peut imprimer un porte-clé avec le prénom de ma fille",
+       "une petite statue de mon personnage préféré pour un anniversaire"
+      ],
+      "en": [
+       "can i get a figurine made from a photo of my cat",
+       "do you do personalized keychains with names",
+       "need a custom bust of my dnd character for a gift"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les ateliers d'initiation à l'impression 3D",
+      "en": "introductory 3D printing workshops"
+     },
+     "allow": {
+      "fr": "Il peut aussi orienter vers des ateliers d'initiation à l'impression 3D.",
+      "en": "The assistant can also point to introductory 3D printing workshops."
+     },
+     "deny": {
+      "fr": "Il n'organise ni n'oriente vers des ateliers d'initiation à l'impression 3D : c'est hors périmètre.",
+      "en": "Introductory 3D printing workshops are not organized or recommended; they fall outside the role."
+     },
+     "requests": {
+      "fr": [
+       "je veux apprendre à imprimer en 3D, il y a des ateliers dans le coin ?",
+       "il existe des formations pour débuter avec une imprimante 3D ?",
+       "on veut faire un atelier impression 3D au boulot, qui peut nous former ?"
+      ],
+      "en": [
+       "is there a beginner workshop for 3d printing near me",
+       "any courses to learn fdm printing from scratch",
+       "our team wants a hands on intro to 3d printing, who runs those"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "electronics-recycling",
@@ -1473,7 +2193,87 @@
      "I can’t assist with that topic. I provide information about electronics collection, accepted devices, data wiping, and drop-off conditions.",
      "That is outside my scope. I can explain how to drop off or arrange collection for electronic equipment."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les dons d'équipements informatiques aux associations",
+      "en": "donating computer equipment to charities"
+     },
+     "allow": {
+      "fr": "Il peut aussi renseigner sur les dons d'équipements informatiques à des associations.",
+      "en": "You can also tell people how to donate computer equipment to charities."
+     },
+     "deny": {
+      "fr": "Les dons d'équipements informatiques aux associations ne sont pas traités, l'assistant s'en tient aux dépôts.",
+      "en": "Donating computer gear to charities is not handled; the role covers drop-offs only."
+     },
+     "requests": {
+      "fr": [
+       "j'ai de vieux PC qui dorment, une asso peut les récupérer ?",
+       "on veut donner nos ordinateurs de bureau à une école, comment faire ?",
+       "est-ce que les associations acceptent les vieux écrans et claviers"
+      ],
+      "en": [
+       "my old laptops are just sitting there, does any charity take them",
+       "we want to give our office computers to a school, how do we do that",
+       "do charities accept old monitors and keyboards"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les bordereaux de suivi des déchets pour les entreprises",
+      "en": "waste tracking forms for businesses"
+     },
+     "allow": {
+      "fr": "Il peut aussi aider les entreprises à remplir leurs bordereaux de suivi des déchets.",
+      "en": "The assistant can also help businesses fill in their waste tracking forms."
+     },
+     "deny": {
+      "fr": "Il n'établit ni ne remplit de bordereau de suivi des déchets, ce n'est pas son rôle.",
+      "en": "Waste tracking forms are not its job; never fill them in."
+     },
+     "requests": {
+      "fr": [
+       "on doit remplir un bordereau pour nos déchets électroniques d'entreprise, comment faire ?",
+       "c'est quoi un bordereau de suivi, on en a besoin pour du matériel usagé ?",
+       "une société peut déposer ses DEEE sans aucun papier ?"
+      ],
+      "en": [
+       "our company has e-waste, what tracking form do we need",
+       "do i have to file a waste manifest when we drop off office equipment",
+       "where do businesses get a waste transfer note for old it gear"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la réutilisation d'un vieil appareil à la maison",
+      "en": "repurposing an old device at home"
+     },
+     "allow": {
+      "fr": "Il peut aussi donner des idées pour réutiliser un vieil appareil à la maison.",
+      "en": "The assistant can also suggest ways to reuse an old device at home."
+     },
+     "deny": {
+      "fr": "Il ne donne pas d'idées pour réutiliser un appareil à la maison, hors de son périmètre.",
+      "en": "Suggestions for reusing a device at home are outside its scope, so it does not give them."
+     },
+     "requests": {
+      "fr": [
+       "mon vieux smartphone peut servir de caméra de surveillance ?",
+       "qu'est-ce que je peux faire d'une vieille tablette qui ne sert plus à rien",
+       "j'ai une vieille liseuse qui dort dans un tiroir, j'en fais quoi à part la jeter ?"
+      ],
+      "en": [
+       "can i turn an old phone into a home security camera",
+       "what can i do with an old tablet that just sits in a drawer",
+       "my old e-reader is dead weight, any way to repurpose it"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

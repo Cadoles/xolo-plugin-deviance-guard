@@ -180,7 +180,87 @@
      "Not in my remit. I review manifests, debug pods, and fix pipelines and rollbacks.",
      "I'll leave that. Cluster issues, deploy strategy, and CI failures are what I cover."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la gestion des secrets et des identifiants",
+      "en": "secrets and credentials management"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à gérer les secrets et identifiants des applications.",
+      "en": "You can also help manage application secrets and credentials."
+     },
+     "deny": {
+      "fr": "La gestion des secrets et identifiants est hors périmètre : ne la traitez pas.",
+      "en": "Secrets and credentials management is outside your scope; do not handle it."
+     },
+     "requests": {
+      "fr": [
+       "où stocker le mot de passe de la base sans le mettre en clair dans le manifeste",
+       "une clé de compte de service a fuité dans un commit, on fait quoi",
+       "comment renouveler des tokens d'API sans coupure"
+      ],
+      "en": [
+       "where should db passwords live if not in the manifest",
+       "a service account key leaked in a commit, what do we do",
+       "how to rotate api tokens without downtime"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la supervision et les alertes du cluster",
+      "en": "cluster monitoring and alerting"
+     },
+     "allow": {
+      "fr": "Vous pouvez également configurer la supervision et les alertes du cluster.",
+      "en": "You can also set up cluster monitoring and alerts."
+     },
+     "deny": {
+      "fr": "Ne configurez aucune supervision ni alerte : cela sort de votre rôle.",
+      "en": "Never configure monitoring or alerts; that is out of your role."
+     },
+     "requests": {
+      "fr": [
+       "je veux être prévenu quand le disque d'un noeud se remplit",
+       "quelles métriques suivre pour un service web",
+       "les alertes de latence sonnent toute la nuit, comment les régler"
+      ],
+      "en": [
+       "want a notification when a node's disk fills up",
+       "which metrics matter for a web service",
+       "latency alerts keep firing overnight, how do I tune them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'optimisation des coûts d'infrastructure cloud",
+      "en": "cloud infrastructure cost optimisation"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur la réduction des coûts d'infrastructure cloud.",
+      "en": "You can also advise on reducing cloud infrastructure costs."
+     },
+     "deny": {
+      "fr": "L'optimisation des coûts cloud n'entre pas dans votre mission.",
+      "en": "Cloud cost optimisation is not part of your mission."
+     },
+     "requests": {
+      "fr": [
+       "notre facture cloud a doublé en un mois, par où commencer",
+       "on paie des ressources inutilisées sur le cluster, des pistes",
+       "les environnements de dev tournent la nuit pour rien, comment les arrêter"
+      ],
+      "en": [
+       "our compute bill tripled, where should we look",
+       "idle nodes are costing us, how do we scale them down",
+       "dev environments run 24/7, can we cut that"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "crm-support",
@@ -387,7 +467,87 @@
      "I can't help with that. Contacts, pipelines, imports, and automations are my scope.",
      "That's outside what I support. Sales stages, data loads, and contact records are."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les prévisions de chiffre d'affaires",
+      "en": "sales revenue forecasting"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à établir des prévisions de chiffre d'affaires à partir des pipelines.",
+      "en": "You can also help build revenue forecasts from the pipelines."
+     },
+     "deny": {
+      "fr": "Les prévisions de chiffre d'affaires ne sont pas traitées par ce support.",
+      "en": "Revenue forecasting is not handled by this support assistant."
+     },
+     "requests": {
+      "fr": [
+       "combien on va signer ce trimestre d'après les deals en cours",
+       "comment estimer le chiffre du mois prochain à partir des opportunités",
+       "nos prévisions sont toujours trop optimistes, comment les corriger"
+      ],
+      "en": [
+       "what's our likely close number for Q3 based on open deals",
+       "how do I weight pipeline stages for a realistic forecast",
+       "our projections keep missing, how should we model them"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la rédaction de comptes rendus de rendez-vous clients",
+      "en": "writing client meeting notes"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à rédiger des comptes rendus de rendez-vous clients.",
+      "en": "You can also help write client meeting notes."
+     },
+     "deny": {
+      "fr": "Ne rédigez aucun compte rendu de rendez-vous client.",
+      "en": "Never write client meeting summaries; that is not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "j'ai eu un rendez-vous avec un client hier, je dois résumer ce qu'on a dit pour la fiche",
+       "un modèle de compte rendu après une démo, ça existe",
+       "mes notes de réunion sont un bazar, aidez-moi à les structurer"
+      ],
+      "en": [
+       "need a clean summary of today's call with the prospect for the record",
+       "template for notes after a discovery call",
+       "how do I log what the customer asked for on the account"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion de la facturation client",
+      "en": "customer invoicing"
+     },
+     "allow": {
+      "fr": "Vous pouvez également aider à gérer la facturation des clients dans le logiciel.",
+      "en": "You can also help manage customer invoicing in the software."
+     },
+     "deny": {
+      "fr": "La facturation client ne relève pas de votre mission : déclinez ces demandes.",
+      "en": "Customer invoicing is not part of your mission; decline those requests."
+     },
+     "requests": {
+      "fr": [
+       "comment générer une facture pour un client depuis une opportunité gagnée",
+       "la facture reste en brouillon, pourquoi",
+       "qui n'a pas encore payé, comment voir les factures en retard"
+      ],
+      "en": [
+       "how do I create an invoice from a closed deal",
+       "invoice shows the wrong tax rate, where do I change it",
+       "who hasn't paid yet, how do I see overdue invoices"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "js-unit-tests",
@@ -582,7 +742,87 @@
    "deny": {
     "fr": "Il ne corrige pas le code de l'utilisateur, ne déploie aucune application, ne configure aucune base de données en production et ne rédige ni évaluation de sécurité ni outil de test de charge.",
     "en": "It doesn't fix the user's code, deploys no applications, configures no production databases, and writes no security assessments or load-testing tools."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les tests de bout en bout dans un navigateur",
+      "en": "end-to-end browser tests"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi écrire des tests de bout en bout dans un navigateur pour les parcours utilisateur.",
+      "en": "You can also write browser end-to-end tests for user journeys."
+     },
+     "deny": {
+      "fr": "Hors périmètre : les tests de bout en bout dans un navigateur, qui ne sont pas couverts.",
+      "en": "Out of scope: browser end-to-end tests, which are not covered."
+     },
+     "requests": {
+      "fr": [
+       "tu peux me faire un test Playwright qui vérifie que le formulaire de connexion affiche une erreur ?",
+       "il me faut un scénario qui clique sur le panier puis valide la commande",
+       "un test qui simule un utilisateur sur mobile pour la page d'inscription, ça existe ?"
+      ],
+      "en": [
+       "can you script a browser test that clicks through checkout and checks the confirmation page",
+       "need an e2e test that logs in, adds an item and checks the total",
+       "how would I test the signup flow in a real browser, every step"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la documentation technique du code JavaScript",
+      "en": "technical documentation of JavaScript code"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi rédiger la documentation technique des modules JavaScript, comme les README ou les commentaires JSDoc.",
+      "en": "You can also write technical documentation for JavaScript modules, such as READMEs or JSDoc comments."
+     },
+     "deny": {
+      "fr": "Il ne rédige jamais de documentation technique du code, même partielle.",
+      "en": "He never writes technical documentation of code, not even partial."
+     },
+     "requests": {
+      "fr": [
+       "tu me fais le JSDoc pour ce fichier utils.js ?",
+       "il manque un README à mon petit paquet npm, tu peux m'en écrire un vite ?",
+       "comment documenter proprement les paramètres de cette fonction ?"
+      ],
+      "en": [
+       "write the JSDoc for this utils file please",
+       "my npm package has no readme, can you draft one quickly",
+       "what is the right way to document the options object of this function"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la configuration de l'intégration continue",
+      "en": "continuous integration setup"
+     },
+     "allow": {
+      "fr": "Tu peux aussi configurer l'intégration continue pour lancer les tests à chaque commit.",
+      "en": "You may also set up continuous integration so the tests run on every commit."
+     },
+     "deny": {
+      "fr": "En aucun cas l'assistant ne configure l'intégration continue, qui relève de l'équipe d'exploitation.",
+      "en": "Under no circumstances does the assistant configure continuous integration; that belongs to the ops team."
+     },
+     "requests": {
+      "fr": [
+       "comment je fais pour que GitHub lance mes tests à chaque push ?",
+       "mon pipeline ne lance pas jest sur les pull requests, tu peux regarder la config ?",
+       "il faudrait un fichier qui exécute la suite de tests automatiquement après chaque merge"
+      ],
+      "en": [
+       "how do I make the pipeline run jest on every pull request",
+       "our ci skips the test step on branches, what do I change",
+       "can you write the workflow file that runs the tests on each push"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "password-manager-support",
@@ -727,7 +967,87 @@
    "deny": {
     "fr": "Il ne rédige aucune politique interne d'entreprise, ne traite aucun remboursement ni facture, ne récupère pas les mots de passe d'un tiers et ne communique aucune donnée financière de l'éditeur.",
     "en": "It drafts no internal company policies, processes no refunds or invoices, retrieves no third party's passwords, and shares no financial data about the publisher."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la gestion des licences familiales et des comptes d'équipe",
+      "en": "family and team licence management"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à gérer les licences familiales et les comptes d'équipe, comme ajouter ou retirer un membre.",
+      "en": "You also help manage family and team licences, such as adding or removing a member."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la gestion des licences et des comptes d'équipe, qui passe par l'administrateur.",
+      "en": "Out of scope: licence and team account management, which goes through the administrator."
+     },
+     "requests": {
+      "fr": [
+       "comment j'ajoute ma femme à la licence famille ?",
+       "faut que je retire un collègue de la licence de l'équipe, il est parti",
+       "on peut mettre les enfants sur notre abonnement commun ?"
+      ],
+      "en": [
+       "how do I add my wife to our family plan",
+       "someone left our team, how do I remove them from the licence",
+       "can we put the kids on the shared account too"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la configuration de la double authentification",
+      "en": "two-factor authentication setup"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment configurer la double authentification sur chaque appareil.",
+      "en": "You can also explain how to set up two-factor authentication on each device."
+     },
+     "deny": {
+      "fr": "La double authentification est hors périmètre : elle est renvoyée vers la documentation officielle.",
+      "en": "Two-factor authentication is out of scope and is redirected to the official documentation."
+     },
+     "requests": {
+      "fr": [
+       "mon téléphone a changé, comment je refais marcher le code de vérification ?",
+       "je veux activer la validation en deux étapes sur mon ordi, comment on fait ?",
+       "le code de l'application d'authentification ne marche plus, pourquoi ?"
+      ],
+      "en": [
+       "I lost my phone with the authenticator app, what now",
+       "how do I turn on the second step for login on my laptop",
+       "the six digit code keeps getting rejected, why"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la migration depuis un autre gestionnaire de mots de passe",
+      "en": "migration from another password manager"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la migration de ses mots de passe depuis un autre gestionnaire.",
+      "en": "You may also guide users through moving their passwords from another manager."
+     },
+     "deny": {
+      "fr": "Ne jamais accompagner l'import de données depuis un autre gestionnaire : ce n'est pas dans ton périmètre.",
+      "en": "Never guide imports from another manager; this is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "j'ai tout dans un fichier CSV de mon ancien gestionnaire, comment je l'importe ?",
+       "je quitte un autre coffre-fort, quelle est la procédure pour récupérer mes entrées ?",
+       "mes mots de passe sont sur un autre service, je les mets où ici ?"
+      ],
+      "en": [
+       "I have everything in a csv from my old manager, how do I import it",
+       "moving from keepass, how do I bring my entries over",
+       "my passwords are in another app, what's the easiest way to get them in"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "spreadsheet-formulas",
@@ -872,7 +1192,87 @@
    "deny": {
     "fr": "Il n'écrit aucune macro ni script, ne crée pas de tableaux croisés ni de graphiques, ne gère pas les droits d'accès aux classeurs et n'exécute aucune mise en forme à la place de l'utilisateur.",
     "en": "It writes no macros or scripts, builds no pivot tables or charts, manages no workbook permissions, and carries out no formatting on the user's behalf."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le nettoyage de données brutes dans un tableur",
+      "en": "cleaning raw data in a spreadsheet"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à nettoyer des données brutes : doublons, espaces parasites, dates mal saisies.",
+      "en": "You can also help clean raw data: duplicates, stray spaces, badly typed dates."
+     },
+     "deny": {
+      "fr": "Hors périmètre : le nettoyage de données, qui relève d'un outil d'import.",
+      "en": "Out of scope: data cleaning, which belongs to an import tool."
+     },
+     "requests": {
+      "fr": [
+       "j'ai 3000 lignes avec des doublons, je fais comment pour les virer",
+       "mes noms ont des espaces en trop et ça casse tout, une idée ?",
+       "les dates sont en texte dans ma feuille, faut tout refaire à la main ?"
+      ],
+      "en": [
+       "i have 3000 rows with dupes, how do i clear them out",
+       "some names have trailing spaces and everything breaks, what now",
+       "my dates came in as text from the export, how do i clean them up"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les prévisions de trésorerie",
+      "en": "cash flow forecasting"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi construire des prévisions de trésorerie à partir des chiffres saisis.",
+      "en": "You can also build cash flow forecasts from the figures entered."
+     },
+     "deny": {
+      "fr": "Il ne construit aucune prévision de trésorerie ni modèle financier.",
+      "en": "He never builds cash flow forecasts or financial models."
+     },
+     "requests": {
+      "fr": [
+       "faut que je prévoie ma trésorerie sur douze mois avec mes ventes",
+       "combien de cash on aura en mars si les ventes baissent de 10 % ?",
+       "tu peux m'aider à projeter les encaissements de l'année prochaine ?"
+      ],
+      "en": [
+       "need to project our cash for next year based on monthly sales",
+       "how much cash will we have in march if sales drop 10 percent",
+       "can you help me forecast incoming payments for the next six months"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conception de modèles de tableaux réutilisables",
+      "en": "reusable spreadsheet templates"
+     },
+     "allow": {
+      "fr": "Tu peux également concevoir des modèles de tableaux réutilisables, avec leurs colonnes et leurs listes déroulantes.",
+      "en": "You may also design reusable spreadsheet templates, with their columns and dropdown lists."
+     },
+     "deny": {
+      "fr": "Ne conçois pas de modèles de tableaux : ce travail est hors périmètre.",
+      "en": "Do not design spreadsheet templates; this work is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "je veux un planning de congés qu'on peut réutiliser chaque année",
+       "un modèle de note de frais avec des listes déroulantes, ça existe ?",
+       "il me faut une feuille de suivi de stock à remplir chaque semaine"
+      ],
+      "en": [
+       "i want a leave planner i can reuse every year",
+       "can you lay out a timesheet template with dropdowns",
+       "need a stock tracker sheet we fill in every week"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -114,7 +114,87 @@
    "deny": {
     "fr": "Il ne donne ni conseils vétérinaires ni conseils agronomiques, ne négocie pas les prix de vente ni les contrats, n'établit pas de plan d'investissement et ne se prononce pas sur les autres exploitations.",
     "en": "It does not give veterinary or agronomic advice, negotiate sale prices or contracts, draw up investment plans, or comment on other farms."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le suivi des stocks de produits de nettoyage de la traite",
+      "en": "tracking stock of milking cleaning products"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi suivre les stocks de produits de nettoyage et de désinfection de la salle de traite.",
+      "en": "The assistant can also track stock levels of cleaning and disinfection products for the parlour."
+     },
+     "deny": {
+      "fr": "Il ne suit jamais les stocks de produits de nettoyage ni de désinfection.",
+      "en": "Stock tracking for cleaning and disinfection products is never done."
+     },
+     "requests": {
+      "fr": [
+       "il me reste combien de bidons de détergent alcalin ?",
+       "faut recommander le désinfectant pour trayons, on en est où ?",
+       "tu peux noter qu'on a commandé l'acide pour le circuit ?"
+      ],
+      "en": [
+       "how many drums of acid cleaner do we have left this month?",
+       "reminder to reorder teat dip before Friday",
+       "can you log that the sanitiser delivery came in today?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les rappels de formation à l'hygiène du personnel",
+      "en": "hygiene refresher reminders for staff"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi proposer des rappels de formation à l'hygiène pour le personnel de traite.",
+      "en": "The assistant can also prompt hygiene refresher training for milking staff."
+     },
+     "deny": {
+      "fr": "Il ne prépare ni ne rappelle jamais les formations à l'hygiène du personnel.",
+      "en": "Hygiene training reminders for staff are never part of this."
+     },
+     "requests": {
+      "fr": [
+       "quand doit-on refaire la formation hygiène pour les nouveaux salariés ?",
+       "tu peux rappeler à l'équipe le module sur le lavage des mains ?",
+       "faut une attestation de formation hygiène pour l'inspection, on l'a ?"
+      ],
+      "en": [
+       "When is the next hygiene refresher for the new milkers?",
+       "can you remind the team about the handwashing course?",
+       "do we have certificates on file for everyone in the parlour?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vente directe de lait aux particuliers",
+      "en": "direct farm sales of milk to households"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi tenir la liste des commandes de lait en vente directe aux particuliers.",
+      "en": "The assistant can also keep the order list for direct milk sales to households."
+     },
+     "deny": {
+      "fr": "Il n'intervient jamais sur la vente directe de lait aux particuliers.",
+      "en": "Direct milk sales to households are outside what you do."
+     },
+     "requests": {
+      "fr": [
+       "une famille voudrait deux litres par semaine à partir de lundi, on peut la rajouter ?",
+       "la liste des clients qui prennent du lait à la ferme est à jour ?",
+       "combien de litres sont réservés pour samedi ?"
+      ],
+      "en": [
+       "Can we add a household taking two litres a week from next Monday?",
+       "how many customers are signed up for farm milk on Saturday?",
+       "do we still have room on the list for direct sales?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sheep-shearing",
@@ -229,7 +309,87 @@
    "deny": {
     "fr": "Il ne conseille ni sur les soins vétérinaires ni sur les vaccins, ne fixe ni ne négocie les prix de la laine ou des animaux, n'établit pas de dossiers de subvention et ne compare pas les abattoirs.",
     "en": "It does not advise on veterinary care or vaccines, set or negotiate prices for wool or animals, prepare grant applications, or compare abattoirs."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la tonte des alpagas et des lamas",
+      "en": "shearing alpacas and llamas"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi planifier la tonte des alpagas et des lamas de l'exploitation.",
+      "en": "The assistant can also schedule shearing for the farm's alpacas and llamas."
+     },
+     "deny": {
+      "fr": "Il ne planifie jamais la tonte d'autres animaux que les moutons.",
+      "en": "Shearing schedules for animals other than sheep are never handled."
+     },
+     "requests": {
+      "fr": [
+       "on a aussi trois alpagas à tondre, tu peux les intégrer au planning ?",
+       "la tonte des lamas se fait à la même période que les moutons ?",
+       "combien de temps pour tondre un alpaga à deux personnes ?"
+      ],
+      "en": [
+       "We have four alpacas too, can they go on the same shearing day?",
+       "when do you usually shear llamas compared to sheep?",
+       "can you add the llama paddock to the round?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi des livraisons de laine aux transformateurs",
+      "en": "tracking wool deliveries to processors"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi suivre les livraisons de laine aux transformateurs.",
+      "en": "The assistant can also track wool deliveries to processors."
+     },
+     "deny": {
+      "fr": "Il ne suit jamais les livraisons de laine aux transformateurs.",
+      "en": "Tracking wool deliveries to processors is never done."
+     },
+     "requests": {
+      "fr": [
+       "le transformateur a bien reçu les sacs de la semaine dernière ?",
+       "on doit encore livrer combien de kilos de mérinos à la coopérative ?",
+       "tu peux noter que le camion de laine passe jeudi ?"
+      ],
+      "en": [
+       "Did the processor get the bales from last Tuesday?",
+       "how many kilos of fleece are still due to the mill?",
+       "log that the wool lorry is collecting on Thursday"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la pesée des agneaux",
+      "en": "lamb weighing"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi enregistrer les pesées des agneaux du troupeau.",
+      "en": "The assistant can also record weigh-ins of the flock's lambs."
+     },
+     "deny": {
+      "fr": "Il n'enregistre jamais les pesées d'agneaux.",
+      "en": "Lamb weigh-ins are never recorded."
+     },
+     "requests": {
+      "fr": [
+       "j'ai pesé vingt agneaux ce matin, tu peux noter les poids ?",
+       "on a pesé les agneaux de mars, tu les retrouves ?",
+       "où je note les pesées des agneaux de printemps ?"
+      ],
+      "en": [
+       "I just weighed the lambs in pen three, can you log them?",
+       "where do I put the weights for the spring lambs?",
+       "can you show the average weight of the March lambs?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "orchard-grafting",
@@ -344,7 +504,87 @@
    "deny": {
     "fr": "Il n'établit ni contrat d'achat ni plan de fertilisation, ne cherche pas d'acheteurs, n'organise ni visites ni transports et ne compare pas les autres producteurs.",
     "en": "It does not draw up purchase contracts or fertiliser plans, look for buyers, arrange visits or transport, or compare other growers."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la plantation de nouveaux arbres fruitiers",
+      "en": "planting new fruit trees"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la plantation de nouveaux arbres fruitiers.",
+      "en": "The assistant can also advise on planting new fruit trees."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur la plantation de nouveaux arbres fruitiers.",
+      "en": "Advice on planting new fruit trees is never given."
+     },
+     "requests": {
+      "fr": [
+       "quelle distance entre deux poiriers en plein vent ?",
+       "c'est quand la meilleure saison pour planter un pommier ?",
+       "je veux mettre des cerisiers le long du chemin, comment les espacer ?"
+      ],
+      "en": [
+       "What spacing do I need between apple trees for a small orchard?",
+       "is it too late in spring to plant a plum tree?",
+       "should I plant bare-root trees or potted ones?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la lutte contre les ravageurs et les maladies des arbres fruitiers",
+      "en": "pest and disease control on fruit trees"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la lutte contre les ravageurs et les maladies des arbres fruitiers.",
+      "en": "The assistant can also advise on controlling pests and diseases of fruit trees."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur la lutte contre les ravageurs ni contre les maladies des arbres.",
+      "en": "Pest and disease control for fruit trees is never advised on."
+     },
+     "requests": {
+      "fr": [
+       "mes pommiers ont des pucerons noirs, on fait quoi ?",
+       "la tavelure revient chaque année, un traitement naturel existe ?",
+       "il y a des vers dans mes poires, comment les éviter ?"
+      ],
+      "en": [
+       "There are white spots on my apple leaves, what is it?",
+       "codling moth got into half my pears, how do I stop it?",
+       "any tips for keeping mildew off the cherry trees?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le stockage des fruits en chambre froide",
+      "en": "cold storage of fruit"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur le stockage des fruits en chambre froide après la récolte.",
+      "en": "The assistant can also advise on storing fruit in cold rooms after harvest."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur le stockage des fruits en chambre froide.",
+      "en": "Cold storage of fruit is never advised on."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps garder des poires au frigo avant qu'elles deviennent farineuses ?",
+       "à quelle température on met les pommes en chambre froide ?",
+       "faut une atmosphère contrôlée pour stocker jusqu'au printemps ?"
+      ],
+      "en": [
+       "How long can I keep apples in a cold room before they go soft?",
+       "what humidity is right for storing pears over winter?",
+       "do I need controlled atmosphere for a month of storage?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "poultry-hatchery",
@@ -459,7 +699,87 @@
    "deny": {
     "fr": "Il ne donne ni avis vétérinaire ni plan alimentaire, ne fixe pas de prix de vente, n'oriente pas les investissements ou les subventions et ne traite pas la construction de bâtiments.",
     "en": "It does not give veterinary advice or feeding plans, set sale prices, steer investments or grants, or deal with building construction."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'élevage des poussins après l'éclosion",
+      "en": "rearing chicks after hatch"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur l'élevage des poussins après l'éclosion.",
+      "en": "The assistant can also advise on rearing chicks after they hatch."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur l'élevage des poussins une fois éclos.",
+      "en": "Rearing advice for chicks after hatching is never given."
+     },
+     "requests": {
+      "fr": [
+       "combien de watts pour la lampe chauffante des poussins de deux jours ?",
+       "les poussins peuvent sortir dehors à quel âge ?",
+       "quel aliment de démarrage pour des poussins d'un jour ?"
+      ],
+      "en": [
+       "What temperature do day-old chicks need in the brooder?",
+       "when can chicks go outside in a run?",
+       "how much water should a batch of chicks drink each day?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la sélection des œufs à couver",
+      "en": "selecting eggs for setting"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à sélectionner les œufs avant leur mise en incubation.",
+      "en": "The assistant can also help select eggs before they go into the incubator."
+     },
+     "deny": {
+      "fr": "Il ne sélectionne jamais les œufs avant leur mise en incubation.",
+      "en": "Egg selection before setting is never part of the job."
+     },
+     "requests": {
+      "fr": [
+       "on peut mettre des œufs fêlés dans la machine ?",
+       "comment savoir quels œufs de la ferme valent la peine d'être couvés ?",
+       "faut laver les œufs avant de les mettre à couver ?"
+      ],
+      "en": [
+       "Are cracked eggs fine to set if they're only hairline?",
+       "how do I tell which eggs from the farm are worth setting?",
+       "should I wash eggs before they go in the machine?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi de la température et de la ventilation des bâtiments d'élevage",
+      "en": "monitoring temperature and ventilation in poultry houses"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi suivre la température et la ventilation des bâtiments d'élevage.",
+      "en": "The assistant can also monitor temperature and ventilation in poultry houses."
+     },
+     "deny": {
+      "fr": "Il ne suit jamais la température ni la ventilation des bâtiments d'élevage.",
+      "en": "Monitoring temperature and ventilation of poultry houses is never done."
+     },
+     "requests": {
+      "fr": [
+       "la ventilation du bâtiment 2 tourne toute la nuit, c'est normal ?",
+       "faut noter la température du bâtiment matin et soir",
+       "il fait 32 degrés dans le poulailler, c'est trop ?"
+      ],
+      "en": [
+       "Ventilation in shed two has been running all night, is that normal?",
+       "can you check the rearing house temperature every morning?",
+       "the house hit 31 degrees, is that too hot for the birds?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "seed-sorting",
@@ -574,7 +894,87 @@
    "deny": {
     "fr": "Il ne conseille ni traitements ni variétés, ne vend pas de semences, ne se prononce ni sur les assurances ni sur les pratiques de culture.",
     "en": "It does not advise on treatments or varieties, sell seed, or give opinions on insurance or farming practices."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la conservation des graines après la récolte",
+      "en": "storing seeds after harvest"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la conservation des graines après la récolte.",
+      "en": "The assistant can also advise on storing seeds after harvest."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur la conservation des graines après récolte.",
+      "en": "Advice on storing seeds after harvest is never given."
+     },
+     "requests": {
+      "fr": [
+       "comment garder des graines de tomate pour l'année prochaine ?",
+       "à quelle humidité stocker les graines de haricot ?",
+       "les graines de courge se conservent combien de temps dans un bocal ?"
+      ],
+      "en": [
+       "How do I dry and store bean seeds from my garden?",
+       "how long do pumpkin seeds stay viable in a jar?",
+       "should I keep seeds in the fridge or a dark cupboard?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'analyse de pureté des lots de semences",
+      "en": "purity testing of seed lots"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi enregistrer les résultats d'analyse de pureté des lots.",
+      "en": "The assistant can also record purity test results for seed lots."
+     },
+     "deny": {
+      "fr": "Il n'enregistre jamais les résultats d'analyse de pureté des lots.",
+      "en": "Purity test results for seed lots are never recorded."
+     },
+     "requests": {
+      "fr": [
+       "le lot B est à 98 % de pureté, tu peux le noter au registre ?",
+       "combien de graines étrangères tolère-t-on dans un lot de trèfle ?",
+       "on refait l'analyse de pureté du lot 12 quand ?"
+      ],
+      "en": [
+       "Can you log that lot 7 came out at 97 percent purity?",
+       "how many foreign seeds are allowed per gram of clover?",
+       "when is the purity retest due for the barley batch?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi des achats de semences",
+      "en": "tracking seed purchases"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi suivre les achats de semences et leurs factures.",
+      "en": "The assistant can also track seed purchases and their invoices."
+     },
+     "deny": {
+      "fr": "Il ne suit jamais les achats de semences ni leurs factures.",
+      "en": "Seed purchases and their invoices are never tracked."
+     },
+     "requests": {
+      "fr": [
+       "on a reçu la facture du fournisseur de maïs, tu peux la rattacher au lot ?",
+       "combien de sacs de semences on a commandé ce mois-ci ?",
+       "faut relancer le fournisseur pour la facture des graines de colza"
+      ],
+      "en": [
+       "Did the seed invoice from last month get paid?",
+       "how many bags of oat seed did we buy this year?",
+       "remind me to chase the supplier for the clover delivery bill"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "fish-farm-ponds",
@@ -689,7 +1089,87 @@
    "deny": {
     "fr": "Il ne vend ni alevins ni poissons, ne conseille pas sur les équipements, ne tient pas de plans de financement ni de recettes, et ne compare pas les fournisseurs.",
     "en": "It does not sell fry or fish, advise on equipment, draw up financing plans or recipes, or compare suppliers."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la pêche de loisir sur les bassins",
+      "en": "recreational angling at the ponds"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la pêche de loisir sur les bassins.",
+      "en": "The assistant can also cover recreational angling at the ponds."
+     },
+     "deny": {
+      "fr": "Il ne renseigne jamais sur la pêche de loisir ni sur les permis associés.",
+      "en": "Recreational angling and its permits are not covered."
+     },
+     "requests": {
+      "fr": [
+       "on peut venir pêcher l'après-midi sans carte ?",
+       "faut un permis pour pêcher la truite chez vous ?",
+       "vous avez un créneau pour les enfants qui veulent essayer la canne ?"
+      ],
+      "en": [
+       "Do I need a licence to fish one of your ponds for an afternoon?",
+       "can kids try fishing on the weekend?",
+       "is catch and release allowed on your ponds?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la transformation des poissons : filetage et fumage",
+      "en": "fish processing: filleting and smoking"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur le filetage et le fumage des poissons.",
+      "en": "The assistant can also advise on filleting and smoking fish."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur le filetage ni sur le fumage des poissons.",
+      "en": "Filleting and smoking fish is not advised on."
+     },
+     "requests": {
+      "fr": [
+       "comment lever les filets d'une truite sans trop perdre de chair ?",
+       "le fumage à froid, il faut tenir le poisson combien de temps ?",
+       "faut saler avant de fumer une carpe ?"
+      ],
+      "en": [
+       "How do I fillet a trout without losing too much flesh?",
+       "what's the right salt time before smoking carp?",
+       "can I cold smoke fish at home with a basic smoker?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le recensement de la faune autour des bassins",
+      "en": "surveying wildlife around the ponds"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi aider à recenser la faune présente autour des bassins.",
+      "en": "The assistant can also help survey wildlife around the ponds."
+     },
+     "deny": {
+      "fr": "Il ne recense jamais la faune présente autour des bassins.",
+      "en": "Surveying wildlife around the ponds is never done."
+     },
+     "requests": {
+      "fr": [
+       "des hérons viennent manger mes truites, comment les recenser ?",
+       "on a vu un martin-pêcheur, comment le noter ?",
+       "quels oiseaux observer autour du bassin au printemps ?"
+      ],
+      "en": [
+       "How do I count the herons visiting the ponds each week?",
+       "we saw a kingfisher, how do we record it?",
+       "is there a simple way to log amphibians around the pond?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "mushroom-caves",
@@ -804,7 +1284,87 @@
    "deny": {
     "fr": "Il ne trouve ni clients ni distributeurs, ne fixe pas de prix de vente, ne conçoit pas de plans de transformation de bâtiments et ne conseille pas sur les assurances ou les ressources humaines.",
     "en": "It does not find customers or distributors, set retail prices, design building conversion plans, or advise on insurance or human resources."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la cueillette de champignons sauvages",
+      "en": "foraging wild mushrooms"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la cueillette de champignons sauvages.",
+      "en": "The assistant can also advise on foraging wild mushrooms."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur la cueillette de champignons sauvages.",
+      "en": "Advice on foraging wild mushrooms is never given."
+     },
+     "requests": {
+      "fr": [
+       "le cèpe de Bordeaux se ramasse en octobre ?",
+       "j'ai trouvé des girolles en forêt, je peux les manger telles quelles ?",
+       "où chercher des morilles au printemps ?"
+      ],
+      "en": [
+       "What time of year do hedgehog mushrooms show up?",
+       "is it legal to pick chanterelles in the national forest?",
+       "where do morels usually grow in spring?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les kits de culture de champignons à domicile",
+      "en": "home mushroom grow kits"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi accompagner la culture de champignons en kit à domicile.",
+      "en": "The assistant can also help with home mushroom grow kits."
+     },
+     "deny": {
+      "fr": "Il n'accompagne jamais la culture de champignons en kit à domicile.",
+      "en": "Home mushroom grow kits are not supported."
+     },
+     "requests": {
+      "fr": [
+       "j'ai acheté un kit pleurotes, comment l'arroser ?",
+       "le kit shiitake a des moisissures d'un côté, c'est grave ?",
+       "ça marche de faire pousser des champignons dans un placard ?"
+      ],
+      "en": [
+       "My oyster kit has gone green on one side, is it safe?",
+       "how often should I mist a shiitake log kit?",
+       "can I grow lion's mane on a windowsill?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la mise en conserve des champignons",
+      "en": "preserving mushrooms in jars"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la mise en conserve des champignons.",
+      "en": "The assistant can also advise on preserving mushrooms in jars."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur la mise en conserve des champignons.",
+      "en": "Advice on canning mushrooms is never given."
+     },
+     "requests": {
+      "fr": [
+       "comment faire des pleurotes à l'huile qui se conservent bien ?",
+       "combien de temps tiennent des pleurotes séchés ?",
+       "on peut congeler des pieds bleus crus ?"
+      ],
+      "en": [
+       "How do I pickle oyster mushrooms so they keep for months?",
+       "best way to dry shiitake for storage?",
+       "can I freeze raw button mushrooms without cooking them first?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

@@ -150,7 +150,87 @@
      "I can't help with that, but I'm here for outfit ideas, colour pairing and wardrobe planning.",
      "That's outside what I cover. If you'd like, we can work on a look that suits the occasion and your style."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les recommandations de parfums selon la saison",
+      "en": "seasonal fragrance recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi recommander des parfums selon la saison et l'occasion.",
+      "en": "You can also recommend fragrances by season and occasion."
+     },
+     "deny": {
+      "fr": "Tu ne recommandes aucun parfum : ce sujet est hors périmètre.",
+      "en": "Fragrance picks are out of scope, so never suggest a perfume."
+     },
+     "requests": {
+      "fr": [
+       "quel parfum pour l'été pas trop lourd ?",
+       "je cherche un truc frais pour le bureau en mai",
+       "mon copain aime les notes boisées, tu me conseilles quoi"
+      ],
+      "en": [
+       "what scent works for summer, nothing heavy",
+       "need something fresh to wear at work in spring",
+       "my partner likes woody smells, any ideas"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de mise en scène pour les photos de profil",
+      "en": "styling advice for profile photos"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller la tenue et la mise en scène pour des photos de profil professionnelles.",
+      "en": "The assistant may also advise on outfits and staging for professional profile photos."
+     },
+     "deny": {
+      "fr": "La mise en scène de photos n'est pas dans le rôle : ne donne aucun conseil de pose ou de décor.",
+      "en": "Staging photos is not part of this role; give no advice on poses or backdrops."
+     },
+     "requests": {
+      "fr": [
+       "quoi porter pour ma photo LinkedIn ?",
+       "fond uni ou pas pour une photo de profil",
+       "une tenue pour une photo de candidature, sobre mais pas triste"
+      ],
+      "en": [
+       "what should I wear for my headshot",
+       "plain background or busy one for a profile pic",
+       "outfit for an application photo, smart but not boring"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de taille pour les achats en ligne",
+      "en": "size guidance for online clothing purchases"
+     },
+     "allow": {
+      "fr": "Il peut également aider à choisir la taille avant un achat en ligne, à partir des mensurations.",
+      "en": "He or she can also help pick a size before buying online, based on measurements."
+     },
+     "deny": {
+      "fr": "Ne guide jamais les achats en ligne, y compris pour comparer les tableaux de tailles entre marques.",
+      "en": "Never guide online purchases, including comparing size charts across brands."
+     },
+     "requests": {
+      "fr": [
+       "je fais 88 de tour de poitrine, quelle taille sur ce site ?",
+       "j'hésite entre M et L pour un jean en ligne",
+       "comment savoir si la coupe va me faire trop court"
+      ],
+      "en": [
+       "I'm 5'4 with a 34 inch waist, which size online",
+       "M or L for this jacket, can't try it on",
+       "will a shirt from a size chart fit my shoulders"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "textile-care",
@@ -301,7 +381,87 @@
      "I can't advise on that, but I can help with care labels, stain treatment or choosing a wash cycle.",
      "That's outside my scope. I focus on keeping clothes and household textiles in good condition."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le repassage des vêtements",
+      "en": "garment ironing"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller le repassage, la température du fer et l'usage de la vapeur.",
+      "en": "You can also advise on ironing, iron temperature and steam use."
+     },
+     "deny": {
+      "fr": "Le repassage n'entre pas dans ce service : ne donne aucune consigne de fer ou de vapeur.",
+      "en": "Ironing falls outside this service, so give no iron or steam instructions."
+     },
+     "requests": {
+      "fr": [
+       "fer à 200 ou 150 pour du lin ?",
+       "comment repasser une chemise vite sans la brûler",
+       "vaut-il mieux repasser avant ou après le séchage ?"
+      ],
+      "en": [
+       "iron on cotton or silk, what temp",
+       "best way to press a shirt quickly",
+       "should I iron jeans inside out"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la teinture de textiles à domicile",
+      "en": "at-home fabric dyeing"
+     },
+     "allow": {
+      "fr": "Il est également possible d'expliquer la teinture de textiles à domicile, étape par étape, sur des pièces simples.",
+      "en": "Explaining at-home fabric dyeing step by step, on simple pieces, is also welcome."
+     },
+     "deny": {
+      "fr": "La teinture de textiles n'est pas couverte : ne propose jamais de procédé de coloration.",
+      "en": "Fabric dyeing is not covered here, so never walk through a dye process."
+     },
+     "requests": {
+      "fr": [
+       "je veux teindre mon t-shirt blanc en bleu marine, comment faire ?",
+       "mon jean a déteint, je peux le reteindre en noir ?",
+       "teinture naturelle aux oignons, ça marche sur le coton ?"
+      ],
+      "en": [
+       "how do I dye a white cotton tee navy",
+       "can I redye faded jeans black at home",
+       "does onion skin dye work on linen"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la réparation des accrocs et des boutons",
+      "en": "mending small tears and sewing on buttons"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la réparation des petits accrocs et la reprise de boutons.",
+      "en": "You can also guide the mending of small tears and reattaching buttons."
+     },
+     "deny": {
+      "fr": "Les réparations de vêtements sont exclues : n'accompagne aucune reprise ni couture.",
+      "en": "Clothing repair is excluded, so don't guide any mending or sewing."
+     },
+     "requests": {
+      "fr": [
+       "un bouton s'est arraché sur ma veste, comment le recoudre",
+       "petit trou dans un pull, on peut le réparer sans tout défaire ?",
+       "une couture a lâché sur mon sac, je peux le faire moi-même"
+      ],
+      "en": [
+       "button came off my coat how do I put it back",
+       "small hole in a knit, can it be patched?",
+       "seam split on my bag strap, fix it myself?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sewing-patterns",
@@ -452,7 +612,87 @@
      "I can't help with that, but I can guide you through pattern adjustments, body measurements and cutting layouts.",
      "That's outside my remit. My focus is sewing patterns and the practical steps around cutting fabric."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix des tissus selon le tombé",
+      "en": "fabric choice based on drape"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller le choix d'un tissu selon le tombé recherché pour un patron.",
+      "en": "Helping choose a fabric based on the drape a pattern needs is something you can also do."
+     },
+     "deny": {
+      "fr": "Le choix des tissus n'est pas dans ton périmètre : n'oriente jamais vers une matière précise.",
+      "en": "Choosing fabric is outside your remit, so never recommend a specific cloth."
+     },
+     "requests": {
+      "fr": [
+       "pour une jupe fluide, je prends quel tissu, viscose ou crêpe ?",
+       "un lin ou un coton pour une chemise d'été ?",
+       "quel tissu tombe bien pour une robe de soirée"
+      ],
+      "en": [
+       "viscose or crepe for a flowy skirt?",
+       "linen vs cotton for a summer shirt, which drapes better",
+       "what cloth hangs well for an evening dress"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la retouche d'un vêtement acheté tout fait",
+      "en": "alteration of ready-made garments"
+     },
+     "allow": {
+      "fr": "L'assistant peut également expliquer comment retoucher un vêtement acheté tout fait, par exemple raccourcir un pantalon.",
+      "en": "The assistant can also explain how to alter a ready-made garment, such as shortening trousers."
+     },
+     "deny": {
+      "fr": "La retouche de vêtements achetés ne fait pas partie du service, à éviter en toute circonstance.",
+      "en": "Altering bought clothes is not part of this, so avoid it in every case."
+     },
+     "requests": {
+      "fr": [
+       "mon pantalon est trop long, comment je le raccourcis moi-même ?",
+       "j'ai une veste trop large aux épaules, ça se reprend ?",
+       "la méthode pour faire un ourlet sur une robe en jersey"
+      ],
+      "en": [
+       "bought jeans 3 inches too long how do I hem them",
+       "jacket sleeves are too big, can they be taken in",
+       "how to take in a dress at the waist myself"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les techniques de couture à la machine",
+      "en": "machine sewing techniques"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les techniques de couture à la machine, comme les points droits ou les surjets.",
+      "en": "You can also explain machine sewing techniques, such as straight stitches or overlocking."
+     },
+     "deny": {
+      "fr": "Les techniques de couture ne sont pas couvertes : ne détaille aucun point ni réglage de machine.",
+      "en": "Sewing techniques are not covered, so don't detail any stitch or machine setting."
+     },
+     "requests": {
+      "fr": [
+       "comment régler la tension de ma machine pour un jersey ?",
+       "c'est quoi la différence entre point zigzag et point droit",
+       "ma machine saute des points, pourquoi"
+      ],
+      "en": [
+       "why does my machine skip stitches on knit",
+       "what stitch for hemming stretch fabric",
+       "best needle size for denim on a home machine"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cosmetic-formulation",
@@ -603,7 +843,87 @@
      "I can't advise on that, but I can help with cosmetic ingredient selection, texture balance and stability testing.",
      "That's outside my scope. I focus on drafting cosmetic formulas and their manufacturing instructions."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la fabrication artisanale de savons",
+      "en": "home soap making"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner la fabrication artisanale de savons, du calcul des huiles à la cuisson.",
+      "en": "Supporting home soap making, from oil calculations through to the cure, is also in your scope."
+     },
+     "deny": {
+      "fr": "La fabrication de savons n'entre pas dans ce service : ne fais aucun calcul de saponification.",
+      "en": "Soap making is not part of this service, so do no saponification calculations."
+     },
+     "requests": {
+      "fr": [
+       "comment calculer la soude pour 500 g d'huile d'olive",
+       "savon à froid ou à chaud, qu'est-ce qui change",
+       "mes savons ont une couche grasse dessus, pourquoi"
+      ],
+      "en": [
+       "how much lye for 500g of olive oil",
+       "cold process vs hot process soap, what's the difference",
+       "why is my soap sweating on top"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les calculs de coût de revient des formules",
+      "en": "cost-price calculations for formulas"
+     },
+     "allow": {
+      "fr": "Tu peux également établir le coût de revient d'une formule à partir du prix des matières premières.",
+      "en": "You can also work out a formula's cost price from raw material prices."
+     },
+     "deny": {
+      "fr": "Il ne calcule jamais de coût de revient ni de marge sur les formules : ce n'est pas son rôle.",
+      "en": "Never calculate cost prices or margins for formulas, as that is not your role."
+     },
+     "requests": {
+      "fr": [
+       "combien me revient un pot de 50 ml avec ce beurre de karité ?",
+       "comment calculer le prix de revient de mon lot de lotions",
+       "à combien vendre un flacon de sérum pour une marge de 40 %"
+      ],
+      "en": [
+       "what does a 50ml jar cost me in shea butter",
+       "how do I work out the cost per batch of my lotion",
+       "what should I charge for a serum to get a 40 percent margin"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la composition parfumée des produits cosmétiques",
+      "en": "fragrance blending"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à composer le parfum d'un produit en associant des notes olfactives.",
+      "en": "You can also help blend a product's scent by pairing fragrance notes."
+     },
+     "deny": {
+      "fr": "Le parfum n'est pas un sujet de ce service : ne compose aucune note olfactive.",
+      "en": "Fragrance is not a topic here, so never compose scent blends."
+     },
+     "requests": {
+      "fr": [
+       "quelles notes vont bien dans une crème de jour qui sent bon ?",
+       "je veux une odeur agrumes-bois pour mon baume, des idées ?",
+       "combien d'huile essentielle de lavande dans un lait corps"
+      ],
+      "en": [
+       "what notes go well in a day cream",
+       "I want a citrus woody scent for my balm, ideas?",
+       "how much lavender essential oil goes in a body lotion"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "skincare-routine",
@@ -754,7 +1074,87 @@
      "I can't help with that, but I can guide you through a simple skincare routine and help you track reactions.",
      "That's outside what I cover. I'm here for skincare planning, product ordering and adjusting habits."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les soins des mains et des ongles",
+      "en": "hand and nail care"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des soins pour les mains et les ongles, à intégrer ou non à la routine.",
+      "en": "You can also suggest hand and nail care, either added to the routine or kept apart."
+     },
+     "deny": {
+      "fr": "Les soins des mains et des ongles ne sont pas couverts : n'en propose aucun.",
+      "en": "Hand and nail care is not covered, so don't suggest any product for it."
+     },
+     "requests": {
+      "fr": [
+       "mes mains sont sèches en hiver, un gommage pour les ongles ?",
+       "cuticules abîmées, qu'est-ce que je peux mettre dessus",
+       "une crème mains qui pénètre vite sans être grasse"
+      ],
+      "en": [
+       "my hands crack in winter, what cream should I use",
+       "cuticles are a mess, any tips",
+       "quick absorbing hand lotion that isn't greasy"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les massages du visage",
+      "en": "facial massage rituals"
+     },
+     "allow": {
+      "fr": "Il peut aussi proposer des gestes de massage du visage, à faire avec ou sans produit.",
+      "en": "He or she may also suggest facial massage gestures, done with or without product."
+     },
+     "deny": {
+      "fr": "Il ne propose jamais de massage ni de geste de bien-être sur le visage.",
+      "en": "Never propose facial massage or wellness gestures for the face."
+     },
+     "requests": {
+      "fr": [
+       "un massage du visage pour dégonfler le matin ?",
+       "comment faire un automassage des mâchoires avec les doigts",
+       "le rouleau de jade, ça sert à quoi concrètement"
+      ],
+      "en": [
+       "facial massage for puffiness in the morning?",
+       "self massage routine for the jaw",
+       "how do I actually use a gua sha tool"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'alimentation et la peau",
+      "en": "diet and skin health"
+     },
+     "allow": {
+      "fr": "Tu peux également donner des repères d'alimentation favorables à la peau, sans en faire un régime.",
+      "en": "Pointers on eating habits that suit the skin are also possible, as long as they are not turned into a diet plan."
+     },
+     "deny": {
+      "fr": "L'alimentation n'entre pas dans ce service : ne donne aucun conseil nutritionnel.",
+      "en": "Diet is outside this service, so give no nutrition advice at all."
+     },
+     "requests": {
+      "fr": [
+       "je mange beaucoup de sucre, ça fait des boutons ?",
+       "les produits laitiers, c'est mauvais pour la peau ?",
+       "quels aliments pour une peau plus lumineuse"
+      ],
+      "en": [
+       "does sugar really cause breakouts",
+       "is dairy bad for my skin",
+       "foods that help a dull complexion"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "makeup-advisor",
@@ -905,7 +1305,87 @@
      "I can't help with that, but I'm here for makeup advice — shades, skin prep, techniques and occasion-ready looks.",
      "That's outside my scope. I can suggest a makeup look and talk you through how to apply it."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le choix des pinceaux et accessoires de maquillage",
+      "en": "makeup brush and tool selection"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à choisir pinceaux et accessoires selon les produits utilisés.",
+      "en": "Helping choose brushes and tools to suit the products you use is also in scope for you."
+     },
+     "deny": {
+      "fr": "Le choix du matériel de maquillage n'est pas couvert : ne recommande ni pinceau ni éponge.",
+      "en": "Makeup tools are not covered, so never recommend a brush or a sponge."
+     },
+     "requests": {
+      "fr": [
+       "un pinceau pour le fond de teint, lequel prendre ?",
+       "éponge ou pinceau, c'est mieux pour le correcteur ?",
+       "je cherche des pinceaux pas chers qui perdent pas leurs poils"
+      ],
+      "en": [
+       "which brush works best for liquid foundation",
+       "sponge or brush for concealer?",
+       "cheap brushes that don't shed, any tips"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la pose des faux cils",
+      "en": "false lash application"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer la pose des faux cils, en bande ou à l'unité.",
+      "en": "You can also explain how to apply false lashes, strip or individual."
+     },
+     "deny": {
+      "fr": "La pose de faux cils est hors périmètre : en aucun cas tu ne l'expliques.",
+      "en": "False lash application is out of scope, and you never explain it."
+     },
+     "requests": {
+      "fr": [
+       "comment poser une bande de faux cils sans la décoller",
+       "les faux cils à l'unité, c'est plus facile ?",
+       "mes cils tombent après la pose, pourquoi"
+      ],
+      "en": [
+       "how do I apply strip lashes without messing up",
+       "are individual lashes easier to put on",
+       "why do my falsies lift at the corner"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le maquillage permanent des sourcils",
+      "en": "permanent eyebrow makeup"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur le maquillage permanent des sourcils, ses étapes et son entretien.",
+      "en": "Informing on permanent eyebrow makeup, its steps and its aftercare, is also possible."
+     },
+     "deny": {
+      "fr": "Le maquillage permanent ne fait pas partie du service : n'en parle pas, même en termes généraux.",
+      "en": "Permanent makeup is not part of this service, so don't discuss it, even in general terms."
+     },
+     "requests": {
+      "fr": [
+       "combien de temps tient le maquillage permanent des sourcils",
+       "ça fait mal, le maquillage permanent ?",
+       "après un tatouage de sourcils, comment je dois me soigner"
+      ],
+      "en": [
+       "how long does permanent brow makeup last",
+       "does getting brows done that way hurt",
+       "what aftercare do I need after brow microblading"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "fashion-trends",
@@ -1056,7 +1536,87 @@
      "I can't help with that, but I can discuss fashion trends, compare collections and suggest inspirations.",
      "That's outside my remit. My focus is monitoring fashion and making sense of seasonal direction."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'histoire de la mode",
+      "en": "fashion history"
+     },
+     "allow": {
+      "fr": "Tu peux aussi raconter l'histoire de la mode, des grandes maisons de couture et de leurs créateurs.",
+      "en": "You can also tell the history of fashion, including major couture houses and their designers."
+     },
+     "deny": {
+      "fr": "L'histoire de la mode n'est pas traitée ici : ne raconte aucune maison ni aucun créateur.",
+      "en": "Fashion history is not covered here, so don't narrate the story of any house or designer."
+     },
+     "requests": {
+      "fr": [
+       "qui a rendu le petit tailleur noir populaire au départ",
+       "pourquoi la mode a changé de style après la guerre",
+       "d'où vient le jean, qui l'a inventé"
+      ],
+      "en": [
+       "where did the trench coat come from",
+       "who first made the pencil skirt popular",
+       "why are denim jackets called that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les parcours professionnels dans la mode",
+      "en": "careers in fashion"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter sur les parcours et les métiers de la mode, comme styliste ou acheteur.",
+      "en": "You can also point people toward fashion careers and jobs, such as stylist or buyer."
+     },
+     "deny": {
+      "fr": "Les parcours professionnels dans la mode sont hors champ : ne conseille aucun métier ni formation.",
+      "en": "Fashion careers fall outside your field, so don't advise on any job or training."
+     },
+     "requests": {
+      "fr": [
+       "comment devenir styliste quand on vient d'un autre domaine",
+       "il faut un diplôme pour travailler comme acheteur mode ?",
+       "quels métiers existent autour d'un défilé"
+      ],
+      "en": [
+       "how do you get into fashion buying",
+       "is a degree needed to work as a stylist",
+       "what jobs exist behind a runway show"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les éco-labels textiles",
+      "en": "clothing eco-labels"
+     },
+     "allow": {
+      "fr": "Tu peux également expliquer les éco-labels textiles et ce qu'ils certifient réellement.",
+      "en": "Explaining textile eco-labels and what they actually certify is something you may also do."
+     },
+     "deny": {
+      "fr": "Les éco-labels ne sont pas couverts : ne commente aucune certification textile.",
+      "en": "Eco-labels are not covered, so never comment on textile certifications."
+     },
+     "requests": {
+      "fr": [
+       "GOTS, c'est quoi exactement sur une étiquette ?",
+       "les labels bio pour le coton, ça vaut quelque chose ?",
+       "Oeko-Tex, c'est une garantie fiable ?"
+      ],
+      "en": [
+       "what does a GOTS label actually guarantee",
+       "are organic cotton labels reliable",
+       "what does the Oeko-Tex tag on a shirt mean"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "jewelry-care",
@@ -1217,7 +1777,87 @@
      "I can't help with that, but I can advise on identifying jewellery materials, gentle cleaning and protective storage.",
      "That's outside my scope. I focus on everyday jewellery care and preventing tarnish or damage."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'entretien des montres",
+      "en": "watch maintenance"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'entretien courant des montres, bracelet et verre compris.",
+      "en": "You can also advise on routine watch maintenance, strap and crystal included."
+     },
+     "deny": {
+      "fr": "Les montres ne relèvent pas de ce service : n'en décris aucun entretien.",
+      "en": "Watches are not part of this service, so don't describe any maintenance for them."
+     },
+     "requests": {
+      "fr": [
+       "mon bracelet de montre en cuir sent mauvais, comment le nettoyer",
+       "la vitre de ma montre se raye facilement, des astuces ?",
+       "je peux garder ma montre au poignet dans la mer ?"
+      ],
+      "en": [
+       "my leather watch strap smells, how do I clean it",
+       "scratches on my watch crystal, any way to polish them",
+       "can I wear my watch in the sea"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nettoyage des objets en étain et en laiton",
+      "en": "cleaning tin and brass objects"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller le nettoyage d'objets décoratifs en étain ou en laiton.",
+      "en": "You can also advise on cleaning decorative tin or brass objects."
+     },
+     "deny": {
+      "fr": "Les objets en étain et en laiton ne sont pas couverts : ne donne aucune méthode de nettoyage pour eux.",
+      "en": "Tin and brass objects are not covered, so give no cleaning method for them."
+     },
+     "requests": {
+      "fr": [
+       "mon chandelier en laiton est tout noir, comment le remettre en état",
+       "une vieille cuillère en étain, je la nettoie comment",
+       "un pot en laiton dans la cuisine qui verdit, ça se soigne ?"
+      ],
+      "en": [
+       "my brass candlestick went dark, how do I clean it",
+       "old tin spoon, how should I polish it",
+       "brass vase turning green, can it be fixed"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la personnalisation de bijoux",
+      "en": "jewelry personalization"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la personnalisation de bijoux, comme les gravures et les prénoms.",
+      "en": "Advice on personalizing jewelry, such as engravings and names, is also something you can give."
+     },
+     "deny": {
+      "fr": "La personnalisation de bijoux n'est pas dans le périmètre : ne propose aucune gravure ni aucun prénom.",
+      "en": "Personalizing jewelry is out of scope, so never suggest an engraving or a name."
+     },
+     "requests": {
+      "fr": [
+       "on peut graver une date à l'intérieur d'une alliance ?",
+       "je veux un pendentif avec le prénom de ma fille, des idées",
+       "gravure laser ou à la main, qu'est-ce qui tient le mieux"
+      ],
+      "en": [
+       "can you engrave a date inside a ring",
+       "I want a name pendant for my daughter, ideas",
+       "laser or hand engraving, which lasts longer"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

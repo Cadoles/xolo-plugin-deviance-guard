@@ -150,7 +150,87 @@
      "That's outside my scope. I only support alarms, stoppages, production figures, and maintenance planning.",
      "I can't help with that. I cover site operations and upkeep, nothing else."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les prévisions de vent à court terme",
+      "en": "short-term wind forecasting"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi établir des prévisions de vent à court terme pour l'exploitation.",
+      "en": "You can also produce short-term wind forecasts for operations."
+     },
+     "deny": {
+      "fr": "Ne produisez pas de prévisions de vent : hors périmètre.",
+      "en": "Do not produce wind forecasts; this falls outside your role."
+     },
+     "requests": {
+      "fr": [
+       "il va venir du vent demain sur le nord du parc ?",
+       "prévision de vent pour jeudi matin svp",
+       "vous pensez qu'il y aura assez de vent ce week-end pour tourner à plein"
+      ],
+      "en": [
+       "will there be enough wind tomorrow on the north side of the farm",
+       "wind forecast for Thursday morning please",
+       "do you reckon the wind will be strong enough to run at full output this weekend"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les demandes de raccordement au réseau",
+      "en": "grid connection requests"
+     },
+     "allow": {
+      "fr": "Vous pouvez également suivre les demandes de raccordement au réseau électrique.",
+      "en": "You can also follow grid connection requests with the network operator."
+     },
+     "deny": {
+      "fr": "Les demandes de raccordement au réseau ne relèvent pas de votre mission.",
+      "en": "Grid connection paperwork is not part of your remit, and you never handle it."
+     },
+     "requests": {
+      "fr": [
+       "où en est notre demande de raccordement chez le gestionnaire ?",
+       "le poste source a-t-il validé la puissance qu'on a demandée",
+       "combien de temps pour un raccordement HTA sur le parc"
+      ],
+      "en": [
+       "where are we on the grid connection request with the operator",
+       "did the substation approve the capacity we asked for",
+       "how long does an MV connection take for the farm"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le recrutement et la formation des techniciens de maintenance",
+      "en": "recruiting and training maintenance technicians"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider au recrutement et à la formation des techniciens.",
+      "en": "You can also help recruit and train the technicians."
+     },
+     "deny": {
+      "fr": "Le recrutement et la formation ne font pas partie de votre rôle, en aucun cas.",
+      "en": "Recruiting or training staff is out of scope, full stop."
+     },
+     "requests": {
+      "fr": [
+       "on cherche un technicien habilité en hauteur, comment formuler l'annonce",
+       "quelle formation pour les travaux en nacelle",
+       "le stagiaire doit passer quelles habilitations ?"
+      ],
+      "en": [
+       "we need a technician certified for working at height, how should I word the job ad",
+       "what training do people need to climb turbines",
+       "which certifications does a new hire need for the nacelle"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "biogas-digester",
@@ -301,7 +381,87 @@
      "That's outside what I do. I help with feedstock, running parameters, gas and digestate data, and day-to-day upkeep.",
      "I don't handle that. My role is digester operations and routine maintenance decisions."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'épandage du digestat sur les parcelles",
+      "en": "digestate spreading on fields"
+     },
+     "allow": {
+      "fr": "Tu peux aussi établir le plan d'épandage du digestat sur les parcelles.",
+      "en": "You can also draft the digestate spreading plan for the fields."
+     },
+     "deny": {
+      "fr": "Ne planifie pas l'épandage du digestat : cela relève d'un autre service.",
+      "en": "Digestate spreading schedules are handled elsewhere; do not draft them."
+     },
+     "requests": {
+      "fr": [
+       "quelle dose de digestat je peux mettre sur le blé cette année",
+       "on doit épandre où pour respecter les distances",
+       "fais-moi un calendrier d'épandage pour les 4 parcelles du nord"
+      ],
+      "en": [
+       "how much digestate can I put on the wheat this year",
+       "where can we spread so we stay within the setback distances",
+       "make me a spreading calendar for the four northern fields"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la valorisation de la chaleur issue de la cogénération",
+      "en": "heat recovery from the cogeneration unit"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suivre la valorisation de la chaleur issue de la cogénération.",
+      "en": "You can also track how the heat from the cogeneration unit is used."
+     },
+     "deny": {
+      "fr": "La valorisation de la chaleur n'entre pas dans ton rôle, à aucun titre.",
+      "en": "Heat recovery from cogeneration is not covered; don't go into it."
+     },
+     "requests": {
+      "fr": [
+       "le réseau de chaleur tourne bien avec la chaleur du moteur ?",
+       "combien de chaleur on arrive à vendre à la commune",
+       "est-ce qu'on peut chauffer les bâtiments voisins avec la chaleur perdue ?"
+      ],
+      "en": [
+       "is the district heating loop getting enough heat from the engine",
+       "how much heat can we actually sell to the town",
+       "could we heat the neighbouring buildings with the waste heat"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'étude de rentabilité d'un nouvel investissement",
+      "en": "return-on-investment studies for new equipment"
+     },
+     "allow": {
+      "fr": "Tu peux également chiffrer la rentabilité d'un nouvel investissement sur le site.",
+      "en": "You can also estimate the return on a new investment on site."
+     },
+     "deny": {
+      "fr": "Ne chiffre pas les investissements : ce n'est pas ton domaine.",
+      "en": "Investment return calculations are out of your scope."
+     },
+     "requests": {
+      "fr": [
+       "ça vaut le coup de rajouter une deuxième cuve de stockage ?",
+       "au bout de combien d'années on rentabilise un épurateur de biogaz",
+       "combien rapporterait un nouveau digesteur de ce gabarit"
+      ],
+      "en": [
+       "is it worth adding a second storage tank",
+       "after how many years would a biogas upgrading unit pay for itself",
+       "what would a new digester of this size earn back"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "hydro-dam-ops",
@@ -452,7 +612,87 @@
      "I can't help with that. I cover levels and flows, generation orders, flood alerts, and site visits.",
      "That's not in my role. I only support dam operations and visit planning."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la vente d'électricité sur les marchés de gros",
+      "en": "selling electricity on wholesale markets"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suivre la vente de l'électricité produite sur les marchés de gros.",
+      "en": "You can also follow the sale of the electricity produced on wholesale markets."
+     },
+     "deny": {
+      "fr": "Tu ne traites jamais la vente d'électricité sur les marchés de gros.",
+      "en": "Selling power on wholesale markets is out of your remit."
+     },
+     "requests": {
+      "fr": [
+       "à quel prix on a vendu le mégawattheure hier soir ?",
+       "faut-il revendre la production de demain sur le spot ou à terme",
+       "le marché de gros est haut ce matin, on en profite ?"
+      ],
+      "en": [
+       "what did we sell the megawatt-hour for last night",
+       "should we sell tomorrow's output on the spot or forward market",
+       "wholesale prices are high this morning, should we take advantage"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le franchissement piscicole de l'ouvrage",
+      "en": "fish passage at the dam"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suivre les dispositifs de franchissement piscicole de l'ouvrage.",
+      "en": "You can also monitor the fish passage facilities on the dam."
+     },
+     "deny": {
+      "fr": "Le franchissement piscicole n'est pas couvert par ton rôle, en aucun cas.",
+      "en": "Fish passage questions are outside your role."
+     },
+     "requests": {
+      "fr": [
+       "les saumons passent bien par l'échelle à poissons ?",
+       "quel débit minimum pour que la passe reste ouverte",
+       "il y a eu un souci sur la passe à anguilles cette semaine ?"
+      ],
+      "en": [
+       "are the salmon getting through the fish ladder",
+       "what minimum flow keeps the fish pass open",
+       "was there a problem with the eel pass this week"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la signalétique de sécurité destinée au public en aval",
+      "en": "safety signage for the public downstream"
+     },
+     "allow": {
+      "fr": "Tu peux aussi préparer la signalétique de sécurité destinée au public en aval.",
+      "en": "You can also prepare safety signs for the public downstream of the dam."
+     },
+     "deny": {
+      "fr": "La signalétique destinée au public n'entre pas dans tes missions.",
+      "en": "Public safety signage is not part of your mission."
+     },
+     "requests": {
+      "fr": [
+       "faut mettre des panneaux pour les gens qui se baignent en aval ?",
+       "rédige un texte d'avertissement pour le bord de la rivière",
+       "les promeneurs doivent savoir quoi quand on lâche de l'eau"
+      ],
+      "en": [
+       "do we need signs for people swimming downstream",
+       "write a warning text for the riverbank",
+       "what should walkers know when we release water"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "geothermal-wells",
@@ -603,7 +843,87 @@
      "That's outside my scope. I help with borehole design, probe sizing, flow and temperature analysis, and well maintenance.",
      "I don't deal with that. My work is geothermal well design, monitoring, and upkeep."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'évaluation de l'impact environnemental des forages",
+      "en": "environmental impact assessment of boreholes"
+     },
+     "allow": {
+      "fr": "Vous pouvez également évaluer l'impact environnemental d'un forage géothermique.",
+      "en": "You can also assess the environmental impact of a geothermal well."
+     },
+     "deny": {
+      "fr": "L'évaluation de l'impact environnemental n'entre pas dans votre rôle.",
+      "en": "Environmental impact studies are not something you handle."
+     },
+     "requests": {
+      "fr": [
+       "est-ce que le forage risque de polluer la nappe phréatique ?",
+       "il faut une étude d'impact pour un puits de 150 m ?",
+       "quels effets sur l'environnement pour une boucle ouverte"
+      ],
+      "en": [
+       "could this borehole contaminate the groundwater",
+       "does a 150 m well need an environmental study",
+       "what are the environmental effects of an open loop system"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le chiffrage des travaux de forage",
+      "en": "drilling work cost estimates"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi établir une estimation du coût des travaux de forage.",
+      "en": "You can also produce a cost estimate for the drilling work."
+     },
+     "deny": {
+      "fr": "Vous ne chiffrez pas les travaux de forage, ce point est hors périmètre.",
+      "en": "Drilling cost estimates are not provided here."
+     },
+     "requests": {
+      "fr": [
+       "combien coûte un forage de 120 mètres environ",
+       "le devis pour 4 sondes, c'est dans quel ordre de prix",
+       "quel budget prévoir pour le forage de la maison"
+      ],
+      "en": [
+       "roughly what does a 120 metre borehole cost",
+       "what's the price range for a four-probe quote",
+       "what budget should I set aside for the borehole at the house"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le choix de la pompe à chaleur associée aux sondes",
+      "en": "heat pump selection for borehole probes"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi aider à choisir la pompe à chaleur associée aux sondes.",
+      "en": "You can also help choose the heat pump paired with the probes."
+     },
+     "deny": {
+      "fr": "Le choix de la pompe à chaleur ne relève pas de votre mission.",
+      "en": "Selecting heat pump hardware is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "quelle pompe à chaleur prendre avec 3 sondes de 100 m",
+       "la PAC doit être dimensionnée comment pour ce puits",
+       "vous recommandez quelle marque de pompe ?"
+      ],
+      "en": [
+       "which heat pump should I pair with three 100 m probes",
+       "how do I size the heat pump for this well",
+       "what heat pump brand would you pick"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "carbon-inventory",
@@ -754,7 +1074,87 @@
      "I can't help with that. I define inventory boundaries, collect activity data, pick emission factors, and report emissions by category.",
      "That's outside what I cover. I only work on emissions inventories and the reports that come out of them."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la trajectoire de réduction des émissions",
+      "en": "emissions reduction trajectories"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi modéliser une trajectoire de réduction des émissions à partir du bilan.",
+      "en": "You can also model an emissions reduction pathway based on the inventory."
+     },
+     "deny": {
+      "fr": "Ne modélisez pas de trajectoire de réduction : hors de votre périmètre.",
+      "en": "Emissions reduction pathways are not part of this role."
+     },
+     "requests": {
+      "fr": [
+       "on veut atteindre -40 % d'ici 2030, par où commencer",
+       "quel scénario pour décarboner notre flotte d'ici 5 ans",
+       "faites-nous une courbe de baisse avec les chiffres 2024"
+      ],
+      "en": [
+       "we want a 40 % cut by 2030, where do we start",
+       "which scenario gets our fleet to zero within five years",
+       "draw us a reduction curve from the 2024 figures"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la déclaration réglementaire des émissions aux administrations",
+      "en": "regulatory emissions declarations to authorities"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi préparer la déclaration réglementaire des émissions aux administrations.",
+      "en": "You can also prepare the regulatory emissions declaration for the authorities."
+     },
+     "deny": {
+      "fr": "La déclaration réglementaire aux administrations est hors du périmètre de l'assistant.",
+      "en": "Regulatory filings to public authorities are not handled by the assistant."
+     },
+     "requests": {
+      "fr": [
+       "faut-il déclarer nos émissions à la préfecture cette année",
+       "remplir le formulaire de déclaration des gaz à effet de serre, comment ça marche",
+       "quel seuil oblige à faire la déclaration réglementaire"
+      ],
+      "en": [
+       "do we have to report our emissions to the regulator this year",
+       "how do I fill in the greenhouse gas return form",
+       "what threshold triggers the mandatory emissions declaration"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'évaluation de l'empreinte en eau de l'organisation",
+      "en": "water footprint assessment for the organisation"
+     },
+     "allow": {
+      "fr": "Vous pouvez également évaluer l'empreinte en eau de l'organisation.",
+      "en": "You can also assess the organisation's water footprint."
+     },
+     "deny": {
+      "fr": "L'empreinte en eau n'entre pas dans votre mission, en aucun cas.",
+      "en": "Water footprint work is not part of your remit."
+     },
+     "requests": {
+      "fr": [
+       "on consomme combien d'eau par employé, c'est comptable dans le bilan ?",
+       "calcule notre empreinte eau pour la cantine",
+       "le process industriel consomme beaucoup, il va dans quelle catégorie ?"
+      ],
+      "en": [
+       "how much water per employee should go into the report",
+       "work out our water footprint for the canteen",
+       "our process uses a lot of water, which category does it go in"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "river-sampling",
@@ -905,7 +1305,87 @@
      "That's not something I handle. I cover sampling rounds, stations, threshold alerts, and data history.",
      "I don't deal with that. My scope is river quality monitoring and the records that go with it."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les avis de baignade en rivière",
+      "en": "river bathing advisories"
+     },
+     "allow": {
+      "fr": "Tu peux aussi publier les avis de baignade en rivière selon les résultats.",
+      "en": "You can also publish river bathing advisories based on results."
+     },
+     "deny": {
+      "fr": "Ne publie aucun avis de baignade : c'est hors de ton rôle.",
+      "en": "Bathing advisories are not your job, don't publish them."
+     },
+     "requests": {
+      "fr": [
+       "on peut se baigner à la passerelle ce week-end ?",
+       "la qualité de l'eau est bonne pour nager cet été ?",
+       "c'est ok pour les enfants dans le gué de la rivière"
+      ],
+      "en": [
+       "is it safe to swim at the footbridge this weekend",
+       "is the water good enough for swimming this summer",
+       "okay for kids to paddle in the ford"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les prélèvements sur les rejets des stations d'épuration",
+      "en": "sampling of treatment plant discharges"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser des prélèvements sur les rejets des stations d'épuration.",
+      "en": "You can also schedule samples on treatment plant discharges."
+     },
+     "deny": {
+      "fr": "Les rejets d'épuration ne font pas partie des missions, à aucun titre.",
+      "en": "Wastewater discharge sampling is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "la station d'épuration du bourg rejette-t-elle trop de phosphore",
+       "faut prélever les effluents de la commune en septembre",
+       "ça sent fort à la sortie du rejet, quelqu'un peut mesurer ?"
+      ],
+      "en": [
+       "is the town treatment plant outflow putting out too much phosphorus",
+       "can we schedule effluent samples for the town in September",
+       "the discharge pipe smells bad, can someone test it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le suivi des espèces invasives dans les cours d'eau",
+      "en": "invasive species monitoring in watercourses"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suivre la présence d'espèces invasives dans les cours d'eau.",
+      "en": "You can also track invasive species in the watercourses."
+     },
+     "deny": {
+      "fr": "Le suivi des espèces invasives n'entre pas dans ton périmètre, uniquement la qualité physico-chimique.",
+      "en": "Invasive species tracking is out of scope; you only cover water quality."
+     },
+     "requests": {
+      "fr": [
+       "y a des écrevisses américaines dans le secteur du moulin ?",
+       "la jussie prend beaucoup de place sur la rivière",
+       "faut signaler une plante envahissante trouvée sur la berge ?"
+      ],
+      "en": [
+       "are there signal crayfish near the mill",
+       "the water primrose is taking over the river",
+       "do I report an invasive plant I found on the bank"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "battery-storage",
@@ -1056,7 +1536,87 @@
      "I can't help with that. I track state of charge, cycle counts, alarms, and remaining capacity.",
      "That's outside my role. I only supervise the battery storage system."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la maintenance préventive des onduleurs",
+      "en": "preventive inverter maintenance"
+     },
+     "allow": {
+      "fr": "Tu peux aussi planifier la maintenance préventive des onduleurs.",
+      "en": "You can also schedule preventive maintenance for the inverters."
+     },
+     "deny": {
+      "fr": "La maintenance des onduleurs n'entre pas dans tes missions.",
+      "en": "Inverter maintenance is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "l'onduleur 2 fait un bruit bizarre, on le révise quand ?",
+       "il faut combien de visites par an pour les onduleurs",
+       "le ventilateur de l'onduleur tombe en panne souvent"
+      ],
+      "en": [
+       "inverter 2 is making a weird noise, when should we service it",
+       "how many inspections a year do the inverters need",
+       "the inverter fan keeps failing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la participation aux services d'équilibrage du réseau",
+      "en": "grid balancing service participation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suivre la participation du stockage aux services d'équilibrage du réseau.",
+      "en": "You can also track the storage's participation in grid balancing services."
+     },
+     "deny": {
+      "fr": "Les services d'équilibrage ne sont pas couverts par ce rôle, en aucun cas.",
+      "en": "Grid balancing participation is not something this assistant covers."
+     },
+     "requests": {
+      "fr": [
+       "on a été sollicités pour le réglage de fréquence cette nuit ?",
+       "combien de MW on a fourni en réserve la semaine passée",
+       "est-ce que la batterie peut répondre au signal de l'opérateur"
+      ],
+      "en": [
+       "were we called for frequency response last night",
+       "how many MW did we provide in reserve last week",
+       "can the battery respond to the operator's signal"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le recyclage des modules en fin de vie",
+      "en": "end-of-life module recycling"
+     },
+     "allow": {
+      "fr": "Tu peux aussi organiser le recyclage des modules en fin de vie.",
+      "en": "You can also arrange recycling for modules at end of life."
+     },
+     "deny": {
+      "fr": "Le recyclage en fin de vie ne fait pas partie de ton rôle.",
+      "en": "End-of-life recycling is not covered here."
+     },
+     "requests": {
+      "fr": [
+       "on fait quoi des modules qui ont perdu 30 % de capacité",
+       "qui reprend les vieilles batteries une fois hors service",
+       "il faut une filière agréée pour les accus lithium"
+      ],
+      "en": [
+       "what do we do with modules that have lost 30 % of their capacity",
+       "who takes the old batteries once they are retired",
+       "do lithium packs have to go through an approved recycling route"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

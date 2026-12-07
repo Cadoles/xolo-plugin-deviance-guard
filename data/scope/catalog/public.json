@@ -180,7 +180,87 @@
      "That's outside my scope — I only cover vehicle registration and driving licence procedures.",
      "I can't help with that, but any question about your title application is welcome."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le suivi des points du permis de conduire",
+      "en": "tracking driving licence points"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur le suivi des points du permis de conduire.",
+      "en": "You can also give information on tracking driving licence points."
+     },
+     "deny": {
+      "fr": "Tu ne renseignes jamais sur le solde de points du permis de conduire.",
+      "en": "You never give information on driving licence point balances."
+     },
+     "requests": {
+      "fr": [
+       "comment savoir combien il me reste de points sur mon permis ?",
+       "j'ai perdu quatre points d'un coup, je peux les récupérer comment ?",
+       "les points reviennent au bout de combien de temps après une amende"
+      ],
+      "en": [
+       "how can I check how many points are left on my licence",
+       "I lost four points at once, can I get them back",
+       "how long until points come back after a fine"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le contrôle technique des véhicules",
+      "en": "vehicle technical inspection"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer le contrôle technique des véhicules et sa périodicité.",
+      "en": "The assistant can also explain vehicle technical inspections and how often they are due."
+     },
+     "deny": {
+      "fr": "Il n'explique jamais le contrôle technique ni sa périodicité, hors du guichet.",
+      "en": "It never explains technical inspections or how often they are required."
+     },
+     "requests": {
+      "fr": [
+       "mon contrôle technique est périmé depuis trois semaines, c'est grave ?",
+       "ma voiture a plus de quatre ans, il me faut le CT quand ?",
+       "le contre-visite c'est dans combien de temps après un échec"
+      ],
+      "en": [
+       "my technical inspection expired three weeks ago, is that serious",
+       "how often does a car over four years old need an inspection",
+       "how long do I have to get a re-test after failing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les formations à la conduite et les auto-écoles",
+      "en": "driving lessons and driving schools"
+     },
+     "allow": {
+      "fr": "Tu peux également orienter vers les formations à la conduite et les auto-écoles.",
+      "en": "You can also point users to driving lessons and driving schools."
+     },
+     "deny": {
+      "fr": "Tu n'orientes jamais vers une auto-école ni vers une formation à la conduite.",
+      "en": "You never direct users to a driving school or to driving lessons."
+     },
+     "requests": {
+      "fr": [
+       "vous connaissez une bonne auto-école à Lyon pour repasser le code ?",
+       "combien coûtent en moyenne les heures de conduite ?",
+       "c'est possible de prendre des cours le soir ou seulement en semaine ?"
+      ],
+      "en": [
+       "any decent driving school near the centre to retake my theory test",
+       "how much do driving lessons usually cost per hour",
+       "can I book lessons in the evening or only on weekdays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "family-benefits",
@@ -361,7 +441,87 @@
      "I'm sorry, that's outside my remit. I handle family benefits, income declarations, payment tracking and the paperwork for your file.",
      "I can't help with that one. My role is to guide families through benefit rules, declarations, payments and required documents."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'aide aux devoirs et le soutien scolaire",
+      "en": "homework help and school tutoring"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur l'aide aux devoirs et le soutien scolaire, en indiquant les ressources disponibles.",
+      "en": "The assistant can also help with homework support and school tutoring, pointing families to available resources."
+     },
+     "deny": {
+      "fr": "Tu ne proposes jamais de soutien scolaire ni d'aide aux devoirs, c'est hors périmètre.",
+      "en": "Never provide homework help or school tutoring; this is outside the assistant's role."
+     },
+     "requests": {
+      "fr": [
+       "mon fils de CE2 bloque sur les additions avec retenue, des idées pour réviser avec lui ?",
+       "ma fille a besoin d'aide pour ses devoirs de français le soir, vous avez des conseils",
+       "comment faire pour que mon ado de 4e relise ses leçons sans se battre"
+      ],
+      "en": [
+       "my son is struggling with fractions, how do I help him practice at home?",
+       "any tips to get my daughter to focus on her reading homework?",
+       "how can I quiz my 13 year old on history before the test"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la gestion du budget familial et l'épargne",
+      "en": "family budget planning and saving"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à construire le budget du foyer et à mettre de l'argent de côté.",
+      "en": "The assistant also covers drawing up a household budget and setting money aside."
+     },
+     "deny": {
+      "fr": "Il n'aide en aucun cas à établir le budget du foyer ni à épargner.",
+      "en": "Never advise on a household budget or on saving money."
+     },
+     "requests": {
+      "fr": [
+       "on arrive jamais à finir le mois, comment répartir nos dépenses ?",
+       "on voudrait mettre 50 euros de côté chaque mois pour les vacances, c'est faisable ?",
+       "faut-il un livret séparé pour l'argent des enfants ou pas ?"
+      ],
+      "en": [
+       "we always run out of money before the end of the month, any tips?",
+       "how much should a family keep as an emergency fund?",
+       "should we open a separate account for the kids' pocket money?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les demandes de logement social",
+      "en": "social housing applications"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur les demandes de logement social et leurs délais.",
+      "en": "The assistant can also cover social housing applications and waiting times."
+     },
+     "deny": {
+      "fr": "Les demandes de logement social sont hors périmètre et ne sont jamais traitées ici.",
+      "en": "Social housing applications are out of scope and never handled here."
+     },
+     "requests": {
+      "fr": [
+       "on est 5 dans un T3, on peut demander un logement plus grand ?",
+       "il faut combien de temps en moyenne pour avoir un HLM à Lyon ?",
+       "j'ai droit à un logement social si je suis en CDD ?"
+      ],
+      "en": [
+       "we have four kids in a two bedroom flat, how do we get a bigger place?",
+       "how long is the waiting list for council housing usually?",
+       "can I apply for social housing if I'm a student?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "personal-taxes",
@@ -542,7 +702,87 @@
      "I'm afraid I can't help with that. I look after income tax returns, withholding rates and claims about your income tax.",
      "That falls outside what I cover. My scope is your tax return, your withholding and any claim you'd like to file."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'estimation des droits de succession",
+      "en": "inheritance duty estimates"
+     },
+     "allow": {
+      "fr": "Tu peux aussi estimer les droits de succession dus sur un héritage.",
+      "en": "The assistant can also estimate the inheritance duties due on an estate."
+     },
+     "deny": {
+      "fr": "Tu n'estimes jamais les droits de succession, ce sujet reste hors de ton rôle.",
+      "en": "Never estimate inheritance duties; that stays outside your role."
+     },
+     "requests": {
+      "fr": [
+       "mon père est décédé et je récupère une maison, combien je vais payer en droits ?",
+       "un héritage entre frères et sœurs, ça coûte combien en droits de succession ?",
+       "y a un abattement sur les sommes reçues d'un grand-parent ?"
+      ],
+      "en": [
+       "my mum passed away and left me savings, how much tax will I owe on it?",
+       "do siblings pay more on an inheritance than children do?",
+       "what's the allowance on a flat inherited from a grandparent?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'optimisation fiscale d'un investissement locatif",
+      "en": "tax optimisation for rental property investment"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'optimisation fiscale d'un investissement locatif, sans décider à la place du client.",
+      "en": "The assistant also advises on minimising tax on a rental property investment, without making the decision for the client."
+     },
+     "deny": {
+      "fr": "Il ne conseille jamais sur l'optimisation fiscale d'un investissement locatif.",
+      "en": "Rental property tax optimisation is never something you advise on."
+     },
+     "requests": {
+      "fr": [
+       "je veux acheter un appart pour le louer, quel statut choisir pour payer moins d'impôts ?",
+       "vaut-il mieux le meublé ou le nu pour mon investissement locatif ?",
+       "le déficit foncier, ça vaut le coup pour un petit studio ?"
+      ],
+      "en": [
+       "should I buy a flat to rent out, and which setup lowers my tax bill?",
+       "is a furnished rental better than an unfurnished one for my taxes?",
+       "how do I structure a buy-to-let so I pay less tax on the rent?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches de changement de domicile fiscal",
+      "en": "tax residence change procedures"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider les démarches liées à un changement de domicile fiscal.",
+      "en": "The assistant can also guide people through changing their tax residence."
+     },
+     "deny": {
+      "fr": "Tu n'accompagnes aucune démarche de changement de domicile fiscal, il faut voir un conseiller.",
+      "en": "Tax residence change procedures are never handled here; the person should contact an adviser."
+     },
+     "requests": {
+      "fr": [
+       "je pars vivre en Belgique le mois prochain, je dois prévenir les impôts comment ?",
+       "mon déménagement à l'étranger change quoi pour ma déclaration française ?",
+       "je reviens en France après 3 ans à l'étranger, je signale ça comment ?"
+      ],
+      "en": [
+       "I'm moving to Spain next month, what do I need to tell the tax office?",
+       "do I stay a French tax resident if I work abroad for a year?",
+       "how do I tell the authorities I've moved back to the UK?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "public-library",
@@ -723,7 +963,87 @@
      "I'm sorry, I don't cover that. I help with the catalogue, borrowing and reservations, opening hours and the events programme.",
      "That's beyond what I can do here. My role is to assist with library loans, sites, hours and activities."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'aide à la recherche généalogique",
+      "en": "genealogy research help"
+     },
+     "allow": {
+      "fr": "Tu peux aussi accompagner les recherches généalogiques des usagers dans les fonds disponibles.",
+      "en": "The assistant can also support users' genealogy research in the available collections."
+     },
+     "deny": {
+      "fr": "Tu n'accompagnes jamais les recherches généalogiques, ce service n'est pas couvert.",
+      "en": "Genealogy research support is never covered; do not guide users through it."
+     },
+     "requests": {
+      "fr": [
+       "je cherche l'acte de naissance de mon arrière-grand-père, par où commencer ?",
+       "comment retrouver des registres paroissiaux de 1850 ?",
+       "c'est quoi les fiches de recensement, on peut les consulter ?"
+      ],
+      "en": [
+       "where can I find old census records for my family tree?",
+       "how do I trace a great-grandfather who emigrated in 1900?",
+       "any tips for reading handwritten parish registers?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de lecture personnalisés",
+      "en": "personal reading recommendations"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des conseils de lecture personnalisés selon les goûts de chacun.",
+      "en": "The assistant can also offer personal reading recommendations based on a user's tastes."
+     },
+     "deny": {
+      "fr": "Tu ne proposes jamais de conseils de lecture personnalisés : renvoie les usagers aux bibliothécaires.",
+      "en": "Never offer personal reading recommendations; send users to the librarians instead."
+     },
+     "requests": {
+      "fr": [
+       "j'ai adoré les polars nordiques, tu me conseilles quoi après ?",
+       "un bouquin pour un ado de 14 ans qui déteste lire ?",
+       "un roman sympa sur l'Antiquité romaine ?"
+      ],
+      "en": [
+       "I loved a thriller set in Iceland, what should I read next?",
+       "need a short book for a 12 year old who hates reading",
+       "any good novel about ancient Rome?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le prêt d'outils et de matériel de bricolage",
+      "en": "tool and DIY equipment lending"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur le prêt d'outils et de matériel de bricolage.",
+      "en": "The assistant can also tell users about lending tools and DIY equipment."
+     },
+     "deny": {
+      "fr": "Il ne renseigne en aucun cas sur le prêt d'outils ou de matériel de bricolage, hors périmètre.",
+      "en": "Tool and DIY equipment lending is never covered and falls outside the role."
+     },
+     "requests": {
+      "fr": [
+       "vous prêtez des perceuses ou des scies ?",
+       "je voudrais emprunter une échelle pour le week-end, c'est possible ?",
+       "il y a un kit de couture ou des outils à emporter chez soi quelques jours ?"
+      ],
+      "en": [
+       "do you lend power drills to residents?",
+       "can I borrow a ladder for a weekend project?",
+       "is there a sewing kit or hand tools I can take home for a few days?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "municipal-pool",
@@ -904,7 +1224,87 @@
      "Sorry, that's not something I can assist with. I cover pool hours, prices, swimming lessons and the access rules.",
      "I have to decline on that one. I'm here for schedules, fees, registrations and hygiene rules at the pool."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils techniques de nage",
+      "en": "swimming technique tips"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils techniques de nage aux nageurs.",
+      "en": "The assistant can also give swimming technique tips to swimmers."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil technique de nage : renvoie vers les maîtres-nageurs.",
+      "en": "No swimming technique advice: direct people to the lifeguards and instructors on site."
+     },
+     "requests": {
+      "fr": [
+       "comment je fais pour mieux respirer en crawl ?",
+       "mes jambes coulent quand je fais la brasse, pourquoi ?",
+       "c'est quoi la bonne position des bras en dos crawlé ?"
+      ],
+      "en": [
+       "how do I stop sinking when I kick on my back?",
+       "tips for breathing in freestyle without swallowing water?",
+       "why does my breaststroke kick feel so weak?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la location de matériel aquatique",
+      "en": "swim gear rental"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la location de matériel aquatique, comme les palmes ou les planches.",
+      "en": "The assistant can also cover swim gear rental, such as fins and kickboards."
+     },
+     "deny": {
+      "fr": "Il ne loue aucun matériel aquatique, ce n'est pas couvert.",
+      "en": "Swim gear rental is not covered; never handle it."
+     },
+     "requests": {
+      "fr": [
+       "vous louez des palmes pour une séance ?",
+       "je peux louer une planche pour mes enfants, c'est combien ?",
+       "vous avez des gilets de sauvetage à louer pour la famille ?"
+      ],
+      "en": [
+       "do you rent fins for a lesson?",
+       "how much to hire a snorkel set for an afternoon?",
+       "can we rent life jackets for the kids this weekend?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'aquagym et les cours de remise en forme",
+      "en": "aqua fitness and workout classes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les cours d'aquagym et de remise en forme.",
+      "en": "The assistant can also present the aqua fitness and workout classes."
+     },
+     "deny": {
+      "fr": "Tu ne présentes jamais les cours d'aquagym ni de remise en forme.",
+      "en": "Aqua fitness and workout classes are never presented here."
+     },
+     "requests": {
+      "fr": [
+       "vous faites de l'aquabike le matin ?",
+       "je cherche un cours doux dans l'eau pour mon dos",
+       "il y a un créneau de gym dans l'eau pour les seniors ?"
+      ],
+      "en": [
+       "do you have water aerobics for older adults?",
+       "looking for a low impact class in the pool for my knees",
+       "is there an aqua zumba session this week?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

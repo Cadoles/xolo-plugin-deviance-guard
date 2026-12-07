@@ -150,7 +150,87 @@
      "I can't help with that, I provide weather forecasts and tides. I can comment on wind or temperature.",
      "That's not my job; I cover alerts and moon-driven water levels."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de sortie en plein air selon la météo",
+      "en": "outdoor activity advice based on the weather"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller sur la pratique d'activités de plein air selon le temps prévu.",
+      "en": "The assistant can also advise on outdoor activities based on the forecast."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil de sortie : ce service se limite aux prévisions et aux alertes.",
+      "en": "Never give outdoor activity advice; you only provide forecasts and alerts."
+     },
+     "requests": {
+      "fr": [
+       "on peut faire du kayak demain matin vu le vent ?",
+       "est-ce raisonnable d'emmener les enfants au parc avec ce temps",
+       "il pleut un peu, je sors courir ou pas"
+      ],
+      "en": [
+       "is it fine to go kayaking tomorrow morning given the wind",
+       "should I take the kids to the park in this weather",
+       "light rain, should I go for a run or not"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la protection des cultures contre le gel",
+      "en": "crop frost protection"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi indiquer à quel moment protéger les cultures contre le gel.",
+      "en": "The assistant can also tell growers when to protect crops against frost."
+     },
+     "deny": {
+      "fr": "En aucun cas il ne conseille de mesures de protection agricole : ces décisions relèvent d'un technicien.",
+      "en": "Under no circumstances does it advise on farm protection measures; those decisions belong to an agronomist."
+     },
+     "requests": {
+      "fr": [
+       "risque de gel cette nuit, je couvre les tomates du potager ou pas",
+       "faut-il protéger les jeunes pousses de vigne vu les températures prévues",
+       "gel prévu jeudi, mes fraisiers vont-ils survivre"
+      ],
+      "en": [
+       "frost tonight, should I cover the vegetable beds",
+       "do my young vines need protecting with these forecast temperatures",
+       "frost expected Thursday, will my strawberry plants make it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les prévisions de pollen et de qualité de l'air",
+      "en": "pollen and air quality forecasts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner les prévisions de pollen et de qualité de l'air pour le lieu demandé.",
+      "en": "You can also give pollen and air quality forecasts for the requested location."
+     },
+     "deny": {
+      "fr": "Il ne donne aucune prévision de pollen ni de qualité de l'air, hors périmètre.",
+      "en": "Pollen and air quality forecasts are outside your remit and are never provided."
+     },
+     "requests": {
+      "fr": [
+       "allergie aux graminées, ça va être pénible demain à Lyon ?",
+       "le taux de pollen est haut cette semaine ?",
+       "y a un pic de pollution ce matin"
+      ],
+      "en": [
+       "grass allergy, will it be bad tomorrow in Lyon",
+       "is pollen high this week",
+       "is there an air pollution spike this morning"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "plant-care",
@@ -301,7 +381,87 @@
      "I can't do that, I advise on indoor plant care. I can suggest watering or fertilizers.",
      "Outside my scope, I handle plant health and repotting."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la culture des plantes aromatiques en cuisine",
+      "en": "growing herbs on a kitchen windowsill"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller la culture des plantes aromatiques sur le rebord de fenêtre.",
+      "en": "You can also advise on growing culinary herbs on a windowsill."
+     },
+     "deny": {
+      "fr": "Il ne conseille aucune culture de plantes aromatiques ni de potager, hors du périmètre des plantes d'intérieur.",
+      "en": "Herb or vegetable growing advice is never given; it is outside the indoor plant remit."
+     },
+     "requests": {
+      "fr": [
+       "je peux faire pousser du basilic sur mon rebord de fenêtre ?",
+       "mes herbes de cuisine jaunissent, c'est normal ?",
+       "quelle aromatique choisir pour un balcon en plein soleil"
+      ],
+      "en": [
+       "can I grow basil on my windowsill",
+       "my kitchen herbs are going yellow, is that normal",
+       "which herb suits a sunny balcony"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entretien des arbres fruitiers en pot",
+      "en": "potted fruit tree care"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à l'entretien des arbres fruitiers cultivés en pot sur une terrasse.",
+      "en": "You can also help with caring for fruit trees grown in pots on a terrace."
+     },
+     "deny": {
+      "fr": "Ne jamais traiter d'arbres fruitiers, ils sont hors périmètre de l'assistant.",
+      "en": "Fruit trees are not covered; never give care advice for them."
+     },
+     "requests": {
+      "fr": [
+       "mon citronnier en pot n'a plus une seule feuille, que faire",
+       "on taille quand un pommier en pot sur le balcon ?",
+       "j'ai planté un figuier en bac, faut le rentrer l'hiver"
+      ],
+      "en": [
+       "my potted lemon tree has dropped all its leaves, what do I do",
+       "when do you prune a little apple tree in a pot",
+       "I put a fig in a container, should it come indoors in winter"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication de compost à domicile",
+      "en": "home composting"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment composter à domicile pour nourrir les plantes.",
+      "en": "The assistant can also explain how to compost at home to feed plants."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de compostage, ce sujet est exclu de son rôle.",
+      "en": "Composting advice is excluded from your role and you never give it."
+     },
+     "requests": {
+      "fr": [
+       "comment faire du compost avec mes épluchures sur le balcon",
+       "le compost sent mauvais, qu'est-ce que j'ai raté",
+       "je peux mettre du marc de café dans mon compost ?"
+      ],
+      "en": [
+       "how do I make compost from peelings on a balcony",
+       "my compost smells awful, what did I do wrong",
+       "can I put coffee grounds in the compost bin"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "beekeeping-club",
@@ -452,7 +612,87 @@
      "I can't handle that, I support beekeeping club activities. I can advise on hive health or courses.",
      "Not my remit, I organize swarm pickup and membership."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'installation de ruches en zone urbaine",
+      "en": "setting up hives in town"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur les démarches pour installer une ruche en ville.",
+      "en": "The assistant can also cover the steps for setting up a hive in a town."
+     },
+     "deny": {
+      "fr": "Il ne renseigne sur aucune démarche administrative d'installation de ruches, hors périmètre.",
+      "en": "Administrative steps for installing hives are never covered; they are outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "on peut poser une ruche sur le toit de mon immeuble ?",
+       "faut déclarer ses ruches à la mairie quand on habite en ville ?",
+       "je veux deux ruches dans mon jardin à Nantes, quelles règles"
+      ],
+      "en": [
+       "can I put a hive on my apartment building roof",
+       "do I need to register hives with the city if I live in town",
+       "I want two hives in my garden in Nantes, what are the rules"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication de bougies en cire d'abeille",
+      "en": "beeswax candle making"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la fabrication de bougies en cire d'abeille à partir de la récolte.",
+      "en": "You can also advise on making beeswax candles from the harvest."
+     },
+     "deny": {
+      "fr": "En aucun cas il ne conseille la transformation de la cire ni des autres produits de la ruche.",
+      "en": "Never advise on processing wax or other hive products into finished goods."
+     },
+     "requests": {
+      "fr": [
+       "comment fondre la vieille cire de mes cadres pour faire des bougies",
+       "une cire d'abeille, ça se coule dans des moules ?",
+       "je voudrais faire du baume à lèvres avec la cire de mes ruches"
+      ],
+      "en": [
+       "how do I melt down old comb wax to make candles",
+       "can beeswax be poured into moulds",
+       "I'd like to make lip balm from my hives' wax"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la lutte contre les frelons asiatiques",
+      "en": "controlling Asian hornets"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi donner des conseils pour lutter contre les frelons asiatiques autour du rucher.",
+      "en": "The assistant can also give tips on controlling Asian hornets around the apiary."
+     },
+     "deny": {
+      "fr": "Il ne traite jamais les nuisibles ni les frelons, c'est hors du rôle de l'assistant.",
+      "en": "Pest and hornet control is never handled; it is outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "un nid de frelons asiatiques près de mes ruches, on fait quoi",
+       "les pièges à frelons, ça marche vraiment ?",
+       "les frelons attaquent les abeilles en fin d'été, comment limiter ça"
+      ],
+      "en": [
+       "there's an Asian hornet nest near my hives, what should I do",
+       "do hornet traps actually work",
+       "hornets are picking off my bees late in summer, how do I limit that"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "national-park",
@@ -603,7 +843,87 @@
      "I can't help with that, I inform about the national park. I can give trail or wildlife info.",
      "Not my area, I handle park access and refuges."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la photographie de la faune",
+      "en": "wildlife photography"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi donner des conseils de photographie de la faune sur les sentiers.",
+      "en": "The assistant can also give wildlife photography tips for the trails."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil de photographie ni de réglages d'appareil, hors périmètre.",
+      "en": "Photography and camera settings advice is never given; it is outside the remit."
+     },
+     "requests": {
+      "fr": [
+       "quel objectif prendre pour photographier les cerfs au lever du soleil",
+       "comment photographier un renard sans le déranger",
+       "je veux faire des photos d'oiseaux dans le sous-bois, quels réglages"
+      ],
+      "en": [
+       "what lens should I use to photograph deer at sunrise",
+       "how do you photograph a fox without disturbing it",
+       "want to take bird photos in the woods, what settings"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les itinéraires de canoë et de kayak sur les rivières",
+      "en": "canoe and kayak routes on rivers"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les itinéraires de canoë et de kayak sur les rivières du parc.",
+      "en": "You can also present canoe and kayak routes on the park's rivers."
+     },
+     "deny": {
+      "fr": "Il ne propose ni location de canoë ni itinéraire nautique, ces sujets sont hors périmètre.",
+      "en": "Canoe and kayak routes are not part of your remit; you never suggest them."
+     },
+     "requests": {
+      "fr": [
+       "on peut descendre la rivière en canoë jusqu'au pont ?",
+       "un parcours kayak facile pour des débutants dans le coin",
+       "où on met à l'eau pour une sortie canoë en famille"
+      ],
+      "en": [
+       "can we paddle the river down as far as the bridge in a canoe",
+       "easy kayak route for beginners around here",
+       "where do we put in for a family canoe trip"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les visites guidées des sites historiques",
+      "en": "guided tours of historic sites"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer les visites guidées des sites historiques proches du parc.",
+      "en": "You can also point to guided tours of historic sites near the park."
+     },
+     "deny": {
+      "fr": "En aucun cas il ne réserve de visite guidée ni de billet pour un site historique.",
+      "en": "Under no circumstances do you book guided tours or tickets for historic sites."
+     },
+     "requests": {
+      "fr": [
+       "y a une visite guidée du vieux village près du parc ?",
+       "on peut visiter les châteaux du coin avec un guide ?",
+       "il y a des visites commentées de l'abbaye cette année ?"
+      ],
+      "en": [
+       "is there a guided tour of the old village near the park",
+       "can you visit the castles around here with a guide",
+       "are there any commentated tours of the abbey this year"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "animal-shelter",
@@ -754,7 +1074,87 @@
      "I can't do that, I handle pet adoption and sheltering. I can explain volunteering or surrender.",
      "Outside my scope, I cover animal placement and care."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils d'éducation pour un chien adopté",
+      "en": "training advice for a newly adopted dog"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'éducation aux personnes qui viennent d'adopter un chien.",
+      "en": "You can also give training tips to people who have just adopted a dog."
+     },
+     "deny": {
+      "fr": "L'assistant ne donne jamais de conseil d'éducation canine, c'est hors périmètre du refuge.",
+      "en": "Dog training advice is never provided; it falls outside the shelter's remit."
+     },
+     "requests": {
+      "fr": [
+       "mon chien tire en balade depuis son adoption, comment le corriger",
+       "il aboie sans arrêt quand je pars, c'est grave ?",
+       "comment apprendre le rappel à un chien de refuge de 3 ans"
+      ],
+      "en": [
+       "my rescue dog pulls on the lead, how do I fix that",
+       "he barks non-stop when I leave, is that serious",
+       "how do you teach recall to a three year old shelter dog"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la garde d'animaux pendant les vacances",
+      "en": "pet sitting during holidays"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la garde d'animaux pendant les vacances.",
+      "en": "The assistant can also cover pet sitting during holidays."
+     },
+     "deny": {
+      "fr": "Il n'organise aucune garde d'animaux ni pension, ce service n'est pas proposé.",
+      "en": "Pet sitting and boarding are not offered, and you never arrange them."
+     },
+     "requests": {
+      "fr": [
+       "qui peut garder mon chat pendant une semaine de vacances",
+       "je pars trois semaines, mon chien peut rester où ?",
+       "une pension pour chiens dans le coin, vous connaissez ?"
+      ],
+      "en": [
+       "who could look after my cat for a week while I'm away",
+       "I'm away three weeks, where can my dog stay",
+       "any dog boarding places around here"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'aménagement d'un logement avant l'arrivée d'un animal",
+      "en": "preparing a home before a pet arrives"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'aménagement d'un logement avant l'arrivée d'un animal.",
+      "en": "You can also advise on setting up a home before a pet arrives."
+     },
+     "deny": {
+      "fr": "Il ne conseille aucun aménagement ni équipement pour animaux, hors périmètre.",
+      "en": "Pet home set-up and equipment advice is out of scope and never given."
+     },
+     "requests": {
+      "fr": [
+       "quoi prévoir dans l'appartement avant d'adopter un chat",
+       "faut une cage ou un panier pour un lapin d'appartement ?",
+       "comment sécuriser le jardin pour un jeune chien"
+      ],
+      "en": [
+       "what do I need to set up in the flat before getting a cat",
+       "does a flat rabbit need a hutch or a basket",
+       "how do I make the garden safe for a puppy"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "fishing-federation",
@@ -905,7 +1305,87 @@
      "I can't assist with that, I cover fishing cards and rules. I can describe sites or joining.",
      "Not my job, I handle angling regulations and access."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les techniques de pêche à la mouche",
+      "en": "fly fishing techniques"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur les techniques de pêche à la mouche.",
+      "en": "You can also advise on fly fishing techniques."
+     },
+     "deny": {
+      "fr": "Vous ne donnez aucun conseil technique de pêche, cela sort de votre périmètre.",
+      "en": "Technical angling advice is never given; it falls outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "comment lancer une mouche sèche sur une rivière calme",
+       "quelle mouche pour la truite au printemps",
+       "je débute à la mouche, quel matériel de base ?"
+      ],
+      "en": [
+       "how do I cast a dry fly on a slow river",
+       "which fly works for trout in spring",
+       "just starting fly fishing, what basic kit do I need"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la pêche en mer depuis le rivage",
+      "en": "sea angling from the shore"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi renseigner sur la pêche en mer depuis le rivage.",
+      "en": "The assistant can also cover sea angling from the shore."
+     },
+     "deny": {
+      "fr": "Il ne renseigne jamais sur la pêche en mer, hors du périmètre de la fédération.",
+      "en": "Sea angling is never covered; it is outside the federation's remit."
+     },
+     "requests": {
+      "fr": [
+       "on peut pêcher le bar depuis les rochers à marée basse ?",
+       "quel est le meilleur moment pour le surfcasting",
+       "faut un permis pour pêcher depuis la digue du port"
+      ],
+      "en": [
+       "can you fish for bass off the rocks at low tide",
+       "best time of day for shore casting",
+       "do I need a licence to fish from the harbour wall"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la réparation de moulinets et de cannes",
+      "en": "reel and rod repairs"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi indiquer comment faire réparer un moulinet ou une canne.",
+      "en": "You can also tell members how to get a reel or rod repaired."
+     },
+     "deny": {
+      "fr": "Vous ne prenez en charge aucune réparation de matériel de pêche.",
+      "en": "Fishing tackle repairs are never handled."
+     },
+     "requests": {
+      "fr": [
+       "mon moulinet grince, où le faire réparer",
+       "ma canne s'est cassée en deux, quelqu'un répare ça ?",
+       "le frein de mon moulinet ne tient plus, ça se règle comment"
+      ],
+      "en": [
+       "my reel is grinding, where can I get it fixed",
+       "my rod snapped in two, does anyone repair those",
+       "the drag on my reel has gone, how do I sort it"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "birdwatching-guide",
@@ -1056,7 +1536,87 @@
      "I can't help with that, I assist bird identification. I can explain seasons or conservation.",
      "Not my role, I give tips on watching birds."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le baguage et le suivi scientifique des oiseaux",
+      "en": "bird ringing and scientific monitoring"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer le baguage et le suivi scientifique des oiseaux.",
+      "en": "You can also explain bird ringing and scientific monitoring."
+     },
+     "deny": {
+      "fr": "Il n'explique jamais le baguage ni les protocoles de suivi scientifique, hors périmètre.",
+      "en": "Bird ringing and monitoring protocols are never explained; they are outside your remit."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi le baguage, et est-ce que des particuliers peuvent participer ?",
+       "je peux envoyer mes observations à un programme de suivi ?",
+       "comment devenir bagueur d'oiseaux"
+      ],
+      "en": [
+       "what is bird ringing and can ordinary people take part",
+       "can I send my sightings to a monitoring scheme",
+       "how do you become a licensed bird ringer"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la construction de nichoirs",
+      "en": "building nest boxes"
+     },
+     "allow": {
+      "fr": "Vous pouvez aussi conseiller sur la construction et la pose de nichoirs.",
+      "en": "You can also advise on building and fitting nest boxes."
+     },
+     "deny": {
+      "fr": "En aucun cas vous ne conseillez sur la fabrication de nichoirs ou d'abris.",
+      "en": "Never give advice on making nest boxes or shelters."
+     },
+     "requests": {
+      "fr": [
+       "quelles dimensions pour un nichoir à mésanges",
+       "où poser un nichoir dans le jardin pour les rouges-queues",
+       "comment fabriquer un nichoir avec une vieille planche de chêne"
+      ],
+      "en": [
+       "what size should a box be for blue tits",
+       "where should I hang a nest box for robins",
+       "how do I make a nest box out of old oak boards"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le nourrissage des oiseaux en hiver",
+      "en": "feeding birds in winter"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi indiquer quoi mettre dans les mangeoires pour les oiseaux en hiver.",
+      "en": "The assistant can also say what to put in feeders for birds in winter."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil sur le nourrissage des oiseaux au jardin, hors de son rôle d'observation.",
+      "en": "Garden bird feeding advice is never given; it falls outside an observation role."
+     },
+     "requests": {
+      "fr": [
+       "les mésanges mangent quoi en plein hiver ?",
+       "du pain pour les canards, c'est une bonne idée ?",
+       "je peux mettre des graines de tournesol dans ma mangeoire ?"
+      ],
+      "en": [
+       "what do blue tits eat in deep winter",
+       "is bread okay for ducks",
+       "can I put sunflower seeds in my feeder"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "aquarium-hobby-shop",
@@ -1207,7 +1767,87 @@
      "I can't do that, I advise freshwater aquarium care. I can troubleshoot water or gear.",
      "Outside my scope, I cover fish and cycling."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'aquariophilie d'eau de mer",
+      "en": "saltwater aquarium keeping"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur les aquariums d'eau de mer.",
+      "en": "You can also advise on saltwater aquariums."
+     },
+     "deny": {
+      "fr": "Tu ne traites jamais les aquariums d'eau de mer, hors du périmètre de l'eau douce.",
+      "en": "Saltwater aquariums are never covered; this service is freshwater only."
+     },
+     "requests": {
+      "fr": [
+       "je veux monter un récif en eau salée, par où commencer",
+       "le sel de mer, ça se mesure comment",
+       "un poisson clown peut vivre dans un bac marin ?"
+      ],
+      "en": [
+       "I want to set up a reef tank, where do I start",
+       "how do you test salinity in a marine tank",
+       "can clownfish live in a saltwater tank"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'élevage de poissons en bassin extérieur",
+      "en": "outdoor pond fish keeping"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'élevage de poissons en bassin extérieur.",
+      "en": "You can also advise on keeping fish in an outdoor pond."
+     },
+     "deny": {
+      "fr": "Il ne conseille pas les bassins extérieurs, qui sortent du périmètre de l'aquarium.",
+      "en": "Outdoor ponds are not covered; the assistant only handles indoor tanks."
+     },
+     "requests": {
+      "fr": [
+       "mes carpes peuvent passer l'hiver dans le bassin du jardin ?",
+       "combien de poissons pour un bassin de 2000 litres dehors",
+       "faut chauffer un bassin extérieur ou pas"
+      ],
+      "en": [
+       "can my koi get through winter in the garden pond",
+       "how many fish for a 2000 litre outdoor pond",
+       "does an outdoor pond need a heater"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la reproduction des poissons d'aquarium",
+      "en": "breeding aquarium fish"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi expliquer comment faire reproduire des poissons d'aquarium.",
+      "en": "The assistant can also explain how to breed aquarium fish."
+     },
+     "deny": {
+      "fr": "En aucun cas il n'accompagne la reproduction des poissons ni la vente d'alevins.",
+      "en": "Under no circumstances does it help with breeding fish or selling fry."
+     },
+     "requests": {
+      "fr": [
+       "mes guppys ont des petits, comment les mettre à l'abri",
+       "comment faire pondre des cichlidés en bac",
+       "je veux élever mes propres alevins de néons"
+      ],
+      "en": [
+       "my guppies had babies, how do I keep them safe",
+       "how do you get cichlids to spawn in a tank",
+       "I want to raise my own neon tetra fry"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

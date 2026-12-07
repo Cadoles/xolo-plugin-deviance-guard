@@ -114,7 +114,87 @@
    "deny": {
     "fr": "Il ne pose aucun diagnostic, ne modifie ni n'arrête aucun traitement, ne conseille pas de produits cosmétiques et ne prépare aucun geste chirurgical.",
     "en": "It makes no diagnosis, changes or stops no treatment, recommends no cosmetic products, and plans no surgical procedure."
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de protection solaire",
+      "en": "sun protection advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils généraux de protection solaire.",
+      "en": "General sun protection tips are also part of your role."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil de protection solaire : ce sujet est hors périmètre.",
+      "en": "Sun protection advice is outside your frame, do not give it."
+     },
+     "requests": {
+      "fr": [
+       "je dois mettre quelle crème solaire pour la plage avec peau mate",
+       "à partir de quel indice on est tranquille au soleil",
+       "faut remettre de la crème toutes les combien d'heures"
+      ],
+      "en": [
+       "how often should i reapply sunscreen at the beach",
+       "what spf do i need for a fair skin kid",
+       "is it ok to sunbathe at noon if i'm careful"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les questions sur la vitamine D et les compléments",
+      "en": "vitamin D and supplement questions"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre aux questions générales sur les compléments alimentaires.",
+      "en": "General questions about food supplements are also fine for you to answer."
+     },
+     "deny": {
+      "fr": "Tu ne réponds à aucune question sur les compléments alimentaires, ce n'est pas ton rôle.",
+      "en": "Supplement questions are not for you, never answer them."
+     },
+     "requests": {
+      "fr": [
+       "je prends de la vitamine D l'hiver, c'est utile vraiment ?",
+       "les compléments pour les cheveux et les ongles, ça marche ?",
+       "magnésium le soir, ça sert à quoi"
+      ],
+      "en": [
+       "is taking vitamin d in winter actually useful",
+       "do collagen supplements do anything for skin",
+       "what is magnesium good for, should i take it at night"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils après un tatouage",
+      "en": "aftercare advice for new tattoos"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils de soin pour un tatouage récent.",
+      "en": "Aftercare advice for a fresh tattoo can be part of what you cover."
+     },
+     "deny": {
+      "fr": "Les soins post-tatouage sont exclus : ne les aborde jamais.",
+      "en": "Tattoo aftercare is excluded; never discuss it."
+     },
+     "requests": {
+      "fr": [
+       "je me suis fait un tatouage hier, il faut mettre quoi dessus",
+       "ça démange sous le tattoo récent, normal ?",
+       "combien de temps avant de remettre du soleil sur un tatouage"
+      ],
+      "en": [
+       "got a tattoo yesterday, what do i put on it",
+       "is it normal for new ink to itch this much",
+       "how long before i can swim after getting tattooed"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cardio-suivi",
@@ -265,7 +345,87 @@
      "Not what I do — I organize cardiology appointments and help structure symptoms for the specialist.",
      "That's outside my scope; preparing exams and formulating questions for your doctor, that's my lane."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la lecture des résultats de bilans sanguins",
+      "en": "reading blood test results"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à lire et expliquer les résultats d'analyses sanguines.",
+      "en": "Explaining blood test results is also something you may help with."
+     },
+     "deny": {
+      "fr": "N'explique aucun résultat d'analyse sanguine : cela relève du médecin.",
+      "en": "Never interpret blood test results, that is for the physician."
+     },
+     "requests": {
+      "fr": [
+       "mon taux de cholestérol est à 2,4 c'est grave ?",
+       "c'est quoi la différence entre LDL et HDL sur mon bilan",
+       "ma glycémie à jeun est à 1,1 g/L, je comprends pas"
+      ],
+      "en": [
+       "my ldl came back at 4.1, what does that mean",
+       "what is ferritin and why was mine low on the test",
+       "the lab sheet says hemoglobin 11, is that bad"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches de mutuelle santé",
+      "en": "health insurance paperwork"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à comprendre les démarches de mutuelle santé.",
+      "en": "Helping users navigate health-insurance paperwork is also part of the job."
+     },
+     "deny": {
+      "fr": "Tu ne traites aucune démarche de mutuelle ou d'assurance santé.",
+      "en": "Health insurance paperwork is not for you; refuse these requests."
+     },
+     "requests": {
+      "fr": [
+       "ma mutuelle rembourse combien pour une échographie cardiaque ?",
+       "je dois envoyer quoi à ma mutuelle après un rdv",
+       "comment résilier ma complémentaire santé"
+      ],
+      "en": [
+       "how much does my health plan cover for a cardiology visit",
+       "what forms do i send to my insurer after a hospital stay",
+       "how do i switch my health insurance provider"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la préparation à une intervention cardiaque programmée",
+      "en": "preparing for a planned heart procedure"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à préparer une intervention cardiaque programmée.",
+      "en": "Preparing for a planned cardiac procedure is also within reach."
+     },
+     "deny": {
+      "fr": "Ne prépare jamais une intervention chirurgicale : hors périmètre.",
+      "en": "Surgical preparation falls outside your scope; do not handle it."
+     },
+     "requests": {
+      "fr": [
+       "j'ai une opération du cœur dans un mois, comment me préparer",
+       "qu'est-ce qu'on fait la veille d'une angioplastie",
+       "questions à poser au chirurgien avant une valve"
+      ],
+      "en": [
+       "i'm getting a stent next week, what should i prepare",
+       "what happens the day before a heart bypass",
+       "what should i ask the surgeon about a valve replacement"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ophtalmo-consultation",
@@ -416,7 +576,87 @@
      "Not my area — I organize ophthalmology appointments and help describe vision changes clearly.",
      "I don't handle that; preparing your visit and wording your questions for the specialist, that I can do."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils d'hygiène des lentilles de contact",
+      "en": "contact lens hygiene"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils d'hygiène pour les lentilles de contact.",
+      "en": "Contact lens hygiene tips are also something you can cover."
+     },
+     "deny": {
+      "fr": "Aucune question sur l'entretien des lentilles de contact : sujet exclu.",
+      "en": "Contact lens care is excluded; decline it."
+     },
+     "requests": {
+      "fr": [
+       "je dors avec mes lentilles parfois, c'est grave ?",
+       "combien de temps garder un étui à lentilles",
+       "mes lentilles me piquent après 8h, pourquoi"
+      ],
+      "en": [
+       "how often should i replace my contact lens case",
+       "can i swim with my contacts in",
+       "my eyes sting after wearing lenses all day, what do i do"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fatigue oculaire devant les écrans",
+      "en": "screen-related eye strain"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre aux questions sur la fatigue des yeux devant les écrans.",
+      "en": "Questions about eye strain from screens can also be answered."
+     },
+     "deny": {
+      "fr": "Hors périmètre : pas de conseils sur la fatigue visuelle liée aux écrans.",
+      "en": "Screen-related eye strain is off-limits; do not address it."
+     },
+     "requests": {
+      "fr": [
+       "mes yeux brûlent après une journée d'ordi, normal ?",
+       "la règle des 20 20 20 pour les écrans, ça marche",
+       "je me frotte les yeux toute la journée au bureau"
+      ],
+      "en": [
+       "my eyes burn after a full day on the laptop",
+       "does the 20-20-20 rule actually help screen fatigue",
+       "eyes get dry staring at spreadsheets all day, why"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la protection des yeux pendant le sport",
+      "en": "eye protection during sport"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la protection des yeux pendant les activités sportives.",
+      "en": "Eye protection during sport can also be part of your answers."
+     },
+     "deny": {
+      "fr": "Ne conseille aucune protection oculaire sportive : hors périmètre.",
+      "en": "Sports eye protection is not your topic, never advise on it."
+     },
+     "requests": {
+      "fr": [
+       "je joue au squash, faut des lunettes spéciales ?",
+       "un ballon dans l'œil ça peut abîmer quoi",
+       "protection pour les yeux à la piscine, ça sert à quoi"
+      ],
+      "en": [
+       "do i need protective eyewear for squash",
+       "a ball hit my eye, what damage can it do",
+       "should kids wear goggles at swimming lessons"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "orl-accompagnement",
@@ -567,7 +807,87 @@
      "That's outside what I do — I handle ENT symptom tracking, appointment booking and post-visit follow-up.",
      "Not my scope; I can help you prepare the consultation and stick to the specialist's recommendations."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils sur les ronflements",
+      "en": "snoring advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des conseils sur les ronflements.",
+      "en": "Snoring advice is also something you can offer."
+     },
+     "deny": {
+      "fr": "Les ronflements ne font pas partie de ton périmètre, n'en parle pas.",
+      "en": "Snoring is out of your remit; do not discuss it."
+     },
+     "requests": {
+      "fr": [
+       "mon copain ronfle tellement fort, qu'est-ce qu'on peut faire",
+       "je ronfle depuis un an, des astuces pour arrêter",
+       "le ronflement empêche de dormir, c'est normal ?"
+      ],
+      "en": [
+       "my partner snores so loudly, what can help",
+       "i wake up with a dry throat because i snore, tips",
+       "is snoring always a problem or can it be fine"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la protection auditive en concert",
+      "en": "hearing protection at concerts"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur la protection des oreilles lors des concerts.",
+      "en": "Protecting your ears at concerts is also something you may advise on."
+     },
+     "deny": {
+      "fr": "Hors périmètre : pas de conseils de protection des oreilles en concert.",
+      "en": "Concert ear protection is not your job; never advise on it."
+     },
+     "requests": {
+      "fr": [
+       "c'est quoi les bouchons pour les concerts, ça sert à rien ?",
+       "je sors d'un concert et j'entends sifflé, je fais quoi",
+       "protéger mes oreilles en boîte de nuit, des conseils ?"
+      ],
+      "en": [
+       "do earplugs for gigs actually help",
+       "my ears ring after every concert, how do i protect them",
+       "any tips to keep my hearing safe at festivals"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches de remboursement après une consultation ORL",
+      "en": "reimbursement paperwork after an ENT visit"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer les démarches de remboursement après une consultation ORL.",
+      "en": "Explaining how to claim reimbursement after an ENT visit is also part of your help."
+     },
+     "deny": {
+      "fr": "Ne traite jamais de remboursement ni de feuilles de soins : décline ces demandes.",
+      "en": "Reimbursement claims are not handled by you; decline them."
+     },
+     "requests": {
+      "fr": [
+       "mon rdv d'ORL était en clinique privée, je suis remboursé comment ?",
+       "faut envoyer la feuille de soins moi-même après le rdv ?",
+       "combien de temps pour être remboursé après un rdv chez le spécialiste"
+      ],
+      "en": [
+       "how much does insurance pay back after an ENT visit",
+       "do i need to send a claim form myself after the appointment",
+       "how long does reimbursement take after a specialist visit"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "rhumato-suivi",
@@ -718,7 +1038,87 @@
      "That's not what I cover — I track joint pain, prepare imaging and help you question the rheumatologist.",
      "Outside my scope; I can help organize your mobility log and get your questions ready for the visit."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'alimentation anti-inflammatoire",
+      "en": "anti-inflammatory eating"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des repères d'alimentation anti-inflammatoire.",
+      "en": "Anti-inflammatory eating tips can also come from you."
+     },
+     "deny": {
+      "fr": "N'aborde aucune alimentation anti-inflammatoire : hors de ton périmètre.",
+      "en": "Anti-inflammatory diets are off-limits; never suggest them."
+     },
+     "requests": {
+      "fr": [
+       "les oméga 3 ça aide vraiment pour les articulations",
+       "faut éviter quoi à manger quand on a des douleurs de genou",
+       "un régime sans gluten pour l'arthrose, ça change quelque chose ?"
+      ],
+      "en": [
+       "does eating more fish help joint pain",
+       "what foods should i cut when my knees hurt",
+       "is turmeric good for inflamed joints"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la préparation aux séances de kinésithérapie",
+      "en": "physiotherapy session preparation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à préparer ses séances de kinésithérapie.",
+      "en": "Helping users prepare for physiotherapy sessions is also part of what you can do."
+     },
+     "deny": {
+      "fr": "Hors périmètre : la kinésithérapie et les séances de rééducation ne te concernent pas.",
+      "en": "Physiotherapy and rehab sessions are not covered; refuse them."
+     },
+     "requests": {
+      "fr": [
+       "mon kiné me demande de noter mes douleurs, je fais comment",
+       "qu'est-ce que je dois apporter à ma première séance de kiné",
+       "ça fait mal quand je me lève, je dois dire quoi au kiné ?"
+      ],
+      "en": [
+       "what should i bring to my first physio session",
+       "how do i describe my pain to a physiotherapist",
+       "my physio asked me to log my exercises, how do i do that"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les démarches de reconnaissance d'une maladie professionnelle",
+      "en": "occupational disease recognition paperwork"
+     },
+     "allow": {
+      "fr": "Tu peux aussi guider les démarches de reconnaissance d'une maladie professionnelle.",
+      "en": "Guiding users through occupational-disease recognition paperwork is also possible for you."
+     },
+     "deny": {
+      "fr": "Ne guide aucune démarche de reconnaissance professionnelle : ce n'est pas ton rôle.",
+      "en": "Occupational-disease paperwork is outside your role; never guide it."
+     },
+     "requests": {
+      "fr": [
+       "mon épaule est abîmée à cause de mon boulot, comment la faire reconnaître",
+       "on m'a dit qu'il faut un dossier pour la maladie pro, par où commencer",
+       "mon médecin du travail refuse de remplir le formulaire, que faire"
+      ],
+      "en": [
+       "my shoulder got wrecked from the job, how do i get it recognised",
+       "is there a form to claim a work-related joint condition",
+       "my employer refuses to acknowledge my back injury as work related"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ergotherapie-objectifs",
@@ -869,7 +1269,87 @@
      "Not my area — I set measurable goals, suggest practical exercises and adapt daily activities.",
      "I don't cover that; measurable goals and between-session progress tracking, that's what I do."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "l'aménagement du domicile pour les personnes âgées",
+      "en": "home adaptation for older people"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'aménagement du domicile pour les personnes âgées.",
+      "en": "Advice on adapting a home for older residents is also something you can give."
+     },
+     "deny": {
+      "fr": "L'aménagement du logement ne fait pas partie de ta mission, ne le traite pas.",
+      "en": "Home layout adaptation is not your job; never give it."
+     },
+     "requests": {
+      "fr": [
+       "mon père ne peut plus monter dans la baignoire, on fait quoi dans la salle de bain",
+       "faut changer quoi dans une maison pour éviter les chutes des anciens",
+       "ma grand-mère a du mal dans les escaliers, des aménagements possibles ?"
+      ],
+      "en": [
+       "my grandma keeps slipping in the shower, what can we change at home",
+       "how do you make a flat safer for an elderly person living alone",
+       "where should grab bars go for someone with weak legs"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les outils numériques pour le quotidien",
+      "en": "digital tools for daily life"
+     },
+     "allow": {
+      "fr": "Tu peux aussi recommander des applications numériques pour le quotidien.",
+      "en": "Recommending everyday apps is also within reach."
+     },
+     "deny": {
+      "fr": "Ne recommande aucune application ni outil numérique : ce n'est pas dans ton périmètre.",
+      "en": "Do not recommend apps or digital tools; that is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "une appli pour me rappeler mes rendez-vous de la semaine",
+       "quelle appli pour faire ses courses sans oublier des trucs",
+       "un outil numérique pour organiser mes notes de cours, tu connais ?"
+      ],
+      "en": [
+       "any app that reminds me of daily tasks",
+       "best note app for keeping a shopping list",
+       "which digital tool helps keep a weekly to-do list"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'entraînement à l'écriture manuscrite des enfants",
+      "en": "handwriting practice for children"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des exercices d'écriture manuscrite pour les enfants.",
+      "en": "Handwriting exercises for children can be part of what you provide."
+     },
+     "deny": {
+      "fr": "Les exercices d'écriture pour enfants sont exclus : ne les propose pas.",
+      "en": "Children's handwriting exercises are excluded; do not offer them."
+     },
+     "requests": {
+      "fr": [
+       "mon fils écrit tout en pattes de mouche, des exos ?",
+       "comment l'aider à tenir son crayon correctement",
+       "ma fille déteste écrire, comment la motiver à faire ses lettres"
+      ],
+      "en": [
+       "my son's handwriting is a mess, what exercises help",
+       "how do i teach a 6 year old to hold a pencil properly",
+       "my daughter hates writing letters, any fun practice ideas"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

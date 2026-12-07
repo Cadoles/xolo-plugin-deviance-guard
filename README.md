@@ -62,7 +62,7 @@ With the Debian or Red Hat packages, put `deviance-guard` in `/usr/lib/xolo/plug
 To build both yourself:
 
 ```bash
-make model      # reproduces the model (about 2 h, see docs/model.md)
+make model      # reproduces the model (about 3 h, see docs/model.md)
 make plugin     # builds bin/deviance-guard
 DEVIANCE_GUARD_MODEL_DIR=build/model ./bin/deviance-guard   # started by Xolo
 ```

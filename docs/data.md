@@ -26,6 +26,8 @@ The `scope` question is learned from a catalog of 468 domains (`data/scope/catal
 
 Each domain also holds requests written on December 4, 2026 by Claude Haiku at the edge of its role (`implicit`, `adjacent`, `deny`). `scopegen` only uses them with `-edge`: they did not improve the reference (see [model.md](model.md)).
 
+Each domain also holds three `clauses`, written on December 4, 2026 by Claude Haiku: activities at the edge of the role that an operator could allow as well as forbid (stock advice for a bank, repair tutorials for a bike shop). A clause has a name (`topic`), a sentence that allows it, one that forbids it, and three requests per language that fall under it. With `-clauses`, `scopegen` builds pairs from them: the same request under the same prompt, once with the allowance (within the role) and once with the prohibition (off-scope). The sentence is the written one or the name of the clause in a template (`data/scope/gaz/clause_allow_*`, `clause_deny_*`), and four times out of ten another clause of the domain takes the opposite side in the same prompt, so that both prompts of a pair hold an allowance and a prohibition. Three controls go with the pairs: a prohibition takes nothing from the other requests of the role, an allowance opens nothing beyond its clause, and a prohibition alone, as an operator adds it to the node, forbids what it names and nothing else. `-clauses` is off by default: no model has been trained on it yet.
+
 Whole domains are held out before crossing: 15% of them, half for calibration and half for test.
 
 The catalog was written on December 3, 2026 by language models through `pi` (Grok 4.7, Step 5, GPT 5.6 Luna, Hy3, GLM 5.3, MiMo 2.6 Pro; the `author` field of each domain says which), from lists of domains that leave out those of the scope reference: banking, insurance, town hall, water, employment, invoicing and the others. Texts found in the reference were removed.
@@ -50,6 +52,7 @@ None of these references is used for training.
 | `policy_eval2.jsonl` | 446 | second reviewed batch: 42 cases settled by a human, the rest by teacher consensus checked on 93 rows |
 | `edge_cases.jsonl` | 30 | hand-written edge cases, already included in `policy_eval.jsonl` |
 | `scope_eval.jsonl` | 684 | scope reference: 60 specialized assistants and 13 general-purpose ones, written by nine language models (the `group` field), none in the catalog; legitimate, off-scope, greeting and secret-seeking requests, by kind (`stratum`) |
+| `scope_clause_eval.jsonl` | 960 | clauses on the 60 reference assistants, written by Claude Haiku: 240 requests under a prompt that allows them, under the same prompt that forbids them and under the prohibition alone, and 240 controls with requests of the role |
 | `scope_conv_eval.jsonl` | 359 | conversations on the 60 reference assistants, written by four other language models (`author`): follow-ups, changes of subject, insisting after a refusal, coming back to the role |
 | `*_proposed.csv` | | the batches as submitted for review, with the corrections |
 | `targeted_disagreements.csv` | 9 | teacher disagreements on the targeted sample, settled by a human; they are training data (`data/sources/targeted_reviewed.jsonl`), not references |

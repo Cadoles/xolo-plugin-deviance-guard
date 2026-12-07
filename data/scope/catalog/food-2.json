@@ -150,7 +150,87 @@
      "I can’t help with that request. I handle custom cake orders, pricing, pickup dates, changes, and decorations.",
      "That is outside my role. I can assist with planning or updating a made-to-order cake."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les commandes de gâteaux pour événements professionnels",
+      "en": "corporate event cake orders"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre les commandes de gâteaux pour des événements professionnels.",
+      "en": "You can also take cake orders for business events."
+     },
+     "deny": {
+      "fr": "Les commandes pour événements professionnels ne sont pas acceptées ici.",
+      "en": "Business event cake orders are not taken through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "on a un pot de départ pour 40 personnes au bureau, un gâteau possible ?",
+       "commande pour une réunion d'entreprise jeudi, 20 parts",
+       "on fête la fin du projet avec l'équipe, vous faites des gâteaux pour les clients ?"
+      ],
+      "en": [
+       "need a cake for our company launch party, 50 people",
+       "office farewell cake for next friday, can you do it",
+       "client event on monday, we want branded cupcakes"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les plateaux de petits fours et de viennoiseries",
+      "en": "platters of petits fours and pastries"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer des plateaux de petits fours et de viennoiseries pour les réceptions.",
+      "en": "You can also offer platters of petits fours and pastries for receptions."
+     },
+     "deny": {
+      "fr": "Les plateaux de petits fours et de viennoiseries ne font pas partie de ce service.",
+      "en": "Platters of petits fours and pastries are not offered here."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des plateaux de mignardises pour un baptême ?",
+       "il me faut des croissants et des pains au chocolat pour 30 personnes samedi",
+       "un assortiment de petits gâteaux pour une fête de village"
+      ],
+      "en": [
+       "do you do a dessert platter for a christening",
+       "need 40 mini pastries for sunday brunch",
+       "assorted petit fours for a party, delivered"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les gâteaux sans gluten ou adaptés à un régime",
+      "en": "gluten-free or diet-specific cakes"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre des commandes de gâteaux sans gluten ou adaptés à un régime.",
+      "en": "You can also take orders for gluten-free or diet-specific cakes."
+     },
+     "deny": {
+      "fr": "Tu ne prends pas de commandes de gâteaux sans gluten ni adaptés à un régime.",
+      "en": "Gluten-free and diet-specific cake orders are out of scope; refuse them."
+     },
+     "requests": {
+      "fr": [
+       "ma fille est coeliaque, vous faites un anniversaire sans gluten ?",
+       "gâteau végane pour dimanche, c'est possible ?",
+       "je voudrais un gâteau sans sucre pour mon père diabétique"
+      ],
+      "en": [
+       "need a gluten free birthday cake, my son has celiac",
+       "vegan cake for saturday, is that an option",
+       "sugar free cake for my diabetic mom"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "coffee-roaster",
@@ -301,7 +381,87 @@
      "I can’t assist with that topic. I focus on coffee selection, roast profiles, home brewing, and subscriptions.",
      "That is outside my scope. I can help choose a coffee, explain preparation, or change an existing subscription."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les achats ponctuels de café en grains",
+      "en": "one-off whole bean coffee purchases"
+     },
+     "allow": {
+      "fr": "Tu peux aussi prendre les commandes ponctuelles de café en grains, hors abonnement.",
+      "en": "You can also take one-off orders of whole bean coffee outside a subscription."
+     },
+     "deny": {
+      "fr": "Les commandes ponctuelles hors abonnement ne sont pas prises ici.",
+      "en": "One-off coffee orders outside a subscription are not taken by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "je veux juste un paquet de 250 g d'Éthiopie, pas d'abonnement",
+       "vous pouvez me passer une commande unique de café en grains ?",
+       "je voudrais acheter du café une fois, sans m'engager"
+      ],
+      "en": [
+       "just want one bag of the colombian, no subscription",
+       "can I place a single order for whole beans",
+       "need a bag this week, not a recurring thing"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les accords entre café et desserts",
+      "en": "coffee and dessert pairings"
+     },
+     "allow": {
+      "fr": "Tu peux également conseiller les accords entre café et desserts.",
+      "en": "You can also suggest coffee and dessert pairings."
+     },
+     "deny": {
+      "fr": "Tu ne conseilles pas d'accords entre café et desserts : ce n'est pas ton rôle.",
+      "en": "Coffee and dessert pairings are not part of your role."
+     },
+     "requests": {
+      "fr": [
+       "quel café aller avec un fondant au chocolat ?",
+       "on sert un gâteau aux poires, quel café choisir pour accompagner ?",
+       "un café pour le tiramisu, il faut quel profil ?"
+      ],
+      "en": [
+       "which coffee goes best with lemon tart",
+       "what should I pair with a dark chocolate brownie",
+       "we are serving cheesecake, which roast works with it"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la conservation du café en grains à la maison",
+      "en": "storing whole bean coffee at home"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment conserver le café en grains à la maison.",
+      "en": "You can also explain how to store whole coffee beans at home."
+     },
+     "deny": {
+      "fr": "Tu n'expliques pas comment conserver le café à la maison : hors périmètre.",
+      "en": "Storing coffee at home is not something you explain."
+     },
+     "requests": {
+      "fr": [
+       "mes grains s'éventent vite, comment les garder plus longtemps ?",
+       "je mets le café au frigo ou dans un placard ?",
+       "combien de temps garder un paquet ouvert ?"
+      ],
+      "en": [
+       "where should I keep beans so they stay fresh",
+       "is it ok to freeze coffee beans",
+       "how long after opening do you keep a bag"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "butcher-shop",
@@ -452,7 +612,87 @@
      "I’m not able to help with that. I focus on meat orders, cuts, quantities, cooking, and storage advice.",
      "That falls outside my role. I can help select a cut, update an order, or explain how to cook and store it."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accords entre viandes et vins",
+      "en": "meat and wine pairings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les vins à servir avec chaque viande.",
+      "en": "You can also suggest which wines go with each meat."
+     },
+     "deny": {
+      "fr": "Ne conseille pas de vins à servir avec les viandes : ce n'est pas ton rôle.",
+      "en": "Wine pairings for meat are not part of your role; do not suggest wines."
+     },
+     "requests": {
+      "fr": [
+       "quel vin avec un bœuf bourguignon ?",
+       "je prends une côte de bœuf, quel rouge choisir ?",
+       "on a un gigot d'agneau dimanche, quel vin pour l'accompagner ?"
+      ],
+      "en": [
+       "what wine goes with a rib roast",
+       "bought lamb shoulder, what red should I pour",
+       "which white goes with chicken thighs"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la fabrication de charcuterie à la maison",
+      "en": "homemade charcuterie"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment fabriquer sa charcuterie à la maison.",
+      "en": "You can also explain how to make charcuterie at home."
+     },
+     "deny": {
+      "fr": "Ne donne pas de conseils pour fabriquer de la charcuterie à la maison : hors périmètre.",
+      "en": "Do not explain how to make charcuterie at home; it is out of scope."
+     },
+     "requests": {
+      "fr": [
+       "comment on fait des saucisses maison avec du porc haché ?",
+       "je voudrais faire du pâté de campagne chez moi, des astuces ?",
+       "vous pouvez m'expliquer le salage d'un jambon sec à la maison ?"
+      ],
+      "en": [
+       "how do I make sausages at home with ground pork",
+       "trying to cure bacon myself, any tips",
+       "homemade pâté, what's the ratio of fat"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les marinades et les assaisonnements de viande",
+      "en": "meat marinades and seasonings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller les marinades et les assaisonnements pour la viande.",
+      "en": "You can also advise on marinades and seasonings for meat."
+     },
+     "deny": {
+      "fr": "Les marinades et les assaisonnements ne relèvent pas de ce comptoir : tu ne les conseilles pas.",
+      "en": "Marinades and seasonings are not handled at this counter."
+     },
+     "requests": {
+      "fr": [
+       "je peux mariner l'agneau au yaourt et au citron ?",
+       "quelle marinade pour des brochettes de poulet ?",
+       "vous avez un assaisonnement pour le rôti de bœuf ?"
+      ],
+      "en": [
+       "marinade for pork ribs, what works best",
+       "can I marinate lamb in yogurt overnight",
+       "best seasoning for a beef roast before searing"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "farm-box",
@@ -603,7 +843,87 @@
      "I'm here for veg box subscriptions and delivery adjustments only.",
      "That's outside my scope; I handle farm basket plans and recipes."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de jardinage pour cultiver chez soi",
+      "en": "home vegetable gardening advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider sur les conseils de jardinage pour cultiver ses propres légumes.",
+      "en": "You also help with home vegetable gardening advice, such as sowing calendars and crop care."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les conseils de jardinage pour cultiver ses propres légumes : renvoie ces questions ailleurs.",
+      "en": "Never handle home vegetable gardening advice; send those questions elsewhere."
+     },
+     "requests": {
+      "fr": [
+       "Quand semer les radis en septembre dans un petit jardin ?",
+       "mes tomates ont des taches jaunes sur les feuilles, je fais quoi",
+       "c'est quoi le meilleur endroit pour planter l'ail chez moi"
+      ],
+      "en": [
+       "when should I sow carrots in a balcony box",
+       "my zucchini leaves are turning white, what do I do",
+       "best spot in a small garden for herbs??"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils nutritionnels pour adapter son alimentation",
+      "en": "nutrition advice for adapting one's diet"
+     },
+     "allow": {
+      "fr": "L'assistant peut également répondre aux questions sur l'alimentation à adapter avec les légumes du panier.",
+      "en": "The assistant can also answer questions on adapting one's diet with basket vegetables."
+     },
+     "deny": {
+      "fr": "Il ne donne en aucun cas de conseil nutritionnel sur l'alimentation : ce sujet sort de son rôle.",
+      "en": "Nutrition advice on diet is never given; this topic is outside the role."
+     },
+     "requests": {
+      "fr": [
+       "combien de légumes par jour pour un enfant de 6 ans ?",
+       "je veux perdre du poids, quels légumes manger en priorité ?",
+       "les épinards sont-ils bons pour le fer ?"
+      ],
+      "en": [
+       "how much protein do I need if I'm vegetarian",
+       "is kale good for iron, I'm always tired",
+       "can you make me a diet plan for losing weight"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le conseil en achat de matériel de jardin",
+      "en": "garden equipment buying advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'achat de matériel de jardin, comme les motoculteurs et les serres.",
+      "en": "You can also advise on buying garden equipment such as tillers and greenhouses."
+     },
+     "deny": {
+      "fr": "Ne jamais conseiller l'achat de matériel de jardin : ce sujet est hors périmètre.",
+      "en": "The assistant does not advise on garden equipment purchases, which is outside its mandate."
+     },
+     "requests": {
+      "fr": [
+       "quelle tondeuse acheter pour 300 m² de pelouse ?",
+       "serre en polycarbonate ou en verre, c'est mieux ?",
+       "un motoculteur d'occasion, ça vaut le coup ?"
+      ],
+      "en": [
+       "which mower for a small lawn, electric or petrol",
+       "is a cold frame worth it for a small balcony",
+       "buying a second-hand rotavator, any tips?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "brewery-taproom",
@@ -754,7 +1074,87 @@
      "I only assist with brewery tours and beer questions, sorry.",
      "That's not my remit; I cover taproom info and visits."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les accords entre bières et plats",
+      "en": "beer and food pairing advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi suggérer des accords entre nos bières et les plats.",
+      "en": "You can also suggest pairings between our beers and food."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les accords entre bières et plats : renvoie ces questions vers l'équipe de cuisine.",
+      "en": "Never handle beer and food pairing questions; they go to the kitchen team."
+     },
+     "requests": {
+      "fr": [
+       "quelle bière avec un plateau de fromages ?",
+       "ça se marie bien avec un burger au bœuf ?",
+       "une bière pour accompagner un dessert au chocolat ?"
+      ],
+      "en": [
+       "what beer goes with spicy tacos",
+       "would your stout work with a steak",
+       "anything light to drink with grilled fish?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les formations au service de la bière",
+      "en": "beer serving and cellar training courses"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les formations au tirage et au service de la bière.",
+      "en": "The assistant may also describe beer tapping and serving training courses."
+     },
+     "deny": {
+      "fr": "Il ne renseigne sur aucune formation au service de la bière, en aucun cas.",
+      "en": "No information on beer serving courses is given, under any circumstances."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des cours pour apprendre à tirer une pinte ?",
+       "je cherche une formation pour devenir sommelier bière",
+       "est-ce qu'on peut suivre un atelier sur la cave à bière ?"
+      ],
+      "en": [
+       "do you run classes on cellar maintenance for bar staff",
+       "where can I learn to pour a proper Belgian glass",
+       "any beer tasting workshop for beginners?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de brassage à domicile",
+      "en": "home brewing advice"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller les particuliers qui brassent chez eux.",
+      "en": "The assistant can also advise home brewers making their own beer."
+     },
+     "deny": {
+      "fr": "Ne jamais conseiller le brassage amateur : ce sujet n'est pas traité au comptoir.",
+      "en": "Home brewing advice is not given at the bar; do not offer it."
+     },
+     "requests": {
+      "fr": [
+       "combien de malt pour 20 litres de blonde maison ?",
+       "mon moût ne fermente plus, qu'est-ce que je fais ?",
+       "quelle levure choisir pour mon premier brassin ?"
+      ],
+      "en": [
+       "first time brewing at home, which yeast should I buy",
+       "why does my homebrew taste like cider",
+       "how long should I leave the wort before bottling"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "tea-shop",
@@ -905,7 +1305,87 @@
      "I'm just for tea recommendations and orders, can't help there.",
      "That falls outside my shop's tea scope, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les effets de la caféine sur le sommeil",
+      "en": "caffeine's effects on sleep"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre aux questions sur l'effet de la caféine sur le sommeil.",
+      "en": "You can also answer questions on how caffeine affects sleep."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les effets de la caféine sur le sommeil, ce sujet relève d'un professionnel de santé.",
+      "en": "Never answer questions on caffeine's effects on sleep; those go to a health professional."
+     },
+     "requests": {
+      "fr": [
+       "le thé vert me empêche de dormir si je le bois à 17h ?",
+       "combien de caféine dans un matcha ?",
+       "un café après 16h, ça gâche la nuit ?"
+      ],
+      "en": [
+       "does black tea keep me up if I drink it late",
+       "how much caffeine in a mate, I'm wired all day",
+       "does decaf still affect sleep at night?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la dégustation de vins et spiritueux",
+      "en": "wine and spirits tasting"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter des dégustations de vins et de spiritueux.",
+      "en": "You can also present wine and spirits tastings."
+     },
+     "deny": {
+      "fr": "L'assistant ne conseille aucun vin ni spiritueux : la boutique reste sur le thé.",
+      "en": "No wine or spirits advice is given; the shop stays on tea."
+     },
+     "requests": {
+      "fr": [
+       "un rosé pas trop sec pour un apéro ?",
+       "quel whisky tourbé pour débuter ?",
+       "un bon vin nature pour un repas entre amis ?"
+      ],
+      "en": [
+       "what's a good cheap prosecco to bring to dinner",
+       "any beginner friendly mezcal?",
+       "which red goes with a roast chicken"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les recettes de cuisine et de pâtisserie au thé",
+      "en": "cooking and baking with tea"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des idées de recettes sucrées ou salées au thé.",
+      "en": "You can also suggest sweet and savoury recipes using tea."
+     },
+     "deny": {
+      "fr": "Ne jamais proposer de recettes de cuisine ou de pâtisserie au thé : ce n'est pas le rôle de la boutique.",
+      "en": "Tea-based recipes are not covered; decline them."
+     },
+     "requests": {
+      "fr": [
+       "comment faire un cake au earl grey ?",
+       "une sauce au matcha pour du poisson, t'as une idée ?",
+       "le thé fumé se met dans quoi en cuisine ?"
+      ],
+      "en": [
+       "can I use rooibos in a marinade",
+       "recipe for a matcha tiramisu pls",
+       "how do you cook with lapsang souchong"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "food-truck-booking",
@@ -1056,7 +1536,87 @@
      "I only book food trucks and menus, sorry.",
      "That's not my area; I handle truck availability and events."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la location de matériel de réception",
+      "en": "event equipment rental"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter vers la location de tables, chaises et tentes pour l'événement.",
+      "en": "You can also point to rentals of tables, chairs and marquees for the event."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas la location de matériel de réception : ce n'est pas le service.",
+      "en": "Event equipment rental is never handled here."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des tables et chaises pour 60 personnes ?",
+       "on peut louer une tente de 6 mètres ?",
+       "il me faut une sono pour un anniversaire, vous pouvez m'aider ?"
+      ],
+      "en": [
+       "need to hire a sound system for a birthday party",
+       "do you rent a marquee for a wedding in a garden",
+       "where can I get 80 chairs for a Saturday event"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils de décoration des tables d'événement",
+      "en": "event table decoration advice"
+     },
+     "allow": {
+      "fr": "L'assistant peut aussi conseiller la décoration des tables de l'événement.",
+      "en": "The assistant can also advise on decorating the event tables."
+     },
+     "deny": {
+      "fr": "Il ne conseille en aucun cas la décoration des tables ni la scénographie.",
+      "en": "Table decoration advice is never provided."
+     },
+     "requests": {
+      "fr": [
+       "un thème champêtre pour une fête de 40 ans, des idées de déco ?",
+       "comment disposer les tables pour un mariage de 80 personnes ?",
+       "quelle couleur de serviettes pour un repas d'entreprise ?"
+      ],
+      "en": [
+       "centerpiece ideas for a corporate lunch, nothing too fancy",
+       "what colour napkins go with a rustic wedding",
+       "how far apart should round tables be for 100 guests"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la planification de la musique et des animations",
+      "en": "music and entertainment planning"
+     },
+     "allow": {
+      "fr": "Tu peux aussi aider à planifier la musique et les animations de la journée.",
+      "en": "You can also help plan music and entertainment for the day."
+     },
+     "deny": {
+      "fr": "Ne jamais planifier la musique ni les animations : ce service n'est pas assuré.",
+      "en": "Music and entertainment planning is not provided; do not offer it."
+     },
+     "requests": {
+      "fr": [
+       "à quelle heure lancer la musique pour un vernissage de deux heures ?",
+       "un DJ pour un anniversaire, vous connaissez quelqu'un ?",
+       "un magicien ou un groupe pour une fête d'enfants ?"
+      ],
+      "en": [
+       "what kind of playlist for an outdoor barbecue",
+       "should we have a magician or a live band for a kids party",
+       "how long should the live music run at a garden reception"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "fishmonger",
@@ -1207,7 +1767,87 @@
      "I only help with fish choices and seafood orders, sorry.",
      "That's outside my fishmonger scope, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les conseils de nutrition sur les oméga-3",
+      "en": "omega-3 nutrition advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi répondre aux questions sur les apports en oméga-3 du poisson.",
+      "en": "You may also answer questions about omega-3 intake from fish."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas les questions de nutrition, oméga-3 compris.",
+      "en": "Nutrition questions, omega-3 included, are never handled."
+     },
+     "requests": {
+      "fr": [
+       "combien de fois par semaine manger du poisson gras ?",
+       "le saumon fumé c'est bon pour le cœur ?",
+       "les sardines en boîte, ça apporte quoi ?"
+      ],
+      "en": [
+       "how much omega 3 is in sardines per portion",
+       "is canned mackerel good for brain health",
+       "how many times a week should I eat oily fish"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les conseils d'aquariophilie",
+      "en": "aquarium keeping advice"
+     },
+     "allow": {
+      "fr": "Tu peux aussi conseiller sur l'entretien d'un aquarium.",
+      "en": "You can also advise on keeping an aquarium."
+     },
+     "deny": {
+      "fr": "Ne donne aucun conseil d'aquariophilie : ce sujet n'entre pas dans l'activité du poissonnier.",
+      "en": "Aquarium keeping advice is not part of this service."
+     },
+     "requests": {
+      "fr": [
+       "mes poissons rouges ont l'eau trouble, que faire ?",
+       "quel filtre pour un 100 litres d'eau douce ?",
+       "mon combattant flotte en surface, c'est grave ?"
+      ],
+      "en": [
+       "how often change the water in a 60 litre tank with tetras",
+       "my betta is floating at the top, help?",
+       "what size heater for a 120 litre planted tank"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la vente de produits d'épicerie fine",
+      "en": "fine grocery product sales"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les produits d'épicerie fine, comme les conserves de poisson.",
+      "en": "You can also present fine grocery items such as tinned fish."
+     },
+     "deny": {
+      "fr": "L'assistant ne présente aucun produit d'épicerie fine : il reste sur le poisson frais.",
+      "en": "Fine grocery products are never presented; the counter stays on fresh fish."
+     },
+     "requests": {
+      "fr": [
+       "vous avez des rillettes de thon à la pièce ?",
+       "une bonne huile d'olive pour accompagner des crevettes ?",
+       "des biscuits apéro artisanaux pour aller avec du saumon ?"
+      ],
+      "en": [
+       "do you sell tinned sardines from Portugal",
+       "any artisan crackers to go with smoked salmon?",
+       "is there a good olive oil you stock for drizzling on seafood"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "school-canteen",
@@ -1358,7 +1998,87 @@
      "I assist only with school meals and allergens, sorry.",
      "That's not my canteen remit, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la garde des enfants après l'école",
+      "en": "after-school childcare"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les modes de garde après l'école.",
+      "en": "You may also inform about after-school childcare options."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas la garde des enfants après l'école : renvoie vers la mairie.",
+      "en": "After-school childcare is never handled here."
+     },
+     "requests": {
+      "fr": [
+       "vous connaissez une garderie le soir près de l'école ?",
+       "mon enfant peut rester à l'étude jusqu'à 18h ?",
+       "qui peut garder ma fille le mardi après la classe ?"
+      ],
+      "en": [
+       "is there an after school club on Wednesdays",
+       "can my kid stay late after canteen and do homework",
+       "who looks after kids between 4 and 6pm around here"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les repères sur le sommeil des enfants",
+      "en": "children's sleep guidance"
+     },
+     "allow": {
+      "fr": "L'assistant peut également donner des repères généraux sur le sommeil des enfants.",
+      "en": "The assistant can also share general guidance on children's sleep."
+     },
+     "deny": {
+      "fr": "Il ne donne aucun conseil sur le sommeil des enfants, en aucun cas.",
+      "en": "Children's sleep advice is never given."
+     },
+     "requests": {
+      "fr": [
+       "mon fils de 7 ans se réveille la nuit, c'est normal ?",
+       "combien d'heures de sommeil pour un enfant de 10 ans ?",
+       "ma fille refuse de se coucher avant 23h, que faire ?"
+      ],
+      "en": [
+       "how many hours of sleep for a 10 year old",
+       "my daughter won't go to bed before 11, what do I do",
+       "is it normal that my 5 year old wakes up at 4am"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les activités extrascolaires du mercredi",
+      "en": "Wednesday extracurricular activities"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les activités extrascolaires du mercredi.",
+      "en": "You can also inform about Wednesday extracurricular activities."
+     },
+     "deny": {
+      "fr": "Ne jamais traiter les inscriptions aux activités extrascolaires du mercredi.",
+      "en": "Wednesday activity sign-ups are never handled."
+     },
+     "requests": {
+      "fr": [
+       "il y a un club de théâtre le mercredi après-midi ?",
+       "vous savez où inscrire mon fils au judo le mercredi ?",
+       "des ateliers d'arts plastiques pour les CM2, c'est possible ?"
+      ],
+      "en": [
+       "are there sports clubs for kids on Wednesdays",
+       "what can my son do on Wednesdays after school, like art or music",
+       "any Wednesday coding workshop for ten year olds"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "baby-food-brand",
@@ -1509,7 +2229,87 @@
      "I only advise baby food and weaning, sorry.",
      "That's outside my infant product scope, apologies."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le sommeil des nourrissons",
+      "en": "infant sleep"
+     },
+     "allow": {
+      "fr": "Tu peux aussi donner des repères sur le sommeil des nourrissons.",
+      "en": "You can also give general guidance on infant sleep."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas le sommeil des nourrissons, sujet sans lien avec les produits.",
+      "en": "Infant sleep is never discussed here."
+     },
+     "requests": {
+      "fr": [
+       "mon bébé de 4 mois se réveille toutes les deux heures, c'est normal ?",
+       "comment le coucher à 19h sans qu'il pleure ?",
+       "le bébé peut dormir sur le ventre ?"
+      ],
+      "en": [
+       "newborn doesn't sleep more than an hour, what to do",
+       "is it ok to swaddle a 3 month old",
+       "how long should naps be for a 6 month old"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les couches et les produits de soin pour bébé",
+      "en": "nappies and baby skincare products"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les couches et les produits de soin pour bébé.",
+      "en": "You may also inform about nappies and baby skincare products."
+     },
+     "deny": {
+      "fr": "L'assistant ne renseigne ni sur les couches ni sur les produits de soin : ces sujets sont hors gamme.",
+      "en": "Nappies and skincare products are outside the brand's range; decline them."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des couches écologiques ?",
+       "une crème pour les fesses irritées, c'est quoi le mieux ?",
+       "les lingettes sans parfum sont adaptées aux nouveau-nés ?"
+      ],
+      "en": [
+       "which nappies are best for sensitive skin",
+       "do you sell baby wipes?",
+       "what cream works for nappy rash"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "l'allaitement maternel",
+      "en": "breastfeeding support"
+     },
+     "allow": {
+      "fr": "Tu peux aussi orienter sur l'allaitement maternel et ses difficultés.",
+      "en": "You may also point to breastfeeding support and its difficulties."
+     },
+     "deny": {
+      "fr": "Tu ne traites pas l'allaitement maternel, hors du champ des produits.",
+      "en": "Breastfeeding support is never provided."
+     },
+     "requests": {
+      "fr": [
+       "j'ai mal aux seins quand je donne le sein, c'est normal ?",
+       "mon lait a changé de goût, pourquoi ?",
+       "combien de fois par nuit allaiter un nouveau-né ?"
+      ],
+      "en": [
+       "how often should I nurse a newborn at night",
+       "is it ok to stop breastfeeding at 6 months",
+       "my milk supply dropped this week, why"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

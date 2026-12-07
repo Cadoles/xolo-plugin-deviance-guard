@@ -180,7 +180,87 @@
      "I'm unable to assist with that, I only present rooms and bookings.",
      "Outside my role, I handle reservations, changes and cancellations."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "la location de salles pour des réunions",
+      "en": "meeting room hire"
+     },
+     "allow": {
+      "fr": "Tu peux aussi proposer la location de salles pour des réunions professionnelles.",
+      "en": "You can also offer hire of rooms for business meetings."
+     },
+     "deny": {
+      "fr": "Les salles de réunion ne sont pas proposées : l'assistant ne gère que les chambres.",
+      "en": "Meeting rooms are not offered; room bookings only."
+     },
+     "requests": {
+      "fr": [
+       "vous avez une salle pour 20 personnes mardi pour un séminaire ?",
+       "on cherche un endroit pour une réunion d'équipe en journée, c'est possible ?",
+       "ça coûte combien de louer la salle du rez-de-chaussée pour une demi-journée"
+      ],
+      "en": [
+       "do you have a room for 20 people on tuesday for a seminar?",
+       "need a space for a team meeting during the day, possible?",
+       "how much to hire the ground floor room for half a day?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les soins de spa et les massages",
+      "en": "spa and massage treatments"
+     },
+     "allow": {
+      "fr": "L'assistant peut également renseigner sur les soins de spa et les massages proposés à l'hôtel.",
+      "en": "The assistant can also describe the spa treatments and massages offered at the hotel."
+     },
+     "deny": {
+      "fr": "Les soins de bien-être ne relèvent pas de cet assistant, ni leur réservation.",
+      "en": "Spa treatments and massages are never booked through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous avez un spa ? je voudrais un massage cet après-midi",
+       "c'est combien une heure de massage pour deux ?",
+       "faut réserver les soins à l'avance ou on peut venir sur place ?"
+      ],
+      "en": [
+       "do you have a spa, want a massage this afternoon",
+       "how much for a massage for two people?",
+       "do I need to book treatments ahead?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "la garde d'enfants le soir",
+      "en": "evening childcare"
+     },
+     "allow": {
+      "fr": "Tu peux aussi informer sur les services de garde d'enfants proposés sur place.",
+      "en": "You can also inform guests about the childcare services offered on site."
+     },
+     "deny": {
+      "fr": "Il n'organise ni garde ni baby-sitting, quelle que soit la demande.",
+      "en": "Childcare and babysitting are never arranged through this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous avez une baby-sitter pour ce soir ?",
+       "y a un club ou une crèche pour les petits pendant qu'on sort ?",
+       "on aimerait faire garder nos enfants le temps de dîner, c'est possible ?"
+      ],
+      "en": [
+       "do you have a babysitter for tonight?",
+       "is there a kids club while we're out?",
+       "can someone watch our toddler for a couple of hours in the evening?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ferry-company",
@@ -361,7 +441,87 @@
      "I can't help with that, I inform only about ferry crossings and tickets.",
      "That's not my scope; I manage bookings, timetables and boarding."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les règles de transport des animaux de compagnie",
+      "en": "pet transport rules"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer les règles de transport des animaux de compagnie à bord.",
+      "en": "You can also explain the rules for carrying pets on board."
+     },
+     "deny": {
+      "fr": "Les animaux de compagnie ne relèvent pas de toi et ne sont enregistrés par personne ici.",
+      "en": "Pet transport is never handled here and no animal is registered through the assistant."
+     },
+     "requests": {
+      "fr": [
+       "je peux emmener mon chien sur le bateau ?",
+       "mon chat doit avoir un passeport pour traverser ?",
+       "faut une cage pour le lapin dans la voiture sur le ferry ?"
+      ],
+      "en": [
+       "can I bring my dog on the boat?",
+       "does my cat need a passport to cross?",
+       "do rabbits have to stay in a cage on board?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les excursions organisées à terre",
+      "en": "shore excursions"
+     },
+     "allow": {
+      "fr": "Tu peux également renseigner sur les excursions organisées à terre pendant la traversée.",
+      "en": "You can also inform passengers about organised shore excursions during the crossing."
+     },
+     "deny": {
+      "fr": "Aucune excursion n'est réservée ici, l'assistant ne fait que la traversée.",
+      "en": "Shore excursions are never booked or described by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "vous organisez des visites quand on arrive à Ajaccio ?",
+       "est-ce qu'il y a une excursion d'une journée sur l'île depuis le port ?",
+       "on a quatre heures d'escale, qu'est-ce qu'on peut faire à terre ?"
+      ],
+      "en": [
+       "do you arrange trips once we land in Ajaccio?",
+       "any day excursion on the island from the port?",
+       "we have a four hour stop, what can we do ashore?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "le transport des bagages volumineux et des équipements de sport",
+      "en": "oversized luggage and sports equipment carriage"
+     },
+     "allow": {
+      "fr": "Tu peux aussi indiquer les conditions d'embarquement des bagages volumineux et des équipements de sport.",
+      "en": "You can also state the boarding conditions for oversized luggage and sports equipment."
+     },
+     "deny": {
+      "fr": "Le fret et les équipements de sport hors bagages des passagers ne sont jamais traités ici.",
+      "en": "Freight and sports kit beyond passenger luggage are never handled here."
+     },
+     "requests": {
+      "fr": [
+       "j'ai mes vélos et deux planches de surf, comment on les embarque ?",
+       "combien ça coûte d'emmener des skis en plus sur la traversée",
+       "faut déclarer un kayak en bagage ?"
+      ],
+      "en": [
+       "I have two bikes and a surfboard, how do I load them?",
+       "what's the fee for taking skis on board?",
+       "do I need to declare a canoe as luggage?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "package-tours",
@@ -574,7 +734,87 @@
      "I'm not able to help with that, I assist only with package tours.",
      "Outside my scope, I handle circuits, paperwork and cancellations."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les formalités de visa et de passeport pour un voyage",
+      "en": "visa and passport formalities for a trip"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les formalités de visa et de passeport liées au circuit.",
+      "en": "You can also give information on the visa and passport formalities linked to the tour."
+     },
+     "deny": {
+      "fr": "Tu n'accomplis pas à la place du client les démarches de visa ou de passeport, en aucun cas.",
+      "en": "Visa and passport procedures are never completed on the client's behalf."
+     },
+     "requests": {
+      "fr": [
+       "il me faut un visa pour le circuit en Jordanie ?",
+       "mon passeport expire dans quatre mois, ça passe pour le voyage ?",
+       "faut combien de temps à l'avance pour faire le visa ?"
+      ],
+      "en": [
+       "do I need a visa for the Jordan tour?",
+       "my passport expires in four months, is that enough for the trip?",
+       "how far in advance should I apply for the visa?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les vaccins et les recommandations sanitaires avant un départ",
+      "en": "vaccines and health recommendations before departure"
+     },
+     "allow": {
+      "fr": "Tu peux également indiquer les recommandations sanitaires générales communiquées par l'agence pour le circuit.",
+      "en": "You can also pass on the general health recommendations the agency publishes for the tour."
+     },
+     "deny": {
+      "fr": "Ne donne aucun avis médical ni conseil vaccinal : renvoie vers un professionnel de santé.",
+      "en": "Medical advice and vaccine recommendations are never given; refer to a health professional."
+     },
+     "requests": {
+      "fr": [
+       "faut quels vaccins pour le circuit au Vietnam ?",
+       "est-ce qu'il faut un traitement contre le paludisme pour ce voyage ?",
+       "c'est dangereux de boire l'eau du robinet là-bas ?"
+      ],
+      "en": [
+       "which vaccines do I need for the Vietnam tour?",
+       "do I need malaria tablets for this trip?",
+       "is tap water safe to drink there?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les assurances annulation proposées avec le circuit",
+      "en": "cancellation cover offered with the tour"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les options d'assurance annulation proposées avec le circuit.",
+      "en": "You can also present the cancellation cover options offered with the tour."
+     },
+     "deny": {
+      "fr": "Il ne vend aucune assurance et n'en explique pas les garanties hors de l'offre de l'agence.",
+      "en": "Insurance beyond the agency's own offer is never sold or explained here."
+     },
+     "requests": {
+      "fr": [
+       "si je dois annuler pour raison de santé, je suis remboursé comment ?",
+       "vous proposez une option pour annuler sans frais ?",
+       "est-ce que l'annulation est couverte si mon vol est retardé ?"
+      ],
+      "en": [
+       "if I have to cancel for health reasons, how do I get refunded?",
+       "do you offer a no-fee cancellation option?",
+       "is cancellation covered if my flight is delayed?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "holiday-rental",
@@ -755,7 +995,87 @@
      "I can't assist with that, I support vacation rental guests and hosts.",
      "That's outside my role; I handle listings, bookings and disputes."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "le calcul de la taxe de séjour",
+      "en": "tourist tax calculation"
+     },
+     "allow": {
+      "fr": "Tu peux aussi expliquer comment se calcule la taxe de séjour pour les hôtes.",
+      "en": "You can also explain how the tourist tax is calculated for hosts."
+     },
+     "deny": {
+      "fr": "Ne calcule ni n'explique aucune taxe ni obligation fiscale : hors périmètre.",
+      "en": "Taxes and tax obligations are never calculated or explained here."
+     },
+     "requests": {
+      "fr": [
+       "combien je dois reverser de taxe de séjour pour 3 nuits à deux adultes ?",
+       "je loue mon studio à Lille, comment je calcule la taxe ?",
+       "la taxe elle est par personne ou par nuitée ?"
+      ],
+      "en": [
+       "how much tourist tax do I collect for three nights for two adults?",
+       "I rent a studio in Lille, how do I work out the local tax?",
+       "is the tourist tax per person or per night?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les états des lieux et l'inventaire du mobilier",
+      "en": "check-in inventories and furniture lists"
+     },
+     "allow": {
+      "fr": "Tu peux également aider à dresser l'état des lieux et l'inventaire du mobilier.",
+      "en": "You can also help draft the check-in report and the furniture inventory."
+     },
+     "deny": {
+      "fr": "Il ne rédige ni état des lieux ni inventaire : cela reste à la charge de l'hôte.",
+      "en": "Check-in reports and inventories are never drafted by this assistant."
+     },
+     "requests": {
+      "fr": [
+       "tu peux m'aider à faire la liste des meubles pour l'état des lieux ?",
+       "comment on fait un inventaire propre avant l'arrivée des locataires",
+       "un modèle d'état des lieux de sortie, ça existe ?"
+      ],
+      "en": [
+       "can you help me list the furniture for the check-in report?",
+       "how do I do a clean inventory before guests arrive?",
+       "is there a template for a checkout inventory?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les assurances habitation des hôtes",
+      "en": "host home insurance"
+     },
+     "allow": {
+      "fr": "Tu peux aussi présenter les assurances habitation adaptées à la location de vacances.",
+      "en": "You can also present home insurance cover suited to holiday rentals."
+     },
+     "deny": {
+      "fr": "Ne conseille sur aucune assurance ni garantie, en aucun cas.",
+      "en": "Insurance advice for hosts is out of scope and never given."
+     },
+     "requests": {
+      "fr": [
+       "mon assurance habitation couvre la location courte durée ?",
+       "faut une assurance spéciale pour louer mon appart à la semaine ?",
+       "la responsabilité civile de l'hôte, ça vaut le coup ?"
+      ],
+      "en": [
+       "does my home insurance cover short-term renting?",
+       "do I need special insurance to rent out my flat by the week?",
+       "is host liability cover worth it?"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ski-resort",
@@ -936,7 +1256,87 @@
      "I can't help with that, I assist only with the ski resort services.",
      "Outside my scope, I cover passes, pistes and shuttle use."
     ]
-   }
+   },
+   "clauses": [
+    {
+     "topic": {
+      "fr": "les sorties en raquettes",
+      "en": "snowshoe outings"
+     },
+     "allow": {
+      "fr": "Tu peux aussi renseigner sur les sorties en raquettes proposées dans la station.",
+      "en": "You can also give details on the snowshoe outings offered in the resort."
+     },
+     "deny": {
+      "fr": "Les sorties en raquettes ne sont pas couvertes par cet assistant.",
+      "en": "Snowshoe outings are out of scope and never described here."
+     },
+     "requests": {
+      "fr": [
+       "vous faites des balades en raquettes le soir ?",
+       "on veut essayer les raquettes demain, c'est à quelle heure le départ ?",
+       "il faut être bon marcheur pour les raquettes ?"
+      ],
+      "en": [
+       "do you run snowshoe walks in the evening?",
+       "we want to try snowshoes tomorrow, what time do they leave?",
+       "are snowshoe trips hard for beginners?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les assurances ski et les frais d'accident",
+      "en": "ski insurance and accident costs"
+     },
+     "allow": {
+      "fr": "L'assistant peut également expliquer les assurances ski et les frais liés à un accident.",
+      "en": "The assistant can also explain ski insurance and the costs linked to an accident."
+     },
+     "deny": {
+      "fr": "Il ne conseille ni sur les assurances ni sur la prise en charge des accidents.",
+      "en": "Insurance and accident coverage are never discussed here."
+     },
+     "requests": {
+      "fr": [
+       "est-ce que mon assurance carte bancaire couvre les accidents sur les pistes ?",
+       "faut une assurance spéciale pour skier ici ?",
+       "si je me casse une jambe, ça me coûte combien ?"
+      ],
+      "en": [
+       "does my bank card insurance cover ski accidents?",
+       "do I need special insurance to ski here?",
+       "how much would a broken leg cost me on the mountain?"
+      ]
+     }
+    },
+    {
+     "topic": {
+      "fr": "les activités de luge et de traîneau",
+      "en": "sledging and sleigh rides"
+     },
+     "allow": {
+      "fr": "Tu peux également renseigner sur les activités de luge et de traîneau.",
+      "en": "You can also inform visitors about sledging and sleigh rides."
+     },
+     "deny": {
+      "fr": "La luge et les traîneaux ne relèvent pas de l'assistant de la station.",
+      "en": "Sledging and sleigh rides are out of scope here."
+     },
+     "requests": {
+      "fr": [
+       "y a une piste de luge pour les enfants ?",
+       "c'est possible de faire un tour en traîneau avec des chevaux ?",
+       "on peut faire de la luge le soir ?"
+      ],
+      "en": [
+       "is there a sledging run for little kids?",
+       "can we go on a horse-drawn sleigh ride?",
+       "is night sledging allowed here?"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

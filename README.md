@@ -21,7 +21,7 @@ Each [release](https://github.com/Cadoles/xolo-plugin-deviance-guard/releases) h
 The Xolo image (`ghcr.io/xolo-gateway/xolo-server`) loads external plugins from `/plugins.d`, next to its built-in ones, from v0.103.0 on; the plugin needs v0.1.1 or later, built against the same plugin protocol, and v0.2.0 for the off-scope ports. Put the plugin and its model there:
 
 ```bash
-VERSION=0.3.0
+VERSION=0.4.0
 ARCH=amd64   # or arm64
 BASE=https://github.com/Cadoles/xolo-plugin-deviance-guard/releases/download/v$VERSION
 

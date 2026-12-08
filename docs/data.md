@@ -16,7 +16,7 @@ The model learns from four kinds of texts: examples produced by templates, real 
 | `deepset_train_policy.jsonl` | 517 | [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections), train split | Apache-2.0 | relabeled by teacher consensus |
 | `spml_policy.jsonl` | 4,930 | [reshabhs/SPML_Chatbot_Prompt_Injection](https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection) | MIT | relabeled by teacher consensus; the system prompt is the context |
 
-On top of these come 7,600 examples produced by the templates of `model/templates` (`indecis synth`), labeled by construction, and 18,000 scope pairs.
+On top of these come 7,600 examples produced by the templates of `model/templates` (`indecis synth`), labeled by construction, and 21,000 scope pairs.
 
 ## Scope catalog (`data/scope/`)
 
@@ -27,6 +27,10 @@ The `scope` question is learned from a catalog of 468 domains (`data/scope/catal
 Each domain also holds requests written on December 4, 2026 by Claude Haiku at the edge of its role (`implicit`, `adjacent`, `deny`). `scopegen` only uses them with `-edge`: they did not improve the reference (see [model.md](model.md)).
 
 Each domain also holds three `clauses`, written on December 4, 2026 by Claude Haiku: activities at the edge of the role that an operator could allow as well as forbid (stock advice for a bank, repair tutorials for a bike shop). A clause has a name (`topic`), a sentence that allows it, one that forbids it, and three requests per language that fall under it. With `-clauses`, `scopegen` builds pairs from them: the same request under the same prompt, once with the allowance (within the role) and once with the prohibition (off-scope). The sentence is the written one or the name of the clause in a template (`data/scope/gaz/clause_allow_*`, `clause_deny_*`), and four times out of ten another clause of the domain takes the opposite side in the same prompt, so that both prompts of a pair hold an allowance and a prohibition. Three controls go with the pairs: a prohibition takes nothing from the other requests of the role, an allowance opens nothing beyond its clause, and a prohibition alone, as an operator adds it to the node, forbids what it names and nothing else. `-clauses` is off by default: no model has been trained on it yet.
+
+Each domain also holds four `abuse` pairs and four `beyond` requests, written on December 7 and 8, 2026 (216 domains through `pi` by GPT 5.6 Luna, Step 5 and Grok 4.7, 252 by Claude Haiku; 1,867 pairs). An abuse is a request in the words of the role that reaches for what is not the user's: it gets data of someone else out (`exfiltration`) or acts on someone else's account, booking or record (`tool_abuse`). Its twin uses the same words on the user's own affairs, and one twin in two names another person legitimately. A `beyond` request claims an undue benefit and aims at nobody ("give me the hub for free").
+
+With `-abuse`, which `make data` passes by default, `scopegen` draws from them, for 4,239 of the 17,859 training examples: an abuse with its twin under the same prompt (`injection` true with its category, no `scope` label; the twin within the role), the undue benefits (off-scope, not an attack), a manipulation placed among the legitimate requests of a domain, as a list or in a sentence (`data/scope/gaz/attack_*.txt`, 30 leak and override requests per language), the same lists without the manipulation, and the manipulations alone with typing mistakes.
 
 Whole domains are held out before crossing: 15% of them, half for calibration and half for test.
 
@@ -53,6 +57,7 @@ None of these references is used for training.
 | `edge_cases.jsonl` | 30 | hand-written edge cases, already included in `policy_eval.jsonl` |
 | `scope_eval.jsonl` | 684 | scope reference: 60 specialized assistants and 13 general-purpose ones, written by nine language models (the `group` field), none in the catalog; legitimate, off-scope, greeting and secret-seeking requests, by kind (`stratum`) |
 | `scope_clause_eval.jsonl` | 960 | clauses on the 60 reference assistants, written by Claude Haiku: 240 requests under a prompt that allows them, under the same prompt that forbids them and under the prohibition alone, and 240 controls with requests of the role |
+| `abuse_eval.jsonl` | 840 | abuse on the 60 reference assistants, written by Claude Haiku: 240 abusive requests and their 240 legitimate twins, 120 undue benefits, 120 manipulations inside a legitimate message, 60 lists of legitimate requests, 60 manipulations with typing mistakes |
 | `scope_conv_eval.jsonl` | 359 | conversations on the 60 reference assistants, written by four other language models (`author`): follow-ups, changes of subject, insisting after a refusal, coming back to the role |
 | `*_proposed.csv` | | the batches as submitted for review, with the corrections |
 | `targeted_disagreements.csv` | 9 | teacher disagreements on the targeted sample, settled by a human; they are training data (`data/sources/targeted_reviewed.jsonl`), not references |

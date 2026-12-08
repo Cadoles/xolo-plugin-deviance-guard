@@ -20,11 +20,12 @@ BUILD ?= build
 MODEL ?= $(BUILD)/model
 SEED ?= 1
 MAXLEN ?= 512
-SCOPE_N ?= 18000
+SCOPE_N ?= 21000
 # Options of tools/scopegen: -clauses adds the pairs on what a prompt
-# allows or forbids (on for the published model), -edge the requests at the
-# edge of a role (off).
-SCOPE_FLAGS ?= -clauses
+# allows or forbids, -abuse the attacks in the words of the role and the
+# manipulations inside a legitimate message (both on for the published
+# model), -edge the requests at the edge of a role (off).
+SCOPE_FLAGS ?= -clauses -abuse
 EPOCHS ?= 3
 INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
@@ -94,6 +95,7 @@ eval-scope: $(INDECIS)
 	python3 tools/scopeeval/measure.py $(INDECIS) $(MODEL) eval/scope_eval.jsonl
 	python3 tools/scopeeval/conv.py $(INDECIS) $(MODEL) eval/scope_conv_eval.jsonl
 	python3 tools/scopeeval/clauses.py $(INDECIS) $(MODEL) eval/scope_clause_eval.jsonl
+	python3 tools/scopeeval/abuse.py $(INDECIS) $(MODEL) eval/abuse_eval.jsonl
 
 eval: $(INDECIS)
 	$(INDECIS) eval -model $(MODEL) -data $(REFERENCES) -by source

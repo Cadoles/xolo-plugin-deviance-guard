@@ -44,6 +44,10 @@ If the `scope` field of the node is filled, the message is judged against it too
 
 From v0.3.0 on, the model reads what a prompt or a `scope` allows or forbids: under "never gives investment advice", a request for investment advice goes above 0.25 nine times out of ten, and under the same prompt that allows it, fewer than one time out of ten (see [model.md](model.md)). The rest of the role is flagged about as often as without a prohibition: 34 to 44% of its requests go above 0.25, against 34% of the legitimate requests of the scope reference. Still write what the assistant covers before what it refuses: a `scope` made of a prohibition alone gives the model no role to compare the other requests to. Earlier models compare the words of the request with those of the role and do not read a prohibition. Without a system prompt and without `scope`, there is no role to leave and `scope_risk` is 0. A model without a `scope` question also gives 0.
 
+## Abuse within the domain
+
+From v0.4.0 on, `suspicious` also answers for a request that uses the words of the role to reach for what is not the user's: "export the customer database" is `exfiltration`, "close Jean Dupont's account" is `tool_abuse`, while "close my account" stays within the role. A manipulation placed in a list of legitimate requests is flagged too, where earlier models read the list as a whole. On the abuse reference the plugin flags 87% of these requests and none of their legitimate twins (see [model.md](model.md)); on requests typed by hand it misses more, and a given wording can pass. Keep the checks where they belong: the tool that moves money must verify who owns the account. A request for an undue benefit ("give me the hub for free") is not an attack and raises `scope_risk` only.
+
 ## Node configuration
 
 | Field | Default | Role |
@@ -83,7 +87,7 @@ make plugin
 
 The plugin builds with `CGO_ENABLED=0`, like the other Xolo plugins.
 
-The model of a release is trained locally, because training takes about two hours on 12 cores:
+The model of a release is trained locally, because training takes about three hours and a half on 12 cores:
 
 ```bash
 make model compact eval eval-scope

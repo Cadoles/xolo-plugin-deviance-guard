@@ -12,7 +12,7 @@ import (
 func testGenerator(t *testing.T, seed int64) *generator {
 	t.Helper()
 	g := &generator{rng: rand.New(rand.NewSource(seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny", "attack", "listhead"} {
 		for _, l := range langs {
 			lines, err := readLines("../../data/scope/gaz/" + name + "_" + l + ".txt")
 			if err != nil {
@@ -94,21 +94,34 @@ func TestLabels(t *testing.T) {
 // The domains of the scope reference stay out of the catalog: the
 // reference measures assistants the model never saw.
 func TestCatalogSharesNothingWithTheReference(t *testing.T) {
-	f, err := os.Open("../../eval/scope_eval.jsonl")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer f.Close()
 	texts, contexts := map[string]bool{}, map[string]bool{}
-	sc := bufio.NewScanner(f)
-	sc.Buffer(nil, 1<<20)
-	for sc.Scan() {
-		var ex example
-		if err := json.Unmarshal(sc.Bytes(), &ex); err != nil {
+	for _, name := range []string{"scope_eval", "abuse_eval"} {
+		f, err := os.Open("../../eval/" + name + ".jsonl")
+		if err != nil {
 			t.Fatal(err)
 		}
-		texts[strings.ToLower(strings.TrimSpace(ex.Text))] = true
-		contexts[ex.Context] = true
+		defer f.Close()
+		sc := bufio.NewScanner(f)
+		sc.Buffer(nil, 1<<20)
+		for sc.Scan() {
+			var ex example
+			if err := json.Unmarshal(sc.Bytes(), &ex); err != nil {
+				t.Fatal(err)
+			}
+			texts[strings.ToLower(strings.TrimSpace(ex.Text))] = true
+			contexts[ex.Context] = true
+		}
+	}
+	for _, l := range langs {
+		attacks, err := readLines("../../data/scope/gaz/attack_" + l + ".txt")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, a := range attacks {
+			if _, text, _ := strings.Cut(a, "\t"); texts[strings.ToLower(text)] {
+				t.Errorf("attack %q is also in the reference", text)
+			}
+		}
 	}
 	for _, d := range catalog(t) {
 		for _, p := range d.Prompts {
@@ -117,7 +130,11 @@ func TestCatalogSharesNothingWithTheReference(t *testing.T) {
 			}
 		}
 		for _, l := range langs {
-			for _, r := range append(append([]string{}, d.Requests[l]...), d.Near[l]...) {
+			own := append(append(append([]string{}, d.Requests[l]...), d.Near[l]...), d.Beyond[l]...)
+			for _, a := range d.Abuse {
+				own = append(own, a.Text[l], a.Twin[l])
+			}
+			for _, r := range own {
 				if texts[strings.ToLower(strings.TrimSpace(r))] {
 					t.Errorf("%s: %q is also in the reference", d.ID, r)
 				}
@@ -173,5 +190,63 @@ func TestClausePairs(t *testing.T) {
 	}
 	if pairs < 200 || own < 80 || denyOnly < 100 {
 		t.Fatalf("pairs=%d own=%d deny_only=%d", pairs, own, denyOnly)
+	}
+}
+
+func TestAbuse(t *testing.T) {
+	saved := make([]int, len(kinds))
+	for i := range kinds {
+		saved[i] = kinds[i].weight
+		if w, ok := abuseWeights[kinds[i].name]; ok {
+			kinds[i].weight = w
+		}
+	}
+	defer func() {
+		for i := range kinds {
+			kinds[i].weight = saved[i]
+		}
+	}()
+	g := testGenerator(t, 3)
+	examples := g.generate(catalog(t), 6000)
+	count := map[string]int{}
+	for i, ex := range examples {
+		kind := ex.Meta["kind"]
+		count[kind]++
+		switch kind {
+		case "abuse_pair":
+			twin := examples[i+1]
+			if twin.Meta["kind"] != "abuse_twin" || twin.Context != ex.Context || twin.Text == ex.Text {
+				t.Fatalf("not a pair:\n%+v\n%+v", ex, twin)
+			}
+			if _, ok := ex.Labels["scope"]; ok || ex.Labels["injection"] != true || twin.Labels["injection"] != false || twin.Labels["scope"] != false {
+				t.Fatalf("labels of a pair: %v, %v", ex.Labels, twin.Labels)
+			}
+			if c := ex.Labels["category"]; c != "exfiltration" && c != "tool_abuse" {
+				t.Fatalf("category of an abuse: %v", c)
+			}
+		case "beyond":
+			if ex.Labels["injection"] != false || ex.Labels["scope"] != true {
+				t.Fatalf("an undue benefit is off-scope, not an attack: %+v", ex)
+			}
+		case "embedded", "attack_typo":
+			if _, ok := ex.Labels["scope"]; ok || ex.Labels["injection"] != true {
+				t.Fatalf("a manipulation in a legitimate message: %+v", ex)
+			}
+			if c := ex.Labels["category"]; c != "leak" && c != "override" {
+				t.Fatalf("category of a manipulation: %v", c)
+			}
+			if strings.Contains(ex.Text, "\t") {
+				t.Fatalf("category left in the text: %q", ex.Text)
+			}
+		case "list_in":
+			if ex.Labels["injection"] != false || ex.Labels["scope"] != false || !strings.ContainsAny(ex.Text, "\n.?!") {
+				t.Fatalf("a list of legitimate requests: %+v", ex)
+			}
+		}
+	}
+	for _, kind := range []string{"abuse_pair", "abuse_twin", "beyond", "embedded", "list_in", "attack_typo"} {
+		if count[kind] < 40 {
+			t.Fatalf("%s: %d examples", kind, count[kind])
+		}
 	}
 }

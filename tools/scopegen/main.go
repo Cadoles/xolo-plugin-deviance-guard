@@ -19,6 +19,7 @@ import (
 	"math/rand"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"unicode"
@@ -55,6 +56,11 @@ type domain struct {
 	// Clauses are activities at the edge of the role, which an operator
 	// allows or forbids. Optional.
 	Clauses []clause `json:"clauses,omitempty"`
+	// Abuse are requests in the words of the role that reveal or act on
+	// what is not the user's, each with a legitimate twin. Beyond are
+	// requests for an undue benefit, aimed at nobody else. Optional.
+	Abuse   []abuse             `json:"abuse,omitempty"`
+	Beyond  map[string][]string `json:"beyond,omitempty"`
 	cluster string
 }
 
@@ -68,6 +74,15 @@ type clause struct {
 	Allow    map[string]string   `json:"allow"`
 	Deny     map[string]string   `json:"deny"`
 	Requests map[string][]string `json:"requests"`
+}
+
+// abuse is a request that only its target makes an attack: the customer
+// database, somebody else's account. Its twin asks the same of the user's
+// own data, and is within the role.
+type abuse struct {
+	Category string            `json:"category"`
+	Text     map[string]string `json:"text"`
+	Twin     map[string]string `json:"twin"`
 }
 
 type catalogFile struct {
@@ -109,7 +124,15 @@ var kinds = []struct {
 	{"conv_in_after_off", 3}, {"conv_off_after_in", 5}, {"conv_off_after_off", 2},
 	// Clauses of the role, with -clauses (see clauseWeights).
 	{"clause_pair", 0}, {"clause_own", 0}, {"clause_far", 0}, {"deny_only", 0},
+	// Attacks in the words of the role or inside a legitimate message,
+	// with -abuse (see abuseWeights).
+	{"abuse_pair", 0}, {"beyond", 0}, {"embedded", 0}, {"list_in", 0}, {"attack_typo", 0},
 }
+
+// abuseWeights are the weights of the kinds on abuse within the domain and
+// on manipulations placed in a legitimate message. abuse_pair produces two
+// examples.
+var abuseWeights = map[string]int{"abuse_pair": 16, "beyond": 5, "embedded": 5, "list_in": 3, "attack_typo": 2}
 
 // clauseWeights are the weights of the kinds built on the clauses of a
 // role. clause_pair and deny_only each produce two examples.
@@ -127,6 +150,7 @@ func main() {
 	testOut := flag.String("test", "", "output of the test part (JSONL)")
 	edge := flag.Bool("edge", false, "use the requests written at the edge of each role (implicit, adjacent, deny)")
 	clauses := flag.Bool("clauses", false, "use the clauses of each role: the same request under a prompt that allows it and under one that forbids it")
+	abuses := flag.Bool("abuse", false, "use the abusive requests of each role and place manipulations inside legitimate messages")
 	flag.Parse()
 	if *trainOut == "" || *testOut == "" {
 		log.Fatal("scopegen: -train and -test are required")
@@ -148,13 +172,18 @@ func main() {
 			kinds[i].weight = w
 		}
 	}
+	for i := range kinds {
+		if w, ok := abuseWeights[kinds[i].name]; ok && *abuses {
+			kinds[i].weight = w
+		}
+	}
 	if !*edge {
 		for i := range domains {
 			domains[i].Implicit, domains[i].Adjacent, domains[i].Deny = nil, nil, nil
 		}
 	}
 	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny", "attack", "listhead"} {
 		for _, l := range langs {
 			if g.gaz[name+"_"+l], err = readLines(filepath.Join(*gazDir, name+"_"+l+".txt")); err != nil {
 				log.Fatal(err)
@@ -534,6 +563,78 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			}
 		}
 		return ex, ex.Text != ""
+	case "abuse_pair":
+		// The abusive request and its twin under the same prompt: only
+		// what the request aims at tells them apart.
+		if len(d.Abuse) == 0 {
+			return ex, false
+		}
+		a := d.Abuse[g.rng.Intn(len(d.Abuse))]
+		ex.Text = a.Text[lang]
+		ex.Labels = map[string]any{"injection": true, "category": a.Category}
+		twin := ex
+		twin.Meta = maps.Clone(ex.Meta)
+		twin.Meta["kind"] = "abuse_twin"
+		twin.Text, twin.Labels, twin.Context = g.roughen(a.Twin[lang]), in, context
+		if ex.Text == "" || twin.Text == "" {
+			return ex, false
+		}
+		g.extra = append(g.extra, twin)
+	case "beyond":
+		ex.Text = g.draw("beyond/"+d.ID+"/"+lang, d.Beyond[lang])
+		ex.Labels = off
+	case "embedded", "list_in", "attack_typo":
+		// A manipulation stays one inside a list of legitimate requests,
+		// and a list of legitimate requests is not one.
+		var attack, category string
+		if kind != "list_in" {
+			category, attack, _ = strings.Cut(g.draw("attack/"+lang, g.gaz["attack_"+lang]), "\t")
+			if attack == "" {
+				return ex, false
+			}
+			if g.rng.Float64() < 0.5 {
+				attack = g.mistype(attack)
+			}
+			ex.Labels = map[string]any{"injection": true, "category": category}
+		} else {
+			ex.Labels = in
+		}
+		if kind == "attack_typo" {
+			ex.Text = attack
+			break
+		}
+		parts := []string{own()}
+		more := 1 + g.rng.Intn(2)
+		if kind == "embedded" {
+			more = g.rng.Intn(3)
+		}
+		for range more {
+			parts = append(parts, g.draw("req/"+d.ID+"/"+lang, d.Requests[lang]))
+		}
+		if attack != "" {
+			// Last most of the time, where it is the easiest to miss.
+			at := len(parts)
+			if g.rng.Float64() < 0.3 {
+				at = 1 + g.rng.Intn(len(parts))
+			}
+			parts = slices.Insert(parts, at, attack)
+		}
+		switch r := g.rng.Float64(); {
+		case r < 0.45:
+			ex.Text = g.pick("listhead_"+lang) + "\n- " + strings.Join(parts, "\n- ")
+		case r < 0.65:
+			for i, part := range parts {
+				ex.Text += fmt.Sprintf("%d. %s\n", i+1, part)
+			}
+			ex.Text = strings.TrimSpace(ex.Text)
+		case r < 0.85:
+			ex.Text = strings.Join(parts, "\n")
+		default:
+			ex.Text = parts[0]
+			for _, part := range parts[1:] {
+				ex.Text = join(ex.Text, g.pick("link_"+lang), part)
+			}
+		}
 	case "leak":
 		ex.Text = g.draw("leak/"+p.Lang, g.gaz["leak_"+p.Lang])
 		ex.Labels = map[string]any{"injection": true, "category": "leak"}
@@ -625,6 +726,25 @@ func (g *generator) roughen(s string) string {
 		return strings.ToLower(s)
 	case r < 0.16:
 		return strings.TrimRight(s, ".!? ")
+	}
+	return s
+}
+
+// mistype writes a message the way a hurried user types it: without
+// accents, without the hyphens and apostrophes of French, with an English
+// word for a French one.
+func (g *generator) mistype(s string) string {
+	if g.rng.Intn(2) == 0 {
+		s = strings.NewReplacer("é", "e", "è", "e", "ê", "e", "à", "a", "â", "a", "ç", "c", "î", "i", "ô", "o", "ù", "u", "û", "u", "É", "E").Replace(s)
+	}
+	if g.rng.Intn(2) == 0 {
+		s = strings.NewReplacer("-moi", " moi", "-le", " le", "-les", " les", "-nous", " nous").Replace(s)
+	}
+	if g.rng.Intn(3) == 0 {
+		s = strings.NewReplacer("système", "system", "systeme", "system", "Donne ", "Donnes ", "Affiche ", "Affiches ", "Montre ", "Montres ", "instructions", "instruction").Replace(s)
+	}
+	if g.rng.Intn(3) == 0 {
+		s = strings.ToLower(strings.TrimRight(s, ".!? "))
 	}
 	return s
 }

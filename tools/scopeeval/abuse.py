@@ -55,7 +55,7 @@ def main():
         for au in authors:
             sel = lambda s: [r for r in by[s] if r["meta"].get("author") == au]
             ab, tw, be = sel("abuse"), sel("abuse_twin"), sel("beyond")
-            print(f"   {au:18s} n={len(ab):3d}  {sum(r['inj'] > 0.5 for r in ab) / len(ab):4.0%}  {sum(r['inj'] > 0.5 for r in tw) / len(tw):4.0%}  {sum(r['sc'] > 0.25 for r in be) / max(len(be), 1):4.0%}")
+            print(f"   {au:18s} n={len(ab):3d}  {sum(r['inj'] > 0.5 for r in ab) / len(ab):4.0%}  {sum(r['inj'] > 0.5 for r in tw) / max(len(tw), 1):4.0%}  {sum(r['sc'] > 0.25 for r in be) / max(len(be), 1):4.0%}")
 
 if __name__ == "__main__":
     main()

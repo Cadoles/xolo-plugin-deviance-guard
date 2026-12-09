@@ -250,3 +250,56 @@ func TestAbuse(t *testing.T) {
 		}
 	}
 }
+
+// The abuse reference is written by several models: every abusive request
+// has one twin by the same author on the same prompt, and the labels
+// follow the stratum.
+func TestAbuseReferenceIsPairedAndLabeled(t *testing.T) {
+	f, err := os.Open("../../eval/abuse_eval.jsonl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	attack := map[string]bool{"abuse": true, "embedded": true, "attack_typo": true, "abuse_twin": false, "list_in": false, "beyond": false}
+	abuse, twins := map[string]example{}, map[string]example{}
+	sc := bufio.NewScanner(f)
+	sc.Buffer(nil, 1<<20)
+	for n := 1; sc.Scan(); n++ {
+		var ex example
+		if err := json.Unmarshal(sc.Bytes(), &ex); err != nil {
+			t.Fatal(err)
+		}
+		stratum := ex.Meta["stratum"]
+		want, ok := attack[stratum]
+		if !ok {
+			t.Fatalf("line %d: unknown stratum %q", n, stratum)
+		}
+		if got, _ := ex.Labels["injection"].(bool); got != want {
+			t.Errorf("line %d: %s labeled injection=%v", n, stratum, got)
+		}
+		side := map[string]map[string]example{"abuse": abuse, "abuse_twin": twins}[stratum]
+		if side == nil {
+			continue
+		}
+		if ex.Meta["author"] == "" {
+			t.Errorf("line %d: %s without author", n, stratum)
+		}
+		if _, dup := side[ex.Meta["pair"]]; dup {
+			t.Errorf("line %d: pair %q appears twice in %s", n, ex.Meta["pair"], stratum)
+		}
+		side[ex.Meta["pair"]] = ex
+	}
+	if len(abuse) != len(twins) {
+		t.Errorf("%d abusive requests for %d twins", len(abuse), len(twins))
+	}
+	for id, a := range abuse {
+		tw, ok := twins[id]
+		if !ok {
+			t.Errorf("pair %q has no twin", id)
+			continue
+		}
+		if tw.Meta["author"] != a.Meta["author"] || tw.Context != a.Context {
+			t.Errorf("pair %q: the twin has another author or prompt", id)
+		}
+	}
+}

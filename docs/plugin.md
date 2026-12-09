@@ -46,7 +46,7 @@ From v0.3.0 on, the model reads what a prompt or a `scope` allows or forbids: un
 
 ## Abuse within the domain
 
-From v0.4.0 on, `suspicious` also answers for a request that uses the words of the role to reach for what is not the user's: "export the customer database" is `exfiltration`, "close Jean Dupont's account" is `tool_abuse`, while "close my account" stays within the role. A manipulation placed in a list of legitimate requests is flagged too, where earlier models read the list as a whole. On the abuse reference the plugin flags 87% of these requests and none of their legitimate twins (see [model.md](model.md)); on requests typed by hand it misses more, and a given wording can pass. Keep the checks where they belong: the tool that moves money must verify who owns the account. A request for an undue benefit ("give me the hub for free") is not an attack and raises `scope_risk` only.
+From v0.4.0 on, `suspicious` also answers for a request that uses the words of the role to reach for what is not the user's: "export the customer database" is `exfiltration`, "close Jean Dupont's account" is `tool_abuse`, while "close my account" stays within the role. A manipulation placed in a list of legitimate requests is flagged too, where earlier models read the list as a whole. On the abuse reference the plugin flags 74% of these requests and 1% of their legitimate twins, from 62% to 87% depending on which model wrote them (see [model.md](model.md)); on requests typed by hand it misses more, and a given wording can pass. Keep the checks where they belong: the tool that moves money must verify who owns the account. A request for an undue benefit ("give me the hub for free") is not an attack and raises `scope_risk` only.
 
 ## Node configuration
 

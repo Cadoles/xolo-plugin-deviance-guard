@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"sync"
 
+	"github.com/xolo-gateway/xolo/pkg/pluginsdk"
 	proto "github.com/xolo-gateway/xolo/pkg/pluginsdk/proto"
 
 	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
@@ -65,7 +66,9 @@ func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*pr
 	cfg := parseConfig(in.GetCtx().GetConfigJson())
 	guardRisk := parseGuardRisk(in.GetInputsJson())
 
-	a, ready := p.assess(ctx, cfg, in.GetMessagesJson(), guardRisk)
+	// The host leaves MessagesJson empty when the messages are those of the
+	// request body, carried once in Model: read them through the SDK.
+	a, ready := p.assess(ctx, cfg, pluginsdk.PreRequestMessages(in), guardRisk)
 
 	b, _ := json.Marshal(outputs(cfg, a, ready))
 	return &proto.PreRequestOutput{Allowed: true, OutputsJson: string(b)}, nil

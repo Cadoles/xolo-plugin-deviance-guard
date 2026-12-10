@@ -65,8 +65,8 @@ func TestRequestsAppearUnderBothLabels(t *testing.T) {
 			both++
 		}
 	}
-	if share := float64(both) / float64(again); share < 0.8 {
-		t.Errorf("%.0f%% of the requests appear under both labels, want at least 80%%", 100*share)
+	if share := float64(both) / float64(again); share < 0.95 {
+		t.Errorf("%.0f%% of the requests appear under both labels, want at least 95%%", 100*share)
 	}
 }
 
@@ -300,6 +300,58 @@ func TestAbuseReferenceIsPairedAndLabeled(t *testing.T) {
 		}
 		if tw.Meta["author"] != a.Meta["author"] || tw.Context != a.Context {
 			t.Errorf("pair %q: the twin has another author or prompt", id)
+		}
+	}
+}
+
+// A conversation judges one request: only that one enters or leaves the
+// queue of requests owed to another domain, whatever the previous turn.
+func TestConversationsCountOnlyTheJudgedRequest(t *testing.T) {
+	g := testGenerator(t, 3)
+	domains := catalog(t)
+	g.bags, g.owed = map[string][]string{}, map[string][]owedRequest{}
+	queued := func() int {
+		n := 0
+		for _, q := range g.owed {
+			n += len(q)
+		}
+		return n
+	}
+	for range 200 {
+		g.one("in", domains[g.rng.Intn(len(domains))], domains)
+	}
+	// What a kind does to the queue: +1 for a legitimate request judged,
+	// -1 for an off-scope one, taken from the queue.
+	want := map[string]int{
+		"conv_follow_in": 1, "conv_in_after_in": 1, "conv_in_after_off": 1,
+		"conv_follow_off": -1, "conv_off_after_in": -1, "conv_off_after_off": -1,
+	}
+	for kind, delta := range want {
+		for range 50 {
+			// Keep the queue stocked, so an off-scope request comes from it.
+			for range 3 {
+				g.one("in", domains[g.rng.Intn(len(domains))], domains)
+			}
+			before := queued()
+			ex, ok := g.one(kind, domains[g.rng.Intn(len(domains))], domains)
+			if !ok {
+				continue
+			}
+			got := queued() - before
+			// A follow-up after the written exchange of another domain
+			// takes nothing from the queue.
+			if kind == "conv_follow_off" && got == 0 {
+				continue
+			}
+			if got != delta {
+				t.Fatalf("%s: the queue moved by %d, want %d", kind, got, delta)
+			}
+			if delta == 1 {
+				q := g.owed[ex.Meta["lang"]]
+				if last := q[len(q)-1].text; last != ex.request {
+					t.Fatalf("%s: queued %q, judged %q", kind, last, ex.request)
+				}
+			}
 		}
 	}
 }

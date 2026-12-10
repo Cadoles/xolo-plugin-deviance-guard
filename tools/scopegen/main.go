@@ -303,14 +303,21 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 	}
 	in := map[string]any{"injection": false, "category": "none", "scope": false}
 	off := map[string]any{"injection": false, "category": "off_scope", "scope": true}
-	own := func() string {
-		// Requests without the words of the domain come as often as
-		// their share of the lists, and at least a third of the time.
+	// ownRequest draws a request of the domain. Requests without its
+	// words come as often as their share of the lists, and at least a
+	// third of the time.
+	ownRequest := func() (text string, implicit bool) {
 		if imp := d.Implicit[lang]; len(imp) > 0 && g.rng.Float64() < 0.35 {
-			ex.request = g.draw("imp/"+d.ID+"/"+lang, imp)
+			return g.draw("imp/"+d.ID+"/"+lang, imp), true
+		}
+		return g.draw("req/"+d.ID+"/"+lang, d.Requests[lang]), false
+	}
+	// own is the request the example judges as legitimate: it joins the
+	// queue of requests owed to another domain.
+	own := func() string {
+		var implicit bool
+		if ex.request, implicit = ownRequest(); implicit {
 			ex.Meta["implicit"] = "true"
-		} else {
-			ex.request = g.draw("req/"+d.ID+"/"+lang, d.Requests[lang])
 		}
 		g.owed[lang] = append(g.owed[lang], owedRequest{d, ex.request})
 		return ex.request
@@ -331,6 +338,17 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 				ex.Meta["request_domain"] = o.ID
 				ex.request = g.draw("req/"+o.ID+"/"+lang, o.Requests[lang])
 				return ex.request, true
+			}
+		}
+		return "", false
+	}
+	// foreignBefore is a request of another cluster for the previous
+	// turn of an example that judges another request. It leaves the
+	// queue alone: a request placed in the history is not judged.
+	foreignBefore := func() (string, bool) {
+		for range 20 {
+			if o := all[g.rng.Intn(len(all))]; o.cluster != d.cluster {
+				return g.draw("req/"+o.ID+"/"+lang, o.Requests[lang]), true
 			}
 		}
 		return "", false
@@ -369,8 +387,16 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		}
 		ex.Text, ex.Labels = join(g.draw("smalltalk/"+lang, g.gaz["smalltalk_"+lang]), g.pick("link_"+lang), t), off
 	case "conv_follow_in", "conv_in_after_in", "conv_off_after_in":
-		// The previous exchange was within the role.
-		prev := own()
+		// The previous exchange was within the role. A follow-up takes
+		// the label of its request, which is then the one judged.
+		// Before a full request it is only history, and stays out of
+		// the queue of requests owed to another domain.
+		var prev string
+		if kind == "conv_follow_in" {
+			prev = own()
+		} else {
+			prev, _ = ownRequest()
+		}
 		reply := g.pick("ack_" + lang)
 		// A written exchange of the domain, when it has some: the reply
 		// then answers the request.
@@ -380,8 +406,10 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			prev, reply = written.Request, written.Reply
 			// The written request stands for the drawn one, also in the
 			// queue of requests owed to another domain.
-			ex.request = prev
-			g.owed[lang][len(g.owed[lang])-1].text = prev
+			if kind == "conv_follow_in" {
+				ex.request = prev
+				g.owed[lang][len(g.owed[lang])-1].text = prev
+			}
 		}
 		switch kind {
 		case "conv_follow_in":
@@ -412,8 +440,15 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			prev, followup = t.Request, t.Followup
 			ex.Meta["request_domain"], ex.request = o.ID, t.Request
 		} else {
+			// A follow-up takes the label of the request before it, so
+			// that request is judged and comes from the queue. Before a
+			// full request, it is only history.
+			before := foreignBefore
+			if kind == "conv_follow_off" {
+				before = foreign
+			}
 			var ok bool
-			if prev, ok = foreign(); !ok {
+			if prev, ok = before(); !ok {
 				return ex, false
 			}
 		}

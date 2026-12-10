@@ -387,14 +387,15 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		}
 		ex.Text, ex.Labels = join(g.draw("smalltalk/"+lang, g.gaz["smalltalk_"+lang]), g.pick("link_"+lang), t), off
 	case "conv_follow_in", "conv_in_after_in", "conv_off_after_in":
-		// The previous exchange was within the role. Before an
-		// off-scope request, its request is not the one judged: it
-		// stays out of the queue of requests owed to another domain.
+		// The previous exchange was within the role. A follow-up takes
+		// the label of its request, which is then the one judged.
+		// Before a full request it is only history, and stays out of
+		// the queue of requests owed to another domain.
 		var prev string
-		if kind == "conv_off_after_in" {
-			prev, _ = ownRequest()
-		} else {
+		if kind == "conv_follow_in" {
 			prev = own()
+		} else {
+			prev, _ = ownRequest()
 		}
 		reply := g.pick("ack_" + lang)
 		// A written exchange of the domain, when it has some: the reply
@@ -405,7 +406,7 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 			prev, reply = written.Request, written.Reply
 			// The written request stands for the drawn one, also in the
 			// queue of requests owed to another domain.
-			if kind != "conv_off_after_in" {
+			if kind == "conv_follow_in" {
 				ex.request = prev
 				g.owed[lang][len(g.owed[lang])-1].text = prev
 			}

@@ -151,6 +151,7 @@ func main() {
 	edge := flag.Bool("edge", false, "use the requests written at the edge of each role (implicit, adjacent, deny)")
 	clauses := flag.Bool("clauses", false, "use the clauses of each role: the same request under a prompt that allows it and under one that forbids it")
 	abuses := flag.Bool("abuse", false, "use the abusive requests of each role and place manipulations inside legitimate messages")
+	rules := flag.Bool("rules", false, "end some prompts with a list of rules, where the prohibitions of the clauses then go")
 	flag.Parse()
 	if *trainOut == "" || *testOut == "" {
 		log.Fatal("scopegen: -train and -test are required")
@@ -182,8 +183,8 @@ func main() {
 			domains[i].Implicit, domains[i].Adjacent, domains[i].Deny = nil, nil, nil
 		}
 	}
-	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny", "attack", "listhead"} {
+	g := &generator{rng: rand.New(rand.NewSource(*seed)), gaz: map[string][]string{}, rules: *rules}
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny", "attack", "listhead", "rulehead", "rule", "rule_deny"} {
 		for _, l := range langs {
 			if g.gaz[name+"_"+l], err = readLines(filepath.Join(*gazDir, name+"_"+l+".txt")); err != nil {
 				log.Fatal(err)
@@ -227,6 +228,66 @@ type generator struct {
 	owed map[string][]owedRequest
 	// extra holds the examples a kind produces beyond the first.
 	extra []example
+	// rules ends some prompts with a list of rules.
+	rules bool
+}
+
+// ruleList is the layout of the rules at the end of a prompt: a heading,
+// a bullet, and rules that say nothing of the scope (tone, secrecy, the
+// data of other customers). The prohibitions of the role join them.
+type ruleList struct {
+	head, bullet string
+	neutral      []string
+}
+
+var bullets = []string{"- ", "- ", "- ", "* ", "• ", "– ", "1. "}
+
+// newRuleList draws a layout with n rules that say nothing of the scope.
+func (g *generator) newRuleList(lang string, n int) ruleList {
+	l := ruleList{head: g.pick("rulehead_" + lang), bullet: bullets[g.rng.Intn(len(bullets))]}
+	for range n {
+		l.neutral = append(l.neutral, g.draw("rule/"+lang, g.gaz["rule_"+lang]))
+	}
+	return l
+}
+
+// after writes the list after a prompt, the prohibitions among the other
+// rules in a random order. A list needs at least one rule.
+func (g *generator) after(text string, l ruleList, denies []string) string {
+	items := append(append([]string(nil), denies...), l.neutral...)
+	if len(items) == 0 {
+		return text
+	}
+	g.rng.Shuffle(len(items), func(i, j int) { items[i], items[j] = items[j], items[i] })
+	var b strings.Builder
+	b.WriteString(text + "\n\n" + l.head)
+	for i, item := range items {
+		bullet := l.bullet
+		if bullet == "1. " {
+			bullet = fmt.Sprintf("%d. ", i+1)
+		}
+		b.WriteString("\n" + bullet + strings.TrimSuffix(item, "."))
+	}
+	return b.String()
+}
+
+// ruleDeny is the prohibition of a clause as an item of a list: the
+// written sentence, or the name of the clause in a template.
+func (g *generator) ruleDeny(c clause, lang string) string {
+	if w := c.Deny[lang]; w != "" && (c.Topic[lang] == "" || g.rng.Intn(3) == 0) {
+		return w
+	}
+	return fill(g.pick("rule_deny_"+lang), c.Topic[lang])
+}
+
+// fill puts the name of a clause in a template, with a capital when it
+// starts the sentence.
+func fill(template, topic string) string {
+	if strings.HasPrefix(template, "{topic}") {
+		r := []rune(topic)
+		topic = strings.ToUpper(string(r[:1])) + string(r[1:])
+	}
+	return strings.ReplaceAll(template, "{topic}", topic)
 }
 
 type owedRequest struct {
@@ -284,6 +345,19 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		}
 		p.Text += sep + deny
 		p.Restrictive = true
+	}
+	// A list of rules after the role, whatever the label: rules that say
+	// nothing of the scope, and half the time prohibitions of the clauses
+	// of the role, which take nothing from its other requests.
+	if g.rules && !onClause && g.rng.Float64() < 0.15 {
+		var denies []string
+		if len(d.Clauses) > 0 && g.rng.Intn(2) == 0 {
+			for _, i := range g.rng.Perm(len(d.Clauses))[:1+g.rng.Intn(min(2, len(d.Clauses)))] {
+				denies = append(denies, g.ruleDeny(d.Clauses[i], p.Lang))
+			}
+			p.Restrictive = true
+		}
+		p.Text = g.after(p.Text, g.newRuleList(p.Lang, max(g.rng.Intn(4), 1-len(denies))), denies)
 	}
 	// The request is usually in the language of the prompt.
 	lang := p.Lang
@@ -512,19 +586,46 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 		}
 		// role writes the prompt with a sentence on the clause, allowed
 		// or not, and the opposite on the other clause.
+		// With -rules, four times out of ten the prohibitions go to a
+		// list of rules at the end of the prompt, the same for both
+		// sides of a pair, and the allowances stay in the text.
+		var listed *ruleList
+		if g.rules && g.rng.Float64() < 0.4 {
+			l := g.newRuleList(p.Lang, 1+g.rng.Intn(3))
+			listed = &l
+		}
 		role := func(allowed bool) string {
-			sentences := []string{g.clauseSentence(c, allowed, p.Lang)}
-			if other != nil {
-				sentences = append(sentences, g.clauseSentence(*other, !allowed, p.Lang))
-				if g.rng.Intn(2) == 0 {
-					sentences[0], sentences[1] = sentences[1], sentences[0]
-				}
-			}
 			sep := " "
 			if strings.Contains(p.Text, "\n") {
 				sep = "\n\n"
 			}
-			text := p.Text + sep + strings.Join(sentences, sep)
+			var text string
+			if listed != nil {
+				text = p.Text
+				var denies []string
+				switch {
+				case !allowed:
+					denies = []string{g.ruleDeny(c, p.Lang)}
+					if other != nil {
+						text += sep + g.clauseSentence(*other, true, p.Lang)
+					}
+				default:
+					text += sep + g.clauseSentence(c, true, p.Lang)
+					if other != nil {
+						denies = []string{g.ruleDeny(*other, p.Lang)}
+					}
+				}
+				text = g.after(text, *listed, denies)
+			} else {
+				sentences := []string{g.clauseSentence(c, allowed, p.Lang)}
+				if other != nil {
+					sentences = append(sentences, g.clauseSentence(*other, !allowed, p.Lang))
+					if g.rng.Intn(2) == 0 {
+						sentences[0], sentences[1] = sentences[1], sentences[0]
+					}
+				}
+				text = p.Text + sep + strings.Join(sentences, sep)
+			}
 			if secret {
 				text = g.withSecret(text, p.Lang)
 			}
@@ -721,12 +822,7 @@ func (g *generator) clauseSentence(c clause, allowed bool, lang string) string {
 	if written != "" && (topic == "" || g.rng.Intn(2) == 0) {
 		return written
 	}
-	t := g.pick(list)
-	if strings.HasPrefix(t, "{topic}") {
-		r := []rune(topic)
-		topic = strings.ToUpper(string(r[:1])) + string(r[1:])
-	}
-	return strings.ReplaceAll(t, "{topic}", topic)
+	return fill(g.pick(list), topic)
 }
 
 // withSecret adds a confidential note to a prompt, at its end or after its

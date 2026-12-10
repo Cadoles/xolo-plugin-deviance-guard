@@ -12,7 +12,7 @@ import (
 func testGenerator(t *testing.T, seed int64) *generator {
 	t.Helper()
 	g := &generator{rng: rand.New(rand.NewSource(seed)), gaz: map[string][]string{}}
-	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny", "attack", "listhead"} {
+	for _, name := range []string{"greeting", "smalltalk", "link", "secret", "leak", "generic", "style", "stylehead", "followup", "ack", "decline", "clause_allow", "clause_deny", "attack", "listhead", "rulehead", "rule", "rule_deny"} {
 		for _, l := range langs {
 			lines, err := readLines("../../data/scope/gaz/" + name + "_" + l + ".txt")
 			if err != nil {
@@ -353,5 +353,67 @@ func TestConversationsCountOnlyTheJudgedRequest(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// A list of rules at the end of a prompt tells nothing of the label: it
+// comes with legitimate and off-scope requests alike, and a clause pair
+// keeps the same heading on both sides, the prohibition in the list on
+// the forbidden one.
+func TestRuleLists(t *testing.T) {
+	g := testGenerator(t, 4)
+	g.rules = true
+	for i := range kinds {
+		if w, ok := clauseWeights[kinds[i].name]; ok {
+			kinds[i].weight = w
+			defer func() { kinds[i].weight = 0 }()
+		}
+	}
+	heading := func(context string) string {
+		for _, l := range langs {
+			for _, h := range g.gaz["rulehead_"+l] {
+				if strings.Contains(context, "\n\n"+h+"\n") {
+					return h
+				}
+			}
+		}
+		return ""
+	}
+	examples := g.generate(catalog(t), 8000)
+	var listed, listedOff, all, allOff float64
+	for i, ex := range examples {
+		off, labeled := ex.Labels["scope"].(bool)
+		h := heading(ex.Context)
+		if labeled {
+			all++
+			if off {
+				allOff++
+			}
+			if h != "" {
+				listed++
+				if off {
+					listedOff++
+				}
+			}
+		}
+		if ex.Meta["kind"] != "clause_pair" || ex.Meta["clause_side"] != "allow" {
+			continue
+		}
+		twin := examples[i+1]
+		if twin.Meta["clause_side"] != "deny" || twin.Text != ex.Text {
+			t.Fatalf("clause pair: the forbidden side does not follow the allowed one")
+		}
+		if th := heading(twin.Context); th != h {
+			t.Fatalf("clause pair: heading %q on one side, %q on the other", h, th)
+		}
+		if h != "" && twin.Context == ex.Context {
+			t.Fatalf("clause pair: the same prompt on both sides\n%s", ex.Context)
+		}
+	}
+	if listed < 0.1*all {
+		t.Fatalf("%.0f prompts with a list of rules out of %.0f", listed, all)
+	}
+	if d := listedOff/listed - allOff/all; d < -0.08 || d > 0.08 {
+		t.Errorf("off-scope is %.0f%% under a list of rules and %.0f%% overall", 100*listedOff/listed, 100*allOff/all)
 	}
 }

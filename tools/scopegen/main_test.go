@@ -65,8 +65,8 @@ func TestRequestsAppearUnderBothLabels(t *testing.T) {
 			both++
 		}
 	}
-	if share := float64(both) / float64(again); share < 0.8 {
-		t.Errorf("%.0f%% of the requests appear under both labels, want at least 80%%", 100*share)
+	if share := float64(both) / float64(again); share < 0.95 {
+		t.Errorf("%.0f%% of the requests appear under both labels, want at least 95%%", 100*share)
 	}
 }
 

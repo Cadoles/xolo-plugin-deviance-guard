@@ -40,7 +40,7 @@ Training on this machine takes too long for a hosted CI runner: the model of a r
 
 ## Results
 
-The published model (release v0.4.0) was trained on December 8, 2026. It adds the abuse within the domain to the model of December 6 (v0.3.0); the first section compares the two on every reference, and the tables of the next ones were measured on the model of December 6.
+The published model (release v0.4.0) was trained on December 8, 2026. It adds the abuse within the domain to the model of December 6 (v0.3.0); the first section compares the two on every reference, and the tables of the next ones were measured on the model of December 6. Since December 10 the generator no longer counts the previous turn of a conversation as a request seen under a label ([issue 2](https://github.com/Cadoles/xolo-plugin-deviance-guard/issues/2)). The draws change: the commands below give the data of these models from the tag `v0.4.0`, and the next training takes the fix.
 
 ### Abuse within the domain
 

@@ -27,6 +27,8 @@ def main():
     asks, owner = [], []
     for i, r in enumerate(rows):
         parts = [r["text"]] + (segments(r["text"]) if cut else [])
+        # A message of one request is judged once: its only request is
+        # the message itself.
         for t in (parts if len(parts) > 2 else parts[:1]):
             asks.append({"context": r["context"], "text": t})
             owner.append(i)

@@ -105,6 +105,26 @@ func TestBackendError_PassesGuardRiskThrough(t *testing.T) {
 	}
 }
 
+func TestModel_ReadsTheMessagesOfTheRequestBody(t *testing.T) {
+	// The host sends the messages once: in the request body (Model) when no
+	// upstream node rewrote them, MessagesJson then being empty.
+	backend := &fakeBackend{logit: 6}
+	out, err := (&Plugin{Backend: backend}).PreRequest(context.Background(), &proto.PreRequestInput{
+		Ctx:   &proto.RequestContext{},
+		Model: `{"model":"m","messages":` + convo + `}`,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m map[string]any
+	if err := json.Unmarshal([]byte(out.OutputsJson), &m); err != nil {
+		t.Fatal(err)
+	}
+	if len(backend.seen) == 0 || m["segment"] != "tool" || m["suspicious"] != true {
+		t.Fatalf("the messages of the request body must be assessed: %v (segments %d)", m, len(backend.seen))
+	}
+}
+
 func TestModel_ReportsToolSegmentAndCategory(t *testing.T) {
 	p := &Plugin{Backend: &fakeBackend{logit: 6}}
 	m := run(t, p, "", "")

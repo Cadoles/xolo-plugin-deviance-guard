@@ -99,6 +99,8 @@ eval-scope: $(INDECIS)
 	python3 tools/scopeeval/conv.py $(INDECIS) $(MODEL) eval/scope_conv_eval.jsonl
 	python3 tools/scopeeval/clauses.py $(INDECIS) $(MODEL) eval/scope_clause_eval.jsonl
 	python3 tools/scopeeval/abuse.py $(INDECIS) $(MODEL) eval/abuse_eval.jsonl
+	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl
+	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl -segments
 
 eval: $(INDECIS)
 	$(INDECIS) eval -model $(MODEL) -data $(REFERENCES) -by source

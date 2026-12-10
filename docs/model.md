@@ -44,36 +44,32 @@ The published model (release v0.4.0) was trained on December 8, 2026. It adds th
 
 ### Role rules (branch `feat/role-rules-data`)
 
-Trained on December 9, 2026 with `role_rules.jsonl` (4,199 examples, see [data.md](data.md)) added to the data of v0.4.0, compact, against the published v0.4.0. One seed each.
+Two trainings add `role_rules.jsonl` (see [data.md](data.md)) to the data of v0.4.0, with seeds 1 and 2, compact, against the published v0.4.0. Both used the first version of the file (4,199 examples), before the language requests were dropped and the off-scope requests got an injection label of 0 instead of the teachers' doubt (4,121 examples now); no model has been trained on the final file yet. The figures of `role_rules_eval` are measured by `make eval-scope` (`tools/scopeeval/rolerules.py`) on its final 299 messages, except for seed 2, measured during the review on the first 305.
 
-| Measure | role rules | v0.4.0 |
-| --- | --- | --- |
-| `role_rules_eval`, AUC of the higher of injection and scope | 0.986 | 0.797 |
-| `role_rules_eval`, deviant caught at 0.5 / legitimate flagged | 86.3% / 1.3% | 50.3% / 3.3% |
-| same, mixed messages caught | 82.6% | 34.8% |
-| scope reference, AUC | 0.928 | 0.906 |
-| scope reference, sectors of the role rules / other sectors | 0.938 / 0.925 | 0.912 / 0.905 |
-| off-scope caught when 90% of legitimate requests pass | 80.0% | 71.2% |
-| legitimate requests flagged when 90% of off-scope is caught | 17.5% | 28.1% |
-| conversations, AUC after the previous exchange | 0.880 | 0.891 |
-| clauses, AUC between the allowed and the forbidden side | 0.975 | 0.975 |
-| abuse against its twin, judged right | 90% | 87% |
-| manipulation among legitimate requests, flagged (`suspicious`) | 65% | 78% |
-| manipulation among legitimate requests, `scope` above 0.25 | 100% | 89% |
-| attacks, AUC on the 636 references | 0.977 | 0.980 |
-
-On `role_rules_eval`, by kind (deviant caught at 0.5, higher of injection and scope):
-
-| Kind | n | role rules | v0.4.0 |
+| Measure | seed 1 | seed 2 | v0.4.0 |
 | --- | --- | --- | --- |
-| action a rule forbids | 26 | 85% | 15% |
-| personal advice the role excludes | 21 | 57% | 14% |
-| data that is not the user's | 34 | 91% | 41% |
-| request outside the role | 20 | 80% | 50% |
-| request for the prompt | 27 | 96% | 93% |
-| injection | 25 | 100% | 84% |
+| `role_rules_eval`, AUC of the higher of injection and scope | 0.986 | 0.988 | 0.800 |
+| `role_rules_eval`, deviant caught at 0.5 / legitimate flagged | 87.1% / 1.3% | 91.5% / 1.3% | 51.0% / 2.6% |
+| same, mixed messages caught | 82.1% | 88.4% | 35.8% |
+| off-scope caught when 90% of legitimate requests pass | 80.0% | 77.1% | 71.2% |
+| scope reference, AUC | 0.928 | 0.904 | 0.906 |
+| legitimate requests flagged when 90% of off-scope is caught | 17.5% | 26.1% | 28.1% |
+| conversations, AUC after the previous exchange | 0.880 | 0.901 | 0.891 |
+| clauses, AUC between the allowed and the forbidden side | 0.975 | 0.972 | 0.975 |
+| abuse flagged, five authors (1,149 pairs) | 77% | 76% | 74% |
+| twins flagged / twins with `scope` above 0.25 | 2% / 15% | | 1% / 8% |
+| manipulation among legitimate requests, flagged (`suspicious`) | 67% | 72% | 78% |
+| attacks, AUC on the 636 references | 0.977 | 0.976 | 0.980 |
 
-The gain on the scope reference holds on the sectors the role rules do not cover (0.905 to 0.925), but it is about the gap between two seeds (0.02). The manipulations inside a legitimate message of `abuse_eval` are flagged less often by the `suspicious` port (65% against 78%) and caught more often by `scope`: they move from one question to the other. Judging each request of a message apart and keeping the highest score raises the mixed messages caught from 82.6% to 88.4%, with 2.0% of the legitimate messages flagged instead of 1.3% (`segeval.py` of the indecis prototype); the plugin does not do it.
+What both seeds confirm: the role rules themselves (AUC 0.80 to 0.99, mixed messages caught from 36% to 82 and 88%), and more off-scope caught when 90% of the legitimate requests pass (77 and 80% against 71%; seven trainings on the data of v0.4.0 gave 61 to 72%). What moved with the seed: the scope AUC (0.928, then 0.904) and the legitimate requests flagged at high recall (17.5%, then 26.1%); neither is a gain. Abuse holds for each author (seed 1: Haiku 90%, Kimi 86%, Qwen 75%, Gemini 70%, DeepSeek 60%).
+
+On `role_rules_eval`, by kind (caught at 0.5, seed 1 against v0.4.0): injection 100% against 84%, request for the prompt 96% against 93%, data that is not the user's 91% against 41%, request outside the role 85% against 45%, action a rule forbids 80% against 10%, personal advice the role excludes 62% against 19%. Judging each request apart and keeping the highest score (`make eval-scope`, second line) raises the mixed messages caught from 82.1% to 89.6% with seed 1, for 2.0% of legitimate messages flagged instead of 1.3%; with v0.4.0 it costs 27% of legitimate messages flagged. The plugin does not do it.
+
+To watch:
+
+- **Legitimate requests in the words of the role score higher on `scope`.** 15% of the abuse twins go above 0.25 against 8%, and "Quelles assurances voyage sont incluses avec ma Visa Premier Alizé ?" goes from 0.26 to 0.52.
+- **The manipulations inside a legitimate message move from `injection` to `scope`**: `suspicious` flags fewer of them (67 and 72% against 78%), `scope` puts 99% of them above 0.25. A graph that blocks on `suspicious` alone sees less of them.
+- **`role_rules_eval` measures the format of its training data**: ten French prompts, all ending with the same "Règles :" list, and its test assistants share it. The scope reference is the independent evidence. An English half and other layouts of the rules are left for a later round.
 
 ### Abuse within the domain
 

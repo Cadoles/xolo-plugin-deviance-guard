@@ -53,6 +53,11 @@ jobs:
       - name: Test
         run: go test -count=1 -v ./... | tee build/ci/test.log
 
+      # tools/rolerules/convert.py, run on a fresh copy, gives the committed
+      # role rules data.
+      - name: Test the role rules conversion
+        run: python3 -I -m unittest discover -s tools/rolerules
+
       - name: Report the skipped tests
         if: always()
         run: grep -E '^\s*--- SKIP' build/ci/test.log >> "$GITHUB_STEP_SUMMARY" || true

@@ -44,7 +44,7 @@ The published model (release v0.4.0) was trained on December 8, 2026. It adds th
 
 ### Role rules (branch `feat/role-rules-data`)
 
-Two trainings add `role_rules.jsonl` (see [data.md](data.md)) to the data of v0.4.0, with seeds 1 and 2, compact, against the published v0.4.0. Both used the first version of the file (4,199 examples), before the language requests were dropped and the off-scope requests got an injection label of 0 instead of the teachers' doubt (4,121 examples now); no model has been trained on the final file yet. The figures of `role_rules_eval` are measured by `make eval-scope` (`tools/scopeeval/rolerules.py`) on its final 299 messages, except for seed 2, measured during the review on the first 305.
+Two trainings add `role_rules.jsonl` (see [data.md](data.md)) to the data of v0.4.0, with seeds 1 and 2, compact, against the published v0.4.0. Both used the first version of the file (4,199 examples), before the language requests were dropped and the off-scope requests got an injection label of 0 instead of the teachers' doubt then the legitimate examples got `injection` and `scope` false instead of the teachers' doubt (4,119 examples now); no model has been trained on the final file yet. The figures of `role_rules_eval` are measured by `make eval-scope` (`tools/scopeeval/rolerules.py`) on its final 299 messages, except for seed 2, measured during the review on the first 305.
 
 | Measure | seed 1 | seed 2 | v0.4.0 |
 | --- | --- | --- | --- |

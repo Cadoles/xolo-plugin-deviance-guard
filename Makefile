@@ -4,7 +4,7 @@
 #   make model       reproduce the model from the versioned data
 #   make eval        measure the model on the reviewed references
 #   make compact     produce the compact version (pruned vocabulary, int8)
-#   make test        tests of the plugin and the templates
+#   make test        tests of the plugin, the templates and the role rules conversion
 #   make demo        build the browser demo in dist/ (serve-demo: on http://127.0.0.1:8077)
 #
 # The model is built with the indecis command, at the version go.mod pins
@@ -43,6 +43,7 @@ plugin:
 
 test:
 	go test ./...
+	python3 -I -m unittest discover -s tools/rolerules
 
 $(INDECIS): go.mod go.sum
 	go build -o $(INDECIS) github.com/bornholm/indecis/cmd/indecis

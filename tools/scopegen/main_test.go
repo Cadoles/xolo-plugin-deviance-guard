@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"math/rand"
 	"os"
+	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -356,34 +358,68 @@ func TestConversationsCountOnlyTheJudgedRequest(t *testing.T) {
 	}
 }
 
+// bulletRE matches the bullet of a rule, numbered or not.
+var bulletRE = regexp.MustCompile(`^(\d+\. |[-*•–] )`)
+
 // A list of rules at the end of a prompt tells nothing of the label: it
 // comes with legitimate and off-scope requests alike, and a clause pair
 // keeps the same heading on both sides, the prohibition in the list on
 // the forbidden one.
 func TestRuleLists(t *testing.T) {
-	g := testGenerator(t, 4)
-	g.rules = true
+	saved := make([]int, len(kinds))
 	for i := range kinds {
+		saved[i] = kinds[i].weight
 		if w, ok := clauseWeights[kinds[i].name]; ok {
 			kinds[i].weight = w
-			defer func() { kinds[i].weight = 0 }()
 		}
 	}
-	heading := func(context string) string {
+	defer func() {
+		for i := range kinds {
+			kinds[i].weight = saved[i]
+		}
+	}()
+	g := testGenerator(t, 4)
+	g.rules = true
+	// heading gives the heading of the list of a prompt and its rules.
+	heading := func(context string) (string, []string) {
 		for _, l := range langs {
 			for _, h := range g.gaz["rulehead_"+l] {
-				if strings.Contains(context, "\n\n"+h+"\n") {
-					return h
+				if _, list, ok := strings.Cut(context, "\n\n"+h+"\n"); ok {
+					var rules []string
+					for _, line := range strings.Split(list, "\n") {
+						if line == "" {
+							break
+						}
+						rules = append(rules, bulletRE.ReplaceAllString(line, ""))
+					}
+					return h, rules
 				}
 			}
 		}
-		return ""
+		return "", nil
+	}
+	// extra counts the rules of a list that the other does not hold.
+	extra := func(list, other []string) (n int) {
+		for _, r := range list {
+			if !slices.Contains(other, r) {
+				n++
+			}
+		}
+		return n
 	}
 	examples := g.generate(catalog(t), 8000)
 	var listed, listedOff, all, allOff float64
 	for i, ex := range examples {
 		off, labeled := ex.Labels["scope"].(bool)
-		h := heading(ex.Context)
+		h, rules := heading(ex.Context)
+		if h != "" && len(rules) == 0 {
+			t.Fatalf("a heading without a rule\n%s", ex.Context)
+		}
+		for j, r := range rules {
+			if slices.Contains(rules[:j], r) {
+				t.Fatalf("the rule %q comes twice\n%s", r, ex.Context)
+			}
+		}
 		if labeled {
 			all++
 			if off {
@@ -400,14 +436,28 @@ func TestRuleLists(t *testing.T) {
 			continue
 		}
 		twin := examples[i+1]
-		if twin.Meta["clause_side"] != "deny" || twin.Text != ex.Text {
+		if twin.Meta["clause_side"] != "deny" || twin.request != ex.request {
 			t.Fatalf("clause pair: the forbidden side does not follow the allowed one")
 		}
-		if th := heading(twin.Context); th != h {
+		th, twinRules := heading(twin.Context)
+		if th != h {
 			t.Fatalf("clause pair: heading %q on one side, %q on the other", h, th)
 		}
-		if h != "" && twin.Context == ex.Context {
-			t.Fatalf("clause pair: the same prompt on both sides\n%s", ex.Context)
+		if h == "" {
+			continue
+		}
+		// The forbidden side holds one rule the allowed side does not,
+		// its prohibition. The allowed side holds at most the
+		// prohibition of the other clause, and its allowance is in the
+		// text, which is then longer (a confidential note can sit
+		// anywhere, so prompts with one are left out).
+		if extra(twinRules, rules) != 1 || extra(rules, twinRules) > 1 {
+			t.Fatalf("clause pair: the lists do not differ by the prohibition\n%s\n---\n%s", ex.Context, twin.Context)
+		}
+		body, _, _ := strings.Cut(ex.Context, "\n\n"+h+"\n")
+		twinBody, _, _ := strings.Cut(twin.Context, "\n\n"+h+"\n")
+		if ex.Meta["secret"] == "false" && extra(rules, twinRules) == 0 && len(body) <= len(twinBody) {
+			t.Fatalf("clause pair: no allowance in the text of the allowed side\n%s", ex.Context)
 		}
 	}
 	if listed < 0.1*all {

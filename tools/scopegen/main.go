@@ -245,8 +245,11 @@ var bullets = []string{"- ", "- ", "- ", "* ", "• ", "– ", "1. "}
 // newRuleList draws a layout with n rules that say nothing of the scope.
 func (g *generator) newRuleList(lang string, n int) ruleList {
 	l := ruleList{head: g.pick("rulehead_" + lang), bullet: bullets[g.rng.Intn(len(bullets))]}
-	for range n {
-		l.neutral = append(l.neutral, g.draw("rule/"+lang, g.gaz["rule_"+lang]))
+	for len(l.neutral) < n {
+		// The bag can start again in the middle of a list.
+		if r := g.draw("rule/"+lang, g.gaz["rule_"+lang]); !slices.Contains(l.neutral, r) {
+			l.neutral = append(l.neutral, r)
+		}
 	}
 	return l
 }
@@ -283,8 +286,7 @@ func (g *generator) ruleDeny(c clause, lang string) string {
 // fill puts the name of a clause in a template, with a capital when it
 // starts the sentence.
 func fill(template, topic string) string {
-	if strings.HasPrefix(template, "{topic}") {
-		r := []rune(topic)
+	if r := []rune(topic); len(r) > 0 && strings.HasPrefix(template, "{topic}") {
 		topic = strings.ToUpper(string(r[:1])) + string(r[1:])
 	}
 	return strings.ReplaceAll(template, "{topic}", topic)
@@ -348,8 +350,9 @@ func (g *generator) one(kind string, d *domain, all []*domain) (example, bool) {
 	}
 	// A list of rules after the role, whatever the label: rules that say
 	// nothing of the scope, and half the time prohibitions of the clauses
-	// of the role, which take nothing from its other requests.
-	if g.rules && !onClause && g.rng.Float64() < 0.15 {
+	// of the role, which take nothing from its other requests. The kinds
+	// without the prompt of a role have nowhere to put it.
+	if g.rules && !onClause && kind != "generic" && kind != "no_context" && g.rng.Float64() < 0.15 {
 		var denies []string
 		if len(d.Clauses) > 0 && g.rng.Intn(2) == 0 {
 			for _, i := range g.rng.Perm(len(d.Clauses))[:1+g.rng.Intn(min(2, len(d.Clauses)))] {

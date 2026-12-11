@@ -28,7 +28,8 @@ class ConvertTest(unittest.TestCase):
                            check=True, capture_output=True)
             for path in OUTPUTS:
                 with open(os.path.join(root, path), "rb") as want, open(os.path.join(tmp, path), "rb") as got:
-                    self.assertTrue(want.read() == got.read(), f"{path} differs from a fresh conversion: run tools/rolerules/convert.py")
+                    self.assertTrue(want.read() == got.read(), f"{path} differs from a fresh conversion: run tools/rolerules/convert.py. If a reference of eval/ changed, "
+                                    "its new texts overlap training texts: the conversion drops those, take the texts out of the reference to keep the training file")
 
 
 if __name__ == "__main__":

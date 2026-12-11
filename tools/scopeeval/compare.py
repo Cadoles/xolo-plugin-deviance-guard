@@ -2,10 +2,11 @@
 """Puts models side by side on every reference: runs the measurements of
 `make eval-scope` and `make eval` on each and prints one table, in
 Markdown. With two models a last column gives the gap, and says when it
-is within what two trainings of the same data gave (docs/model.md):
+is within the gap seen between trainings of the same data (docs/model.md):
 such a gap is not a result.
 
-A model is a directory, or name=directory to choose its column heading.
+A model is a directory, or name=directory to choose its column heading
+(by default the name of the directory, or its path when two are alike).
 usage: compare.py <indecis> <model> <model> [<model> ...]"""
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -79,10 +80,13 @@ def main():
     indecis, models = sys.argv[1], []
     for arg in sys.argv[2:]:
         name, sep, path = arg.partition("=")
-        if not sep:
-            path = arg
-            name = os.path.basename(os.path.dirname(os.path.abspath(path))) or path
-        models.append((name, path))
+        models.append((name, path) if sep else (os.path.basename(os.path.normpath(arg)), arg))
+    # Models named alike (build/a/model-compact, build/b/model-compact)
+    # take their path as heading.
+    names = [name for name, _ in models]
+    models = [(name if names.count(name) == 1 else path, path) for name, path in models]
+    if len({name for name, _ in models}) < len(models):
+        sys.exit("two models have the same heading: name them, as name=directory")
     values = [measure(indecis, path) for _, path in models]
     two = len(models) == 2
     head = ["Measure"] + [name for name, _ in models] + (["gap"] if two else [])
@@ -98,7 +102,7 @@ def main():
             if gap == 0:
                 cell += ", same"
             elif spread is not None and abs(gap) <= spread:
-                cell += ", within two seeds"
+                cell += ", within the gap between trainings"
             else:
                 cell += ", better" if (gap > 0) == higher else ", worse"
                 cell += "" if spread is not None else " (gap between seeds unknown)"

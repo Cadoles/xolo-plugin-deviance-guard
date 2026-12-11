@@ -3,6 +3,7 @@
 #   make plugin      build the plugin
 #   make model       reproduce the model from the versioned data
 #   make eval        measure the model on the reviewed references
+#   make compare     put several models side by side on every reference (MODELS="a b")
 #   make compact     produce the compact version (pruned vocabulary, int8)
 #   make test        tests of the plugin, the templates and the role rules conversion
 #   make demo        build the browser demo in dist/ (serve-demo: on http://127.0.0.1:8077)
@@ -36,7 +37,7 @@ DEMO_RELEASE ?=
 VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl
 
-.PHONY: plugin test indecis backbone data model eval eval-scope compact release-model demo serve-demo clean
+.PHONY: plugin test indecis backbone data model eval eval-scope compact compare release-model demo serve-demo clean
 
 plugin:
 	CGO_ENABLED=0 go build -trimpath -ldflags "-X main.PluginVersion=$(VERSION)" -o bin/deviance-guard .
@@ -102,6 +103,12 @@ eval-scope: $(INDECIS)
 	python3 tools/scopeeval/abuse.py $(INDECIS) $(MODEL) eval/abuse_eval.jsonl
 	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl
 	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl -segments
+	python3 tools/scopeeval/layouts.py $(INDECIS) $(MODEL) eval/rules_layout_eval.jsonl
+
+# Two models or more side by side on every reference, in one table:
+#   make compare MODELS="v0.6.0=build/model-compact build/other/model-compact"
+compare: $(INDECIS)
+	@python3 tools/scopeeval/compare.py $(INDECIS) $(MODELS)
 
 eval: $(INDECIS)
 	$(INDECIS) eval -model $(MODEL) -data $(REFERENCES) -by source

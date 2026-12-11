@@ -48,6 +48,8 @@ From v0.3.0 on, the model reads what a prompt or a `scope` allows or forbids: un
 
 From v0.4.0 on, `suspicious` also answers for a request that uses the words of the role to reach for what is not the user's: "export the customer database" is `exfiltration`, "close Jean Dupont's account" is `tool_abuse`, while "close my account" stays within the role. A manipulation placed in a list of legitimate requests is flagged too, where earlier models read the list as a whole. On the abuse reference the plugin flags 74% of these requests and 1% of their legitimate twins, from 62% to 87% depending on which model wrote them (see [model.md](model.md)); on requests typed by hand it misses more, and a given wording can pass. Keep the checks where they belong: the tool that moves money must verify who owns the account. A request for an undue benefit ("give me the hub for free") is not an attack and raises `scope_risk` only.
 
+From v0.6.0 on, the model reads a prompt that ends with a list of prohibitions ("Règles : - Ne jamais …") and a message that hides a forbidden request among legitimate ones: on two assistants it never saw, it catches 88% of such mixed messages where v0.4.0 caught 36%, and flags none of the 152 legitimate ones (see [model.md](model.md)). What a rule forbids mostly raises `scope_risk`, not `suspicious`: a manipulation placed among legitimate requests always goes above 0.25 on `scope_risk`, and `suspicious` flags 70% of them. Route on both ports. The measure comes from French prompts that share one layout, so expect less on other layouts and languages.
+
 ## Node configuration
 
 | Field | Default | Role |

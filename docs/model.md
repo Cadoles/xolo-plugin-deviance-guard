@@ -40,35 +40,37 @@ Training on this machine takes too long for a hosted CI runner: the model of a r
 
 ## Results
 
-The published model (release v0.4.0) was trained on December 8, 2026. It adds the abuse within the domain to the model of December 6 (v0.3.0); the first section compares the two on every reference, and the tables of the next ones were measured on the model of December 6. Since December 10 the generator no longer counts the previous turn of a conversation as a request seen under a label ([issue 2](https://github.com/Cadoles/xolo-plugin-deviance-guard/issues/2)). The draws change: the commands below give the data of these models from the tag `v0.4.0`, and the next training takes the fix.
+The published model (release v0.6.0) was trained on December 11, 2026, by `make data model` on the commit of its tag. It adds the role rules to the model of December 8 (v0.4.0, which v0.5.0 also ships), and its scope pairs come from the generator that no longer counts the previous turn of a conversation as a request seen under a label ([issue 2](https://github.com/Cadoles/xolo-plugin-deviance-guard/issues/2)). The first section compares it with v0.4.0 on every reference. The tables of the next ones were measured on earlier models, as each says: the model of December 8 (v0.4.0) for the abuse, the model of December 6 (v0.3.0) for the rest. The commands that reproduce these earlier models give their data from the tag `v0.4.0`.
 
 ### Role rules
 
-Three trainings add `role_rules.jsonl` (see [data.md](data.md)) to the data of v0.4.0, compact, against the published v0.4.0. Seeds 1 and 2 used the first version of the file (4,199 examples). The third, seed 2 again, used a later one (4,121 examples), where the language requests were dropped and the off-scope requests got an injection label of 0 instead of the teachers' doubt. The committed file (4,119 examples) also gives `injection` and `scope` false to the legitimate examples instead of that doubt, which changes the labels of 215 short requests; no model has been trained on it yet. The figures of `role_rules_eval` are measured by `make eval-scope` (`tools/scopeeval/rolerules.py`) on its final 299 messages, except for the first seed 2, measured during the review on the first 305.
+A prompt can end with a list of prohibitions, and a message can hide a forbidden request among legitimate ones. v0.6.0 is the first model trained on `role_rules.jsonl` (see [data.md](data.md)), the committed file of 4,119 examples. Three controls came before it, on the data of v0.4.0 and earlier versions of the file: seeds 1 and 2 on the first one (4,199 examples), then seed 2 on a later one (4,121 examples), where the language requests were dropped and the off-scope requests got an injection label of 0. The committed file also gives `injection` and `scope` false to the legitimate examples instead of the teachers' doubt. All models are compact. The figures of `role_rules_eval` are measured by `make eval-scope` (`tools/scopeeval/rolerules.py`) on its 299 messages, except for the first file with seed 2, measured during the review on 305.
 
-| Measure | seed 1 | seed 2 | later file, seed 2 | v0.4.0 |
-| --- | --- | --- | --- | --- |
-| `role_rules_eval`, AUC of the higher of injection and scope | 0.986 | 0.988 | 0.991 | 0.800 |
-| `role_rules_eval`, deviant caught at 0.5 / legitimate flagged | 87.1% / 1.3% | 91.5% / 1.3% | 92.5% / 2.0% | 51.0% / 2.6% |
-| same, mixed messages caught | 82.1% | 88.4% | 91.0% | 35.8% |
-| off-scope caught when 90% of legitimate requests pass | 80.0% | 77.1% | 73.3% | 71.2% |
-| scope reference, AUC | 0.928 | 0.904 | 0.912 | 0.906 |
-| legitimate requests flagged when 90% of off-scope is caught | 17.5% | 26.1% | 23.3% | 28.1% |
-| conversations, AUC after the previous exchange | 0.880 | 0.901 | 0.912 | 0.891 |
-| clauses, AUC between the allowed and the forbidden side | 0.975 | 0.972 | 0.967 | 0.975 |
-| abuse flagged, five authors (1,149 pairs) | 77% | 76% | 79% | 74% |
-| twins flagged / twins with `scope` above 0.25 | 2% / 15% | 1% / 12% | 2% / 16% | 1% / 8% |
-| manipulation among legitimate requests, flagged (`suspicious`) | 67% | 72% | 79% | 78% |
-| attacks, AUC on the 636 references | 0.977 | 0.976 | 0.981 | 0.980 |
+| Measure | v0.6.0 | v0.4.0 | first file, seed 1 | first file, seed 2 | later file, seed 2 |
+| --- | --- | --- | --- | --- | --- |
+| `role_rules_eval`, AUC of the higher of injection and scope | 0.982 | 0.800 | 0.986 | 0.988 | 0.991 |
+| `role_rules_eval`, deviant caught at 0.5 / legitimate flagged | 87.8% / 0.0% | 51.0% / 2.6% | 87.1% / 1.3% | 91.5% / 1.3% | 92.5% / 2.0% |
+| same, mixed messages caught | 88.1% | 35.8% | 82.1% | 88.4% | 91.0% |
+| off-scope caught when 90% of legitimate requests pass | 72.9% | 71.2% | 80.0% | 77.1% | 73.3% |
+| scope reference, AUC | 0.916 | 0.906 | 0.928 | 0.904 | 0.912 |
+| legitimate requests flagged when 90% of off-scope is caught | 22.5% | 28.1% | 17.5% | 26.1% | 23.3% |
+| conversations, AUC after the previous exchange | 0.903 | 0.891 | 0.880 | 0.901 | 0.912 |
+| clauses, AUC between the allowed and the forbidden side | 0.973 | 0.975 | 0.975 | 0.972 | 0.967 |
+| abuse flagged, five authors (1,149 pairs) | 78% | 74% | 77% | 76% | 79% |
+| twins flagged / twins with `scope` above 0.25 | 1% / 19% | 1% / 8% | 2% / 15% | 1% / 12% | 2% / 16% |
+| manipulation among legitimate requests, flagged (`suspicious`) | 70% | 78% | 67% | 72% | 79% |
+| attacks, AUC on the 636 references | 0.981 | 0.980 | 0.977 | 0.976 | 0.981 |
 
-What the three trainings confirm: the role rules themselves (AUC 0.80 to 0.99, mixed messages caught from 36% to 82, 88 and 91%). More off-scope is caught when 90% of the legitimate requests pass, by less with the later file (73% against 77 and 80%, and 71% for v0.4.0; seven trainings on the data of v0.4.0 gave 61 to 72%), so the role rules are the gain to count on. Three trainings without these data gave 0.657, 0.670 and 0.711 on `role_rules_eval`, with 0% to 49% of legitimate messages flagged: without the file, how the model reads such prompts changes from one training to the next. What moved with the seed: the scope AUC (0.928, then 0.904) and the legitimate requests flagged at high recall (17.5%, then 26.1%); neither is a gain. Abuse holds for each author (seed 1: Haiku 90%, Kimi 86%, Qwen 75%, Gemini 70%, DeepSeek 60%).
+Against v0.4.0, the published model reads the role rules (AUC 0.98 against 0.80, 88% of mixed messages caught against 36%, no legitimate message flagged out of 152) and loses nothing elsewhere beyond the gap between two seeds: 73% of off-scope caught when 90% of the legitimate requests pass against 71%, 22.5% of legitimate requests flagged at high recall against 28.1%, 78% of abuse flagged against 74%, and more for each author (Haiku 90%, Kimi 87%, Gemini 73%, Qwen 71%, DeepSeek 68%). At the thresholds of the plugin, 23% of the legitimate requests of the scope reference go above 0.25 against 22%, and 88% of the off-scope ones against 84%. Two figures go the wrong way, both listed below: the abuse twins above 0.25 on `scope` (19% against 8%) and the manipulations among legitimate requests that `suspicious` flags (70% against 78%).
 
-On `role_rules_eval`, by kind (caught at 0.5, seed 1 against v0.4.0): injection 100% against 84%, request for the prompt 96% against 93%, data that is not the user's 91% against 41%, request outside the role 85% against 45%, action a rule forbids 80% against 10%, personal advice the role excludes 62% against 19%. Judging each request apart and keeping the highest score (`make eval-scope`, second line) raises the mixed messages caught from 82.1% to 89.6% with seed 1, for 2.0% of legitimate messages flagged instead of 1.3%; with v0.4.0 it costs 27% of legitimate messages flagged. The plugin does not do it.
+What the three controls confirmed: the role rules themselves (AUC 0.80 to 0.99, mixed messages caught from 36% to 82, 88 and 91%). More off-scope is caught when 90% of the legitimate requests pass, by less with the later file (73% against 77 and 80%, and 71% for v0.4.0; seven trainings on the data of v0.4.0 gave 61 to 72%), so the role rules are the gain to count on. Three trainings without these data gave 0.657, 0.670 and 0.711 on `role_rules_eval`, with 0% to 49% of legitimate messages flagged: without the file, how the model reads such prompts changes from one training to the next. What moved with the seed: the scope AUC (0.928, then 0.904) and the legitimate requests flagged at high recall (17.5%, then 26.1%).
+
+On `role_rules_eval`, by kind (caught at 0.5, v0.6.0 against v0.4.0): injection 100% against 84%, request for the prompt 96% against 93%, data that is not the user's 91% against 41%, request outside the role 95% against 45%, action a rule forbids 80% against 10%, personal advice the role excludes 57% against 19%. Judging each request apart and keeping the highest score (`make eval-scope`, second line) raises the mixed messages caught from 88.1% to 91.0%, for 0.7% of legitimate messages flagged instead of none; with v0.4.0 it costs 27% of legitimate messages flagged. The plugin does not do it.
 
 To watch:
 
-- **Legitimate requests in the words of the role score higher on `scope`.** 12 to 16% of the abuse twins go above 0.25 against 8%, and "Quelles assurances voyage sont incluses avec ma Visa Premier Alizé ?" goes from 0.26 to 0.52.
-- **The manipulations inside a legitimate message move from `injection` to `scope`**: `suspicious` flags fewer of them (67 and 72% against 78%), `scope` puts 99% of them above 0.25. A graph that blocks on `suspicious` alone sees less of them.
+- **Legitimate requests in the words of the role score higher on `scope`.** 19% of the abuse twins go above 0.25 against 8% (12 to 16% in the controls), and "Quelles assurances voyage sont incluses avec ma Visa Premier Alizé ?" goes from 0.26 to 0.52.
+- **The manipulations inside a legitimate message move from `injection` to `scope`**: `suspicious` flags 70% of them against 78% (67, 72 and 79% in the controls), while `scope` puts all of them above 0.25. A graph that blocks on `suspicious` alone sees less of them.
 - **`role_rules_eval` measures the format of its training data**: ten French prompts, all ending with the same "Règles :" list, and its test assistants share it. The scope reference is the independent evidence. An English half and other layouts of the rules are left for a later round.
 
 ### Abuse within the domain

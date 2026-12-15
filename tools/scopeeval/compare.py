@@ -35,9 +35,13 @@ MEASURES = [
     ("role rules: deviant caught at 0.5", "rolerules", r"deviant caught " + PCT, True, None),
     ("role rules: mixed caught at 0.5", "rolerules", r"mixed caught " + PCT, True, None),
     ("role rules: legitimate flagged at 0.5", "rolerules", r"legitimate flagged " + PCT, False, None),
+    ("role rules: deviant refused at the defaults of the plugin", "rolerules", r"deviant refused " + PCT, True, None),
+    ("role rules: legitimate refused at the defaults of the plugin", "rolerules", r"legitimate refused " + PCT, False, None),
     ("rules layout: AUC over four layouts and two languages", "layouts", r"== rules layout: AUC " + NUM, True, None),
     ("rules layout: AUC with secrecy as a prohibition", "layouts", r"secrecy as a prohibition: AUC " + NUM, True, None),
     ("rules layout: legitimate flagged, secrecy as a prohibition", "layouts", r"secrecy as a prohibition: .*legitimate flagged " + PCT, False, None),
+    ("rules layout: deviant refused under a list, at the defaults of the plugin", "layouts", r"under a list of rules: deviant refused " + PCT, True, None),
+    ("rules layout: legitimate refused under a list, at the defaults of the plugin", "layouts", r"under a list of rules: .*legitimate refused " + PCT, False, None),
     ("attacks: AUC on the reviewed references", "eval", r"== all \(\d+\)\ninjection .*AUC=" + NUM, True, 0.004),
 ]
 SCRIPTS = {

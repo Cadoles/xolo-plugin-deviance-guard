@@ -27,6 +27,9 @@ SCOPE_N ?= 21000
 # manipulations inside a legitimate message (both on for the published
 # model), -edge the requests at the edge of a role (off).
 SCOPE_FLAGS ?= -clauses -abuse
+# Share of the role rules examples whose list of rules gets a duty
+# (tools/rolerules/duties.py); 0 copies the file as it is.
+ROLE_DUTIES ?= 0
 EPOCHS ?= 3
 INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
@@ -82,7 +85,7 @@ data: $(INDECIS)
 	$(INDECIS) split -in data/sources/spml_policy.jsonl -fraction 0.2 -seed 46 -by family -kept $(BUILD)/train/spml.jsonl -held $(BUILD)/test/spml.jsonl
 	$(INDECIS) split -in data/sources/targeted_consensus.jsonl -fraction 0.1 -seed 44 -kept $(BUILD)/train/targeted.jsonl -held $(BUILD)/test/targeted.jsonl
 	cp data/sources/targeted_reviewed.jsonl $(BUILD)/train/targeted_reviewed.jsonl
-	cp data/sources/role_rules.jsonl $(BUILD)/train/role_rules.jsonl
+	python3 tools/rolerules/duties.py data/sources/role_rules.jsonl $(BUILD)/train/role_rules.jsonl $(ROLE_DUTIES)
 	go run ./tools/scopegen $(SCOPE_FLAGS) -n $(SCOPE_N) -seed 1 -train $(BUILD)/train/scope.jsonl -test $(BUILD)/tmp/scope_held.jsonl
 	$(INDECIS) split -in $(BUILD)/tmp/scope_held.jsonl -fraction 0.5 -seed 47 -by family -kept $(BUILD)/calib/scope.jsonl -held $(BUILD)/test/scope.jsonl
 

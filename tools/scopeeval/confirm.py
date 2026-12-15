@@ -66,11 +66,16 @@ def judge(indecis, model, rows, prior, off_above):
 
 
 def thresholds(args):
-    """The prior and the threshold at the head of args, or the defaults, and the rest."""
+    """The prior and the threshold at the head of args, or the defaults of
+    the plugin when none is given, and the rest. One number alone, or a
+    word that is not a number, is an error: no figure is then printed
+    under thresholds that were not applied."""
+    if not args or args[0] == "against":
+        return 0.02, 0.75, args
     try:
         return float(args[0]), float(args[1]), args[2:]
     except (IndexError, ValueError):
-        return 0.02, 0.75, args
+        sys.exit(__doc__)
 
 
 def main():
@@ -122,7 +127,9 @@ def main():
 
     if rest:
         other = rest[1]
-        other_prior, other_off, _ = thresholds(rest[2:])
+        other_prior, other_off, left = thresholds(rest[2:])
+        if left:
+            sys.exit(__doc__)
         for r, x in zip(rows, judge(indecis, other, rows, other_prior, other_off)[0]):
             r["other"] = x
 

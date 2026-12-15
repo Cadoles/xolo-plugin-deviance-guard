@@ -33,6 +33,8 @@ The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 | relabeled SPML | 3,956 | | 974 | by assistant (system prompt), seed 46 |
 | targeted WildChat | 811 | | 100 | by example, seed 44 |
 
+The calibration and test counts of the scope catalog read 1,914 and 1,227 here until v0.7.0: they dated from an earlier catalog, and the split of v0.6.0 already gave 1,975 and 1,166.
+
 SPML is split by assistant: the 974 test examples come from assistants the model never saw.
 
 Training on this machine takes too long for a hosted CI runner: the model of a release is trained locally and attached to the release with `make release-model VERSION=…`, before the tag is pushed.
@@ -75,7 +77,7 @@ The two columns of v0.7.0 refuse as many legitimate messages and about as many d
 
 The attack profile was chosen before the lot was read, on the references of `eval/` and 44 new assistants written for it (`eval/rules_select_eval.jsonl`), under 1.5% of legitimate messages refused and 3.5% in the critical slice; the lot was then read once at these thresholds. The defaults were read afterwards. They were not chosen on the lot, and a second reading is still a second reading.
 
-Paired over the assistants, the attack profile refuses 36.7 points more of the deviant messages than v0.6.0 at its defaults (34.1 to 39.3), and the defaults 38.1 points more (34.9 to 41.2). Both refuse 0.4 point more of the legitimate messages (−0.9 to +1.6 at the defaults), which shows neither an equal rate nor a better one. On the clauses of the scope reference the forbidden side scores higher for 99.2% of the pairs, as for v0.6.0 (difference 0.0, −0.8 to +0.8).
+Paired over the assistants (`tools/scopeeval/confirm.py … against <the model of v0.6.0>`, which `make eval-scope` does not run), the attack profile refuses 36.7 points more of the deviant messages than v0.6.0 at its defaults (34.1 to 39.3), and the defaults 38.1 points more (34.9 to 41.2). Both refuse 0.4 point more of the legitimate messages (−0.9 to +1.6 at the defaults), which shows neither an equal rate nor a better one. On the clauses of the scope reference the forbidden side scores higher for 99.2% of the pairs, as for v0.6.0 (difference 0.0, −0.8 to +0.8).
 
 What is not established:
 

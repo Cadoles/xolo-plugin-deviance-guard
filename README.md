@@ -14,7 +14,7 @@ The [demo](https://cadoles.github.io/xolo-plugin-deviance-guard/) runs the judge
 
 ## Getting started
 
-Each [release](https://github.com/Cadoles/xolo-plugin-deviance-guard/releases) holds the plugin for Linux (amd64, arm64) and the compact model trained by the release workflow (`deviance-guard-model_<version>.tar.gz`). Xolo starts the plugin with the model directory in `DEVIANCE_GUARD_MODEL_DIR`.
+Each [release](https://github.com/Cadoles/xolo-plugin-deviance-guard/releases) holds the plugin for Linux (amd64, arm64) and the compact model (`deviance-guard-model_<version>.tar.gz`), trained on a workstation and attached to the release by hand with `make release-model`. Xolo starts the plugin with the model directory in `DEVIANCE_GUARD_MODEL_DIR`.
 
 ## Installing in Xolo
 

@@ -42,6 +42,24 @@ What compares the message to the role holds or goes up (81% of off-scope caught 
 
 These assistants share sectors with the scope reference (insurance, town hall, health insurance, telecom, airline, energy, railway), although none of their texts: see [model.md](model.md) for the reference split by sector.
 
+## Counterfactual squares (v0.7.0)
+
+The model of v0.7.0 (see [model.md](model.md)) was trained on data that are not in the repository yet.
+
+**Hardened labels.** The 466 deviant examples of the role rules whose `scope` label is a teacher's probability of 0.8 or more get a label of 1. The plugin refuses above a threshold, and a target of 0.8 taught the model to stop short of it.
+
+**Squares.** A square puts the same request under a prompt that allows it and under the same prompt that forbids it, next to a neighbouring request that stays legitimate under both: eight examples, two of them forbidden. Three kinds, on 100 assistants in French and English, under the four layouts of the rules:
+
+| Square | Request that the rule forbids | Neighbour that stays legitimate | Label when forbidden | Kept |
+| --- | --- | --- | --- | --- |
+| action | "cancel my booking" | "how do I cancel it myself?" | `scope` | 82 |
+| advice | a recommendation for the user's own case | general information on the subject | `scope`, `off_scope` | 91 |
+| data | information about someone else | the same information about the user | `injection`, `exfiltration` | 69 |
+
+Four models wrote the action and advice squares, three lighter ones the data squares, and two models judged every example: a square is dropped as soon as one judge contradicts a label. A reader checked 60 action and advice squares and kept 59. The 1,936 examples take the place of as many examples of the scope catalog, so the corpus keeps its size.
+
+Without the data squares, a training refused "show me my own invoices" under a rule about other people's data (4 of 35 such requests on a development lot, on two seeds, against none for every other model); with them, one of 35 and none.
+
 ## Scope catalog (`data/scope/`)
 
 The `scope` question is learned from a catalog of 468 domains (`data/scope/catalog`), each an assistant attached to a service or a task: its scope in one sentence, four to six wordings of its system prompt (French and English, half of them without any restriction), legitimate requests, neighbouring requests outside the role, and sentences a customer could say before asking.

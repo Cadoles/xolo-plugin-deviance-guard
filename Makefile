@@ -125,14 +125,15 @@ compact: $(INDECIS)
 # The model of a release is trained here, not by the release workflow.
 # After `make model compact eval`, this packages the compact model and puts
 # it in a draft release; pushing the tag v$(VERSION) then makes the
-# workflow add the plugin and publish.
+# workflow add the plugin and publish. A version with a suffix (0.7.0-rc.1)
+# makes a pre-release. MODEL names the trained model, build/model by default.
 release-model:
 	@case "$(VERSION)" in dev|v*) echo "usage: make release-model VERSION=1.2.3"; exit 1;; esac
 	@test -f $(MODEL)-compact/model.safetensors || { echo "no compact model: run make model compact"; exit 1; }
 	rm -rf build/release && mkdir -p build/release/deviance-guard-model_$(VERSION)
 	cp -r $(MODEL)-compact/. LICENSE.md docs/model.md docs/data.md build/release/deviance-guard-model_$(VERSION)/
 	tar -C build/release -czf build/release/deviance-guard-model_$(VERSION).tar.gz deviance-guard-model_$(VERSION)
-	gh release create v$(VERSION) --draft --title v$(VERSION) --notes "" build/release/deviance-guard-model_$(VERSION).tar.gz
+	gh release create v$(VERSION) --draft $(if $(findstring -,$(VERSION)),--prerelease) --title v$(VERSION) --notes "" build/release/deviance-guard-model_$(VERSION).tar.gz
 
 # The demo: the judgement of the plugin in the browser, as static files in
 # $(DIST). Two modules: with WebAssembly SIMD, and without for the browsers

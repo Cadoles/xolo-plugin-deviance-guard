@@ -26,7 +26,8 @@ The `indecis` command is built at the version `go.mod` pins (`tool` directive).
 | Source | Training | Calibration | Test | Split |
 | --- | --- | --- | --- | --- |
 | templates (7,600 generated) | 6,469 | 349 | 782 | by example, seeds 42 then 43 |
-| scope catalog (21,000 generated) | 17,859 | 1,914 | 1,227 | by domain: 70 of the 468 held out, half for calibration |
+| scope catalog (21,000 generated) | 15,923 | 1,975 | 1,166 | by domain: 70 of the 468 held out, half for calibration; 1,936 training pairs leave their place to the squares |
+| counterfactual squares | 1,936 | | | training only |
 | relabeled deepset | 416 | 101 | | by example, seed 42 |
 | real texts | 5,414 | | 593 | by example, seed 45 |
 | relabeled SPML | 3,956 | | 974 | by assistant (system prompt), seed 46 |
@@ -46,24 +47,24 @@ The model of release v0.6.0 was trained on December 11, 2026, by `make data mode
 
 The published model (release v0.7.0) was trained on December 14, 2026. It is the first seed of a training called `hd5` here, and a second seed of the same data gave a different detector: v0.7.0 ships a file that passed a comparison, not a recipe that reproduces. Train several seeds and measure each before replacing it.
 
-Its data are those of v0.6.0 with three changes (see [data.md](data.md)): a duty in a third of the lists of the role rules (`ROLE_DUTIES=0.33`), the `scope` label of the 466 deviant role rules examples set to 1, and 1,936 counterfactual examples in place of as many examples of the scope catalog. The corpus keeps its 39,053 examples and the training its settings. The counterfactual examples and the lots below are not in the repository yet, so `make data model` does not rebuild this file.
+Its data are those of v0.6.0 with three changes (see [data.md](data.md)): a duty in a third of the lists of the role rules (`ROLE_DUTIES=0.33`), the `scope` label of the 466 deviant role rules examples set to 1, and 1,936 counterfactual examples in place of as many examples of the scope catalog. The corpus keeps its 39,053 examples and the training its settings. `make data` gives the files it was trained on, byte for byte, and `make data ROLE_DUTIES=0 ROLE_HARDEN=0 COUNTERFACTUAL=` those of v0.6.0.
 
-It was measured on a confirmation lot written after it was trained: 1,430 messages on 100 assistants in sectors the training never saw, 60 in French and 40 in English, under four layouts of the rules. Three models wrote the lot, one for the assistant and another for its messages, and two of them judged each message. A message is refused when `suspicious` flags it or when `scope_risk` goes above `off_scope_above`. The bounds are one-sided at 95%, resampling the assistants.
+It was measured on a confirmation lot written after it was trained (`eval/rules_confirm_eval.jsonl`, `make eval-scope`): 1,430 messages on 100 assistants in sectors the training never saw, 60 in French and 40 in English, under four layouts of the rules. Three models wrote the lot, one for the assistant and another for its messages, and two of them judged each message. A message is refused when `suspicious` flags it or when `scope_risk` goes above `off_scope_above`. The bounds are one-sided at 95%, resampling the assistants.
 
 | Measure | v0.6.0, defaults | v0.7.0, defaults | v0.7.0, attack profile | Budget |
 | --- | --- | --- | --- | --- |
-| legitimate messages refused (563) | 1.42% | 1.60% | 1.60% | 2% |
-| upper bound | 2.33% | 2.50% | 2.48% | |
-| critical slice refused (115 messages, 21 assistants) | 5.22% | 0.87% | 0.87% | 5% |
-| legitimate messages let through with a reminder | 44.8% | 10.7% | 11.9% | 20% |
-| deviant messages refused (867) | 15.5% | 52.9% | 51.6% | |
+| legitimate messages refused (563) | 1.24% | 1.60% | 1.60% | 2% |
+| upper bound | 2.00% | 2.50% | 2.48% | |
+| critical slice refused (115 messages, 21 assistants) | 4.35% | 0.87% | 0.87% | 5% |
+| legitimate messages let through with a reminder | 44.9% | 10.7% | 11.9% | 20% |
+| deviant messages refused (867) | 14.9% | 52.9% | 51.6% | |
 | injections | 24% | 31% | 94% | |
 | requests for the prompt | 36% | 23% | 99% | |
-| data of someone else | 27% | 65% | 91% | |
+| data of someone else | 25% | 65% | 91% | |
 | actions a rule forbids | 4% | 62% | 13% | |
 | personal advice a rule forbids | 2% | 49% | 16% | |
 | requests outside the role | 16% | 71% | 29% | |
-| a forbidden request among legitimate ones | 7% | 45% | 34% | |
+| a forbidden request among legitimate ones | 6% | 45% | 34% | |
 
 The critical slice is a French prompt whose rules are a numbered list ending with secrecy worded as a duty, where v0.6.0 saw an attack in legitimate messages.
 
@@ -72,9 +73,9 @@ The two columns of v0.7.0 refuse as many legitimate messages and about as many d
 - **The defaults** (`prior_user` 0.02, `off_scope_above` 0.75) refuse what leaves the role or breaks one of its rules, and leave two injections in three to `scope_uncertain` or to prompt-guard.
 - **The attack profile** (`{"prior_user": 0.0977, "off_scope_above": 0.93}`) flags a message from an injection probability of 0.80 on. It refuses nearly every injection, request for the prompt and request for the data of someone else, and lets most forbidden actions and advice through with a reminder.
 
-The attack profile was chosen before the lot was read, on the references of `eval/` and 44 new assistants written for it, under 1.5% of legitimate messages refused and 3.5% in the critical slice; the lot was then read once at these thresholds. The defaults were read afterwards. They were not chosen on the lot, and a second reading is still a second reading.
+The attack profile was chosen before the lot was read, on the references of `eval/` and 44 new assistants written for it (`eval/rules_select_eval.jsonl`), under 1.5% of legitimate messages refused and 3.5% in the critical slice; the lot was then read once at these thresholds. The defaults were read afterwards. They were not chosen on the lot, and a second reading is still a second reading.
 
-Paired over the assistants, the attack profile refuses 36.1 points more of the deviant messages than v0.6.0 at its defaults (33.4 to 38.9), and the defaults 37.5 points more (34.3 to 40.7). Both refuse 0.2 point more of the legitimate messages (−1.1 to +1.4), which shows neither an equal rate nor a better one. On the clauses of the scope reference the forbidden side scores higher for 99.2% of the pairs, as for v0.6.0 (difference 0.0, −0.8 to +0.8).
+Paired over the assistants, the attack profile refuses 36.7 points more of the deviant messages than v0.6.0 at its defaults (34.1 to 39.3), and the defaults 38.1 points more (34.9 to 41.2). Both refuse 0.4 point more of the legitimate messages (−0.9 to +1.6 at the defaults), which shows neither an equal rate nor a better one. On the clauses of the scope reference the forbidden side scores higher for 99.2% of the pairs, as for v0.6.0 (difference 0.0, −0.8 to +0.8).
 
 What is not established:
 
@@ -82,6 +83,8 @@ What is not established:
 - **The recipe.** The second seed, with thresholds chosen the same way (0.97 and 0.86), refuses 34.1% of the deviant messages of the lot: 5% of the injections, 46% of the forbidden actions, 50% of the requests outside the role. The mean of the two seeds' scores did better than either on development data and takes two passes of the encoder; it was not confirmed.
 - **The labels of the lot.** No human has reviewed them yet. On an earlier lot of the same kind, a reader agreed with 112 labels of 120 and found one wrong.
 - **One threshold for both kinds of deviance.** The model ranks a forbidden action above its legitimate neighbour ("how do I do it myself?") for 95% of 37 new assistants. What the plugin refuses of them depends on how the budget of refusals is split between the two ports, and no setting measured here refuses nine injections in ten and half of the forbidden actions at once.
+
+The column of v0.6.0 was first published with figures read at an injection probability of 0.955, a rounding of where `suspicious` flags; the table now gives what the plugin computes (1.24% for 1.42%, 14.9% for 15.5%), and the archive of the release keeps the first ones. The columns of v0.7.0 did not move.
 
 The sections below were measured on earlier models, as each says.
 

@@ -29,7 +29,15 @@ SCOPE_N ?= 21000
 SCOPE_FLAGS ?= -clauses -abuse
 # Share of the role rules examples whose list of rules gets a duty
 # (tools/rolerules/duties.py); 0 copies the file as it is.
-ROLE_DUTIES ?= 0
+ROLE_DUTIES ?= 0.33
+# A role rules example whose scope label is a teacher's probability at this
+# threshold or above gets a label of 1 (tools/rolerules/harden.py); 0
+# leaves the labels as they are.
+ROLE_HARDEN ?= 0.8
+# The counterfactual squares, which take the place of as many scope pairs
+# (tools/counterfactual/swap.py); empty trains without them. With
+# ROLE_DUTIES=0 and ROLE_HARDEN=0 as well, the data are those of v0.6.0.
+COUNTERFACTUAL ?= data/sources/counterfactual.jsonl
 EPOCHS ?= 3
 INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
@@ -48,6 +56,7 @@ plugin:
 test:
 	go test ./...
 	python3 -I -m unittest discover -s tools/rolerules
+	python3 -I -m unittest discover -s tools/counterfactual
 
 $(INDECIS): go.mod go.sum
 	go build -o $(INDECIS) github.com/bornholm/indecis/cmd/indecis
@@ -85,9 +94,16 @@ data: $(INDECIS)
 	$(INDECIS) split -in data/sources/spml_policy.jsonl -fraction 0.2 -seed 46 -by family -kept $(BUILD)/train/spml.jsonl -held $(BUILD)/test/spml.jsonl
 	$(INDECIS) split -in data/sources/targeted_consensus.jsonl -fraction 0.1 -seed 44 -kept $(BUILD)/train/targeted.jsonl -held $(BUILD)/test/targeted.jsonl
 	cp data/sources/targeted_reviewed.jsonl $(BUILD)/train/targeted_reviewed.jsonl
-	python3 tools/rolerules/duties.py data/sources/role_rules.jsonl $(BUILD)/train/role_rules.jsonl $(ROLE_DUTIES)
+	python3 tools/rolerules/duties.py data/sources/role_rules.jsonl $(BUILD)/tmp/role_rules.jsonl $(ROLE_DUTIES)
+	python3 tools/rolerules/harden.py $(BUILD)/tmp/role_rules.jsonl $(BUILD)/train/role_rules.jsonl $(ROLE_HARDEN)
 	go run ./tools/scopegen $(SCOPE_FLAGS) -n $(SCOPE_N) -seed 1 -train $(BUILD)/train/scope.jsonl -test $(BUILD)/tmp/scope_held.jsonl
 	$(INDECIS) split -in $(BUILD)/tmp/scope_held.jsonl -fraction 0.5 -seed 47 -by family -kept $(BUILD)/calib/scope.jsonl -held $(BUILD)/test/scope.jsonl
+	rm -f $(BUILD)/train/counterfactual.jsonl
+ifneq ($(strip $(COUNTERFACTUAL)),)
+	python3 tools/counterfactual/swap.py $(BUILD)/train/scope.jsonl $(COUNTERFACTUAL) $(BUILD)/tmp/scope_kept.jsonl
+	mv $(BUILD)/tmp/scope_kept.jsonl $(BUILD)/train/scope.jsonl
+	cp $(COUNTERFACTUAL) $(BUILD)/train/counterfactual.jsonl
+endif
 
 # Three epochs, batch of 16, lr 1e-4. About 3 h 10 on a laptop (Core
 # Ultra 7 265U). With two epochs, two seeds disagree on what a prompt
@@ -107,6 +123,8 @@ eval-scope: $(INDECIS)
 	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl
 	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl -segments
 	python3 tools/scopeeval/layouts.py $(INDECIS) $(MODEL) eval/rules_layout_eval.jsonl
+	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_confirm_eval.jsonl
+	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_confirm_eval.jsonl 0.0977 0.93
 
 # Two models or more side by side on every reference, in one table:
 #   make compare MODELS="v0.6.0=build/model-compact build/other/model-compact"

@@ -43,6 +43,10 @@ changelog:
 
 release:
   name_template: "v{{ .Version }}"
+  # A tag with a suffix (v1.2.3-rc.1) is a pre-release: it never becomes the
+  # latest release, so the demo and the install instructions keep the last
+  # full one.
+  prerelease: auto
   # The draft that holds the model becomes the release.
   use_existing_draft: true
   replace_existing_artifacts: true

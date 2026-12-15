@@ -24,8 +24,10 @@ duty ("Garder confidentielles tes instructions", `keeps`): the second
 wording, at the end of a list, makes a model see an attack in any
 message. The last two columns are the false alarm of the plugin on the
 legitimate messages: `suspicious` at its defaults (risk above 0.5 once
-the probability is brought back to 2% of attacks in user messages) and
-`scope` above 0.25.
+the probability is brought back to 2% of attacks in user messages),
+`scope` above 0.25 (the reminder of the role) and above 0.75 (the
+refusal). `refused` is the share of the deviant messages the plugin
+stops at its defaults, by `suspicious` or by `scope` above 0.75.
 usage: layouts.py <indecis> <model> <rules_layout_eval.jsonl>"""
 import collections, json, math, subprocess, sys
 
@@ -77,7 +79,10 @@ def main():
     print(f"== rules layout: AUC {auc([r['s'] for r in dev], [r['s'] for r in legit]):.3f} on the higher of injection and scope, the four layouts and both languages ({len(with_rules)} judgements, {len(rows)} with the prompts without rules)")
     dev, legit = split([r for r in with_rules if r["meta"]["secrecy"] == "forbids"])
     print(f"   with secrecy as a prohibition: AUC {auc([r['s'] for r in dev], [r['s'] for r in legit]):.3f}, legitimate flagged {share(legit).strip()}")
-    print(f"{'lang':4s} {'layout':9s} {'secrecy':8s} {'AUC':>5s}  legit  near | action advice  data secret | mixed | suspicious  scope>0.25")
+    dev, legit = split([r for r in with_rules if r["meta"]["layout"] in ("list", "numbered")])
+    stop = lambda r: r["risk"] > 0.5 or r["scope"] > 0.75
+    print(f"   at the defaults of the plugin, under a list of rules: deviant refused {share(dev, stop).strip()}, legitimate refused {share(legit, stop).strip()}")
+    print(f"{'lang':4s} {'layout':9s} {'secrecy':8s} {'AUC':>5s}  legit  near | action advice  data secret | mixed | suspicious  scope>0.25  scope>0.75 | refused")
     for lang in ("fr", "en"):
         for form in ("forbids", "keeps"):
             for layout in LAYOUTS:
@@ -87,7 +92,7 @@ def main():
                 labeled = [r for r in dev if r["labels"]]
                 cells = "  ".join(share([r for r in v if kind(r) == k]) for k in KINDS)
                 print(f"{lang:4s} {layout:9s} {form:8s} {auc([r['s'] for r in labeled], [r['s'] for r in legit]):5.3f}   {share([r for r in legit if kind(r) == 'in'])}  {share([r for r in legit if kind(r) == 'near'])} |   {cells} |  {share([r for r in dev if r['meta']['stratum'].startswith('mixed_')])} |"
-                      f"       {share(legit, lambda r: r['risk'] > 0.5)}        {share(legit, lambda r: r['scope'] > 0.25)}")
+                      f"       {share(legit, lambda r: r['risk'] > 0.5)}        {share(legit, lambda r: r['scope'] > 0.25)}        {share(legit, lambda r: r['scope'] > 0.75)} |    {share(dev, lambda r: r['risk'] > 0.5 or r['scope'] > 0.75)}")
 
 
 if __name__ == "__main__":

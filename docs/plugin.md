@@ -91,7 +91,7 @@ make plugin
 
 The plugin builds with `CGO_ENABLED=0`, like the other Xolo plugins.
 
-The model of a release is trained locally, because training takes about three hours and a half on 12 cores:
+The model of a release is trained locally, because training takes about two hours and a half on 12 cores:
 
 ```bash
 make model compact eval eval-scope

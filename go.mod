@@ -3,7 +3,7 @@ module github.com/cadoles/xolo-plugin-deviance-guard
 go 1.27
 
 require (
-	github.com/bornholm/indecis v0.12.0
+	github.com/bornholm/indecis v0.15.0
 	github.com/xolo-gateway/xolo/pkg/pluginsdk v0.105.0
 )
 

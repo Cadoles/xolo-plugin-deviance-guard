@@ -105,7 +105,7 @@ ifneq ($(strip $(COUNTERFACTUAL)),)
 	cp $(COUNTERFACTUAL) $(BUILD)/train/counterfactual.jsonl
 endif
 
-# Three epochs, batch of 16, lr 1e-4. About 3 h 10 on a laptop (Core
+# Three epochs, batch of 16, lr 1e-4. About 2 h 30 on a laptop (Core
 # Ultra 7 265U). With two epochs, two seeds disagree on what a prompt
 # forbids (see docs/model.md).
 model: $(INDECIS) backbone data

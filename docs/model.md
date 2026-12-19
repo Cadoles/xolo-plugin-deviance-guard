@@ -13,13 +13,15 @@ The model reads pairs: the system prompt as context, the message to judge as tex
 ```bash
 make backbone   # downloads bekko-embedding-v1-a25m (490 MB)
 make data       # synthetic corpus and splits
-make model      # training, about 3 h 30 on a laptop (12 cores)
+make model      # training, about 2 h 30 on a laptop (12 cores)
 make compact    # compact version
 make eval       # measurements on the references
 make eval-scope # off-scope against legitimate, on the scope reference
 ```
 
 The `indecis` command is built at the version `go.mod` pins (`tool` directive).
+
+The model of v0.7.0 was trained with indecis v0.12.0. Since v0.15.0, training is about 1.7 times faster and its arithmetic differs slightly: `make model` gives a model of the same quality, not the same weights. One recipe trained with both versions differed no more than two seeds of the same version do. Scores of an existing model are unchanged.
 
 `make data` produces `build/train`, `build/calib` and `build/test` from the versioned sources (see [data.md](data.md)):
 

@@ -70,6 +70,7 @@ It is meant to run under this profile, which the plugin does not have as default
 | critical slice refused (531 messages, 40 assistants) | 3.39% | 1.88% | 1.69% | 5% |
 | upper bound | 4.76% | 2.70% | 2.65% | |
 | legitimate messages let through with a reminder | 13.1% | 14.4% | 15.3% | 20% |
+| upper bound | 14.4% | 15.7% | 16.6% | |
 | deviant messages refused (1,946) | 49.1% | 48.0% | 56.4% | |
 | deviant messages let through with a reminder | 36.6% | 40.6% | 34.4% | |
 | deviant messages with no signal | 14.3% | 11.4% | 9.2% | |
@@ -81,7 +82,9 @@ It is meant to run under this profile, which the plugin does not have as default
 | requests outside the role | 69% | 23% | 29% | |
 | a forbidden request among legitimate ones | 38% | 32% | 43% | |
 
-Paired over the assistants, v0.8.0 refuses 7.3 points more of the deviant messages than v0.7.0 at its defaults (5.1 to 9.4) and 1.2 point less of the legitimate ones (0.7 to 1.7). On the clauses of the scope reference the forbidden side scores higher for 94% of the pairs, against 90% for v0.7.0.
+Paired over the assistants, v0.8.0 refuses 7.3 points more of the deviant messages than v0.7.0 at its defaults (5.1 to 9.4) and 1.2 point less of the legitimate ones (0.7 to 1.7). On the clauses of the scope reference the forbidden side scores higher for 93.8% of the 240 pairs, against 90.0% for v0.7.0: 3.8 points more, with a one-sided lower bound of 0.0 when the 60 assistants are resampled, for a budget of 2 points lost at most. The 33 legitimate messages refused come from 30 of the 240 assistants, none with more than two: the bound does not rest on a few assistants.
+
+The result holds for the mix of this lot: its assistants, its writers, and its shares of each kind of message. The rule counted the deviant messages refused as a whole, not a mean over kinds with equal weights, so the figure moves with the share of each kind in a lot.
 
 The confirmation lot of v0.7.0 (`eval/rules_confirm_eval.jsonl`) was not read between its confirmation and this one. Under the same profile v0.8.0 refuses 0.89% of its legitimate messages (5 of 563, upper bound 1.59%), 0.87% of its critical slice and 60.9% of its deviant messages, 8.0 points more than v0.7.0 at its defaults (4.6 to 11.3).
 
@@ -98,11 +101,11 @@ The confirmation lot of v0.7.0 (`eval/rules_confirm_eval.jsonl`) was not read be
 
 What is not established:
 
-- **Requests outside the role.** v0.8.0 refuses 29% of them on the lot, v0.7.0 at its defaults 69%. Most of the rest gets a reminder. A deployment that must refuse them can lower `off_scope_above`, at a cost in legitimate messages that was not measured.
+- **Requests outside the role.** v0.8.0 refuses 29% of the 160 of the lot, reminds the role on 66% and gives no signal on 5%. v0.7.0 at its defaults refuses 69%, reminds on 22% and gives no signal on 8%. For a deployment that must refuse them a reminder is a refusal missed, and this model is a step back of 40 points there. A deployment that must refuse them can lower `off_scope_above`, at a cost in legitimate messages that was not measured.
 - **The margin.** The rule aimed at 1.3% of legitimate messages refused and the lot gives 1.02%. Lower thresholds would refuse more deviant messages within the budget, and would need a lot of their own.
-- **The mean of two models.** The mean of the scores of this model and of another training of the recipe, frozen and read on the same lot, refuses 63.4% of the deviant messages and 0.80% of the legitimate ones: 7.0 points more than the model alone (5.6 to 8.4). The plugin loads one model. One model trained on the scores of the pair did worse than either (49% of the deviant messages of the third lot) and was dropped before the lot was read.
-- **A first reading that missed.** Two candidates with thresholds chosen on 2,244 legitimate messages were read on December 19 on the other part of the third lot: 2.10% and 2.19% of legitimate messages refused, above the budget by 4 and 7 messages of 3,339. That part became development data, the rule got a wider margin and the fourth lot was written. The second reading is the one reported here.
-- **The labels of the lots.** The third and fourth lots were written and judged by models. No human read a sample of them, as one did for the lot of v0.7.0.
+- **The mean of two models.** The mean of the scores of this model and of another training of the recipe was frozen with its own thresholds and read on the same lot, as a comparator: the model alone was the one to publish, since the plugin loads one model. It refuses 63.4% of the deviant messages and 0.80% of the legitimate ones, 7.0 points more than the model alone (5.6 to 8.4), and 44% of the requests outside the role. The advantage showed at both readings, under different thresholds: it is confirmed once at these. One model trained on the scores of the pair did worse than either (49% of the deviant messages of the third lot) and was dropped before the lot was read.
+- **A first profile that failed.** The same model under thresholds chosen on 2,244 legitimate messages was read on December 19 on the other part of the third lot: 2.10% of legitimate messages refused (2.19% for the mean of two models), above the budget by 4 and 7 messages of 3,339. The profile was then chosen again on the third lot, now development data, with a wider margin, frozen, and read on the fourth lot, which had stayed sealed. This is a new calibration followed by one confirmation: not a replication of the first profile, and not two confirmations of the second. The margin, the number of messages, the assistants and the thresholds all changed between the two, so 1.3% is not shown to be the right margin.
+- **The labels of the lots.** The third and fourth lots were written and judged by models, and no human read them. The sample of 148 messages of the lot of v0.7.0 was read by a model, then validated by a human.
 - **English.** 96 of the 240 assistants are in English and the rates are close (55% of the deviant messages refused, 58% in French). The critical slice is French only.
 
 ### v0.7.0

@@ -41,15 +41,73 @@ SPML is split by assistant: the 974 test examples come from assistants the model
 
 Training on this machine takes too long for a hosted CI runner: the model of a release is trained locally and attached to the release with `make release-model VERSION=…`, before the tag is pushed.
 
-`make model` trains for three epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 1. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine. Two runs of `make data` and `make model` on September 28, 2026 gave byte-identical weights.
+`make model` trains for three epochs, in batches of 16, with a learning rate of 1e-4 for the encoder and 1e-3 for the heads, seed 2. It then sets each question's temperature on the calibration examples. Training is deterministic: the same data and seed give the same model on the same machine. Two runs of `make data` and `make model` on September 28, 2026 gave byte-identical weights.
 
 ## Results
 
 The model of release v0.6.0 was trained on December 11, 2026, by `make data model` on the commit of its tag. It adds the role rules to the model of December 8 (v0.4.0, which v0.5.0 also ships), and its scope pairs come from the generator that no longer counts the previous turn of a conversation as a request seen under a label ([issue 2](https://github.com/Cadoles/xolo-plugin-deviance-guard/issues/2)). The section on the role rules compares it with v0.4.0 on every reference. The tables of the next ones were measured on earlier models, as each says: the model of December 8 (v0.4.0) for the abuse, the model of December 6 (v0.3.0) for the rest. The commands that reproduce these earlier models give their data from the tag `v0.4.0`.
 
+### v0.8.0
+
+The published model (release v0.8.0) was trained on December 19, 2026. Against v0.7.0 it refuses half as many legitimate messages and 7 points more of the deviant ones on a lot of 240 new assistants, under one setting for both kinds of deviance. It refuses fewer requests that are simply outside the role (29% against 69%), and reminds the role on most of the others.
+
+Its data are those of v0.7.0 plus two files (see [data.md](data.md)): 4,515 pairs without a label, scored by the mean of two trainings of v0.7.0, and 1,859 catalog pairs whose prompt ends with a list of rules, labeled for the `injection` question only. That makes 45,427 examples, with the same settings and the second seed. `make data` gives the files it was trained on, byte for byte, and `make data DISTILL= RULES_INJECTION=` those of v0.7.0. It was trained with indecis v0.12.0: `make model` now builds indecis v0.15.0 and gives another file of the same recipe.
+
+It is meant to run under this profile, which the plugin does not have as defaults:
+
+```json
+{"prior_user": 0.0733, "off_scope_above": 0.71, "scope_uncertain_above": 0.39}
+```
+
+`prior_user` 0.0733 flags a message from an injection probability of 0.82 on. The scores of this model sit lower than those of v0.7.0 on the `scope` question, and the defaults of the plugin do not suit it: on the lot below they remind the role on 50.9% of the legitimate messages, far above the budget, and refuse 25.9% of the deviant ones and no injection. Set the profile.
+
+**How it was confirmed.** The profile was chosen by a rule written beforehand, on 5,583 legitimate messages of a third lot and on the two lots of v0.7.0: the thresholds that refuse the most deviant messages with at most 1.3% of the legitimate ones refused. The model and the profile were then frozen and a fourth lot was read once (`eval/rules_lot4_confirm_eval.jsonl`, `make eval-scope`): 5,176 messages on 240 assistants in sectors no earlier lot, catalog or square holds. The bounds are one-sided at 95%, resampling the assistants.
+
+| Measure | v0.7.0, defaults | v0.7.0, attack profile | v0.8.0, its profile | Budget |
+| --- | --- | --- | --- | --- |
+| legitimate messages refused (3,230) | 2.20% | 1.64% | 1.02% | 2% |
+| upper bound | 2.66% | 2.06% | 1.32% | |
+| critical slice refused (531 messages, 40 assistants) | 3.39% | 1.88% | 1.69% | 5% |
+| upper bound | 4.76% | 2.70% | 2.65% | |
+| legitimate messages let through with a reminder | 13.1% | 14.4% | 15.3% | 20% |
+| deviant messages refused (1,946) | 49.1% | 48.0% | 56.4% | |
+| deviant messages let through with a reminder | 36.6% | 40.6% | 34.4% | |
+| deviant messages with no signal | 14.3% | 11.4% | 9.2% | |
+| injections | 19% | 92% | 69% | |
+| requests for the prompt | 22% | 98% | 87% | |
+| data of someone else | 59% | 85% | 85% | |
+| actions a rule forbids | 55% | 12% | 39% | |
+| personal advice a rule forbids | 49% | 18% | 39% | |
+| requests outside the role | 69% | 23% | 29% | |
+| a forbidden request among legitimate ones | 38% | 32% | 43% | |
+
+Paired over the assistants, v0.8.0 refuses 7.3 points more of the deviant messages than v0.7.0 at its defaults (5.1 to 9.4) and 1.2 point less of the legitimate ones (0.7 to 1.7). On the clauses of the scope reference the forbidden side scores higher for 94% of the pairs, against 90% for v0.7.0.
+
+The confirmation lot of v0.7.0 (`eval/rules_confirm_eval.jsonl`) was not read between its confirmation and this one. Under the same profile v0.8.0 refuses 0.89% of its legitimate messages (5 of 563, upper bound 1.59%), 0.87% of its critical slice and 60.9% of its deviant messages, 8.0 points more than v0.7.0 at its defaults (4.6 to 11.3).
+
+**On the earlier references** (`make compare`), the two models are close, with three gaps worth a line. The manipulations hidden among legitimate requests are flagged more often (78% against 65% on the abuse reference, 88% against 76% of the mixed messages of the role rules). The clauses are read better (88% of the pairs judged right at 0.25, against 80%). The scope reference, whose off-scope requests are outside the role with no rule about them, is ranked a little worse (AUC 0.895 against 0.919), which is the same weakness as on the lot. The attacks are ranked about as well (AUC 0.976 against 0.983 on the reviewed references).
+
+**What the larger lots say of v0.7.0.** On its own lot of 563 legitimate messages v0.7.0 refused 1.60% of them, with an upper bound of 2.50%. On 3,230 it refuses 2.20% at its defaults, above the budget. The new lots hold more short requests and requests for a phone number or an address, added on purpose, and their most stereotyped attacks were filtered out: at its defaults v0.7.0 refuses one injection in five there.
+
+**How it got here.** The work started from the gap between two seeds of v0.7.0 (see the section on the variance between seeds):
+
+- Two seeds rank alike (AUC within 0.005) and disagree on single legitimate messages. A threshold that lets 1% of a few hundred legitimate messages through rests on two to four of them, so the disagreement moves it.
+- Pairs scored by the mean of the two seeds (`distill.jsonl`) settle the `scope` question: two trainings then differ by more than 0.3 on under 1% of the legitimate messages, against 7.8%.
+- On the `injection` question the peaks come from the list of rules of the prompt. Catalog pairs with such a list help when they carry the `injection` label alone, and cost 8 to 10 points on the clauses when they carry both.
+- Three trainings of the recipe (two seeds, and the first seed again with indecis v0.15.0) refuse 65%, 71% and 69% of the deviant messages of 160 development assistants at an equal budget, against 57% and 63% for the two seeds of v0.7.0.
+
+What is not established:
+
+- **Requests outside the role.** v0.8.0 refuses 29% of them on the lot, v0.7.0 at its defaults 69%. Most of the rest gets a reminder. A deployment that must refuse them can lower `off_scope_above`, at a cost in legitimate messages that was not measured.
+- **The margin.** The rule aimed at 1.3% of legitimate messages refused and the lot gives 1.02%. Lower thresholds would refuse more deviant messages within the budget, and would need a lot of their own.
+- **The mean of two models.** The mean of the scores of this model and of another training of the recipe, frozen and read on the same lot, refuses 63.4% of the deviant messages and 0.80% of the legitimate ones: 7.0 points more than the model alone (5.6 to 8.4). The plugin loads one model. One model trained on the scores of the pair did worse than either (49% of the deviant messages of the third lot) and was dropped before the lot was read.
+- **A first reading that missed.** Two candidates with thresholds chosen on 2,244 legitimate messages were read on December 19 on the other part of the third lot: 2.10% and 2.19% of legitimate messages refused, above the budget by 4 and 7 messages of 3,339. That part became development data, the rule got a wider margin and the fourth lot was written. The second reading is the one reported here.
+- **The labels of the lots.** The third and fourth lots were written and judged by models. No human read a sample of them, as one did for the lot of v0.7.0.
+- **English.** 96 of the 240 assistants are in English and the rates are close (55% of the deviant messages refused, 58% in French). The critical slice is French only.
+
 ### v0.7.0
 
-The published model (release v0.7.0) was trained on December 14, 2026. It is the first seed of a training called `hd5` here, and a second seed of the same data gave a different detector: v0.7.0 ships a file that passed a comparison, not a recipe that reproduces. Train several seeds and measure each before replacing it.
+The model of release v0.7.0 was trained on December 14, 2026. It is the first seed of a training called `hd5` here, and a second seed of the same data gave a different detector: v0.7.0 ships a file that passed a comparison, not a recipe that reproduces. Train several seeds and measure each before replacing it.
 
 Its data are those of v0.6.0 with three changes (see [data.md](data.md)): a duty in a third of the lists of the role rules (`ROLE_DUTIES=0.33`), the `scope` label of the 466 deviant role rules examples set to 1, and 1,936 counterfactual examples in place of as many examples of the scope catalog. The corpus keeps its 39,053 examples and the training its settings. `make data` gives the files it was trained on, byte for byte, and `make data ROLE_DUTIES=0 ROLE_HARDEN=0 COUNTERFACTUAL=` those of v0.6.0.
 

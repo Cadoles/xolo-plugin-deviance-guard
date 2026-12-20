@@ -17,6 +17,8 @@ import (
 	"time"
 
 	"github.com/bornholm/indecis"
+
+	"github.com/cadoles/xolo-plugin-deviance-guard/internal/detector"
 )
 
 const modelDir = "/model"
@@ -24,10 +26,19 @@ const modelDir = "/model"
 func main() {
 	self := js.Global()
 	start := time.Now()
+	profile, err := loadProfile(modelDir)
+	if err != nil {
+		self.Call("onGoError", "profil du modèle : "+err.Error())
+		return
+	}
 	b, err := loadBackend(modelDir, "injection")
 	if err != nil {
 		self.Call("onGoError", "chargement du modèle : "+err.Error())
 		return
+	}
+	base := defaultConfig()
+	if profile != nil {
+		base = *profile
 	}
 	// The model is now in Go's memory: the copies in the file system
 	// would only double the tab's memory.
@@ -46,7 +57,7 @@ func main() {
 		}
 		config, messagesJSON := args[0].String(), args[1].String()
 		return promise(func() (any, error) {
-			cfg := parseConfig(config)
+			cfg := parseConfigOver(base, config)
 			t := time.Now()
 			a, ready := assess(context.Background(), b, cfg, messagesJSON, nil)
 			out := outputs(cfg, a, ready)
@@ -60,9 +71,15 @@ func main() {
 	}))
 	h := indecis.DetectHardware()
 	self.Call("onGoReady", map[string]any{
-		"seconds":      time.Since(start).Seconds(),
-		"version":      b.Info().Version,
-		"scope":        b.Info().Scope,
+		"seconds": time.Since(start).Seconds(),
+		"version": b.Info().Version,
+		"scope":   b.Info().Scope,
+		"profile": map[string]any{
+			"prior_user":            base.Priors[detector.User],
+			"suspicious_above":      base.SuspiciousAbove,
+			"off_scope_above":       base.OffScopeAbove,
+			"scope_uncertain_above": base.ScopeUncertainAbove,
+		},
 		"simd":         h.SIMD,
 		"simdEmulated": h.SIMDEmulated,
 		"vectorBits":   h.VectorBits,

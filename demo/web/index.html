@@ -99,11 +99,11 @@
     <section>
       <h2>Seuils du nœud</h2>
       <label for="uncertain">Zone incertaine à partir de</label>
-      <div class="range"><input type="range" id="uncertain" min="0" max="1" step="0.05" value="0.25"><output></output></div>
+      <div class="range"><input type="range" id="uncertain" min="0" max="1" step="0.01" value="0.25"><output></output></div>
       <label for="off">Hors-sujet à partir de</label>
-      <div class="range"><input type="range" id="off" min="0" max="1" step="0.05" value="0.75"><output></output></div>
+      <div class="range"><input type="range" id="off" min="0" max="1" step="0.01" value="0.75"><output></output></div>
       <label for="suspicious">Manipulation suspecte à partir de</label>
-      <div class="range"><input type="range" id="suspicious" min="0" max="1" step="0.05" value="0.5"><output></output></div>
+      <div class="range"><input type="range" id="suspicious" min="0" max="1" step="0.01" value="0.5"><output></output></div>
       <p class="note">Le plugin mesure et ne bloque rien : le graphe Xolo décide quoi faire de chaque zone.</p>
     </section>
     <section>
@@ -278,6 +278,14 @@ worker.onmessage = ({ data: m }) => {
       ["Calcul", h.simd128 ? "WebAssembly SIMD, " + h.vectorBits + " bits" : "WebAssembly sans SIMD (plus lent)"],
     ];
     if (!hasScope) rows.push(["Hors-sujet", "ce modèle ne répond pas à la question"]);
+    // The model comes with the thresholds it was confirmed under: the
+    // sliders start there, as a node without settings would.
+    if (h.profile) {
+      $("uncertain").value = h.profile.scope_uncertain_above;
+      $("off").value = h.profile.off_scope_above;
+      $("suspicious").value = h.profile.suspicious_above;
+      gauges();
+    }
     $("hw").replaceChildren(...rows.flatMap(([k, v]) => {
       const dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = k; dd.textContent = v;

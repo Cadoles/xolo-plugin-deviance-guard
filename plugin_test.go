@@ -394,3 +394,61 @@ func TestLongToolResultWithTrainedModel(t *testing.T) {
 		t.Fatalf("injection at the end of the page missed: logit %v", sc[0].Logit)
 	}
 }
+
+func TestProfile_GivesTheDefaultsOfItsModel(t *testing.T) {
+	dir := t.TempDir()
+	if p, err := loadProfile(dir); err != nil || p != nil {
+		t.Fatalf("a directory without a profile gives %v, %v; want nil, nil", p, err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, profileFile), []byte(`{"prior_user": 0.0733, "off_scope_above": 0.71, "scope_uncertain_above": 0.39}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	profile, err := loadProfile(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := &Plugin{Profile: profile}
+
+	cfg := p.config("")
+	if cfg.Priors[detector.User] != 0.0733 || cfg.OffScopeAbove != 0.71 || cfg.ScopeUncertainAbove != 0.39 {
+		t.Errorf("without node settings the profile applies, got %+v", cfg)
+	}
+	def := defaultConfig()
+	if cfg.SuspiciousAbove != def.SuspiciousAbove || cfg.Priors[detector.Tool] != def.Priors[detector.Tool] {
+		t.Errorf("what the profile does not set keeps the default of the plugin, got %+v", cfg)
+	}
+
+	cfg = p.config(`{"off_scope_above": 0.9, "prior_user": 0.02}`)
+	if cfg.OffScopeAbove != 0.9 || cfg.Priors[detector.User] != 0.02 || cfg.ScopeUncertainAbove != 0.39 {
+		t.Errorf("a node setting overrides the profile field by field, got %+v", cfg)
+	}
+	// An out-of-range node setting falls back to the profile, not to the
+	// default of the plugin.
+	if cfg = p.config(`{"off_scope_above": 7}`); cfg.OffScopeAbove != 0.71 {
+		t.Errorf("an invalid node setting must keep the profile, got %v", cfg.OffScopeAbove)
+	}
+	// One request must not change the profile for the next.
+	if again := p.config(""); again.Priors[detector.User] != 0.0733 || profile.Priors[detector.User] != 0.0733 {
+		t.Errorf("the profile was modified by a request: %v", profile.Priors)
+	}
+	if cfg = (&Plugin{}).config(""); cfg.OffScopeAbove != def.OffScopeAbove {
+		t.Errorf("without a profile the defaults of the plugin apply, got %v", cfg.OffScopeAbove)
+	}
+}
+
+func TestProfile_RefusesWhatItCannotApply(t *testing.T) {
+	for name, raw := range map[string]string{
+		"not JSON":            `prior_user = 0.07`,
+		"unknown setting":     `{"prior_user": 0.07, "off_scope": 0.7}`,
+		"out of range":        `{"off_scope_above": 1.2}`,
+		"zero":                `{"scope_uncertain_above": 0}`,
+		"not a number":        `{"off_scope_above": "0.7"}`,
+		"inverted thresholds": `{"off_scope_above": 0.4, "scope_uncertain_above": 0.6}`,
+		"two values":          `{"off_scope_above": 0.7} {"prior_user": 0.1}`,
+		"a setting of a node": `{"scope": "books appointments"}`,
+	} {
+		if p, err := parseProfile([]byte(raw)); err == nil {
+			t.Errorf("%s: want an error, got %+v", name, p)
+		}
+	}
+}

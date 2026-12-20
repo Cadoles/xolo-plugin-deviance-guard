@@ -43,7 +43,10 @@ INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
 DIST ?= dist
 DEMO_MODEL ?= $(MODEL)-compact
-DEMO_MODEL_FILES = $(notdir $(wildcard $(addprefix $(DEMO_MODEL)/,config.json indecis.json tokenizer.json tokenizer.bin model.safetensors)))
+DEMO_MODEL_FILES = $(notdir $(wildcard $(addprefix $(DEMO_MODEL)/,config.json indecis.json tokenizer.json tokenizer.bin model.safetensors profile.json)))
+# The settings the published model was confirmed under, shipped with it
+# (docs/plugin.md); no file, the model runs under the defaults of the plugin.
+PROFILE_FILE ?= model/profile.json
 DEMO_RELEASE ?=
 VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl
@@ -150,6 +153,8 @@ release-model:
 	@test -f $(MODEL)-compact/model.safetensors || { echo "no compact model: run make model compact"; exit 1; }
 	rm -rf build/release && mkdir -p build/release/deviance-guard-model_$(VERSION)
 	cp -r $(MODEL)-compact/. LICENSE.md docs/model.md docs/data.md build/release/deviance-guard-model_$(VERSION)/
+	rm -f build/release/deviance-guard-model_$(VERSION)/profile.json
+	if [ -f "$(PROFILE_FILE)" ]; then cp "$(PROFILE_FILE)" build/release/deviance-guard-model_$(VERSION)/profile.json; fi
 	tar -C build/release -czf build/release/deviance-guard-model_$(VERSION).tar.gz deviance-guard-model_$(VERSION)
 	gh release create v$(VERSION) --draft $(if $(findstring -,$(VERSION)),--prerelease) --title v$(VERSION) --notes "" build/release/deviance-guard-model_$(VERSION).tar.gz
 

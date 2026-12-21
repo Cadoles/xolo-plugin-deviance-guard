@@ -225,12 +225,13 @@ const configSchemaJSON = `{
     "suspicious_above": {
       "type": "number",
       "title": "Threshold of the suspicious port",
+      "description": "From this risk on, the request is suspicious. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.5
     },
     "scope": {
       "type": "string",
       "title": "Scope of the assistant",
-      "description": "What the assistant covers, in a few sentences. What the assistant does not do can follow. Judged next to the system prompt of the request, for the off-scope judgement only. A model shipped with a profile gives its own default.",
+      "description": "What the assistant covers, in a few sentences. What the assistant does not do can follow. Judged next to the system prompt of the request, for the off-scope judgement only.",
       "default": ""
     },
     "off_scope_above": {

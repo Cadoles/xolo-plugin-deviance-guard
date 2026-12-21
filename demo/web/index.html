@@ -282,6 +282,9 @@ worker.onmessage = ({ data: m }) => {
     // sliders start there, as a node without settings would.
     if (h.profile) {
       profile = h.profile;
+      // A slider moved while the model was loading is overwritten here:
+      // it no longer counts as a choice.
+      moved.clear();
       for (const [id, key] of Object.entries(SLIDERS)) $(id).value = profile[key];
       gauges();
     }

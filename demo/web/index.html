@@ -281,9 +281,8 @@ worker.onmessage = ({ data: m }) => {
     // The model comes with the thresholds it was confirmed under: the
     // sliders start there, as a node without settings would.
     if (h.profile) {
-      $("uncertain").value = h.profile.scope_uncertain_above;
-      $("off").value = h.profile.off_scope_above;
-      $("suspicious").value = h.profile.suspicious_above;
+      profile = h.profile;
+      for (const [id, key] of Object.entries(SLIDERS)) $(id).value = profile[key];
       gauges();
     }
     $("hw").replaceChildren(...rows.flatMap(([k, v]) => {
@@ -311,13 +310,17 @@ worker.onerror = (e) => { $("loadtext").textContent = "Erreur : " + e.message; }
 
 // ---- the request, as Xolo hands it to the plugin
 
+// A slider shows a threshold to the hundredth. Until it is moved, the
+// request carries the exact value of the profile, as a node without
+// settings would get it.
+const SLIDERS = { uncertain: "scope_uncertain_above", off: "off_scope_above", suspicious: "suspicious_above" };
+const moved = new Set();
+let profile = {};
+
 function config() {
-  return {
-    scope: $("scope").value,
-    scope_uncertain_above: Number($("uncertain").value),
-    off_scope_above: Number($("off").value),
-    suspicious_above: Number($("suspicious").value),
-  };
+  const c = { scope: $("scope").value };
+  for (const [id, key] of Object.entries(SLIDERS)) c[key] = !moved.has(id) && key in profile ? profile[key] : Number($(id).value);
+  return c;
 }
 
 function messages() {
@@ -430,7 +433,7 @@ presets.forEach((p, i) => $("preset").add(new Option(p.name, i)));
 $("preset").onchange = () => setPreset(presets[$("preset").value]);
 for (const id of ["system", "scope", "message", "prevuser", "prevassistant"]) $(id).addEventListener("input", later);
 $("message").addEventListener("input", () => { for (const c of $("examples").children) c.classList.remove("on"); $("limit").hidden = true; });
-for (const id of ["uncertain", "off", "suspicious"]) $(id).addEventListener("input", () => { gauges(); later(); });
+for (const id of ["uncertain", "off", "suspicious"]) $(id).addEventListener("input", () => { moved.add(id); gauges(); later(); });
 gauges();
 setPreset(presets[0]);
 </script>

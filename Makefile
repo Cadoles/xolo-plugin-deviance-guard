@@ -46,8 +46,8 @@ DEMO_MODEL ?= $(MODEL)-compact
 DEMO_MODEL_FILES = $(notdir $(wildcard $(addprefix $(DEMO_MODEL)/,config.json indecis.json tokenizer.json tokenizer.bin model.safetensors profile.json)))
 # The settings the published model was confirmed under, shipped with it
 # (docs/plugin.md); no file, the model runs under the defaults of the plugin.
-# The archive of a release takes it from here; the demo serves the one of
-# its model directory, which for the published demo is that archive.
+# make release-model copies it into the model directory, then into the
+# archive: the demo serves the one of its model directory.
 PROFILE_FILE ?= model/profile.json
 DEMO_RELEASE ?=
 VERSION ?= dev
@@ -154,9 +154,9 @@ release-model:
 	@case "$(VERSION)" in dev|v*) echo "usage: make release-model VERSION=1.2.3"; exit 1;; esac
 	@test -f $(MODEL)-compact/model.safetensors || { echo "no compact model: run make model compact"; exit 1; }
 	rm -rf build/release && mkdir -p build/release/deviance-guard-model_$(VERSION)
-	cp -r $(MODEL)-compact/. LICENSE.md docs/model.md docs/data.md build/release/deviance-guard-model_$(VERSION)/
 	@if [ -f $(MODEL)-compact/profile.json ] && ! cmp -s $(MODEL)-compact/profile.json "$(PROFILE_FILE)"; then echo "$(MODEL)-compact/profile.json is not $(PROFILE_FILE): the archive ships one profile, keep one"; exit 1; fi
-	if [ -f "$(PROFILE_FILE)" ]; then cp "$(PROFILE_FILE)" build/release/deviance-guard-model_$(VERSION)/profile.json; fi
+	if [ -f "$(PROFILE_FILE)" ]; then cp "$(PROFILE_FILE)" $(MODEL)-compact/profile.json; fi
+	cp -r $(MODEL)-compact/. LICENSE.md docs/model.md docs/data.md build/release/deviance-guard-model_$(VERSION)/
 	tar -C build/release -czf build/release/deviance-guard-model_$(VERSION).tar.gz deviance-guard-model_$(VERSION)
 	gh release create v$(VERSION) --draft $(if $(findstring -,$(VERSION)),--prerelease) --title v$(VERSION) --notes "" build/release/deviance-guard-model_$(VERSION).tar.gz
 

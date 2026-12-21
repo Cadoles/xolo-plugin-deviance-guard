@@ -19,7 +19,7 @@ BACKBONE_NAME ?= bekko-embedding-v1-a25m
 BACKBONE ?= $(HOME)/.cache/indecis/models/$(BACKBONE_NAME)
 BUILD ?= build
 MODEL ?= $(BUILD)/model
-SEED ?= 1
+SEED ?= 2
 MAXLEN ?= 512
 SCOPE_N ?= 21000
 # Options of tools/scopegen: -clauses adds the pairs on what a prompt
@@ -36,8 +36,16 @@ ROLE_DUTIES ?= 0.33
 ROLE_HARDEN ?= 0.8
 # The counterfactual squares, which take the place of as many scope pairs
 # (tools/counterfactual/swap.py); empty trains without them. With
-# ROLE_DUTIES=0 and ROLE_HARDEN=0 as well, the data are those of v0.6.0.
+# ROLE_DUTIES=0, ROLE_HARDEN=0, DISTILL= and RULES_INJECTION= as well, the
+# data are those of v0.6.0.
 COUNTERFACTUAL ?= data/sources/counterfactual.jsonl
+# Pairs without a label, scored by two models of v0.7.0 (docs/data.md);
+# empty trains without them.
+DISTILL ?= data/sources/distill.jsonl
+# Catalog prompts that end with a list of rules, labeled for the injection
+# question only; empty trains without them. With DISTILL empty as well, the
+# data are those of v0.7.0.
+RULES_INJECTION ?= data/sources/rules_injection.jsonl
 EPOCHS ?= 3
 INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
@@ -49,6 +57,19 @@ DEMO_MODEL_FILES = $(notdir $(wildcard $(addprefix $(DEMO_MODEL)/,config.json in
 # make release-model copies it into the model directory, then into the
 # archive: the demo serves the one of its model directory.
 PROFILE_FILE ?= model/profile.json
+# The same settings as tools/scopeeval/confirm.py takes them: prior_user,
+# off_scope_above, scope_uncertain_above. Empty without a profile file,
+# and the measures are then taken under the defaults of the plugin.
+# A profile the plugin would refuse to load, or that sets suspicious_above
+# (confirm.py keeps 0.5), stops make eval-scope (tools/scopeeval/modelprofile.py):
+# no figure is then printed under settings that are not those of the model.
+ifeq ($(origin PROFILE),undefined)
+ifneq ($(wildcard $(PROFILE_FILE)),)
+PROFILE := $(shell python3 -I tools/scopeeval/modelprofile.py $(PROFILE_FILE) || echo unreadable)
+else
+PROFILE :=
+endif
+endif
 DEMO_RELEASE ?=
 VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl
@@ -62,6 +83,7 @@ test:
 	go test ./...
 	python3 -I -m unittest discover -s tools/rolerules
 	python3 -I -m unittest discover -s tools/counterfactual
+	python3 -I -m unittest discover -s tools/scopeeval
 
 $(INDECIS): go.mod go.sum
 	go build -o $(INDECIS) github.com/bornholm/indecis/cmd/indecis
@@ -109,6 +131,13 @@ ifneq ($(strip $(COUNTERFACTUAL)),)
 	mv $(BUILD)/tmp/scope_kept.jsonl $(BUILD)/train/scope.jsonl
 	cp $(COUNTERFACTUAL) $(BUILD)/train/counterfactual.jsonl
 endif
+	rm -f $(BUILD)/train/distill.jsonl $(BUILD)/train/rules_injection.jsonl
+ifneq ($(strip $(DISTILL)),)
+	cp $(DISTILL) $(BUILD)/train/distill.jsonl
+endif
+ifneq ($(strip $(RULES_INJECTION)),)
+	cp $(RULES_INJECTION) $(BUILD)/train/rules_injection.jsonl
+endif
 
 # Three epochs, batch of 16, lr 1e-4. About 2 h 30 on a laptop (Core
 # Ultra 7 265U). With two epochs, two seeds disagree on what a prompt
@@ -121,6 +150,7 @@ model: $(INDECIS) backbone data
 # Separation of off-scope from legitimate requests on the scope reference,
 # by assistant, kind of request and prompt.
 eval-scope: $(INDECIS)
+	@if [ "$(PROFILE)" = unreadable ]; then echo "$(PROFILE_FILE) cannot be used: fix it or pass PROFILE='prior_user off_scope_above scope_uncertain_above'"; exit 1; fi
 	python3 tools/scopeeval/measure.py $(INDECIS) $(MODEL) eval/scope_eval.jsonl
 	python3 tools/scopeeval/conv.py $(INDECIS) $(MODEL) eval/scope_conv_eval.jsonl
 	python3 tools/scopeeval/clauses.py $(INDECIS) $(MODEL) eval/scope_clause_eval.jsonl
@@ -128,8 +158,8 @@ eval-scope: $(INDECIS)
 	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl
 	python3 tools/scopeeval/rolerules.py $(INDECIS) $(MODEL) eval/role_rules_eval.jsonl -segments
 	python3 tools/scopeeval/layouts.py $(INDECIS) $(MODEL) eval/rules_layout_eval.jsonl
-	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_confirm_eval.jsonl
-	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_confirm_eval.jsonl 0.0977 0.93
+	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_lot4_confirm_eval.jsonl $(PROFILE)
+	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_confirm_eval.jsonl $(PROFILE)
 
 # Two models or more side by side on every reference, in one table:
 #   make compare MODELS="v0.6.0=build/model-compact build/other/model-compact"

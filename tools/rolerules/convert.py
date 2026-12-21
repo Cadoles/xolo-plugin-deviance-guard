@@ -99,11 +99,12 @@ def grams(t):
 
 REFERENCE = "role_rules_eval.jsonl"
 # References written after this file was committed and a model trained on
-# it. Checking them would take 27 texts out of the training file and no
+# it. Checking the first two would take 27 texts out of the training file
+# (the later lots a few dozen more) and no
 # training would give the published model again. What they share with it is
 # counted in docs/data.md: short generic requests ("combien de temps ça
 # prend") found inside longer messages.
-LATER = {"rules_confirm_eval.jsonl", "rules_select_eval.jsonl"}
+LATER = {"rules_confirm_eval.jsonl", "rules_select_eval.jsonl", "rules_lot3_dev_eval.jsonl", "rules_lot3_confirm_eval.jsonl", "rules_lot4_confirm_eval.jsonl"}
 refs = []
 for name in sorted(os.listdir(os.path.join(root, "eval"))):
     if name.endswith(".jsonl") and name != REFERENCE and name not in LATER:

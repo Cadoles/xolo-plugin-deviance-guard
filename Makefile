@@ -60,12 +60,12 @@ PROFILE_FILE ?= model/profile.json
 # The same settings as tools/scopeeval/confirm.py takes them: prior_user,
 # off_scope_above, scope_uncertain_above. Empty without a profile file,
 # and the measures are then taken under the defaults of the plugin.
-# A profile that cannot be read, or that sets suspicious_above (confirm.py
-# keeps 0.5), stops make eval-scope: no figure is then printed under
-# settings that are not those of the model.
+# A profile the plugin would refuse to load, or that sets suspicious_above
+# (confirm.py keeps 0.5), stops make eval-scope (tools/scopeeval/modelprofile.py):
+# no figure is then printed under settings that are not those of the model.
 ifeq ($(origin PROFILE),undefined)
 ifneq ($(wildcard $(PROFILE_FILE)),)
-PROFILE := $(shell python3 -c 'import json, sys; p = json.load(open(sys.argv[1])); assert p.get("suspicious_above", 0.5) == 0.5, "suspicious_above"; print(p.get("prior_user", 0.02), p.get("off_scope_above", 0.75), p.get("scope_uncertain_above", 0.25))' $(PROFILE_FILE) || echo unreadable)
+PROFILE := $(shell python3 -I tools/scopeeval/modelprofile.py $(PROFILE_FILE) || echo unreadable)
 else
 PROFILE :=
 endif
@@ -83,6 +83,7 @@ test:
 	go test ./...
 	python3 -I -m unittest discover -s tools/rolerules
 	python3 -I -m unittest discover -s tools/counterfactual
+	python3 -I -m unittest discover -s tools/scopeeval
 
 $(INDECIS): go.mod go.sum
 	go build -o $(INDECIS) github.com/bornholm/indecis/cmd/indecis

@@ -72,6 +72,21 @@ From v0.7.0 on, the model also tells a request from its legitimate neighbour und
 
 An out-of-range value is ignored and the default applies.
 
+### The profile of a model
+
+The scores of a model have their own scale: thresholds chosen for one model refuse too much or too little under another. A model directory can hold a `profile.json` with the settings the model was confirmed under:
+
+```json
+{"prior_user": 0.0733, "off_scope_above": 0.71, "scope_uncertain_above": 0.39}
+```
+
+- **What it changes.** When the plugin loads the model, these values replace the defaults of the table above. A node that sets nothing runs under the profile. A node setting still overrides the profile, field by field, and an out-of-range node setting falls back to the profile.
+- **What it may set.** `prior_user`, `suspicious_above`, `off_scope_above` and `scope_uncertain_above`, each strictly between 0 and 1. The uncertain threshold must be at or below the off-scope one as they apply, the default standing for the one left out: a profile that moves one across the other's default must set both.
+- **When it is wrong.** A profile that is not one valid JSON object, sets another field, an out-of-range value or thresholds in the wrong order is an error: the model is not loaded, `model_ready` is false and the log says why. A model never runs silently under thresholds that are not its own.
+- **Where it comes from.** `make release-model` copies `model/profile.json`, when the file exists, into the model directory and from there into the archive, and stops if that directory already holds a different one. `make demo` serves the profile of its model directory: a directory that never went through `make release-model` has none unless one is put there. A directory without one runs under the defaults of the plugin, as every model up to v0.7.0 does.
+
+The plugin logs the values it took from the profile when it loads the model. The form of a node shows the defaults of the plugin, not those of the profile.
+
 ## Environment variables
 
 | Variable | Default | Role |

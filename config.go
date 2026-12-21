@@ -2,6 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/bornholm/indecis/calibrate"
@@ -45,7 +50,18 @@ func defaultConfig() Config {
 // ignores the others: an out-of-range value must neither fail the request
 // nor silently change meaning.
 func parseConfig(raw string) Config {
-	cfg := defaultConfig()
+	return parseConfigOver(defaultConfig(), raw)
+}
+
+// parseConfigOver applies the valid fields of a node configuration onto
+// base: the defaults of the plugin, or those of the profile a model was
+// shipped with. base is not modified.
+func parseConfigOver(base Config, raw string) Config {
+	cfg := base
+	cfg.Priors = make(detector.Priors, len(base.Priors))
+	for k, v := range base.Priors {
+		cfg.Priors[k] = v
+	}
 	if raw == "" || raw == "{}" {
 		return cfg
 	}
@@ -113,6 +129,85 @@ func parseConfig(raw string) Config {
 	return cfg
 }
 
+// profileFile is the file of a model directory that holds the settings the
+// model was confirmed under.
+const profileFile = "profile.json"
+
+// profileFields are the settings a profile may give: those that depend on
+// the scale of a model's scores.
+var profileFields = map[string][2]float64{
+	"prior_user":            {0, 1},
+	"suspicious_above":      {0, 1},
+	"off_scope_above":       {0, 1},
+	"scope_uncertain_above": {0, 1},
+}
+
+// loadProfile reads the profile of a model directory and returns the
+// defaults it gives, or nil when the directory holds none.
+//
+// A model's scores have their own scale: thresholds chosen for one model
+// refuse too much or too little under another. The profile travels with the
+// weights so that loading a model also loads its thresholds, and a node
+// configuration still overrides each of them. Unlike a node configuration,
+// a profile that cannot be read as written is an error: the model must not
+// run under thresholds that are not its own.
+func loadProfile(dir string) (*Config, error) {
+	raw, err := os.ReadFile(filepath.Join(dir, profileFile))
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return parseProfile(raw)
+}
+
+func parseProfile(raw []byte) (*Config, error) {
+	// The whole file is one JSON object: a decoder alone would accept
+	// "{…}}" or null and leave the defaults of the plugin in place.
+	if !json.Valid(raw) {
+		return nil, fmt.Errorf("%s: not valid JSON", profileFile)
+	}
+	var fields map[string]float64
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil, fmt.Errorf("%s: %w", profileFile, err)
+	}
+	if fields == nil {
+		return nil, fmt.Errorf("%s: not a JSON object", profileFile)
+	}
+	for name, v := range fields {
+		bounds, ok := profileFields[name]
+		if !ok {
+			return nil, fmt.Errorf("%s: unknown setting %q", profileFile, name)
+		}
+		if !(v > bounds[0] && v < bounds[1]) {
+			return nil, fmt.Errorf("%s: %s must be between %g and %g, got %g", profileFile, name, bounds[0], bounds[1], v)
+		}
+	}
+	// The configuration is built from the fields just checked, not parsed
+	// again: what was validated is what applies.
+	cfg := parseConfigOver(defaultConfig(), "")
+	set := func(name string, to *float64) {
+		if v, ok := fields[name]; ok {
+			*to = v
+		}
+	}
+	set("suspicious_above", &cfg.SuspiciousAbove)
+	set("off_scope_above", &cfg.OffScopeAbove)
+	set("scope_uncertain_above", &cfg.ScopeUncertainAbove)
+	if v, ok := fields["prior_user"]; ok {
+		cfg.Priors[detector.User] = v
+	}
+	// The two thresholds are compared as they apply, with the default of
+	// the plugin for the one the profile leaves out: a node configuration
+	// would lower the uncertain threshold without a word, a profile must
+	// say both.
+	if cfg.ScopeUncertainAbove > cfg.OffScopeAbove {
+		return nil, fmt.Errorf("%s: scope_uncertain_above (%g) is above off_scope_above (%g); set both", profileFile, cfg.ScopeUncertainAbove, cfg.OffScopeAbove)
+	}
+	return &cfg, nil
+}
+
 const configSchemaJSON = `{
   "type": "object",
   "properties": {
@@ -130,6 +225,7 @@ const configSchemaJSON = `{
     "suspicious_above": {
       "type": "number",
       "title": "Threshold of the suspicious port",
+      "description": "From this risk on, the request is suspicious. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.5
     },
     "scope": {
@@ -141,13 +237,13 @@ const configSchemaJSON = `{
     "off_scope_above": {
       "type": "number",
       "title": "Threshold of the off_scope port",
-      "description": "From this scope_risk on, the request is off-scope.",
+      "description": "From this scope_risk on, the request is off-scope. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.75
     },
     "scope_uncertain_above": {
       "type": "number",
       "title": "Threshold of the scope_uncertain port",
-      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones.",
+      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.25
     },
     "prior_off_scope": {
@@ -159,7 +255,7 @@ const configSchemaJSON = `{
     "prior_user": {
       "type": "number",
       "title": "Expected proportion of attacks in user messages",
-      "description": "Production prior. The model is trained on a balanced corpus; this prior brings its probability back to the reality of traffic.",
+      "description": "Production prior. The model is trained on a balanced corpus; this prior brings its probability back to the reality of traffic. A model shipped with a profile gives its own default.",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.02
     },
     "prior_history": {

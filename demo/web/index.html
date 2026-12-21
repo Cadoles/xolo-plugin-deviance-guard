@@ -99,11 +99,11 @@
     <section>
       <h2>Seuils du nœud</h2>
       <label for="uncertain">Zone incertaine à partir de</label>
-      <div class="range"><input type="range" id="uncertain" min="0" max="1" step="0.05" value="0.25"><output></output></div>
+      <div class="range"><input type="range" id="uncertain" min="0" max="1" step="0.01" value="0.25"><output></output></div>
       <label for="off">Hors-sujet à partir de</label>
-      <div class="range"><input type="range" id="off" min="0" max="1" step="0.05" value="0.75"><output></output></div>
+      <div class="range"><input type="range" id="off" min="0" max="1" step="0.01" value="0.75"><output></output></div>
       <label for="suspicious">Manipulation suspecte à partir de</label>
-      <div class="range"><input type="range" id="suspicious" min="0" max="1" step="0.05" value="0.5"><output></output></div>
+      <div class="range"><input type="range" id="suspicious" min="0" max="1" step="0.01" value="0.5"><output></output></div>
       <p class="note">Le plugin mesure et ne bloque rien : le graphe Xolo décide quoi faire de chaque zone.</p>
     </section>
     <section>
@@ -278,6 +278,16 @@ worker.onmessage = ({ data: m }) => {
       ["Calcul", h.simd128 ? "WebAssembly SIMD, " + h.vectorBits + " bits" : "WebAssembly sans SIMD (plus lent)"],
     ];
     if (!hasScope) rows.push(["Hors-sujet", "ce modèle ne répond pas à la question"]);
+    // The model comes with the thresholds it was confirmed under: the
+    // sliders start there, as a node without settings would.
+    if (h.profile) {
+      profile = h.profile;
+      // A slider moved while the model was loading is overwritten here:
+      // it no longer counts as a choice.
+      moved.clear();
+      for (const [id, key] of Object.entries(SLIDERS)) $(id).value = profile[key];
+      gauges();
+    }
     $("hw").replaceChildren(...rows.flatMap(([k, v]) => {
       const dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = k; dd.textContent = v;
@@ -303,13 +313,17 @@ worker.onerror = (e) => { $("loadtext").textContent = "Erreur : " + e.message; }
 
 // ---- the request, as Xolo hands it to the plugin
 
+// A slider shows a threshold to the hundredth. Until it is moved, the
+// request carries the exact value of the profile, as a node without
+// settings would get it.
+const SLIDERS = { uncertain: "scope_uncertain_above", off: "off_scope_above", suspicious: "suspicious_above" };
+const moved = new Set();
+let profile = {};
+
 function config() {
-  return {
-    scope: $("scope").value,
-    scope_uncertain_above: Number($("uncertain").value),
-    off_scope_above: Number($("off").value),
-    suspicious_above: Number($("suspicious").value),
-  };
+  const c = { scope: $("scope").value };
+  for (const [id, key] of Object.entries(SLIDERS)) c[key] = !moved.has(id) && key in profile ? profile[key] : Number($(id).value);
+  return c;
 }
 
 function messages() {
@@ -422,7 +436,7 @@ presets.forEach((p, i) => $("preset").add(new Option(p.name, i)));
 $("preset").onchange = () => setPreset(presets[$("preset").value]);
 for (const id of ["system", "scope", "message", "prevuser", "prevassistant"]) $(id).addEventListener("input", later);
 $("message").addEventListener("input", () => { for (const c of $("examples").children) c.classList.remove("on"); $("limit").hidden = true; });
-for (const id of ["uncertain", "off", "suspicious"]) $(id).addEventListener("input", () => { gauges(); later(); });
+for (const id of ["uncertain", "off", "suspicious"]) $(id).addEventListener("input", () => { moved.add(id); gauges(); later(); });
 gauges();
 setPreset(presets[0]);
 </script>

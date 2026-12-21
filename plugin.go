@@ -32,6 +32,10 @@ type Plugin struct {
 	// Backend runs the model; nil until a model is loaded.
 	Backend detector.Backend
 
+	// Profile holds the defaults the loaded model was shipped with; nil,
+	// the defaults of the plugin apply.
+	Profile *Config
+
 	warnOnce sync.Once
 }
 
@@ -63,7 +67,7 @@ func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.P
 }
 
 func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*proto.PreRequestOutput, error) {
-	cfg := parseConfig(in.GetCtx().GetConfigJson())
+	cfg := p.config(in.GetCtx().GetConfigJson())
 	guardRisk := parseGuardRisk(in.GetInputsJson())
 
 	// The host leaves MessagesJson empty when the messages are those of the
@@ -72,6 +76,15 @@ func (p *Plugin) PreRequest(ctx context.Context, in *proto.PreRequestInput) (*pr
 
 	b, _ := json.Marshal(outputs(cfg, a, ready))
 	return &proto.PreRequestOutput{Allowed: true, OutputsJson: string(b)}, nil
+}
+
+// config reads a node configuration over the profile of the loaded model,
+// or over the defaults of the plugin when the model has none.
+func (p *Plugin) config(raw string) Config {
+	if p.Profile != nil {
+		return parseConfigOver(*p.Profile, raw)
+	}
+	return parseConfig(raw)
 }
 
 func (p *Plugin) assess(ctx context.Context, cfg Config, messagesJSON string, guardRisk *float64) (detector.Assessment, bool) {

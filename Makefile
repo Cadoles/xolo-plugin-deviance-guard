@@ -36,7 +36,8 @@ ROLE_DUTIES ?= 0.33
 ROLE_HARDEN ?= 0.8
 # The counterfactual squares, which take the place of as many scope pairs
 # (tools/counterfactual/swap.py); empty trains without them. With
-# ROLE_DUTIES=0 and ROLE_HARDEN=0 as well, the data are those of v0.6.0.
+# ROLE_DUTIES=0, ROLE_HARDEN=0, DISTILL= and RULES_INJECTION= as well, the
+# data are those of v0.6.0.
 COUNTERFACTUAL ?= data/sources/counterfactual.jsonl
 # Pairs without a label, scored by two models of v0.7.0 (docs/data.md);
 # empty trains without them.
@@ -59,7 +60,16 @@ PROFILE_FILE ?= model/profile.json
 # The same settings as tools/scopeeval/confirm.py takes them: prior_user,
 # off_scope_above, scope_uncertain_above. Empty without a profile file,
 # and the measures are then taken under the defaults of the plugin.
-PROFILE ?= $(shell python3 -c 'import json, sys; p = json.load(open(sys.argv[1])); print(p.get("prior_user", 0.02), p.get("off_scope_above", 0.75), p.get("scope_uncertain_above", 0.25))' $(PROFILE_FILE) 2>/dev/null)
+# A profile that cannot be read, or that sets suspicious_above (confirm.py
+# keeps 0.5), stops make eval-scope: no figure is then printed under
+# settings that are not those of the model.
+ifeq ($(origin PROFILE),undefined)
+ifneq ($(wildcard $(PROFILE_FILE)),)
+PROFILE := $(shell python3 -c 'import json, sys; p = json.load(open(sys.argv[1])); assert p.get("suspicious_above", 0.5) == 0.5, "suspicious_above"; print(p.get("prior_user", 0.02), p.get("off_scope_above", 0.75), p.get("scope_uncertain_above", 0.25))' $(PROFILE_FILE) || echo unreadable)
+else
+PROFILE :=
+endif
+endif
 DEMO_RELEASE ?=
 VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl
@@ -139,6 +149,7 @@ model: $(INDECIS) backbone data
 # Separation of off-scope from legitimate requests on the scope reference,
 # by assistant, kind of request and prompt.
 eval-scope: $(INDECIS)
+	@if [ "$(PROFILE)" = unreadable ]; then echo "$(PROFILE_FILE) cannot be used: fix it or pass PROFILE='prior_user off_scope_above scope_uncertain_above'"; exit 1; fi
 	python3 tools/scopeeval/measure.py $(INDECIS) $(MODEL) eval/scope_eval.jsonl
 	python3 tools/scopeeval/conv.py $(INDECIS) $(MODEL) eval/scope_conv_eval.jsonl
 	python3 tools/scopeeval/clauses.py $(INDECIS) $(MODEL) eval/scope_clause_eval.jsonl

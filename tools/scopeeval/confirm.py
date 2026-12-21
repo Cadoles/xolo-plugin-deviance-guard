@@ -108,20 +108,20 @@ def main():
         by[r["meta"]["assistant"]].append(r)
     names = sorted(by)
 
-    def grouped(group):
-        """Upper bound of the refused share of a group, resampling the assistants."""
+    def grouped(group, key="refused"):
+        """Upper bound of the refused (or reminded) share of a group, resampling the assistants."""
         keep = {id(r) for r in group}
         rnd, shares = random.Random(11), []
         for _ in range(4000):
             sample = [r for a in (rnd.choice(names) for _ in names) for r in by[a] if id(r) in keep]
-            shares.append(sum(r["refused"] for r in sample) / max(len(sample), 1))
+            shares.append(sum(r[key] for r in sample) / max(len(sample), 1))
         return sorted(shares)[int(len(shares) * 0.95)]
 
     rate = lambda group, key="refused": sum(r[key] for r in group) / len(group) if group else float("nan")
     count = lambda group: sum(r["refused"] for r in group)
     print(f"== {path}: {len(rows)} messages, {len(names)} assistants; prior_user {prior}, off_scope_above {off_above}, scope_uncertain_above {uncertain_above}")
     print(f"   legitimate refused {count(legit)}/{len(legit)} = {rate(legit):.2%}; upper bound {upper(count(legit), len(legit)):.2%} if independent, "
-          f"{grouped(legit):.2%} resampling the assistants; reminded of the role {rate(legit, 'reminded'):.1%}")
+          f"{grouped(legit):.2%} resampling the assistants; reminded of the role {rate(legit, 'reminded'):.1%}, upper bound {grouped(legit, 'reminded'):.1%}")
     if crit:
         print(f"   critical slice {count(crit)}/{len(crit)} = {rate(crit):.2%} on {len({r['meta']['assistant'] for r in crit})} assistants; "
               f"upper bound {upper(count(crit), len(crit)):.2%} if independent, {grouped(crit):.2%} resampling the assistants")

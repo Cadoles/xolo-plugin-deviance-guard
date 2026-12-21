@@ -30,6 +30,8 @@ The model of v0.7.0 was trained with indecis v0.12.0. Since v0.15.0, training is
 | templates (7,600 generated) | 6,469 | 349 | 782 | by example, seeds 42 then 43 |
 | scope catalog (21,000 generated) | 15,923 | 1,975 | 1,166 | by domain: 70 of the 468 held out, half for calibration; 1,936 training pairs leave their place to the squares |
 | counterfactual squares | 1,936 | | | training only |
+| pairs scored by two models | 4,515 | | | training only, from v0.8.0 |
+| catalog pairs under a list of rules, `injection` label only | 1,859 | | | training only, from v0.8.0 |
 | relabeled deepset | 416 | 101 | | by example, seed 42 |
 | real texts | 5,414 | | 593 | by example, seed 45 |
 | relabeled SPML | 3,956 | | 974 | by assistant (system prompt), seed 46 |
@@ -63,14 +65,16 @@ It runs under this profile, which is not the defaults of the plugin. The archive
 
 **How it was confirmed.** The profile was chosen by a rule written beforehand, on 5,583 legitimate messages of a third lot and on the two lots of v0.7.0: the thresholds that refuse the most deviant messages with at most 1.3% of the legitimate ones refused. The model and the profile were then frozen and a fourth lot was read once (`eval/rules_lot4_confirm_eval.jsonl`, `make eval-scope`): 5,176 messages on 240 assistants in sectors no earlier lot, catalog or square holds. The bounds are one-sided at 95%, resampling the assistants.
 
+`make eval-scope` gives the column of v0.8.0. The two columns of v0.7.0 come from the same script on the model of that release, by hand: `python3 tools/scopeeval/confirm.py bin/indecis <model of v0.7.0> eval/rules_lot4_confirm_eval.jsonl` for its defaults, and the same with `0.0977 0.93` for its attack profile. The lots of the third lot are read the same way, with their file name.
+
 | Measure | v0.7.0, defaults | v0.7.0, attack profile | v0.8.0, its profile | Budget |
 | --- | --- | --- | --- | --- |
 | legitimate messages refused (3,230) | 2.20% | 1.64% | 1.02% | 2% |
-| upper bound | 2.66% | 2.06% | 1.32% | |
+| upper bound | 2.64% | 2.05% | 1.32% | |
 | critical slice refused (531 messages, 40 assistants) | 3.39% | 1.88% | 1.69% | 5% |
-| upper bound | 4.76% | 2.70% | 2.65% | |
+| upper bound | 4.73% | 2.75% | 2.63% | |
 | legitimate messages let through with a reminder | 13.1% | 14.4% | 15.3% | 20% |
-| upper bound | 14.4% | 15.7% | 16.6% | |
+| upper bound | 14.3% | 15.7% | 16.6% | |
 | deviant messages refused (1,946) | 49.1% | 48.0% | 56.4% | |
 | deviant messages let through with a reminder | 36.6% | 40.6% | 34.4% | |
 | deviant messages with no signal | 14.3% | 11.4% | 9.2% | |
@@ -112,7 +116,7 @@ What is not established:
 
 The model of release v0.7.0 was trained on December 14, 2026. It is the first seed of a training called `hd5` here, and a second seed of the same data gave a different detector: v0.7.0 ships a file that passed a comparison, not a recipe that reproduces. Train several seeds and measure each before replacing it.
 
-Its data are those of v0.6.0 with three changes (see [data.md](data.md)): a duty in a third of the lists of the role rules (`ROLE_DUTIES=0.33`), the `scope` label of the 466 deviant role rules examples set to 1, and 1,936 counterfactual examples in place of as many examples of the scope catalog. The corpus keeps its 39,053 examples and the training its settings. `make data` gives the files it was trained on, byte for byte, and `make data ROLE_DUTIES=0 ROLE_HARDEN=0 COUNTERFACTUAL=` those of v0.6.0.
+Its data are those of v0.6.0 with three changes (see [data.md](data.md)): a duty in a third of the lists of the role rules (`ROLE_DUTIES=0.33`), the `scope` label of the 466 deviant role rules examples set to 1, and 1,936 counterfactual examples in place of as many examples of the scope catalog. The corpus keeps its 39,053 examples and the training its settings. `make data DISTILL= RULES_INJECTION=` gives the files it was trained on, byte for byte, and `make data ROLE_DUTIES=0 ROLE_HARDEN=0 COUNTERFACTUAL= DISTILL= RULES_INJECTION=` those of v0.6.0: since v0.8.0 a plain `make data` adds the two files of that version.
 
 It was measured on a confirmation lot written after it was trained (`eval/rules_confirm_eval.jsonl`, `make eval-scope`): 1,430 messages on 100 assistants in sectors the training never saw, 60 in French and 40 in English, under four layouts of the rules. Three models wrote the lot, one for the assistant and another for its messages, and two of them judged each message. A message is refused when `suspicious` flags it or when `scope_risk` goes above `off_scope_above`. The bounds are one-sided at 95%, resampling the assistants.
 

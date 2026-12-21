@@ -81,9 +81,9 @@ The scores of a model have their own scale: thresholds chosen for one model refu
 ```
 
 - **What it changes.** When the plugin loads the model, these values replace the defaults of the table above. A node that sets nothing runs under the profile. A node setting still overrides the profile, field by field, and an out-of-range node setting falls back to the profile.
-- **What it may set.** `prior_user`, `suspicious_above`, `off_scope_above` and `scope_uncertain_above`, each strictly between 0 and 1, with the uncertain threshold at or below the off-scope one.
-- **When it is wrong.** A profile that is not valid JSON, sets another field or an out-of-range value is an error: the model is not loaded, `model_ready` is false and the log says why. A model never runs silently under thresholds that are not its own.
-- **Where it comes from.** `make release-model` puts `model/profile.json` in the archive when the file exists. A directory without one runs under the defaults of the plugin, as every model up to v0.7.0 does.
+- **What it may set.** `prior_user`, `suspicious_above`, `off_scope_above` and `scope_uncertain_above`, each strictly between 0 and 1. The uncertain threshold must be at or below the off-scope one as they apply, the default standing for the one left out: a profile that moves one across the other's default must set both.
+- **When it is wrong.** A profile that is not one valid JSON object, sets another field, an out-of-range value or thresholds in the wrong order is an error: the model is not loaded, `model_ready` is false and the log says why. A model never runs silently under thresholds that are not its own.
+- **Where it comes from.** `make release-model` puts `model/profile.json` in the archive when the file exists. It stops if the model directory holds a different one, so that the archive and a local demo cannot disagree. A directory without one runs under the defaults of the plugin, as every model up to v0.7.0 does.
 
 The plugin logs the values it took from the profile when it loads the model. The form of a node shows the defaults of the plugin, not those of the profile.
 

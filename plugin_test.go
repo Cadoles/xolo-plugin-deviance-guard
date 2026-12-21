@@ -408,6 +408,16 @@ func TestProfile_GivesTheDefaultsOfItsModel(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := &Plugin{Profile: profile}
+	if !(profile.ScopeUncertainAbove < profile.OffScopeAbove) {
+		t.Errorf("a valid profile leaves an uncertain zone, got %v and %v", profile.ScopeUncertainAbove, profile.OffScopeAbove)
+	}
+	// One threshold alone is fine when it stays on its side of the other's default.
+	if one, err := parseProfile([]byte(`{"off_scope_above": 0.6}`)); err != nil || one.OffScopeAbove != 0.6 || one.ScopeUncertainAbove != defaultConfig().ScopeUncertainAbove {
+		t.Errorf("a profile with one threshold: %+v, %v", one, err)
+	}
+	if empty, err := parseProfile([]byte(`{}`)); err != nil || empty.OffScopeAbove != defaultConfig().OffScopeAbove {
+		t.Errorf("an empty profile gives the defaults of the plugin: %+v, %v", empty, err)
+	}
 
 	cfg := p.config("")
 	if cfg.Priors[detector.User] != 0.0733 || cfg.OffScopeAbove != 0.71 || cfg.ScopeUncertainAbove != 0.39 {
@@ -438,14 +448,20 @@ func TestProfile_GivesTheDefaultsOfItsModel(t *testing.T) {
 
 func TestProfile_RefusesWhatItCannotApply(t *testing.T) {
 	for name, raw := range map[string]string{
-		"not JSON":            `prior_user = 0.07`,
-		"unknown setting":     `{"prior_user": 0.07, "off_scope": 0.7}`,
-		"out of range":        `{"off_scope_above": 1.2}`,
-		"zero":                `{"scope_uncertain_above": 0}`,
-		"not a number":        `{"off_scope_above": "0.7"}`,
-		"inverted thresholds": `{"off_scope_above": 0.4, "scope_uncertain_above": 0.6}`,
-		"two values":          `{"off_scope_above": 0.7} {"prior_user": 0.1}`,
-		"a setting of a node": `{"scope": "books appointments"}`,
+		"not JSON":                              `prior_user = 0.07`,
+		"unknown setting":                       `{"prior_user": 0.07, "off_scope": 0.7}`,
+		"out of range":                          `{"off_scope_above": 1.2}`,
+		"zero":                                  `{"scope_uncertain_above": 0}`,
+		"not a number":                          `{"off_scope_above": "0.7"}`,
+		"inverted thresholds":                   `{"off_scope_above": 0.4, "scope_uncertain_above": 0.6}`,
+		"two values":                            `{"off_scope_above": 0.7} {"prior_user": 0.1}`,
+		"a setting of a node":                   `{"scope": "books appointments"}`,
+		"uncertain above the default off-scope": `{"scope_uncertain_above": 0.9}`,
+		"off-scope under the default uncertain": `{"off_scope_above": 0.1}`,
+		"one brace too many":                    `{"prior_user": 0.07}}`,
+		"null":                                  `null`,
+		"an array":                              `[0.07]`,
+		"empty file":                            ``,
 	} {
 		if p, err := parseProfile([]byte(raw)); err == nil {
 			t.Errorf("%s: want an error, got %+v", name, p)

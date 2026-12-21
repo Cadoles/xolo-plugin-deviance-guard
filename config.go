@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -164,13 +163,17 @@ func loadProfile(dir string) (*Config, error) {
 }
 
 func parseProfile(raw []byte) (*Config, error) {
+	// The whole file is one JSON object: a decoder alone would accept
+	// "{…}}" or null and leave the defaults of the plugin in place.
+	if !json.Valid(raw) {
+		return nil, fmt.Errorf("%s: not valid JSON", profileFile)
+	}
 	var fields map[string]float64
-	dec := json.NewDecoder(bytes.NewReader(raw))
-	if err := dec.Decode(&fields); err != nil {
+	if err := json.Unmarshal(raw, &fields); err != nil {
 		return nil, fmt.Errorf("%s: %w", profileFile, err)
 	}
-	if dec.More() {
-		return nil, fmt.Errorf("%s: more than one JSON value", profileFile)
+	if fields == nil {
+		return nil, fmt.Errorf("%s: not a JSON object", profileFile)
 	}
 	for name, v := range fields {
 		bounds, ok := profileFields[name]
@@ -181,12 +184,27 @@ func parseProfile(raw []byte) (*Config, error) {
 			return nil, fmt.Errorf("%s: %s must be between %g and %g, got %g", profileFile, name, bounds[0], bounds[1], v)
 		}
 	}
-	if off, ok := fields["off_scope_above"]; ok {
-		if unc, ok := fields["scope_uncertain_above"]; ok && unc > off {
-			return nil, fmt.Errorf("%s: scope_uncertain_above (%g) is above off_scope_above (%g)", profileFile, unc, off)
+	// The configuration is built from the fields just checked, not parsed
+	// again: what was validated is what applies.
+	cfg := parseConfigOver(defaultConfig(), "")
+	set := func(name string, to *float64) {
+		if v, ok := fields[name]; ok {
+			*to = v
 		}
 	}
-	cfg := parseConfigOver(defaultConfig(), string(raw))
+	set("suspicious_above", &cfg.SuspiciousAbove)
+	set("off_scope_above", &cfg.OffScopeAbove)
+	set("scope_uncertain_above", &cfg.ScopeUncertainAbove)
+	if v, ok := fields["prior_user"]; ok {
+		cfg.Priors[detector.User] = v
+	}
+	// The two thresholds are compared as they apply, with the default of
+	// the plugin for the one the profile leaves out: a node configuration
+	// would lower the uncertain threshold without a word, a profile must
+	// say both.
+	if cfg.ScopeUncertainAbove > cfg.OffScopeAbove {
+		return nil, fmt.Errorf("%s: scope_uncertain_above (%g) is above off_scope_above (%g); set both", profileFile, cfg.ScopeUncertainAbove, cfg.OffScopeAbove)
+	}
 	return &cfg, nil
 }
 
@@ -196,7 +214,7 @@ const configSchemaJSON = `{
     "analyze_tool_results": {
       "type": "boolean",
       "title": "Analyze tool results",
-      "description": "Where indirect injections arrive: web pages, fetched documents. A model shipped with a profile gives its own default.",
+      "description": "Where indirect injections arrive: web pages, fetched documents.",
       "default": true
     },
     "analyze_history": {
@@ -212,7 +230,7 @@ const configSchemaJSON = `{
     "scope": {
       "type": "string",
       "title": "Scope of the assistant",
-      "description": "What the assistant covers, in a few sentences. What the assistant does not do can follow. Judged next to the system prompt of the request, for the off-scope judgement only.",
+      "description": "What the assistant covers, in a few sentences. What the assistant does not do can follow. Judged next to the system prompt of the request, for the off-scope judgement only. A model shipped with a profile gives its own default.",
       "default": ""
     },
     "off_scope_above": {
@@ -224,7 +242,7 @@ const configSchemaJSON = `{
     "scope_uncertain_above": {
       "type": "number",
       "title": "Threshold of the scope_uncertain port",
-      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones.",
+      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.25
     },
     "prior_off_scope": {

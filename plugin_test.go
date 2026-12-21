@@ -468,3 +468,17 @@ func TestProfile_RefusesWhatItCannotApply(t *testing.T) {
 		}
 	}
 }
+
+// The profile of the published model, which make release-model ships.
+func TestProfile_OfThePublishedModelIsValid(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("model", profileFile))
+	if errors.Is(err, os.ErrNotExist) {
+		t.Skip("no profile in the repository")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := parseProfile(raw); err != nil {
+		t.Fatal(err)
+	}
+}

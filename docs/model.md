@@ -53,13 +53,13 @@ The published model (release v0.8.0) was trained on December 19, 2026. Against v
 
 Its data are those of v0.7.0 plus two files (see [data.md](data.md)): 4,515 pairs without a label, scored by the mean of two trainings of v0.7.0, and 1,859 catalog pairs whose prompt ends with a list of rules, labeled for the `injection` question only. That makes 45,427 examples, with the same settings and the second seed. `make data` gives the files it was trained on, byte for byte, and `make data DISTILL= RULES_INJECTION=` those of v0.7.0. It was trained with indecis v0.12.0: `make model` now builds indecis v0.15.0 and gives another file of the same recipe.
 
-It is meant to run under this profile, which the plugin does not have as defaults:
+It runs under this profile, which is not the defaults of the plugin. The archive of the release holds it as `profile.json` (`model/profile.json` in this repository), and the plugin takes its defaults from it when it loads the model (see [plugin.md](plugin.md)):
 
 ```json
 {"prior_user": 0.0733, "off_scope_above": 0.71, "scope_uncertain_above": 0.39}
 ```
 
-`prior_user` 0.0733 flags a message from an injection probability of 0.82 on. The scores of this model sit lower than those of v0.7.0 on the `scope` question, and the defaults of the plugin do not suit it: on the lot below they remind the role on 50.9% of the legitimate messages, far above the budget, and refuse 25.9% of the deviant ones and no injection. Set the profile.
+`prior_user` 0.0733 flags a message from an injection probability of 0.82 on. The scores of this model sit lower than those of v0.7.0 on the `scope` question, and the defaults of the plugin do not suit it: on the lot below they remind the role on 50.9% of the legitimate messages, far above the budget, and refuse 25.9% of the deviant ones and no injection. This is what the model would do if its profile were lost, and why the plugin refuses to load a model whose profile it cannot read.
 
 **How it was confirmed.** The profile was chosen by a rule written beforehand, on 5,583 legitimate messages of a third lot and on the two lots of v0.7.0: the thresholds that refuse the most deviant messages with at most 1.3% of the legitimate ones refused. The model and the profile were then frozen and a fourth lot was read once (`eval/rules_lot4_confirm_eval.jsonl`, `make eval-scope`): 5,176 messages on 240 assistants in sectors no earlier lot, catalog or square holds. The bounds are one-sided at 95%, resampling the assistants.
 

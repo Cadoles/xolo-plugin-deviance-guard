@@ -46,9 +46,6 @@ DISTILL ?= data/sources/distill.jsonl
 # data are those of v0.7.0.
 RULES_INJECTION ?= data/sources/rules_injection.jsonl
 EPOCHS ?= 3
-# prior_user, off_scope_above and scope_uncertain_above under which the
-# published model was confirmed (docs/model.md).
-PROFILE ?= 0.0733 0.71 0.39
 INDECIS := bin/indecis
 # The demo (make demo) and the model it serves.
 DIST ?= dist
@@ -59,6 +56,10 @@ DEMO_MODEL_FILES = $(notdir $(wildcard $(addprefix $(DEMO_MODEL)/,config.json in
 # make release-model copies it into the model directory, then into the
 # archive: the demo serves the one of its model directory.
 PROFILE_FILE ?= model/profile.json
+# The same settings as tools/scopeeval/confirm.py takes them: prior_user,
+# off_scope_above, scope_uncertain_above. Empty without a profile file,
+# and the measures are then taken under the defaults of the plugin.
+PROFILE ?= $(shell python3 -c 'import json, sys; p = json.load(open(sys.argv[1])); print(p.get("prior_user", 0.02), p.get("off_scope_above", 0.75), p.get("scope_uncertain_above", 0.25))' $(PROFILE_FILE) 2>/dev/null)
 DEMO_RELEASE ?=
 VERSION ?= dev
 REFERENCES := eval/policy_eval.jsonl,eval/policy_eval2.jsonl

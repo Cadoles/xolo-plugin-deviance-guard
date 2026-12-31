@@ -92,8 +92,10 @@ func TestDescribe_ExplainsEveryOutput(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, port := range d.OutputPorts {
-		// The request leaves the node as it came: nothing to explain.
-		if port.Name != "request" && !regexp.MustCompile(`\b`+port.Name+`\b`).MatchString(d.Description) {
+		// The request leaves the node as it came: nothing to explain. The
+		// others are followed by what they hold, in parentheses: a name met
+		// elsewhere in the text explains nothing.
+		if port.Name != "request" && !regexp.MustCompile(`\b`+port.Name+` \(`).MatchString(d.Description) {
 			t.Errorf("the description does not explain the output %q", port.Name)
 		}
 	}

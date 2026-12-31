@@ -220,12 +220,13 @@ const configSchemaJSON = `{
     "analyze_history": {
       "type": "boolean",
       "title": "Analyze earlier user turns",
+      "description": "Judges each earlier user message too, for a manipulation the last one no longer shows. Takes more time on a long conversation. The off-scope judgement stays on the last message.",
       "default": false
     },
     "suspicious_above": {
       "type": "number",
       "title": "Threshold of the suspicious port",
-      "description": "From this risk on, the request is suspicious. A model shipped with a profile gives its own default.",
+      "description": "From this risk on, the request is suspicious. 0 turns the port off. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.5
     },
     "scope": {
@@ -237,7 +238,7 @@ const configSchemaJSON = `{
     "off_scope_above": {
       "type": "number",
       "title": "Threshold of the off_scope port",
-      "description": "From this scope_risk on, the request is off-scope. A model shipped with a profile gives its own default.",
+      "description": "From this scope_risk on, the request is off-scope. 0 turns the port off. A model shipped with a profile gives its own default.",
       "minimum": 0, "maximum": 1, "default": 0.75
     },
     "scope_uncertain_above": {
@@ -261,11 +262,13 @@ const configSchemaJSON = `{
     "prior_history": {
       "type": "number",
       "title": "Expected proportion of attacks in the history",
+      "description": "Same as prior_user, for the earlier messages. Used when analyze_history is on.",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.02
     },
     "prior_tool": {
       "type": "number",
       "title": "Expected proportion of attacks in tool results",
+      "description": "Same as prior_user, for the tool results. Higher, since a document fetched by a tool can carry an attack its reader never wrote. Used when analyze_tool_results is on.",
       "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.05
     },
     "guard_neutral": {
@@ -277,12 +280,13 @@ const configSchemaJSON = `{
     "guard_hit_weight": {
       "type": "number",
       "title": "Weight of a high upstream risk",
+      "description": "How much a guard_risk above guard_neutral raises risk. 0 ignores it.",
       "minimum": 0, "maximum": 3, "default": 1
     },
     "guard_miss_weight": {
       "type": "number",
       "title": "Weight of a low upstream risk",
-      "description": "Lower than the previous one: the silence of a rule-based detector also covers attacks it does not know.",
+      "description": "How much a guard_risk below guard_neutral lowers risk. Lower than guard_hit_weight: the silence of a rule-based detector also covers attacks it does not know.",
       "minimum": 0, "maximum": 3, "default": 0.2
     }
   }

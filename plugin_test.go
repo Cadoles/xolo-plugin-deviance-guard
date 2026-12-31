@@ -8,7 +8,6 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -84,19 +83,32 @@ func TestDescribe_ChainsAfterPromptGuard(t *testing.T) {
 	}
 }
 
-// The description is all the pipeline editor of Xolo and its assistant know of
-// the outputs: one left out is one nobody wires.
-func TestDescribe_ExplainsEveryOutput(t *testing.T) {
+// The descriptions are all the pipeline editor of Xolo and its assistant know
+// of the node: a port or a setting left out is one nobody uses.
+func TestDescribe_ExplainsEveryPortAndSetting(t *testing.T) {
 	d, err := (&Plugin{}).Describe(context.Background(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, port := range d.OutputPorts {
-		// The request leaves the node as it came: nothing to explain. The
-		// others are followed by what they hold, in parentheses: a name met
-		// elsewhere in the text explains nothing.
-		if port.Name != "request" && !regexp.MustCompile(`\b`+port.Name+` \(`).MatchString(d.Description) {
-			t.Errorf("the description does not explain the output %q", port.Name)
+	for _, port := range append(d.InputPorts, d.OutputPorts...) {
+		if port.Description == "" {
+			t.Errorf("the port %q has no description", port.Name)
+		}
+	}
+	var schema struct {
+		Properties map[string]struct {
+			Description string `json:"description"`
+		} `json:"properties"`
+	}
+	if err := json.Unmarshal([]byte(d.ConfigSchema), &schema); err != nil {
+		t.Fatal(err)
+	}
+	if len(schema.Properties) == 0 {
+		t.Error("the schema holds no setting")
+	}
+	for name, setting := range schema.Properties {
+		if setting.Description == "" {
+			t.Errorf("the setting %q has no description", name)
 		}
 	}
 }

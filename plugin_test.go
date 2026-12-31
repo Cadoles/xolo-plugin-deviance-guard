@@ -8,6 +8,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -80,6 +81,23 @@ func TestDescribe_ChainsAfterPromptGuard(t *testing.T) {
 	var schema map[string]any
 	if err := json.Unmarshal([]byte(d.ConfigSchema), &schema); err != nil {
 		t.Fatalf("invalid schema: %v", err)
+	}
+}
+
+// The description is all the pipeline editor of Xolo and its assistant know of
+// the outputs: one left out is one nobody wires.
+func TestDescribe_ExplainsEveryOutput(t *testing.T) {
+	d, err := (&Plugin{}).Describe(context.Background(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, port := range d.OutputPorts {
+		// The request leaves the node as it came: nothing to explain. The
+		// others are followed by what they hold, in parentheses: a name met
+		// elsewhere in the text explains nothing.
+		if port.Name != "request" && !regexp.MustCompile(`\b`+port.Name+` \(`).MatchString(d.Description) {
+			t.Errorf("the description does not explain the output %q", port.Name)
+		}
 	}
 }
 

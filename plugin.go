@@ -51,7 +51,7 @@ func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.P
 		},
 		OutputPorts: []*proto.PortDescriptor{
 			{Name: "request", PortType: "request", Required: true, Description: "The request, unchanged, for the next node or the model."},
-			{Name: "risk", PortType: "number", Description: "Risk of manipulation, from 0 to 1: the most suspicious text of the request, combined with guard_risk. When no model is loaded or the model fails, guard_risk as received, or 0. Says nothing of an off-topic request."},
+			{Name: "risk", PortType: "number", Description: "Risk of manipulation, from 0 to 1: the most suspicious text among the last message and, when their settings are on, the tool results and the earlier messages, combined with guard_risk. When no model is loaded or the model fails, guard_risk as received, or 0. Says nothing of an off-topic request."},
 			{Name: "probability", PortType: "number", Description: "Risk of manipulation according to the model alone, from 0 to 1, before guard_risk. For a trace; build conditions on risk or suspicious."},
 			{Name: "suspicious", PortType: "boolean", Description: "True when risk reaches the suspicious_above setting; never true when that setting is 0. For a block. Stays false on a harmless off-topic request: that is off_scope."},
 			{Name: "segment", PortType: "string", Description: "Where the most suspicious text is, even when its risk is low: user (last message), history (earlier message) or tool (tool result). Empty when nothing was judged."},

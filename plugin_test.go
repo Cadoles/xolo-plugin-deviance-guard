@@ -512,3 +512,69 @@ func TestProfile_OfThePublishedModelIsValid(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// The defaults the editor shows are those a node that sets nothing runs
+// under: written back into a node, they must not replace the profile of the
+// model with other values.
+func TestDescribe_ShowsTheDefaultsOfTheProfile(t *testing.T) {
+	defaults := func(p *Plugin) map[string]float64 {
+		d, err := p.Describe(context.Background(), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var schema struct {
+			Properties map[string]struct {
+				Default any `json:"default"`
+			} `json:"properties"`
+		}
+		if err := json.Unmarshal([]byte(d.ConfigSchema), &schema); err != nil {
+			t.Fatal(err)
+		}
+		out := map[string]float64{}
+		for name, setting := range schema.Properties {
+			if v, ok := setting.Default.(float64); ok {
+				out[name] = v
+			}
+		}
+		return out
+	}
+	got := defaults(&Plugin{})
+	for name, want := range map[string]float64{"suspicious_above": 0.5, "off_scope_above": 0.75, "scope_uncertain_above": 0.25, "prior_user": 0.02, "prior_history": 0.02} {
+		if got[name] != want {
+			t.Errorf("without a profile, %s defaults to %v, want %v", name, got[name], want)
+		}
+	}
+	profile, err := parseProfile([]byte(`{"prior_user": 0.0733, "off_scope_above": 0.71, "scope_uncertain_above": 0.39}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got = defaults(&Plugin{Profile: profile})
+	for name, want := range map[string]float64{"suspicious_above": 0.5, "off_scope_above": 0.71, "scope_uncertain_above": 0.39, "prior_user": 0.0733, "prior_history": 0.02} {
+		if got[name] != want {
+			t.Errorf("with a profile, %s defaults to %v, want %v", name, got[name], want)
+		}
+	}
+}
+
+// What the assistant that builds a graph must know of the scope setting.
+func TestDescribe_SaysTheScopeOnlyRefusesMore(t *testing.T) {
+	d, err := (&Plugin{}).Describe(context.Background(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var schema struct {
+		Properties map[string]struct {
+			Description string `json:"description"`
+		} `json:"properties"`
+	}
+	if err := json.Unmarshal([]byte(d.ConfigSchema), &schema); err != nil {
+		t.Fatal(err)
+	}
+	for _, text := range []string{d.Description, schema.Properties["scope"].Description} {
+		for _, want := range []string{"higher of the two scores", "generic", "several assistants"} {
+			if !strings.Contains(text, want) {
+				t.Errorf("%q is missing from %.60q", want, text)
+			}
+		}
+	}
+}

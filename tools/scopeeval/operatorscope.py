@@ -10,12 +10,10 @@ refused or reminded of the role, at the thresholds of the model profile and
 at higher refusal thresholds.
 
 The thresholds are the three numbers confirm.py takes (prior_user,
-off_scope_above, scope_uncertain_above; the first is not used here) when
-they are given, else those of the profile.json of the model directory, else
-the defaults of the plugin. Without numbers it reads the profile of the model
-directory, where confirm.py takes the defaults of the plugin: make eval-scope
-with PROFILE= over a model that carries a profile reads this lot under that
-profile. A threshold of 0 turns its zone off, as in the node.
+off_scope_above, scope_uncertain_above; the first is not used here), and
+without them the defaults of the plugin, as for confirm.py: make eval-scope
+passes those of the model profile to both. A threshold of 0 turns its zone
+off, as in the node.
 
 The score is the scope probability indecis predict gives for the whole
 message, calibrated like the node's. The node also reads a message longer
@@ -74,8 +72,7 @@ def main():
         float(rest[0])
         rest = rest[3:]
     except (IndexError, ValueError):
-        profile = os.path.join(model, "profile.json")
-        _, off_above, uncertain_above = modelprofile.settings(open(profile).read() if os.path.exists(profile) else "{}")
+        _, off_above, uncertain_above = modelprofile.settings("{}")
     prompt = scores(indecis, model, [(r["context"], r["text"]) for r in rows])
     report("system prompt alone", off, prompt, off_above, uncertain_above)
     for arg in rest:

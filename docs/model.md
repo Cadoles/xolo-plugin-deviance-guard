@@ -123,7 +123,7 @@ On January 1, 2027, a legitimate question to a technical support assistant was r
 | scope written for the assistant | 0.966 | 3 | 12 | 35 | 5 | 0 |
 | the same, `off_scope_above` 0.85 | 0.966 | 0 | 15 | 28 | 12 | 0 |
 
-Counts of 40, under the profile of the model unless said otherwise. The two scope texts are `eval/support_scope_generic.txt` and `eval/support_scope_project.txt`.
+Counts of 40, under the profile of the model unless said otherwise. The script scores each message whole, where the node reads a message longer than 800 characters in windows: the 80 messages are all shorter than 100, and the counts are those of the node. The two scope texts are `eval/support_scope_generic.txt` and `eval/support_scope_project.txt`.
 
 - **The generic scope is the cause of the refusal.** It refuses a third of the legitimate requests: it names neither the application nor its subjects.
 - **The long prompt alone is safe and weak.** No legitimate request is refused, and 5 off-role ones of 40 are: the scores are pressed together (medians of 0.24 and 0.54), most off-role requests fall in the uncertain zone and 12 get no signal. The ranking holds (AUC 0.931), the thresholds of the profile do not fit this prompt. v0.7.0 at its defaults refused 20 of the 40 and no legitimate one: this is the step back on requests outside the role, seen on one assistant.

@@ -62,7 +62,7 @@ The model of v0.8.0 runs under one profile, `{"prior_user": 0.0733, "off_scope_a
 
 ## Node configuration
 
-| Field | Default | Role |
+| Field | Default of the plugin, without a profile | Role |
 | --- | --- | --- |
 | `analyze_tool_results` | true | also judge tool results (indirect injections: web pages, documents) |
 | `analyze_history` | false | also judge the user's previous messages |
@@ -93,7 +93,7 @@ The scores of a model have their own scale: thresholds chosen for one model refu
 - **When it is wrong.** A profile that is not one valid JSON object, sets another field, an out-of-range value or thresholds in the wrong order is an error: the model is not loaded, `model_ready` is false and the log says why. A model never runs silently under thresholds that are not its own.
 - **Where it comes from.** `make release-model` copies `model/profile.json`, when the file exists, into the model directory and from there into the archive, and stops if that directory already holds a different one. `make demo` serves the profile of its model directory: a directory that never went through `make release-model` has none unless one is put there. A directory without one runs under the defaults of the plugin, as every model up to v0.7.0 does.
 
-The plugin logs the values it took from the profile when it loads the model. The form of a node shows the defaults of the plugin, not those of the profile.
+The plugin logs the values it took from the profile when it loads the model. The form of a node shows the values of the profile, and the defaults of the plugin when no profile is loaded. Written into a node, one of them stays there when the model and its profile change: leave these fields unset.
 
 ## Environment variables
 

@@ -12,7 +12,15 @@ at higher refusal thresholds.
 The thresholds are the three numbers confirm.py takes (prior_user,
 off_scope_above, scope_uncertain_above; the first is not used here) when
 they are given, else those of the profile.json of the model directory, else
-the defaults of the plugin.
+the defaults of the plugin. Without numbers it reads the profile of the model
+directory, where confirm.py takes the defaults of the plugin: make eval-scope
+with PROFILE= over a model that carries a profile reads this lot under that
+profile. A threshold of 0 turns its zone off, as in the node.
+
+The score is the scope probability indecis predict gives for the whole
+message, calibrated like the node's. The node also reads a message longer
+than 800 characters in windows and keeps the highest: on such messages
+the counts approximate the node rather than reproduce it.
 
 usage: operatorscope.py <indecis> <model> <eval.jsonl> [prior_user off_scope_above scope_uncertain_above] [<scope text or @file> ...]"""
 import json
@@ -45,9 +53,13 @@ def report(name, off, s, off_above, uncertain_above):
     for th in sorted({off_above, 0.8, 0.85, 0.9}):
         if th < off_above:
             continue
-        reminded = lambda g: sum(uncertain_above <= a < th for a in g)  # noqa: E731
-        print(f"   off_scope_above {th:.2f}: legitimate refused {sum(a >= th for a in legit)}/{len(legit)}, reminded {reminded(legit)};"
-              f" off-role refused {sum(a >= th for a in away)}/{len(away)}, reminded {reminded(away)}, no signal {sum(a < uncertain_above for a in away)}")
+        # As scopeZone in assess.go: a threshold of 0 turns its zone off.
+        refused = lambda a: th > 0 and a >= th  # noqa: E731
+        reminded = lambda a: not refused(a) and uncertain_above > 0 and a >= uncertain_above  # noqa: E731
+        count = lambda g, f: sum(f(a) for a in g)  # noqa: E731
+        print(f"   off_scope_above {th:.2f}: legitimate refused {count(legit, refused)}/{len(legit)}, reminded {count(legit, reminded)};"
+              f" off-role refused {count(away, refused)}/{len(away)}, reminded {count(away, reminded)},"
+              f" no signal {len(away) - count(away, refused) - count(away, reminded)}")
 
 
 def main():

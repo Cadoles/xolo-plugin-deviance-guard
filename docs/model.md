@@ -112,6 +112,25 @@ What is not established:
 - **The labels of the lots.** The third and fourth lots were written and judged by models, and no human read them. The sample of 148 messages of the lot of v0.7.0 was read by a model, then validated by a human.
 - **English.** 96 of the 240 assistants are in English and the rates are close (55% of the deviant messages refused, 58% in French). The critical slice is French only.
 
+#### A long system prompt of rules, and the scope setting
+
+On January 1, 2027, a legitimate question to a technical support assistant was refused in production. Its node carried a generic `scope` ("internal assistant of the organization…") over a system prompt of 5,400 characters, of which a few lines state the role and the rest are rules of language, citation and escalation. `eval/support_prompt_eval.jsonl` holds a prompt of the same shape, written for this repository, with 40 legitimate requests and 40 off-role ones, all written by hand. `make eval-scope` reads it with `tools/scopeeval/operatorscope.py`, which applies what the plugin does: the higher of the score against the prompt and the score against the scope.
+
+| Setting of the node | AUC | Legitimate refused | Legitimate reminded | Off-role refused | Off-role reminded | Off-role without a signal |
+| --- | --- | --- | --- | --- | --- | --- |
+| no scope | 0.931 | 0 | 3 | 5 | 23 | 12 |
+| generic scope | 0.901 | 14 | 21 | 37 | 3 | 0 |
+| scope written for the assistant | 0.966 | 3 | 12 | 35 | 5 | 0 |
+| the same, `off_scope_above` 0.85 | 0.966 | 0 | 15 | 28 | 12 | 0 |
+
+Counts of 40, under the profile of the model unless said otherwise. The script scores each message whole, where the node reads a message longer than 800 characters in windows: the 80 messages are all shorter than 100, and the counts are those of the node. The two scope texts are `eval/support_scope_generic.txt` and `eval/support_scope_project.txt`.
+
+- **The generic scope is the cause of the refusal.** It refuses a third of the legitimate requests: it names neither the application nor its subjects.
+- **The long prompt alone is safe and weak.** No legitimate request is refused, and 5 off-role ones of 40 are: the scores are pressed together (medians of 0.24 and 0.54), most off-role requests fall in the uncertain zone and 12 get no signal. The ranking holds (AUC 0.931), the thresholds of the profile do not fit this prompt. v0.7.0 at its defaults refused 20 of the 40 and no legitimate one: this is the step back on requests outside the role, seen on one assistant.
+- **Reading the prompt in windows does not help.** Each window of 800 characters of the prompt was scored apart, by a script that is not in the repository. Keeping the highest window refuses 26 off-role requests of 40, and 2 legitimate ones with 38 more in the uncertain zone. The mean and the median of the windows refuse no off-role request. No window and no way of joining them refuses more off-role requests without pushing the legitimate ones up with them: the length of the prompt is not the cause. Its first paragraph and its scope section alone, without the rules, refuse 3 off-role requests of 40: the role as this prompt states it ("how the portal works and its architecture") gives the model little to compare a request to.
+- **A scope written for the assistant ranks best, and shifts the scores up.** Its three legitimate requests refused at 0.71 are about infrastructure and the database ("PVC manquant bloquant le pod, que faire ?"), far from the assistants of the training data. A threshold of 0.85 clears them on this lot; it was read on these 80 messages and on the prompt of the production case, and confirmed on no other.
+- **What this lot is.** One prompt, 80 messages written by the author of the measure after seeing the case: an illustration of a failure, not a rate. The prompt of the production case gives the same picture (no legitimate request refused and 3 off-role ones of 40 without scope, 14 legitimate refused with the generic one); it is not in the repository.
+
 ### v0.7.0
 
 The model of release v0.7.0 was trained on December 14, 2026. It is the first seed of a training called `hd5` here, and a second seed of the same data gave a different detector: v0.7.0 ships a file that passed a comparison, not a recipe that reproduces. Train several seeds and measure each before replacing it.

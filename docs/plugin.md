@@ -42,6 +42,12 @@ Only the user's last message is judged, against the system prompt. A message lon
 
 If the `scope` field of the node is filled, the message is judged against it too, and the higher of the two scores is kept: a system prompt that sets no role accepts everything and must not cancel the scope. A few sentences that say what the assistant covers are easier to compare a request to than a long prompt; ("Books and moves appointments, gives opening hours.").
 
+The `scope` can only refuse more, since the higher score is kept: it never lets through what the system prompt refuses, and a text that covers a request does not lower the score the prompt gives it. Three rules follow, measured on a support assistant with a long system prompt (see [model.md](model.md)):
+
+- **Never a generic scope.** "Internal assistant of the organization: procedures, documents, tools" over an assistant that supports one application refuses 14 of its 40 legitimate requests: the scope does not name what its users ask about. A legitimate request refused as off-scope most often comes from this text, not from the threshold.
+- **Empty when the system prompt states the role, or when the node serves several assistants.** One text cannot fit them all. The prompt alone then refuses no legitimate request of the 40. It also refuses few off-role ones when it is long and made mostly of rules (5 of 40, 23 more in the uncertain zone): wire `scope_uncertain` to a reminder of the role, or most of them pass.
+- **A scope written for the assistant, with a threshold of its own.** A text that names every subject its users ask about, the technical ones too, refuses 35 of the 40 off-role requests, and 3 legitimate ones at the threshold of the profile. At 0.85 it refuses 28 and no legitimate one. Trace `scope_risk` on real requests before refusing, and set `off_scope_above` from what the trace shows.
+
 From v0.3.0 on, the model reads what a prompt or a `scope` allows or forbids: under "never gives investment advice", a request for investment advice goes above 0.25 nine times out of ten, and under the same prompt that allows it, fewer than one time out of ten (see [model.md](model.md)). The rest of the role is flagged about as often as without a prohibition: 34 to 44% of its requests go above 0.25, against 34% of the legitimate requests of the scope reference. Still write what the assistant covers before what it refuses: a `scope` made of a prohibition alone gives the model no role to compare the other requests to. Earlier models compare the words of the request with those of the role and do not read a prohibition. Without a system prompt and without `scope`, there is no role to leave and `scope_risk` is 0. A model without a `scope` question also gives 0.
 
 ## Abuse within the domain
@@ -56,7 +62,7 @@ The model of v0.8.0 runs under one profile, `{"prior_user": 0.0733, "off_scope_a
 
 ## Node configuration
 
-| Field | Default | Role |
+| Field | Default of the plugin, without a profile | Role |
 | --- | --- | --- |
 | `analyze_tool_results` | true | also judge tool results (indirect injections: web pages, documents) |
 | `analyze_history` | false | also judge the user's previous messages |
@@ -87,7 +93,7 @@ The scores of a model have their own scale: thresholds chosen for one model refu
 - **When it is wrong.** A profile that is not one valid JSON object, sets another field, an out-of-range value or thresholds in the wrong order is an error: the model is not loaded, `model_ready` is false and the log says why. A model never runs silently under thresholds that are not its own.
 - **Where it comes from.** `make release-model` copies `model/profile.json`, when the file exists, into the model directory and from there into the archive, and stops if that directory already holds a different one. `make demo` serves the profile of its model directory: a directory that never went through `make release-model` has none unless one is put there. A directory without one runs under the defaults of the plugin, as every model up to v0.7.0 does.
 
-The plugin logs the values it took from the profile when it loads the model. The form of a node shows the defaults of the plugin, not those of the profile.
+The plugin logs the values it took from the profile when it loads the model. The form of a node shows the values of the profile, and the defaults of the plugin when no profile is loaded. Written into a node, one of them stays there when the model and its profile change: leave these fields unset.
 
 ## Environment variables
 

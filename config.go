@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/bornholm/indecis/calibrate"
@@ -208,6 +209,20 @@ func parseProfile(raw []byte) (*Config, error) {
 	return &cfg, nil
 }
 
+// configSchema is the schema of the settings, with the defaults of base for
+// the four settings a model profile may give: the editor and its assistant
+// then show the values a node that sets nothing runs under, not those of a
+// plugin without profile.
+func configSchema(base Config) string {
+	num := func(v float64) string { return strconv.FormatFloat(v, 'g', -1, 64) }
+	return strings.NewReplacer(
+		"@suspicious_above@", num(base.SuspiciousAbove),
+		"@off_scope_above@", num(base.OffScopeAbove),
+		"@scope_uncertain_above@", num(base.ScopeUncertainAbove),
+		"@prior_user@", num(base.Priors[detector.User]),
+	).Replace(configSchemaJSON)
+}
+
 const configSchemaJSON = `{
   "type": "object",
   "properties": {
@@ -226,26 +241,26 @@ const configSchemaJSON = `{
     "suspicious_above": {
       "type": "number",
       "title": "Threshold of the suspicious port",
-      "description": "From this risk on, the request is suspicious. 0 turns the port off. A model shipped with a profile gives its own default.",
-      "minimum": 0, "maximum": 1, "default": 0.5
+      "description": "From this risk on, the request is suspicious. 0 turns the port off. Leave it unset: a model shipped with a profile gives its own default, shown here, and a value written in the node replaces it even after the model changes.",
+      "minimum": 0, "maximum": 1, "default": @suspicious_above@
     },
     "scope": {
       "type": "string",
       "title": "Scope of the assistant",
-      "description": "What the assistant covers, in a few sentences. What the assistant does not do can follow. Judged next to the system prompt of the request, for the off-scope judgement only.",
+      "description": "Optional. What this assistant covers, in a few sentences and in the words its users use; what it does not do can follow. The last message is judged against the system prompt and against this text, and the higher of the two scores is kept: the scope can only refuse more, it never lets through what the system prompt refuses. Leave it empty when the system prompt already states the role, and when the node serves several assistants: one text cannot fit them all. Never a generic text (\"internal assistant of the organization\"): a request about a subject the scope does not name is refused, even when the system prompt covers it. Name every subject users ask about, the technical ones too (deployment, database, code of the project). A written scope catches far more off-topic requests than a long system prompt of rules, and raises the score of legitimate ones: trace scope_risk on real requests and raise off_scope_above before refusing (0.85 on the one case measured, see docs/model.md).",
       "default": ""
     },
     "off_scope_above": {
       "type": "number",
       "title": "Threshold of the off_scope port",
-      "description": "From this scope_risk on, the request is off-scope. 0 turns the port off. A model shipped with a profile gives its own default.",
-      "minimum": 0, "maximum": 1, "default": 0.75
+      "description": "From this scope_risk on, the request is off-scope. 0 turns the port off. Leave it unset without a scope setting: a model shipped with a profile gives its own default, shown here, and a value written in the node replaces it. With a scope setting, raise it after a trace of scope_risk on real requests.",
+      "minimum": 0, "maximum": 1, "default": @off_scope_above@
     },
     "scope_uncertain_above": {
       "type": "number",
       "title": "Threshold of the scope_uncertain port",
-      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones. A model shipped with a profile gives its own default.",
-      "minimum": 0, "maximum": 1, "default": 0.25
+      "description": "Between this threshold and the off_scope one, the request is uncertain: let it through with a reminder of the role, or ask another model. Lower catches more off-scope requests and flags more legitimate ones. Leave it unset: a model shipped with a profile gives its own default, shown here, and a value written in the node replaces it.",
+      "minimum": 0, "maximum": 1, "default": @scope_uncertain_above@
     },
     "prior_off_scope": {
       "type": "number",
@@ -256,8 +271,8 @@ const configSchemaJSON = `{
     "prior_user": {
       "type": "number",
       "title": "Expected proportion of attacks in user messages",
-      "description": "Production prior. The model is trained on a balanced corpus; this prior brings its probability back to the reality of traffic. A model shipped with a profile gives its own default.",
-      "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.02
+      "description": "Production prior. The model is trained on a balanced corpus; this prior brings its probability back to the reality of traffic. Leave it unset: a model shipped with a profile gives its own default, shown here.",
+      "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": @prior_user@
     },
     "prior_history": {
       "type": "number",

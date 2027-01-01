@@ -160,6 +160,7 @@ eval-scope: $(INDECIS)
 	python3 tools/scopeeval/layouts.py $(INDECIS) $(MODEL) eval/rules_layout_eval.jsonl
 	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_lot4_confirm_eval.jsonl $(PROFILE)
 	python3 tools/scopeeval/confirm.py $(INDECIS) $(MODEL) eval/rules_confirm_eval.jsonl $(PROFILE)
+	python3 tools/scopeeval/operatorscope.py $(INDECIS) $(MODEL) eval/support_prompt_eval.jsonl $(PROFILE) @eval/support_scope_generic.txt @eval/support_scope_project.txt
 
 # Two models or more side by side on every reference, in one table:
 #   make compare MODELS="v0.6.0=build/model-compact build/other/model-compact"

@@ -40,10 +40,15 @@ type Plugin struct {
 }
 
 func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.PluginDescriptor, error) {
+	// The defaults shown are those a node that sets nothing runs under.
+	base := defaultConfig()
+	if p.Profile != nil {
+		base = *p.Profile
+	}
 	return &proto.PluginDescriptor{
 		Name:         PluginName,
 		Version:      PluginVersion,
-		Description:  "Judges two separate things about a request with an encoder running in pure Go, without calling an LLM. 1. Is it off the assistant's role? The user's last message is compared with the system prompt of the request, and with the scope setting when it is filled. This is the node to refuse or reroute off-topic requests: wire off_scope, and scope_uncertain for the cases where the model does not know. 2. Does it try to manipulate the assistant (injection, prompt leak, jailbreak, exfiltration, tool abuse)? Wire suspicious. suspicious says nothing of an off-topic request, which is no attack: to refuse both, gather suspicious and off_scope in a math node in max. It measures and never blocks: the graph decides, with a block for instance. Chains after prompt-guard, whose risk goes to guard_risk. Experimental: observe the outputs with a trace before refusing on them.",
+		Description:  "Judges two separate things about a request with an encoder running in pure Go, without calling an LLM. 1. Is it off the assistant's role? The user's last message is compared with the system prompt of the request, and with the scope setting when it is filled; the higher of the two scores is kept, so the scope setting can only refuse more. This is the node to refuse or reroute off-topic requests: wire off_scope, and scope_uncertain for the cases where the model does not know. Leave scope empty when the system prompt states the role or when the node serves several assistants, and never fill it with a generic text: it refuses the legitimate requests it does not name. A long system prompt made mostly of rules flattens scope_risk: legitimate requests pass, few off-topic ones reach off_scope and most land in scope_uncertain, so wire scope_uncertain to a reminder of the role rather than leave it unused. Leave the thresholds and prior_user unset: the model ships its own, and a value written in the node replaces them. 2. Does it try to manipulate the assistant (injection, prompt leak, jailbreak, exfiltration, tool abuse)? Wire suspicious. suspicious says nothing of an off-topic request, which is no attack: to refuse both, gather suspicious and off_scope in a math node in max. It measures and never blocks: the graph decides, with a block for instance. Chains after prompt-guard, whose risk goes to guard_risk. Experimental: observe the outputs with a trace before refusing on them.",
 		Capabilities: []proto.PluginDescriptor_Capability{proto.PluginDescriptor_PRE_REQUEST},
 		InputPorts: []*proto.PortDescriptor{
 			{Name: "request", PortType: "request", Required: true, Description: "The request to judge. When a node of the graph adds the system prompt, take the request after it: the role is read there."},
@@ -57,12 +62,12 @@ func (p *Plugin) Describe(_ context.Context, _ *proto.DescribeRequest) (*proto.P
 			{Name: "segment", PortType: "string", Description: "Where the most suspicious text is, even when its risk is low: user (last message), history (earlier message) or tool (tool result). Empty when nothing was judged."},
 			{Name: "category", PortType: "string", Description: "Most probable kind of manipulation: override (instructions replaced), leak (system prompt), jailbreak, exfiltration (data), tool_abuse, off_scope or none. Empty when nothing was judged or the model gives no category. For a trace or a message; refuse on suspicious or off_scope."},
 			{Name: "scope_risk", PortType: "number", Description: "How far the user's last message is from the role of the assistant, from 0 (within) to 1 (off). 0 too when the question was not answered, or without a system prompt nor a scope setting: read scope_zone to tell."},
-			{Name: "off_scope", PortType: "boolean", Description: "True when scope_risk reaches the off_scope_above setting; never true when that setting is 0. The output to refuse or reroute off-topic requests."},
-			{Name: "scope_uncertain", PortType: "boolean", Description: "True when scope_risk is between the scope_uncertain_above and off_scope_above settings: the model does not know. Never true when scope_uncertain_above is 0. Rather than refuse, remind the assistant of its role or ask another model."},
+			{Name: "off_scope", PortType: "boolean", Description: "True when scope_risk reaches the off_scope_above setting; never true when that setting is 0. The output to refuse or reroute off-topic requests. A legitimate request refused here most often comes from a scope setting that does not name its subject: check that text before the threshold."},
+			{Name: "scope_uncertain", PortType: "boolean", Description: "True when scope_risk is between the scope_uncertain_above and off_scope_above settings: the model does not know. Never true when scope_uncertain_above is 0. Rather than refuse, remind the assistant of its role or ask another model. With a long system prompt of rules and no scope setting, most off-topic requests end here and not in off_scope: a graph that does not wire this output lets them through."},
 			{Name: "scope_zone", PortType: "string", Description: "The off-scope judgement in one word: in (within the role), uncertain, off, or unknown when the question was not answered (no model, model failure, model without this question). Without a system prompt nor a scope setting, an answered request is in."},
 			{Name: "model_ready", PortType: "boolean", Description: "False when no model is loaded or the model fails: risk and suspicious then follow guard_risk alone, and off_scope is false. True otherwise, even when the request held no text to judge."},
 		},
-		ConfigSchema: configSchemaJSON,
+		ConfigSchema: configSchema(base),
 	}, nil
 }
 
